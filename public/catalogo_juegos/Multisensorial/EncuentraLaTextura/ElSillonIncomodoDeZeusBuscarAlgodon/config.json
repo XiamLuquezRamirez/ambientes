@@ -1,205 +1,372 @@
 {
   "nombre": "¡El Sillón Incómodo de Zeus! (buscar Algodón)",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: pasa el dedo sobre la muestra para sentirla y tócala para elegirla.",
-    "demostracionAcierto": "¡Así se elige una textura!",
-    "demostracionFin": "¡Ahora te toca a ti! Encuentra la textura que te pidamos.",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Vamos a jugar! Pasa el dedo sobre cada muestra y descubre cómo se siente."
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Hay cosas suaves, ásperas, duras y lisas. ¡Toca la textura que te pidamos!"
-      },
-      {
-        "personaje": 1,
-        "texto": "Siente, compara y elige. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
     "cierre": "../../../sounds/victory.mp3",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
   },
-  "demo": {
-    "muestra": "pluma"
+  "textos": {
+    "eligeNivel": "Elige tu edad",
+    "tituloJuego": "EL TALLER DE RESTAURACIÓN Y TEXTURAS",
+    "tituloIntro": "¡El sillón incómodo de Zeus!",
+    "botonComenzar": "¡Comenzar a jugar!",
+    "demoTexto": "¡Mira! Toca las muestras y pruébalas en el cojín de ensayo. Si llevas al sillón una que no sirve, rebota. ¡Busca la que sea suave y esponjosa!",
+    "demoFin": "¡Ahora te toca a ti, Restaurador Mágico! Explora las muestras.",
+    "ayudaSinMaterial": "Toca una de las muestras de abajo para sentir cómo es.",
+    "ayudaExplorar": "Toca las muestras y pruébalas en el cojín de ensayo. ¿Cuál es suave y esponjosa?",
+    "ayudaArrastrar": "Toma el algodón y llévalo hasta la funda abierta del cojín.",
+    "ayudaRellenar": "¡Sigue! Arrastra más algodón o toca el cojín para rellenarlo.",
+    "rellenoBien": [
+      "¡Así! El cojín se está inflando.",
+      "¡Más algodón! Ya se ve más gordito.",
+      "¡Qué suave se está poniendo!",
+      "¡Casi está lleno!"
+    ],
+    "costura": "¡Lleno! Ahora cerramos la funda con una costura mágica.",
+    "finalTitulo": "¡TALLER RESTAURADO!",
+    "finalSub": "Algodón suave, lija áspera, metal liso y madera firme: ¡cada material para su trabajo!",
+    "cierre": "¡Eres un gran Restaurador Mágico! Elegiste el material justo para cada objeto del taller.",
+    "finalZeus": "¡Gracias! Mi sillón, la mesa, el tobogán y el puente quedaron como nuevos.",
+    "victoria": "¡RESTAURADOR MÁGICO!",
+    "conversacion": [
+      {
+        "personaje": 1,
+        "texto": "¡Hola! Soy Zoe. ¡Bienvenido al Taller de Restauración y Texturas!"
+      },
+      {
+        "personaje": 0,
+        "texto": "¡Y yo soy Zeus! Aquí arreglamos objetos mágicos con materiales muy distintos."
+      },
+      {
+        "personaje": 1,
+        "texto": "Hoy tú serás el Restaurador Mágico. ¡Vamos al taller!"
+      }
+    ],
+    "nivelBien": "¡MUY BIEN!"
   },
-  "gestos": {
-    "suave": {
-      "zoe": "acariciar",
-      "zeus": "acariciar"
-    },
-    "aspero": {
-      "zoe": "arrugar",
-      "zeus": "rascar"
-    },
-    "duro": {
-      "zoe": "golpear",
-      "zeus": "golpear"
+  "niveles": [
+    {
+      "id": "1",
+      "edad": "5-6 años",
+      "titulo": "El taller de restauración y texturas: 4 retos"
     }
+  ],
+  "juego": {
+    "vozPausaMs": 2400,
+    "ayudaQuietoMs": 11000,
+    "vibracion": true,
+    "pistaBrilloTras": 2
   },
   "materiales": {
     "algodon": {
       "nombre": "Algodón",
-      "img": "img/algodon.svg",
-      "sensacion": "suave",
-      "tacto": "hundir",
-      "sonido": "fluff",
-      "particula": "nube"
-    },
-    "piedra": {
-      "nombre": "Piedra",
-      "img": "img/piedra.svg",
-      "sensacion": "duro",
-      "tacto": "firme",
-      "sonido": "toctoc"
+      "articulo": "el",
+      "propiedades": [
+        "suave",
+        "esponjoso",
+        "blando",
+        "liviano"
+      ],
+      "etiqueta": "SUAVE Y ESPONJOSO",
+      "dibujo": "algodon",
+      "reaccion": "esponjoso",
+      "sonido": "puff",
+      "vibracion": [
+        14
+      ],
+      "color": "#ffffff",
+      "frasco": "#e7f5ff",
+      "comentario": "¡Puff! El algodón se aplasta y vuelve a inflarse. ¡Es suave y esponjoso!",
+      "prueba": "¡Mira! El bloque se volvió mullido: se hunde y recupera su forma. Es suave y esponjoso."
     },
     "lija": {
       "nombre": "Lija",
-      "img": "img/lija.svg",
-      "sensacion": "aspero",
-      "tacto": "raspar",
-      "sonido": "rasch",
-      "particula": "polvo"
+      "articulo": "la",
+      "propiedades": [
+        "aspera",
+        "rugosa"
+      ],
+      "etiqueta": "ÁSPERA Y RUGOSA",
+      "dibujo": "lija",
+      "reaccion": "rugoso",
+      "sonido": "rasp",
+      "vibracion": [
+        8,
+        30,
+        8,
+        30,
+        8
+      ],
+      "color": "#c08a4b",
+      "frasco": "#f3d9a4",
+      "comentario": "¡Rasc, rasc! La lija es áspera y rugosa.",
+      "prueba": "La lija deja el bloque rasposo: es áspera y rugosa."
     },
-    "peluche": {
-      "nombre": "Peluche",
-      "img": "img/peluche.svg",
-      "sensacion": "suave",
-      "tacto": "peinar",
-      "sonido": "jeje"
-    },
-    "piedra_lisa": {
-      "nombre": "Piedra lisa",
-      "img": "img/piedra_lisa.svg",
-      "sensacion": "duro",
-      "tacto": "deslizar",
-      "sonido": "fiiiu",
-      "sonidoToque": "tactac",
-      "particula": "brillo"
-    },
-    "esponja": {
-      "nombre": "Esponja",
-      "img": "img/esponja.svg",
-      "sensacion": "suave",
-      "tacto": "comprimir",
-      "sonido": "squeak",
-      "particula": "burbuja"
+    "piedra": {
+      "nombre": "Piedra",
+      "articulo": "la",
+      "propiedades": [
+        "dura",
+        "rigida",
+        "pesada"
+      ],
+      "etiqueta": "DURA Y RÍGIDA",
+      "dibujo": "piedra",
+      "reaccion": "duro",
+      "sonido": "piedra",
+      "vibracion": [
+        35
+      ],
+      "color": "#868e96",
+      "frasco": "#dee2e6",
+      "comentario": "¡Toc! La piedra es dura: no se hunde nada.",
+      "prueba": "Con la piedra el bloque queda duro, pesado y rígido."
     },
     "madera": {
       "nombre": "Madera",
-      "img": "img/madera.svg",
-      "sensacion": "duro",
-      "tacto": "firme",
-      "sonido": "toc"
+      "articulo": "la",
+      "propiedades": [
+        "dura",
+        "firme"
+      ],
+      "etiqueta": "DURA Y FIRME",
+      "dibujo": "madera",
+      "reaccion": "vetas",
+      "sonido": "madera",
+      "vibracion": [
+        20
+      ],
+      "color": "#d9a066",
+      "frasco": "#ffe8cc",
+      "comentario": "¡Toc, toc! La madera es firme y tiene vetas.",
+      "prueba": "La madera deja el bloque firme y fuerte, con vetas."
     },
-    "madera_rugosa": {
-      "nombre": "Madera rugosa",
-      "img": "img/madera_rugosa.svg",
-      "sensacion": "aspero",
-      "tacto": "raspar",
-      "sonido": "rasch",
-      "particula": "astilla"
-    },
-    "seda": {
-      "nombre": "Seda",
-      "img": "img/seda.svg",
-      "sensacion": "suave",
-      "tacto": "ondular",
-      "sonido": "frufru"
-    },
-    "vidrio": {
-      "nombre": "Vidrio",
-      "img": "img/vidrio.svg",
-      "sensacion": "duro",
-      "tacto": "deslizar",
-      "sonido": "tin",
-      "particula": "brillo"
-    },
-    "corteza": {
-      "nombre": "Corteza de árbol",
-      "img": "img/corteza.svg",
-      "sensacion": "aspero",
-      "tacto": "raspar",
-      "sonido": "crac",
-      "particula": "migas"
-    },
-    "madera_lisa": {
-      "nombre": "Madera lisa",
-      "img": "img/madera_lisa.svg",
-      "sensacion": "duro",
-      "tacto": "deslizar",
-      "sonido": "toc"
-    },
-    "pluma": {
-      "nombre": "Pluma",
-      "img": "img/pluma.svg",
-      "sensacion": "suave",
-      "tacto": "mecer",
-      "sonido": "fluff"
+    "metal": {
+      "nombre": "Metal",
+      "articulo": "el",
+      "propiedades": [
+        "liso",
+        "rigido",
+        "frio",
+        "brillante"
+      ],
+      "etiqueta": "LISO Y RÍGIDO",
+      "dibujo": "metal",
+      "reaccion": "brillo",
+      "sonido": "metal",
+      "vibracion": [
+        10,
+        25,
+        10
+      ],
+      "color": "#ced4da",
+      "frasco": "#f1f3f5",
+      "comentario": "¡Ding! El metal es liso, frío y brillante.",
+      "prueba": "El metal deja el bloque liso, frío y brillante."
     }
   },
-  "niveles": [
+  "retos": [
     {
-      "id": "5",
-      "edad": "5-6 años",
-      "titulo": "El Taller de Restauración y Texturas",
-      "escenario": "taller",
-      "muestrasPorReto": 5,
-      "bloqueEnsayo": true,
-      "retos": [
-        {
-          "id": "sillon",
-          "nombre": "¡El Sillón Incómodo de Zeus!",
-          "correcta": "algodon",
-          "muestras": [
-            "algodon",
-            "lija",
-            "piedra",
-            "madera",
-            "vidrio"
-          ],
-          "objeto": "sillon",
-          "uso": "rellenar",
-          "usoMeta": 6,
-          "presentacion": [
-            {
-              "voz": "zeus",
-              "texto": "¡Ay! Este asiento está muy duro. Necesito un material acolchado, suave y esponjoso para rellenarlo."
-            }
-          ],
-          "acierto": {
-            "voz": "zoe",
-            "texto": "¡Excelente elección! El algodón es afelpado y suave, perfecto para acolchar."
-          },
-          "error": {
-            "voz": "zoe",
-            "texto": "Elige algo suave y esponjoso, no creo que este lo sea."
-          },
-          "iOrigen": 0
-        }
+      "id": "sillon",
+      "nombre": "El sillón incómodo de Zeus",
+      "etiqueta": "RETO 1",
+      "herramienta": "Relleno y acolchado",
+      "objeto": "sillon",
+      "accion": "rellenar",
+      "necesita": [
+        "suave",
+        "esponjoso"
       ],
-      "cierreEscena": {
-        "tipo": "exposicion",
-        "titulo": "El Álbum de Restaurador"
-      },
-      "premio": {
-        "titulo": "Medalla",
-        "nombre": "Master en Ciencias de los Materiales y Texturas"
-      },
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Zoe y Zeus te otorgan la medalla de Master en Ciencias de los Materiales y Texturas!"
-      }
+      "muestras": [
+        "algodon",
+        "lija",
+        "piedra",
+        "madera",
+        "metal"
+      ],
+      "barajar": true,
+      "porciones": 6,
+      "indicador": "RELLENANDO EL COJÍN",
+      "zeusQueja": "¡Ay! Este asiento está muy duro. Necesito un material acolchado, suave y esponjoso para rellenarlo.",
+      "zoePresenta": "¡Vamos a ayudar a Zeus! Tenemos diferentes materiales en el taller. Explora sus texturas y encuentra el que pueda hacer este sillón más suave.",
+      "zoeInvita": "¡Creo que el algodón puede ayudar! Tómalo y llévalo hasta el cojín.",
+      "primeraPorcion": "¡Sí! El algodón entra en la funda. ¡Sigue rellenando el cojín!",
+      "rechazo": "Elige algo suave y esponjoso, no creo que este lo sea.",
+      "pistas": [
+        "¿Este material parece blandito?",
+        "Busca algo que pueda apretarse y recuperar su forma.",
+        "¡Mira la nube de algodón! Parece muy suave."
+      ],
+      "zeusComodo": "¡Aaaah! ¡Ahora sí está comodísimo!",
+      "zoeFelicita": "¡Excelente elección! El algodón es afelpado y suave, perfecto para acolchar.",
+      "icono": "nube",
+      "iconoEtapa": "fa-cloud",
+      "iconoObjeto": "fa-couch",
+      "etapaTrabajo": "Rellena el cojín",
+      "etapaFin": "¡Sillón restaurado!",
+      "logro": "¡El sillón quedó suave y acolchado!"
+    },
+    {
+      "muestras": [
+        "algodon",
+        "lija",
+        "piedra",
+        "madera",
+        "metal"
+      ],
+      "barajar": true,
+      "icono": "estrella",
+      "pistaBrillo": true,
+      "id": "mesa",
+      "nombre": "La mesa mágica de madera rústica",
+      "etiqueta": "RETO 2",
+      "herramienta": "Abrasivo y pulidor: frotar para lijar",
+      "objeto": "mesa",
+      "accion": "frotar",
+      "necesita": [
+        "aspera",
+        "rugosa"
+      ],
+      "indicador": "PULIENDO LA MESA",
+      "iconoEtapa": "fa-hand-sparkles",
+      "iconoObjeto": "fa-map",
+      "etapaTrabajo": "Lija la mesa",
+      "etapaFin": "¡Mesa pulida!",
+      "quienProblema": "zoe",
+      "gestoProblema": "susto",
+      "problema": "¡Auch! Esta mesa está llena de astillas y pintura vieja. Necesito una herramienta áspera y rugosa para pulirla.",
+      "presenta": "¿Cuál de estas herramientas crees que ayude a Zoe? Explora las muestras y elige la que sea áspera.",
+      "vamos": "¡A explorar! Busca algo áspero y rugoso.",
+      "zoeInvita": "¡La lija es áspera! Llévala hasta la mesa.",
+      "primeraPorcion": "¡Eso es! Ahora frota la lija sobre las manchas, de un lado a otro.",
+      "ayudaArrastrar": "Toma la lija y llévala hasta la mesa.",
+      "ayudaTrabajo": "Frota la lija de un lado a otro sobre las manchas de pintura.",
+      "ayudaExplorar": "Toca las muestras. ¿Cuál se siente áspera y rugosa?",
+      "rechazo": "No creo que esa herramienta me ayude, recuerda que debe ser áspera y rugosa.",
+      "pistas": [
+        "¿Esta raspa como la arena?",
+        "Busca la que tiene granitos que raspan.",
+        "¡Mira la lija! Tiene muchos granitos."
+      ],
+      "bien": [
+        "¡Rasc, rasc! La pintura vieja se va.",
+        "¡Mira! Hay un dibujo escondido.",
+        "¡Qué bien pule la lija!"
+      ],
+      "acierto": "¡Increíble trabajo de carpintería! La lija raspó la aspereza y dejó la madera perfecta.",
+      "felicita": "¡Y apareció un mapa del tesoro! La lija áspera era la herramienta justa.",
+      "logro": "¡La mesa quedó lisa y con un mapa del tesoro!"
+    },
+    {
+      "muestras": [
+        "algodon",
+        "lija",
+        "piedra",
+        "madera",
+        "metal"
+      ],
+      "barajar": true,
+      "icono": "estrella",
+      "pistaBrillo": true,
+      "id": "tobogan",
+      "nombre": "El tobogán de las canicas",
+      "etiqueta": "RETO 3",
+      "herramienta": "Superficie lisa: trazar para forrar",
+      "objeto": "tobogan",
+      "accion": "trazar",
+      "necesita": [
+        "liso",
+        "rigido"
+      ],
+      "indicador": "FORRANDO EL TOBOGÁN",
+      "iconoEtapa": "fa-pen",
+      "iconoObjeto": "fa-circle",
+      "etapaTrabajo": "Forra la rampa",
+      "etapaFin": "¡Tobogán liso!",
+      "quienProblema": "zeus",
+      "gestoProblema": "triste",
+      "problema": "¡Oh, no! Mi canica se atascó. La rampa está rugosa y llena de bultos. Necesito algo liso para que resbale.",
+      "presenta": "Busquemos un material liso y rígido para forrar la rampa. ¡Explora las muestras!",
+      "vamos": "¡A explorar! Busca algo liso, rígido y brillante.",
+      "zoeInvita": "¡El metal es liso y brillante! Llévalo hasta el tobogán.",
+      "primeraPorcion": "¡Muy bien! Ahora pasa el dedo por la rampa, desde arriba hasta abajo, para forrarla de metal.",
+      "ayudaArrastrar": "Toma el metal y llévalo hasta el tobogán.",
+      "ayudaTrabajo": "Pasa el dedo por la rampa, de arriba hacia abajo, siguiendo las estrellitas.",
+      "ayudaExplorar": "Toca las muestras. ¿Cuál es lisa y brillante?",
+      "rechazo": "Ese no es liso. Busca algo liso y rígido para que la canica resbale.",
+      "pistas": [
+        "¿Esta se siente lisita?",
+        "Busca la que brilla como un espejo.",
+        "¡Mira el metal! Es liso y brilla."
+      ],
+      "bien": [
+        "¡Fiiiu! Ya brilla un pedazo.",
+        "¡Sigue bajando por la rampa!",
+        "¡Qué liso está quedando!"
+      ],
+      "acierto": "¡Fiiiu! ¡Mira cómo resbala mi canica!",
+      "felicita": "¡Excelente! El metal es liso y rígido: perfecto para un tobogán.",
+      "logro": "¡La canica baja deslizándose por el tobogán!"
+    },
+    {
+      "muestras": [
+        "algodon",
+        "lija",
+        "piedra",
+        "madera",
+        "metal"
+      ],
+      "barajar": true,
+      "icono": "estrella",
+      "pistaBrillo": true,
+      "id": "puente",
+      "nombre": "El puente de juguete roto",
+      "etiqueta": "RETO 4",
+      "herramienta": "Material resistente: martillar para unir",
+      "objeto": "puente",
+      "accion": "martillar",
+      "necesita": [
+        "dura",
+        "firme"
+      ],
+      "indicador": "CLAVANDO LAS TABLAS",
+      "iconoEtapa": "fa-hammer",
+      "iconoObjeto": "fa-bridge",
+      "etapaTrabajo": "Clava las tablas",
+      "etapaFin": "¡Puente arreglado!",
+      "quienProblema": "zeus",
+      "gestoProblema": "susto",
+      "problema": "¡Ups! A mi puente le faltan tablas y el carrito se cae. Necesito un material duro y firme para arreglarlo.",
+      "presenta": "Para un puente necesitamos algo duro y firme, que aguante el peso. ¡Explora las muestras!",
+      "vamos": "¡A explorar! Busca algo duro y firme para hacer tablas.",
+      "zoeInvita": "¡La madera es firme y fuerte! Llévala hasta el puente.",
+      "primeraPorcion": "¡Las tablas de madera ya están en su sitio! Ahora toca cada clavo para martillarlo.",
+      "ayudaArrastrar": "Toma la madera y llévala hasta el puente.",
+      "ayudaTrabajo": "Toca los clavos que brillan para martillarlos. ¡Dos golpes cada uno!",
+      "ayudaExplorar": "Toca las muestras. ¿Cuál es dura y firme para hacer tablas?",
+      "rechazo": "Con eso no se hace un puente. Busca algo duro y firme.",
+      "pistas": [
+        "¿Esta aguantaría el carrito?",
+        "Busca la que tiene vetas, como los árboles.",
+        "¡Mira la madera! Es firme y fuerte."
+      ],
+      "bien": [
+        "¡Toc, toc! Un clavo listo.",
+        "¡Qué fuerte queda el puente!",
+        "¡Martillo mágico!"
+      ],
+      "acierto": "¡Pip, pip! ¡El carrito cruza el puente!",
+      "felicita": "¡Lo lograste! La madera es dura y firme: perfecta para un puente.",
+      "logro": "¡El puente aguanta el carrito!"
     }
   ]
 }

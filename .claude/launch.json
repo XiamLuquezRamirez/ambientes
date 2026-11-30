@@ -435,6 +435,45 @@
       ],
       "port": 8059,
       "autoPort": false
+    },
+    {
+      "name": "juegos-textura",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8060",
+        "--directory",
+        "public"
+      ],
+      "port": 8060,
+      "autoPort": false
+    },
+    {
+      "name": "juegos-mesa",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8061",
+        "--directory",
+        "public"
+      ],
+      "port": 8061,
+      "autoPort": false
+    },
+    {
+      "name": "juegos-frotado",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8062",
+        "--directory",
+        "public"
+      ],
+      "port": 8062,
+      "autoPort": false
     }
   ]
 }

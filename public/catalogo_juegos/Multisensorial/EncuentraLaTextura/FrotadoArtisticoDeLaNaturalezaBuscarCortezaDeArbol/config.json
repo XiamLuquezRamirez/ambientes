@@ -1,205 +1,384 @@
 {
   "nombre": "¡Frotado Artístico de la Naturaleza! (buscar Corteza de Árbol)",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: pasa el dedo sobre la muestra para sentirla y tócala para elegirla.",
-    "demostracionAcierto": "¡Así se elige una textura!",
-    "demostracionFin": "¡Ahora te toca a ti! Encuentra la textura que te pidamos.",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Vamos a jugar! Pasa el dedo sobre cada muestra y descubre cómo se siente."
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Hay cosas suaves, ásperas, duras y lisas. ¡Toca la textura que te pidamos!"
-      },
-      {
-        "personaje": 1,
-        "texto": "Siente, compara y elige. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
     "cierre": "../../../sounds/victory.mp3",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
   },
-  "demo": {
-    "muestra": "pluma"
-  },
-  "gestos": {
-    "suave": {
-      "zoe": "acariciar",
-      "zeus": "acariciar"
-    },
-    "aspero": {
-      "zoe": "arrugar",
-      "zeus": "rascar"
-    },
-    "duro": {
-      "zoe": "golpear",
-      "zeus": "golpear"
-    }
-  },
-  "materiales": {
-    "algodon": {
-      "nombre": "Algodón",
-      "img": "img/algodon.svg",
-      "sensacion": "suave",
-      "tacto": "hundir",
-      "sonido": "fluff",
-      "particula": "nube"
-    },
-    "piedra": {
-      "nombre": "Piedra",
-      "img": "img/piedra.svg",
-      "sensacion": "duro",
-      "tacto": "firme",
-      "sonido": "toctoc"
-    },
-    "lija": {
-      "nombre": "Lija",
-      "img": "img/lija.svg",
-      "sensacion": "aspero",
-      "tacto": "raspar",
-      "sonido": "rasch",
-      "particula": "polvo"
-    },
-    "peluche": {
-      "nombre": "Peluche",
-      "img": "img/peluche.svg",
-      "sensacion": "suave",
-      "tacto": "peinar",
-      "sonido": "jeje"
-    },
-    "piedra_lisa": {
-      "nombre": "Piedra lisa",
-      "img": "img/piedra_lisa.svg",
-      "sensacion": "duro",
-      "tacto": "deslizar",
-      "sonido": "fiiiu",
-      "sonidoToque": "tactac",
-      "particula": "brillo"
-    },
-    "esponja": {
-      "nombre": "Esponja",
-      "img": "img/esponja.svg",
-      "sensacion": "suave",
-      "tacto": "comprimir",
-      "sonido": "squeak",
-      "particula": "burbuja"
-    },
-    "madera": {
-      "nombre": "Madera",
-      "img": "img/madera.svg",
-      "sensacion": "duro",
-      "tacto": "firme",
-      "sonido": "toc"
-    },
-    "madera_rugosa": {
-      "nombre": "Madera rugosa",
-      "img": "img/madera_rugosa.svg",
-      "sensacion": "aspero",
-      "tacto": "raspar",
-      "sonido": "rasch",
-      "particula": "astilla"
-    },
-    "seda": {
-      "nombre": "Seda",
-      "img": "img/seda.svg",
-      "sensacion": "suave",
-      "tacto": "ondular",
-      "sonido": "frufru"
-    },
-    "vidrio": {
-      "nombre": "Vidrio",
-      "img": "img/vidrio.svg",
-      "sensacion": "duro",
-      "tacto": "deslizar",
-      "sonido": "tin",
-      "particula": "brillo"
-    },
-    "corteza": {
-      "nombre": "Corteza de árbol",
-      "img": "img/corteza.svg",
-      "sensacion": "aspero",
-      "tacto": "raspar",
-      "sonido": "crac",
-      "particula": "migas"
-    },
-    "madera_lisa": {
-      "nombre": "Madera lisa",
-      "img": "img/madera_lisa.svg",
-      "sensacion": "duro",
-      "tacto": "deslizar",
-      "sonido": "toc"
-    },
-    "pluma": {
-      "nombre": "Pluma",
-      "img": "img/pluma.svg",
-      "sensacion": "suave",
-      "tacto": "mecer",
-      "sonido": "fluff"
-    }
+  "textos": {
+    "eligeNivel": "Elige tu edad",
+    "tituloJuego": "EL TALLER DE RESTAURACIÓN Y TEXTURAS",
+    "tituloIntro": "¡Frotado artístico de la naturaleza!",
+    "botonComenzar": "¡Comenzar a jugar!",
+    "demoTexto": "¡Mira! Toca las muestras para conocerlas. Si el crayón pasa sobre algo liso, la hoja queda en blanco.",
+    "ayudaSinMaterial": "Toca una de las muestras de abajo para conocer su textura.",
+    "ayudaExplorar": "Toca las muestras. ¿Cuál tiene grietas y vetas profundas?",
+    "ayudaArrastrar": "Lleva la muestra hasta la hoja de papel.",
+    "ayudaFrotar": "Pasa el crayón sobre la hoja, de un lado a otro: ¡frrr, frrr!",
+    "ayudaFuera": "¡El crayón tiene que pasar encima de la hoja!",
+    "frotadoBien": [
+      "¡Frrr, frrr! ¡Así se hace!",
+      "¡Mira cómo aparece la textura!",
+      "¡Sigue frotando por toda la hoja!",
+      "¡Qué buen artista!"
+    ],
+    "finalTitulo": "¡LIBRO DE TEXTURAS COMPLETO!",
+    "finalSub": "La corteza, las hojas y las piedras tienen relieve: al frotar un crayón encima, su textura aparece en el papel.",
+    "cierre": "¡Eres un gran Explorador Artístico! Con tus frotados el libro de texturas de Zeus quedó completo.",
+    "finalZeus": "¡Mi libro es el más bonito del taller!",
+    "victoria": "¡EXPLORADOR ARTÍSTICO!",
+    "conversacion": [
+      {
+        "personaje": 1,
+        "texto": "¡Hola! Soy Zoe. ¡Volvimos al Taller de Restauración y Texturas!"
+      },
+      {
+        "personaje": 0,
+        "texto": "¡Y yo soy Zeus! Hoy vamos a la estación de arte y naturaleza."
+      },
+      {
+        "personaje": 1,
+        "texto": "Zeus tiene un libro muy especial. ¡Vamos a verlo!"
+      }
+    ]
   },
   "niveles": [
     {
-      "id": "5",
+      "id": "1",
       "edad": "5-6 años",
-      "titulo": "El Taller de Restauración y Texturas",
-      "escenario": "taller",
-      "muestrasPorReto": 5,
-      "bloqueEnsayo": true,
-      "retos": [
-        {
-          "id": "corteza",
-          "nombre": "¡Frotado Artístico de la Naturaleza!",
-          "correcta": "corteza",
-          "muestras": [
-            "corteza",
-            "madera_lisa",
-            "algodon",
-            "vidrio",
-            "seda"
-          ],
-          "objeto": "libro",
-          "uso": "estampar",
-          "usoMeta": 0.55,
-          "presentacion": [
-            {
-              "voz": "zeus",
-              "texto": "Ayúdame a conseguir una textura grieteada, leñosa y con vetas profundas. ¡Encuéntrala, por favor!"
-            }
-          ],
-          "acierto": {
-            "voz": "zeus",
-            "texto": "¡Genial! Las grietas y el relieve de la corteza del árbol me dieron una idea para dibujar esa textura en mi libro. ¡Gracias!"
-          },
-          "error": {
-            "voz": "zeus",
-            "texto": "Intenta con otra textura, esa no parece ser grietada y leñosa."
-          },
-          "iOrigen": 2
-        }
+      "titulo": "El libro de texturas: 4 niveles"
+    }
+  ],
+  "juego": {
+    "vozPausaMs": 2400,
+    "ayudaQuietoMs": 10000,
+    "vibracion": true,
+    "pistaBrilloTras": 2,
+    "frotado": {
+      "columnas": 22,
+      "filas": 12,
+      "umbral": 0.8,
+      "fuerza": 0.09,
+      "topePasada": 0.34,
+      "vecinas": 0.25
+    },
+    "sello": {
+      "msLleno": 1400,
+      "tintaPorToque": 0.34,
+      "listo": 0.85
+    }
+  },
+  "materiales": {
+    "corteza": {
+      "nombre": "Corteza de árbol",
+      "articulo": "la",
+      "propiedades": ["agrietada", "lenosa", "vetas", "relieve", "natural"],
+      "etiqueta": "AGRIETADA, LEÑOSA Y CON VETAS",
+      "dibujo": "corteza",
+      "reaccion": "corteza",
+      "sonido": "corteza",
+      "huella": "corteza",
+      "vibracion": [18, 30, 18],
+      "color": "#7a4a22",
+      "comentario": "¡Crac, crac! Mira sus grietas profundas y sus vetas: la corteza es agrietada y leñosa.",
+      "pista": "La corteza tiene grietas, pero aquí buscamos otra textura."
+    },
+    "maderaLisa": {
+      "nombre": "Madera lisa",
+      "articulo": "la",
+      "propiedades": ["lenosa", "lisa", "pulida"],
+      "etiqueta": "LISA Y PULIDA",
+      "dibujo": "maderaLisa",
+      "reaccion": "pulida",
+      "sonido": "madera",
+      "vibracion": [12],
+      "color": "#e0a96d",
+      "comentario": "¡Toc! También es madera, pero está cepillada: lisa y pulida, sin grietas.",
+      "pista": "Esta madera está muy lisa. Necesitamos una que tenga grietas y relieves.",
+      "pistaSiempre": true
+    },
+    "algodon": {
+      "nombre": "Algodón",
+      "articulo": "el",
+      "propiedades": ["suave", "esponjoso", "blando"],
+      "etiqueta": "SUAVE Y ESPONJOSO",
+      "dibujo": "algodon",
+      "reaccion": "esponjoso",
+      "sonido": "puff",
+      "vibracion": [14],
+      "color": "#ffffff",
+      "comentario": "¡Puff! El algodón se aplasta y vuelve a inflarse: es suave y esponjoso.",
+      "pista": "Este material es muy suave y esponjoso."
+    },
+    "vidrio": {
+      "nombre": "Vidrio",
+      "articulo": "el",
+      "propiedades": ["liso", "plano", "transparente", "duro"],
+      "etiqueta": "LISO Y PLANO",
+      "dibujo": "vidrio",
+      "reaccion": "cristal",
+      "sonido": "campanilla",
+      "vibracion": [10, 25, 10],
+      "color": "#a5d8ff",
+      "comentario": "¡Tilín! El vidrio es liso, plano y transparente.",
+      "pista": "Esta superficie es plana y lisa."
+    },
+    "seda": {
+      "nombre": "Seda",
+      "articulo": "la",
+      "propiedades": ["suave", "fluida", "brillante"],
+      "etiqueta": "SUAVE Y FLUIDA",
+      "dibujo": "seda",
+      "reaccion": "tela",
+      "sonido": "seda",
+      "vibracion": [6],
+      "color": "#e64980",
+      "comentario": "¡Fiuuu! La seda se mueve como el viento: es suave y fluida.",
+      "pista": "Esta tela es suave y fluida."
+    },
+    "hojaNervada": {
+      "nombre": "Hoja seca",
+      "articulo": "la",
+      "propiedades": ["nervaduras", "relieve", "natural"],
+      "etiqueta": "CON NERVADURAS",
+      "dibujo": "hojaNervada",
+      "reaccion": "hoja",
+      "sonido": "hoja",
+      "huella": "hoja",
+      "vibracion": [8, 20, 8],
+      "color": "#94a83a",
+      "comentario": "¡Cric, crac! Mira sus venitas: salen de una línea del centro. ¡Son nervaduras!",
+      "pista": "La hoja tiene venitas, pero aquí buscamos otra textura."
+    },
+    "petalo": {
+      "nombre": "Pétalo",
+      "articulo": "el",
+      "propiedades": ["suave", "liso", "natural"],
+      "etiqueta": "SUAVE Y LISO",
+      "dibujo": "petalo",
+      "reaccion": "tela",
+      "sonido": "seda",
+      "vibracion": [6],
+      "color": "#f783ac",
+      "comentario": "¡Fiu! El pétalo es suavecito y liso.",
+      "pista": "El pétalo es suavecito y liso: no tiene venitas marcadas."
+    },
+    "plastico": {
+      "nombre": "Plástico",
+      "articulo": "el",
+      "propiedades": ["liso", "brillante", "plano"],
+      "etiqueta": "LISO Y BRILLANTE",
+      "dibujo": "plastico",
+      "reaccion": "cristal",
+      "sonido": "plastico",
+      "vibracion": [10],
+      "color": "#4dabf7",
+      "comentario": "¡Tic, tic! El plástico es liso y brillante.",
+      "pista": "El plástico es liso: no deja ninguna marca."
+    },
+    "papel": {
+      "nombre": "Papel",
+      "articulo": "el",
+      "propiedades": ["liso", "plano", "delgado"],
+      "etiqueta": "LISO Y DELGADO",
+      "dibujo": "papel",
+      "reaccion": "papel",
+      "sonido": "papel",
+      "vibracion": [6],
+      "color": "#f1f3f5",
+      "comentario": "¡Fsss! El papel es delgado y plano.",
+      "pista": "El papel es plano: no tiene relieve."
+    },
+    "piedraLisa": {
+      "nombre": "Piedra lisa",
+      "articulo": "la",
+      "propiedades": ["lisa", "dura", "pesada"],
+      "etiqueta": "LISA Y DURA",
+      "dibujo": "piedraLisa",
+      "reaccion": "cristal",
+      "sonido": "fiu",
+      "vibracion": [30],
+      "color": "#868e96",
+      "comentario": "¡Fiuu! La piedra del río es lisita y dura.",
+      "pista": "La piedra del río es lisa: no tiene venitas."
+    },
+    "concha": {
+      "nombre": "Concha de mar",
+      "articulo": "la",
+      "propiedades": ["estrias", "relieve", "natural", "dura"],
+      "etiqueta": "RAYITAS EN ABANICO",
+      "dibujo": "concha",
+      "reaccion": "pulida",
+      "sonido": "concha",
+      "huella": "concha",
+      "vibracion": [10, 20, 10],
+      "color": "#ffc9c9",
+      "comentario": "¡Clic! La concha tiene rayitas que se abren como un abanico.",
+      "pista": "La concha tiene rayitas en abanico."
+    },
+    "pina": {
+      "nombre": "Piña de pino",
+      "articulo": "la",
+      "propiedades": ["escamas", "relieve", "natural"],
+      "etiqueta": "CON ESCAMAS",
+      "dibujo": "pina",
+      "reaccion": "corteza",
+      "sonido": "maderaSeca",
+      "huella": "pina",
+      "vibracion": [16],
+      "color": "#a0522d",
+      "comentario": "¡Cras! La piña tiene escamitas, una encima de otra, como un tejado.",
+      "pista": "La piña tiene escamitas."
+    },
+    "piedraPorosa": {
+      "nombre": "Piedra porosa",
+      "articulo": "la",
+      "propiedades": ["porosa", "rugosa", "relieve", "dura"],
+      "etiqueta": "POROSA Y RUGOSA",
+      "dibujo": "piedraPorosa",
+      "reaccion": "rugoso",
+      "sonido": "piedra",
+      "huella": "piedra",
+      "vibracion": [24],
+      "color": "#adb5bd",
+      "comentario": "¡Toc! Esta piedra tiene bultitos y muchos huequitos: es porosa.",
+      "pista": "La piedra porosa tiene bultitos y huequitos."
+    }
+  },
+  "retos": [
+    {
+      "id": "corteza",
+      "nombre": "¡Frotado artístico de la naturaleza!",
+      "etiqueta": "NIVEL 1",
+      "herramienta": "Textura natural",
+      "mecanica": "frotar",
+      "necesita": ["agrietada", "lenosa", "vetas"],
+      "muestras": ["corteza", "maderaLisa", "algodon", "vidrio", "seda"],
+      "barajar": true,
+      "indicador": "DESCUBRIENDO LA TEXTURA",
+      "relieve": "corteza",
+      "crayon": "#7b4a24",
+      "zeusEntra": "¡Hola! Mira mi libro de texturas. Aquí guardo dibujos de las texturas que encuentro.",
+      "zeusPagina": "Pero esta página está vacía…",
+      "zeusPresenta": "Ayúdame a conseguir una textura agrietada, leñosa y con vetas profundas. ¡Encuéntrala, por favor!",
+      "zoePregunta": "¿Cuál de estas muestras tiene grietas, relieves y vetas profundas? ¡Tócalas y llévala a la hoja!",
+      "zoeInvita": "¡Esa puede servir! Llévala hasta la hoja de papel.",
+      "zeusAcierto": "¡Esa es! La corteza tiene las grietas y los relieves que necesito. ¡Vamos a dibujar su textura!",
+      "zoeCrayon": "¡Ahora vamos a descubrir su textura! Pasa el crayón sobre el papel para que aparezcan las marcas de la corteza.",
+      "rechazo": "Intenta con otra textura, esa no parece ser agrietada y leñosa.",
+      "etapas": [
+        { "desde": 0.12, "pj": "zoe", "texto": "¡Mira! Aparecen unas líneas…" },
+        { "desde": 0.35, "pj": "zeus", "texto": "¡Son grietas! ¡Igual que en la corteza!" },
+        { "desde": 0.58, "pj": "zoe", "texto": "¡Y vetas largas, de arriba abajo! ¡Sigue frotando!" },
+        { "desde": 0.72, "pj": "zeus", "texto": "¡Ya casi! ¡Qué relieve tan bonito!" }
       ],
-      "cierreEscena": {
-        "tipo": "exposicion",
-        "titulo": "El Álbum de Restaurador"
+      "zeusFinal": "¡Genial! Las grietas y el relieve de la corteza del árbol me dieron una idea para dibujar esa textura en mi libro. ¡Gracias!",
+      "zoeFinal": "¡El dibujo quedó colgado en la pared del taller!",
+      "zeusSiguiente": "¡Quiero otra página! ¡Vamos por las hojas!"
+    },
+    {
+      "id": "hoja",
+      "nombre": "La hoja de las nervaduras",
+      "etiqueta": "NIVEL 2",
+      "herramienta": "Estampar con hojas",
+      "mecanica": "estampar",
+      "necesita": ["nervaduras", "relieve"],
+      "muestras": ["hojaNervada", "petalo", "plastico", "papel", "piedraLisa"],
+      "barajar": true,
+      "indicador": "ESTAMPANDO LA RAMA",
+      "crayon": "#2f9e44",
+      "sellos": [
+        { "u": 0.26, "v": 0.42, "ang": -0.5 },
+        { "u": 0.52, "v": 0.32, "ang": 0.1 },
+        { "u": 0.76, "v": 0.5, "ang": 0.6 }
+      ],
+      "zoePresenta": "¡Zeus quiere una rama con hojas para su libro! Esta vez vamos a estampar.",
+      "zeusExplica": "Busca una textura con venitas que salen de una línea del centro. Primero la mojas en la pintura verde y después la aprietas sobre un círculo del papel.",
+      "zoePregunta": "¿Cuál de estas muestras tiene nervaduras? ¡Llévala a la hoja!",
+      "zoeInvita": "¡Esa tiene venitas! Llévala hasta el papel.",
+      "zeusAcierto": "¡La hoja seca! Sus nervaduras van a dejar una huella preciosa.",
+      "zoeTampon": "¡La hoja necesita pintura! Arrástrala hasta la pintura verde y déjala ahí un momentito.",
+      "zoeSellar": "¡Ya está verde! Ahora llévala a un círculo y aprieta hasta que se llene el anillo amarillo.",
+      "sinTinta": "¡La hoja se secó! Llévala otra vez a la pintura verde.",
+      "debil": "¡Quedó suavecita! Aprieta otra vez un ratito más.",
+      "rechazo": "Esa no tiene nervaduras. Busca una con venitas que salen del centro.",
+      "etapas": [
+        { "desde": 0.3, "pj": "zeus", "texto": "¡Una hoja! ¡Mira sus venitas!" },
+        { "desde": 0.64, "pj": "zoe", "texto": "¡Dos hojas! ¡Falta una!" }
+      ],
+      "zeusFinal": "¡Qué rama tan bonita! Cada hoja dejó sus nervaduras en el papel.",
+      "zoeFinal": "¡Otra obra para la pared!",
+      "zeusSiguiente": "¡Ahora un juego de huellas en mi libro!"
+    },
+    {
+      "id": "huellas",
+      "nombre": "¿De quién es esta huella?",
+      "etiqueta": "NIVEL 3",
+      "herramienta": "Emparejar huellas",
+      "mecanica": "emparejar",
+      "necesita": ["relieve"],
+      "muestras": ["corteza", "hojaNervada", "concha", "pina", "vidrio"],
+      "barajar": true,
+      "indicador": "EMPAREJANDO HUELLAS",
+      "huellas": ["corteza", "hoja", "concha", "pina"],
+      "zoePresenta": "¡Mira! En el libro de Zeus hay cuatro frotados… ¡pero se borraron sus nombres!",
+      "zeusExplica": "Mira bien cada huella y lleva hasta ella el material que la hizo.",
+      "zoePregunta": "¿Qué material hizo cada huella? ¡Arrástralo hasta su dibujo!",
+      "pistasHuella": {
+        "corteza": "Esa huella tiene grietas largas, de arriba abajo.",
+        "hoja": "Esa huella tiene una línea en el centro y venitas a los lados.",
+        "concha": "Esa huella tiene rayitas que se abren como un abanico.",
+        "pina": "Esa huella tiene escamitas, una encima de otra."
       },
-      "premio": {
-        "titulo": "Medalla",
-        "nombre": "Master en Ciencias de los Materiales y Texturas"
-      },
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Zoe y Zeus te otorgan la medalla de Master en Ciencias de los Materiales y Texturas!"
-      }
+      "sinHuella": "Ese material es liso: no deja ninguna huella.",
+      "acierto": ["¡Encaja! ¡Es su huella!", "¡Muy bien! ¡Son iguales!", "¡Eso es! ¡Mira cómo brilla!"],
+      "etapas": [],
+      "zeusFinal": "¡Ahora todas las huellas tienen su material! Ya sé de quién es cada textura.",
+      "zoeFinal": "¡La página de huellas también va a la pared!",
+      "zeusSiguiente": "¡Falta la portada de mi libro!"
+    },
+    {
+      "id": "portada",
+      "nombre": "La portada del libro",
+      "etiqueta": "NIVEL 4",
+      "herramienta": "Frotar por zonas",
+      "mecanica": "portada",
+      "necesita": ["relieve"],
+      "muestras": ["corteza", "hojaNervada", "piedraPorosa", "vidrio", "seda"],
+      "barajar": true,
+      "indicador": "CREANDO LA PORTADA",
+      "zonas": [
+        { "id": "copa", "nombre": "la copa", "material": "hojaNervada", "relieve": "hojas", "pista": "La copa del árbol está hecha de hojas. ¿Qué material tiene venitas?" },
+        { "id": "tronco", "nombre": "el tronco", "material": "corteza", "relieve": "corteza", "pista": "El tronco está cubierto de corteza: ¡con grietas!" },
+        { "id": "suelo", "nombre": "el suelo", "material": "piedraPorosa", "relieve": "piedra", "pista": "En el suelo hay piedritas con huequitos." }
+      ],
+      "crayones": [
+        { "id": "marron", "color": "#8b5a2b" },
+        { "id": "verde", "color": "#2f9e44" },
+        { "id": "gris", "color": "#5c677d" },
+        { "id": "naranja", "color": "#e8590c" }
+      ],
+      "zoePresenta": "¡La portada del libro! Es un árbol con su copa, su tronco y el suelo.",
+      "zeusExplica": "Pon debajo de cada parte el material que va ahí. Luego elige un crayón y frota esa parte.",
+      "zoePregunta": "Lleva cada material a su parte del árbol. ¡Y después a frotar!",
+      "zoeColocado": "¡Está debajo del papel! Elige un crayón y frota encima.",
+      "sinMaterial": "¡Esa parte está lisa! Primero pon debajo su material.",
+      "rechazo": "Ese material no va en esa parte. ¡Prueba con otro!",
+      "etapas": [
+        { "desde": 0.3, "pj": "zeus", "texto": "¡Qué colores tan bonitos!" },
+        { "desde": 0.65, "pj": "zoe", "texto": "¡El árbol está apareciendo!" }
+      ],
+      "zeusFinal": "¡La portada de mi libro es una obra de arte! Corteza, hojas y piedras: ¡todas sus texturas!",
+      "zoeFinal": "¡El libro de texturas de Zeus está completo!"
     }
   ]
 }

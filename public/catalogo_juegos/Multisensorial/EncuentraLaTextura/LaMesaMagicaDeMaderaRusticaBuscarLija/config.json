@@ -1,209 +1,667 @@
 {
   "nombre": "¡La Mesa Mágica de Madera Rústica! (buscar Lija)",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: pasa el dedo sobre la muestra para sentirla y tócala para elegirla.",
-    "demostracionAcierto": "¡Así se elige una textura!",
-    "demostracionFin": "¡Ahora te toca a ti! Encuentra la textura que te pidamos.",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Vamos a jugar! Pasa el dedo sobre cada muestra y descubre cómo se siente."
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Hay cosas suaves, ásperas, duras y lisas. ¡Toca la textura que te pidamos!"
-      },
-      {
-        "personaje": 1,
-        "texto": "Siente, compara y elige. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
     "cierre": "../../../sounds/victory.mp3",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
   },
-  "demo": {
-    "muestra": "pluma"
-  },
-  "gestos": {
-    "suave": {
-      "zoe": "acariciar",
-      "zeus": "acariciar"
-    },
-    "aspero": {
-      "zoe": "arrugar",
-      "zeus": "rascar"
-    },
-    "duro": {
-      "zoe": "golpear",
-      "zeus": "golpear"
-    }
-  },
-  "materiales": {
-    "algodon": {
-      "nombre": "Algodón",
-      "img": "img/algodon.svg",
-      "sensacion": "suave",
-      "tacto": "hundir",
-      "sonido": "fluff",
-      "particula": "nube"
-    },
-    "piedra": {
-      "nombre": "Piedra",
-      "img": "img/piedra.svg",
-      "sensacion": "duro",
-      "tacto": "firme",
-      "sonido": "toctoc"
-    },
-    "lija": {
-      "nombre": "Lija",
-      "img": "img/lija.svg",
-      "sensacion": "aspero",
-      "tacto": "raspar",
-      "sonido": "rasch",
-      "particula": "polvo"
-    },
-    "peluche": {
-      "nombre": "Peluche",
-      "img": "img/peluche.svg",
-      "sensacion": "suave",
-      "tacto": "peinar",
-      "sonido": "jeje"
-    },
-    "piedra_lisa": {
-      "nombre": "Piedra lisa",
-      "img": "img/piedra_lisa.svg",
-      "sensacion": "duro",
-      "tacto": "deslizar",
-      "sonido": "fiiiu",
-      "sonidoToque": "tactac",
-      "particula": "brillo"
-    },
-    "esponja": {
-      "nombre": "Esponja",
-      "img": "img/esponja.svg",
-      "sensacion": "suave",
-      "tacto": "comprimir",
-      "sonido": "squeak",
-      "particula": "burbuja"
-    },
-    "madera": {
-      "nombre": "Madera",
-      "img": "img/madera.svg",
-      "sensacion": "duro",
-      "tacto": "firme",
-      "sonido": "toc"
-    },
-    "madera_rugosa": {
-      "nombre": "Madera rugosa",
-      "img": "img/madera_rugosa.svg",
-      "sensacion": "aspero",
-      "tacto": "raspar",
-      "sonido": "rasch",
-      "particula": "astilla"
-    },
-    "seda": {
-      "nombre": "Seda",
-      "img": "img/seda.svg",
-      "sensacion": "suave",
-      "tacto": "ondular",
-      "sonido": "frufru"
-    },
-    "vidrio": {
-      "nombre": "Vidrio",
-      "img": "img/vidrio.svg",
-      "sensacion": "duro",
-      "tacto": "deslizar",
-      "sonido": "tin",
-      "particula": "brillo"
-    },
-    "corteza": {
-      "nombre": "Corteza de árbol",
-      "img": "img/corteza.svg",
-      "sensacion": "aspero",
-      "tacto": "raspar",
-      "sonido": "crac",
-      "particula": "migas"
-    },
-    "madera_lisa": {
-      "nombre": "Madera lisa",
-      "img": "img/madera_lisa.svg",
-      "sensacion": "duro",
-      "tacto": "deslizar",
-      "sonido": "toc"
-    },
-    "pluma": {
-      "nombre": "Pluma",
-      "img": "img/pluma.svg",
-      "sensacion": "suave",
-      "tacto": "mecer",
-      "sonido": "fluff"
-    }
+  "textos": {
+    "eligeNivel": "Elige tu edad",
+    "tituloJuego": "EL TALLER DE RESTAURACIÓN Y TEXTURAS",
+    "tituloIntro": "¡La mesa mágica de madera rústica!",
+    "botonComenzar": "¡Comenzar a jugar!",
+    "demoTexto": "¡Mira! Toca las herramientas, elige la que es áspera y frota la mesa de un lado a otro.",
+    "ayudaSinMaterial": "Toca una de las herramientas de abajo para sentir cómo es.",
+    "ayudaExplorar": "Toca las herramientas. ¿Cuál es áspera y rugosa?",
+    "ayudaArrastrar": "Lleva la lija hasta la mesa.",
+    "ayudaLijar": "Frota la lija sobre la mesa, de un lado a otro: ¡rasc, rasc!",
+    "ayudaLijarFuera": "¡La lija tiene que frotar encima de la mesa!",
+    "lijadoBien": [
+      "¡Así! ¡Rasc, rasc!",
+      "¡La pintura vieja se está yendo!",
+      "¡Sigue frotando de un lado a otro!",
+      "¡Qué bien lijas!"
+    ],
+    "finalTitulo": "¡MESA RESTAURADA!",
+    "finalSub": "La lija es áspera y rugosa: quita la pintura vieja y pule la madera.",
+    "cierre": "¡Eres un gran Restaurador Mágico! Restauraste la mesa, el cofre, el letrero y la puerta del tesoro.",
+    "finalZeus": "¡Ahora el taller tiene su tesoro!",
+    "victoria": "¡RESTAURADOR MÁGICO!",
+    "conversacion": [
+      {
+        "personaje": 1,
+        "texto": "¡Hola! Soy Zoe. ¡Volvimos al Taller de Restauración y Texturas!"
+      },
+      {
+        "personaje": 0,
+        "texto": "¡Y yo soy Zeus! Hoy vamos a la zona de carpintería."
+      },
+      {
+        "personaje": 1,
+        "texto": "Encontré una mesa muy antigua. ¡Vamos a verla!"
+      }
+    ],
+    "ayudaDireccionH": "¡De lado a lado, como en la mesa!"
   },
   "niveles": [
     {
-      "id": "5",
+      "id": "1",
       "edad": "5-6 años",
-      "titulo": "El Taller de Restauración y Texturas",
-      "escenario": "taller",
-      "muestrasPorReto": 5,
-      "bloqueEnsayo": true,
-      "retos": [
+      "titulo": "El taller de restauración: 4 niveles"
+    }
+  ],
+  "juego": {
+    "vozPausaMs": 2400,
+    "ayudaQuietoMs": 10000,
+    "vibracion": true,
+    "pistaBrilloTras": 2,
+    "lijado": {
+      "columnas": 20,
+      "filas": 7,
+      "umbral": 0.9,
+      "fuerza": 0.08,
+      "topePasada": 0.36,
+      "vecinas": 0.22
+    }
+  },
+  "materiales": {
+    "lija": {
+      "nombre": "Lija",
+      "articulo": "la",
+      "propiedades": [
+        "aspera",
+        "rugosa",
+        "abrasiva"
+      ],
+      "etiqueta": "ÁSPERA Y RUGOSA",
+      "dibujo": "lija",
+      "reaccion": "rugoso",
+      "sonido": "rasp",
+      "vibracion": [
+        8,
+        30,
+        8,
+        30,
+        8
+      ],
+      "color": "#c08a4b",
+      "comentario": "¡Rasc, rasc! Mira sus granitos: la lija es áspera y rugosa.",
+      "pista": ""
+    },
+    "maderaRugosa": {
+      "nombre": "Madera rugosa",
+      "articulo": "la",
+      "propiedades": [
+        "rugosa",
+        "astillas",
+        "dura"
+      ],
+      "etiqueta": "RUGOSA Y CON ASTILLAS",
+      "dibujo": "maderaRugosa",
+      "reaccion": "astillas",
+      "sonido": "maderaSeca",
+      "vibracion": [
+        22
+      ],
+      "color": "#b07a45",
+      "comentario": "¡Toc! Este tablón es rugoso y tiene astillas.",
+      "pista": "¡La madera tiene astillas! Pero necesitamos una herramienta que pueda lijarla.",
+      "pistaSiempre": true
+    },
+    "seda": {
+      "nombre": "Seda",
+      "articulo": "la",
+      "propiedades": [
+        "lisa",
+        "suave",
+        "brillante"
+      ],
+      "etiqueta": "LISA Y SUAVE",
+      "dibujo": "seda",
+      "reaccion": "tela",
+      "sonido": "seda",
+      "vibracion": [
+        6
+      ],
+      "color": "#e64980",
+      "comentario": "¡Fiuuu! La seda se mueve como el viento: es lisa y suave.",
+      "pista": "Esta tela es demasiado lisa y suave."
+    },
+    "algodon": {
+      "nombre": "Algodón",
+      "articulo": "el",
+      "propiedades": [
+        "suave",
+        "esponjoso",
+        "blando"
+      ],
+      "etiqueta": "SUAVE Y ESPONJOSO",
+      "dibujo": "algodon",
+      "reaccion": "esponjoso",
+      "sonido": "puff",
+      "vibracion": [
+        14
+      ],
+      "color": "#ffffff",
+      "comentario": "¡Puff! El algodón se aplasta y vuelve a inflarse.",
+      "pista": "Este material es muy blandito."
+    },
+    "vidrio": {
+      "nombre": "Vidrio",
+      "articulo": "el",
+      "propiedades": [
+        "liso",
+        "transparente",
+        "brillante",
+        "duro"
+      ],
+      "etiqueta": "LISO Y TRANSPARENTE",
+      "dibujo": "vidrio",
+      "reaccion": "cristal",
+      "sonido": "campanilla",
+      "vibracion": [
+        10,
+        25,
+        10
+      ],
+      "color": "#a5d8ff",
+      "comentario": "¡Tilín! El vidrio es liso, brillante y transparente.",
+      "pista": "Esta superficie es lisa y brillante."
+    },
+    "corteza": {
+      "nombre": "Corteza",
+      "articulo": "la",
+      "propiedades": [
+        "rugosa",
+        "dura",
+        "natural"
+      ],
+      "etiqueta": "RUGOSA Y SECA",
+      "dibujo": "corteza",
+      "reaccion": "astillas",
+      "sonido": "maderaSeca",
+      "vibracion": [
+        20
+      ],
+      "color": "#7a4a22",
+      "comentario": "¡Crac! La corteza es rugosa, pero se desmorona.",
+      "pista": "La corteza es rugosa, pero se rompe en pedacitos: no lija."
+    },
+    "carton": {
+      "nombre": "Cartón",
+      "articulo": "el",
+      "propiedades": [
+        "ondulado",
+        "liviano"
+      ],
+      "etiqueta": "ONDULADO Y BLANDO",
+      "dibujo": "carton",
+      "reaccion": "ondas",
+      "sonido": "tac",
+      "vibracion": [
+        8,
+        20,
+        8
+      ],
+      "color": "#d4a373",
+      "comentario": "¡Tac, tac! El cartón tiene ondas, pero es blandito.",
+      "pista": "El cartón tiene rayitas, pero es blando: se aplastaría."
+    },
+    "esponja": {
+      "nombre": "Esponja",
+      "articulo": "la",
+      "propiedades": [
+        "blanda",
+        "porosa",
+        "suave"
+      ],
+      "etiqueta": "BLANDA Y POROSA",
+      "dibujo": "esponja",
+      "reaccion": "esponjoso",
+      "sonido": "squeak",
+      "vibracion": [
+        14
+      ],
+      "color": "#ffd43b",
+      "comentario": "¡Squik! La esponja se aplasta: es blanda y tiene huequitos.",
+      "pista": "La esponja es blandita y tiene huequitos: no raspa."
+    },
+    "metal": {
+      "nombre": "Metal",
+      "articulo": "el",
+      "propiedades": [
+        "liso",
+        "duro",
+        "brillante",
+        "frio"
+      ],
+      "etiqueta": "LISO Y BRILLANTE",
+      "dibujo": "metal",
+      "reaccion": "cristal",
+      "sonido": "metal",
+      "vibracion": [
+        10,
+        25,
+        10
+      ],
+      "color": "#ced4da",
+      "comentario": "¡Ding! El metal es liso y brillante.",
+      "pista": "El metal es liso: resbala sin quitar nada."
+    },
+    "corcho": {
+      "nombre": "Corcho",
+      "articulo": "el",
+      "propiedades": [
+        "poroso",
+        "liviano",
+        "blando"
+      ],
+      "etiqueta": "POROSO Y LIVIANO",
+      "dibujo": "corcho",
+      "reaccion": "astillas",
+      "sonido": "madera",
+      "vibracion": [
+        12
+      ],
+      "color": "#c8a27a",
+      "comentario": "¡Toc! El corcho tiene puntitos, pero es blandito.",
+      "pista": "El corcho tiene puntitos, pero es blando: no lija."
+    },
+    "lana": {
+      "nombre": "Lana",
+      "articulo": "la",
+      "propiedades": [
+        "suave",
+        "esponjosa",
+        "blanda"
+      ],
+      "etiqueta": "SUAVE Y CALIENTITA",
+      "dibujo": "lana",
+      "reaccion": "esponjoso",
+      "sonido": "fluff",
+      "vibracion": [
+        10
+      ],
+      "color": "#f783ac",
+      "comentario": "¡Fluff! La lana es suave y calientita.",
+      "pista": "La lana es muy suave: no quita las manchas."
+    },
+    "piedraLisa": {
+      "nombre": "Piedra lisa",
+      "articulo": "la",
+      "propiedades": [
+        "lisa",
+        "dura",
+        "pesada"
+      ],
+      "etiqueta": "LISA Y DURA",
+      "dibujo": "piedraLisa",
+      "reaccion": "cristal",
+      "sonido": "fiu",
+      "vibracion": [
+        30
+      ],
+      "color": "#868e96",
+      "comentario": "¡Fiuu! La piedra del río es lisita.",
+      "pista": "La piedra es dura, pero lisa: resbala sobre las manchas."
+    },
+    "lijaGruesa": {
+      "nombre": "Lija gruesa",
+      "articulo": "la",
+      "propiedades": [
+        "aspera",
+        "rugosa",
+        "abrasiva",
+        "gruesa"
+      ],
+      "etiqueta": "GRANOS GRANDES",
+      "dibujo": "lijaGruesa",
+      "reaccion": "rugoso",
+      "sonido": "rasp",
+      "vibracion": [
+        12,
+        30,
+        12,
+        30,
+        12
+      ],
+      "color": "#8a5a2b",
+      "comentario": "¡Rrrasch! Esta lija tiene granos grandes: raspa muy fuerte.",
+      "pista": ""
+    },
+    "lijaFina": {
+      "nombre": "Lija fina",
+      "articulo": "la",
+      "propiedades": [
+        "aspera",
+        "abrasiva",
+        "fina"
+      ],
+      "etiqueta": "GRANOS FINITOS",
+      "dibujo": "lijaFina",
+      "reaccion": "rugoso",
+      "sonido": "roce",
+      "vibracion": [
+        6,
+        20,
+        6
+      ],
+      "color": "#e9c98f",
+      "comentario": "¡Shhh! Esta lija tiene granitos finitos: pule con suavidad.",
+      "pista": ""
+    }
+  },
+  "retos": [
+    {
+      "id": "mesa",
+      "nombre": "La mesa mágica de madera rústica",
+      "etiqueta": "NIVEL 1",
+      "herramienta": "Abrasivo / Pulidor",
+      "objeto": "mesa",
+      "accion": "lijar",
+      "necesita": [
+        "aspera",
+        "rugosa",
+        "abrasiva"
+      ],
+      "muestras": [
+        "lija",
+        "maderaRugosa",
+        "seda",
+        "algodon",
+        "vidrio"
+      ],
+      "barajar": true,
+      "indicador": "RESTAURANDO LA MESA",
+      "zoeAy": "¡Ay! ¡Tiene astillas y pintura vieja!",
+      "zoePano": "Con el paño no sale…",
+      "zeusObserva": "¡Mira, Zoe! La pintura está opaca y llena de manchas.",
+      "zoePresenta": "¡Esta mesa necesita una restauración! Ayúdame a encontrar una herramienta que me ayude a pulirla. Debe ser áspera y rugosa.",
+      "zoePregunta": "¿Cuál crees que de estas herramientas puede ayudarme? ¡Elígela y ayúdame a pulir la mesa!",
+      "zoeInvita": "¡Esa puede servir! Lleva la lija hasta la mesa y vamos a pulirla.",
+      "zeusLijar": "¡Muy bien! Frota la mesa con la lija para quitar la pintura vieja y dejarla suave.",
+      "rechazo": "No creo que esa herramienta me ayude. Recuerda que debe ser áspera y rugosa.",
+      "etapasMapa": [
         {
-          "id": "mesa",
-          "nombre": "¡La Mesa Mágica de Madera Rústica!",
-          "correcta": "lija",
-          "muestras": [
-            "lija",
-            "madera_rugosa",
-            "seda",
-            "algodon",
-            "vidrio"
-          ],
-          "objeto": "mesa",
-          "uso": "lijar",
-          "usoMeta": 0.6,
-          "presentacion": [
-            {
-              "voz": "zoe",
-              "texto": "Ayúdame a conseguir una herramienta que me ayude a pulir esta mesa, debe ser áspera y rugosa."
-            },
-            {
-              "voz": "zeus",
-              "texto": "¿Cuál de estas herramientas crees que ayude a Zoe? Elígela y ayuda a Zoe a pulir la mesa."
-            }
-          ],
-          "acierto": {
-            "voz": "zeus",
-            "texto": "¡Increíble trabajo de carpintería! La lija raspó la aspereza y dejó la madera perfecta."
-          },
-          "error": {
-            "voz": "zoe",
-            "texto": "No creo que esa herramienta me ayude, recuerda que debe ser áspera y rugosa."
-          },
-          "iOrigen": 1
+          "desde": 0.14,
+          "pj": "zoe",
+          "texto": "¡Mira! Debajo de la pintura hay algo dibujado."
+        },
+        {
+          "desde": 0.38,
+          "pj": "zeus",
+          "texto": "¡Son líneas curvas y un camino de puntitos!"
+        },
+        {
+          "desde": 0.62,
+          "pj": "zoe",
+          "texto": "¡Una isla y una brújula! ¡Sigue lijando!"
+        },
+        {
+          "desde": 0.8,
+          "pj": "zeus",
+          "texto": "¡Ya casi! ¡Veo una X dorada!"
         }
       ],
-      "cierreEscena": {
-        "tipo": "exposicion",
-        "titulo": "El Álbum de Restaurador"
+      "zeusFinal": "¡Increíble trabajo de carpintería! La lija raspó la aspereza y dejó la madera perfecta.",
+      "zoeMapa": "¡Mira lo que encontramos! ¡Un mapa del tesoro escondido en la mesa!",
+      "direccion": "h",
+      "grabado": "mapa",
+      "lijado": {
+        "columnas": 20,
+        "filas": 7,
+        "umbral": 0.9
       },
-      "premio": {
-        "titulo": "Medalla",
-        "nombre": "Master en Ciencias de los Materiales y Texturas"
+      "zeusSiguiente": "¡Sigamos el mapa! La X marca un cofre del tesoro."
+    },
+    {
+      "id": "cofre",
+      "nombre": "El cofre del mapa",
+      "etiqueta": "NIVEL 2",
+      "herramienta": "Abrasivo / Pulidor",
+      "objeto": "cofre",
+      "grabado": "llave",
+      "direccion": "v",
+      "necesita": [
+        "aspera",
+        "rugosa",
+        "abrasiva"
+      ],
+      "muestras": [
+        "lija",
+        "corteza",
+        "carton",
+        "esponja",
+        "metal"
+      ],
+      "barajar": true,
+      "indicador": "RESTAURANDO EL COFRE",
+      "lijado": {
+        "columnas": 12,
+        "filas": 7,
+        "umbral": 0.9
       },
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Zoe y Zeus te otorgan la medalla de Master en Ciencias de los Materiales y Texturas!"
-      }
+      "pintura": [
+        "#9c5a3c",
+        "#b5725a"
+      ],
+      "zoePresenta": "¡Seguimos el mapa y encontramos el cofre! Pero su tapa está llena de pintura vieja y barro.",
+      "zeusExplica": "Las tablas del cofre van de arriba abajo. ¡Esta vez frota la lija de arriba abajo!",
+      "zoePregunta": "Hay herramientas nuevas. ¿Cuál es áspera y rugosa para lijar?",
+      "zoeInvita": "¡La lija! Llévala hasta la tapa del cofre.",
+      "zeusLijar": "¡Eso es! Ahora frota de arriba abajo, siguiendo las tablas.",
+      "ayudaDireccion": "¡De arriba abajo, como las tablas del cofre!",
+      "rechazo": "No creo que esa sirva. Recuerda: áspera, rugosa y que pueda lijar.",
+      "etapasMapa": [
+        {
+          "desde": 0.2,
+          "pj": "zoe",
+          "texto": "¡Algo brilla debajo del barro!"
+        },
+        {
+          "desde": 0.5,
+          "pj": "zeus",
+          "texto": "¡Es un aro! ¿Será una llave?"
+        },
+        {
+          "desde": 0.78,
+          "pj": "zoe",
+          "texto": "¡Sí! ¡Una llave dorada!"
+        }
+      ],
+      "zeusFinal": "¡La lija limpió el cofre! Y mira el grabado…",
+      "zoeMapa": "¡Una llave! Y al lado hay un barquito: la pista sigue en el barco pirata.",
+      "zeusSiguiente": "¡Vamos al letrero del barco!"
+    },
+    {
+      "id": "letrero",
+      "nombre": "El letrero del barco",
+      "etiqueta": "NIVEL 3",
+      "herramienta": "Abrasivo / Pulidor",
+      "objeto": "letrero",
+      "grabado": "barco",
+      "direccion": "libre",
+      "tamanoLija": 0.72,
+      "necesita": [
+        "aspera",
+        "rugosa",
+        "abrasiva"
+      ],
+      "muestras": [
+        "lija",
+        "corcho",
+        "lana",
+        "piedraLisa",
+        "carton"
+      ],
+      "barajar": true,
+      "indicador": "LIMPIANDO EL LETRERO",
+      "lijado": {
+        "columnas": 18,
+        "filas": 9,
+        "umbral": 0.92,
+        "fuerza": 0.07
+      },
+      "pintura": [
+        "#3d405b",
+        "#52557a"
+      ],
+      "zonas": [
+        {
+          "u": 0.14,
+          "v": 0.3,
+          "r": 0.075
+        },
+        {
+          "u": 0.36,
+          "v": 0.72,
+          "r": 0.08
+        },
+        {
+          "u": 0.52,
+          "v": 0.27,
+          "r": 0.07
+        },
+        {
+          "u": 0.76,
+          "v": 0.68,
+          "r": 0.08
+        },
+        {
+          "u": 0.9,
+          "v": 0.26,
+          "r": 0.06
+        },
+        {
+          "u": 0.2,
+          "v": 0.78,
+          "r": 0.055
+        },
+        {
+          "u": 0.62,
+          "v": 0.55,
+          "r": 0.05
+        }
+      ],
+      "zoePresenta": "¡Este es el letrero del barco pirata! Tiene manchas negras de brea que tapan el dibujo.",
+      "zeusExplica": "La lija es más pequeña. Busca cada mancha y frótala como quieras: de lado, de arriba abajo o en circulitos.",
+      "zoePregunta": "¿Qué herramienta quita las manchas? ¡Cuidado, hay muestras que engañan!",
+      "zoeInvita": "¡Esa es! Lleva la lija al letrero.",
+      "zeusLijar": "¡Busca las manchas oscuras y frótalas hasta que desaparezcan!",
+      "ayudaMancha": "¡Aún quedan manchas! Mira bien el letrero.",
+      "rechazo": "Esa no quita las manchas. Necesitamos algo áspero que raspe.",
+      "etapasMapa": [
+        {
+          "desde": 0.25,
+          "pj": "zeus",
+          "texto": "¡Una mancha menos! ¡Sigue buscando!"
+        },
+        {
+          "desde": 0.55,
+          "pj": "zoe",
+          "texto": "¡Aparecen unas velas!"
+        },
+        {
+          "desde": 0.82,
+          "pj": "zeus",
+          "texto": "¡Ya casi! ¡Quedan poquitas manchas!"
+        }
+      ],
+      "zeusFinal": "¡Letrero impecable! La lija quitó toda la brea.",
+      "zoeMapa": "¡Es el barco pirata y su bandera señala una puerta secreta!",
+      "zeusSiguiente": "¡A la puerta del tesoro!"
+    },
+    {
+      "id": "puerta",
+      "nombre": "La puerta del tesoro",
+      "etiqueta": "NIVEL 4",
+      "herramienta": "Lija gruesa y lija fina",
+      "objeto": "puerta",
+      "grabado": "sol",
+      "muestras": [
+        "lijaGruesa",
+        "lijaFina",
+        "maderaRugosa",
+        "seda",
+        "vidrio"
+      ],
+      "barajar": true,
+      "indicador": "RESTAURANDO LA PUERTA",
+      "lijado": {
+        "columnas": 15,
+        "filas": 10,
+        "umbral": 0.88
+      },
+      "zoePresenta": "¡La puerta del tesoro! Tiene una capa gruesa de pintura y la madera está muy áspera.",
+      "zeusExplica": "Necesitamos dos lijas: primero una que quite la pintura gruesa y después otra para dejarla suavecita.",
+      "fases": [
+        {
+          "necesita": [
+            "abrasiva",
+            "gruesa"
+          ],
+          "direccion": "h",
+          "capa": "pintura",
+          "pintura": [
+            "#4c6ef5",
+            "#748ffc"
+          ],
+          "zoePregunta": "Primero: ¿qué lija tiene granos grandes para quitar la pintura gruesa?",
+          "zoeInvita": "¡La lija gruesa! Llévala a la puerta.",
+          "zeusLijar": "¡Frota de lado a lado para quitar la pintura azul!",
+          "ayudaDireccion": "¡De lado a lado, para quitar la pintura!",
+          "rechazo": "Para quitar la pintura gruesa necesitamos una lija de granos grandes.",
+          "pistas": {
+            "lijaFina": "Esa lija es muy finita: tardaríamos muchísimo. ¡Busca la de granos grandes!"
+          },
+          "etapasMapa": [
+            {
+              "desde": 0.3,
+              "pj": "zoe",
+              "texto": "¡La pintura azul se está yendo!"
+            }
+          ],
+          "finFase": "¡Ya no hay pintura! Pero toca la madera: quedó áspera."
+        },
+        {
+          "necesita": [
+            "abrasiva",
+            "fina"
+          ],
+          "direccion": "libre",
+          "capa": "aspereza",
+          "zoePregunta": "¿Qué lija la deja suavecita? ¡La de granitos finos!",
+          "zoeInvita": "¡La lija fina! Con ella vamos a pulir.",
+          "zeusLijar": "¡Pule la puerta con movimientos suaves, como quieras!",
+          "rechazo": "Para pulir necesitamos una lija de granitos finos.",
+          "pistas": {
+            "lijaGruesa": "Esa ya la usamos: raspa demasiado fuerte. Para pulir busca la de granitos finos."
+          },
+          "etapasMapa": [
+            {
+              "desde": 0.4,
+              "pj": "zeus",
+              "texto": "¡Mira cómo brilla el sol grabado!"
+            },
+            {
+              "desde": 0.75,
+              "pj": "zoe",
+              "texto": "¡Ya está casi suavecita!"
+            }
+          ]
+        }
+      ],
+      "zeusFinal": "¡Primero la lija gruesa y luego la fina: así restauran los carpinteros de verdad!",
+      "zoeMapa": "¡La puerta brilla! ¡Encontramos el tesoro del taller!"
     }
   ]
 }
