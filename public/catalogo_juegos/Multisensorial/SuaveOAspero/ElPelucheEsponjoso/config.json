@@ -1,0 +1,412 @@
+{
+  "nombre": "El clasificador mágico: ¿suave o áspero?",
+  "mostrarFeedBack": true,
+  "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
+    "letterSpacing": 2,
+    "volumenFondo": 20,
+    "rate": 5
+  },
+  "audios": {
+    "tema": "multisensorial",
+    "fondo": "../../../sounds/fondo_multisensorial.wav"
+  },
+  "textos": {
+    "tituloJuego": "SUAVE O ÁSPERO",
+    "tituloIntro": "El clasificador mágico",
+    "botonComenzar": "¡Comenzar a jugar!",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      {
+        "personaje": 1,
+        "texto": "¡Hola! Soy Zoe. Zeus y yo construimos una máquina clasificadora mágica."
+      },
+      {
+        "personaje": 0,
+        "texto": "¡Y yo soy Zeus! La máquina nos ayuda a descubrir si las cosas son suaves o ásperas."
+      },
+      {
+        "personaje": 1,
+        "texto": "Tócalas, acarícialas y llévalas a su lugar. ¡Tú puedes!"
+      }
+    ],
+    "demoTexto": "¡Mira! Primero acaricio la pluma con el dedo y la paso por los cepillos. Se siente suave, ¡así que va al tobogán rosa!",
+    "demoFin": "¡Ahora te toca a ti!",
+    "presentaLab": "¡Bienvenido a nuestro laboratorio sensorial! La máquina clasificadora ya está encendida.",
+    "presentaZeus": "Los objetos llegan por la cinta. ¡Las cosas suaves van al tobogán rosa y las ásperas a la trampilla verde!",
+    "comentaCaricia": {
+      "suave": "¡Mira cómo se mueve su pelito!",
+      "aspero": "¡Uy, se sienten bultitos!"
+    },
+    "comentaCepillo": "¡Los cepillos giran y lo peinan!",
+    "sigueExplorando": "¡Eso es! Sigue tocándolo.",
+    "bolsaRevela": "¡La bolsa desapareció! Mira lo que había adentro.",
+    "pistaSuave": "Los objetos suaves van al tobogán rosa.",
+    "pistaAspero": "Los objetos ásperos van a la trampilla verde.",
+    "ayudaExplorar": "Pasa el dedo por encima, despacito, para sentir cómo es.",
+    "ayudaCepillos": "También puedes llevarlo hacia los cepillos.",
+    "ayudaLlevar": "Arrástralo hasta el tobogán rosa o hasta la trampilla verde.",
+    "ayudaToca": "Ahora toca el lugar donde lo quieres poner.",
+    "seleccionado": "¿A dónde va? Toca el tobogán o la trampilla.",
+    "suaveDescubierto": "¡Se siente suave!",
+    "asperoDescubierto": "¡Se siente áspero!",
+    "cerca": {
+      "suave": "¡El tobogán suave!",
+      "aspero": "¡La trampilla áspera!"
+    },
+    "animo": [
+      "¡Muy bien!",
+      "¡Eso es!",
+      "¡Qué buen tacto!",
+      "¡Genial!"
+    ],
+    "cierre": "¡Lo lograste! Ahora eres especialista en texturas suaves y ásperas.",
+    "finalZeus": "¡Gracias por ayudarnos con la máquina clasificadora!",
+    "finalTitulo": "¡ESPECIALISTA EN TEXTURAS!",
+    "finalSub": "Suave o áspero: ¡ya sabes distinguirlo!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "juego": {
+    "exploracion": {
+      "caricia": 1500,
+      "cepillo": 2.2
+    },
+    "exploracionBolsa": {
+      "caricia": 1100,
+      "cepillo": 1.8
+    },
+    "velocidadCinta": 62,
+    "subeCinta": 8,
+    "ayudaMs": 9000,
+    "vozPausaMs": 2400,
+    "errorPistaTras": 2
+  },
+  "objetos": {
+    "oso": {
+      "nombre": "Peluche",
+      "clase": "suave",
+      "dibujo": "oso",
+      "color": "#c98a4b",
+      "frase": "¡El peluche es suave y esponjoso!"
+    },
+    "pluma": {
+      "nombre": "Pluma",
+      "clase": "suave",
+      "dibujo": "pluma",
+      "color": "#b197fc",
+      "frase": "¡La pluma es suavecita!"
+    },
+    "algodon": {
+      "nombre": "Algodón",
+      "clase": "suave",
+      "dibujo": "algodon",
+      "color": "#e9ecef",
+      "frase": "¡Esponjoso como una nube!"
+    },
+    "pompon": {
+      "nombre": "Pompón",
+      "clase": "suave",
+      "dibujo": "pompon",
+      "color": "#9775fa",
+      "frase": "¡Un pompón blandito!"
+    },
+    "toalla": {
+      "nombre": "Toalla",
+      "clase": "suave",
+      "dibujo": "toalla",
+      "color": "#3bc9db",
+      "frase": "¡Una toalla suavecita!"
+    },
+    "lana": {
+      "nombre": "Ovillo de lana",
+      "clase": "suave",
+      "dibujo": "lana",
+      "color": "#f06595",
+      "frase": "¡La lana es suave!"
+    },
+    "conejo": {
+      "nombre": "Conejito de peluche",
+      "clase": "suave",
+      "dibujo": "conejo",
+      "color": "#f1f3f5",
+      "frase": "¡Un conejito suave!"
+    },
+    "malvavisco": {
+      "nombre": "Malvaviscos",
+      "clase": "suave",
+      "dibujo": "malvavisco",
+      "color": "#fcc2d7",
+      "frase": "¡Blanditos y suaves!"
+    },
+    "lija": {
+      "nombre": "Lija",
+      "clase": "aspero",
+      "dibujo": "lija",
+      "color": "#c98548",
+      "frase": "¡La lija raspa!"
+    },
+    "corteza": {
+      "nombre": "Corteza de árbol",
+      "clase": "aspero",
+      "dibujo": "corteza",
+      "color": "#8d6340",
+      "frase": "¡La corteza es rugosa!"
+    },
+    "estropajo": {
+      "nombre": "Estropajo",
+      "clase": "aspero",
+      "dibujo": "estropajo",
+      "color": "#51cf66",
+      "frase": "¡El estropajo raspa!"
+    },
+    "pina": {
+      "nombre": "Piña",
+      "clase": "aspero",
+      "dibujo": "pina",
+      "color": "#f59f00",
+      "frase": "¡La piña pica y raspa!"
+    },
+    "cepillo": {
+      "nombre": "Cepillo",
+      "clase": "aspero",
+      "dibujo": "cepillo",
+      "color": "#fab005",
+      "frase": "¡Las cerdas raspan!"
+    },
+    "ladrillo": {
+      "nombre": "Ladrillo",
+      "clase": "aspero",
+      "dibujo": "ladrillo",
+      "color": "#e8590c",
+      "frase": "¡El ladrillo es rasposo!"
+    },
+    "piedraPomez": {
+      "nombre": "Piedra pómez",
+      "clase": "aspero",
+      "dibujo": "piedraPomez",
+      "color": "#adb5bd",
+      "frase": "¡Llena de huequitos rasposos!"
+    },
+    "seda": {
+      "nombre": "Pañuelo de seda",
+      "clase": "suave",
+      "dibujo": "seda",
+      "color": "#e599f7",
+      "frase": "¡La seda es suavecita!"
+    },
+    "almohada": {
+      "nombre": "Almohada",
+      "clase": "suave",
+      "dibujo": "almohada",
+      "color": "#bac8ff",
+      "frase": "¡Blandita como una nube!"
+    },
+    "gorro": {
+      "nombre": "Gorro de lana",
+      "clase": "suave",
+      "dibujo": "gorro",
+      "color": "#ff8787",
+      "frase": "¡El gorro de lana es suave!"
+    },
+    "pollito": {
+      "nombre": "Pollito de peluche",
+      "clase": "suave",
+      "dibujo": "pollito",
+      "color": "#ffd43b",
+      "frase": "¡Un pollito suavecito!"
+    },
+    "rallador": {
+      "nombre": "Rallador",
+      "clase": "aspero",
+      "dibujo": "rallador",
+      "color": "#adb5bd",
+      "frase": "¡El rallador raspa mucho!"
+    },
+    "nuez": {
+      "nombre": "Nuez",
+      "clase": "aspero",
+      "dibujo": "nuez",
+      "color": "#a9764a",
+      "frase": "¡La nuez es rugosa!"
+    },
+    "piedra": {
+      "nombre": "Piedra rugosa",
+      "clase": "aspero",
+      "dibujo": "piedra",
+      "color": "#868e96",
+      "frase": "¡La piedra tiene bultitos que raspan!"
+    },
+    "coco": {
+      "nombre": "Coco",
+      "clase": "aspero",
+      "dibujo": "coco",
+      "color": "#8d6340",
+      "frase": "¡El coco es peludo y rasposo!"
+    }
+  },
+  "destinos": {
+    "suave": {
+      "nombre": "El tobogán de la suavidad"
+    },
+    "aspero": {
+      "nombre": "La trampilla áspera"
+    }
+  },
+  "demo": {
+    "objeto": "pluma"
+  },
+  "retos": [
+    {
+      "id": "peluche",
+      "mecanica": "explorar",
+      "etiqueta": "NIVEL 1",
+      "nombre": "¡El peluche esponjoso!",
+      "sub": "Acaricia y descubre",
+      "primero": "oso",
+      "cantidad": 4,
+      "suaves": [
+        "gorro",
+        "pollito",
+        "almohada",
+        "lana",
+        "conejo",
+        "toalla"
+      ],
+      "asperos": [
+        "piedra",
+        "coco",
+        "lija",
+        "corteza",
+        "rallador",
+        "nuez"
+      ],
+      "presentacion": "¡Llegó un nuevo objeto! Antes de clasificarlo, pásale el dedo para probar su textura. ¿Se siente suave o áspero?",
+      "descubierto": "¡Se siente suave y esponjoso! Ahora llévalo a su lugar.",
+      "acierto": "¡Muy bien! El peluche tiene una textura suave y esponjosa.",
+      "error": "¡Uy! Este peluche no raspa para nada, ¡se siente tan blandito como una almohada!",
+      "pistaError": "Los objetos suaves van al tobogán rosa.",
+      "fin": "¡El osito y sus amigos ya están en su lugar!",
+      "siguiente": "¡Vienen más objetos! ¿Seguimos?",
+      "pregunta": "¡Llegó otro objeto! Pásale el dedo o llévalo a los cepillos. ¿Se siente suave o áspero?",
+      "suaveDescubierto": "¡Se siente suave! Llévalo a su lugar.",
+      "asperoDescubierto": "¡Se siente áspero! Llévalo a su lugar.",
+      "errorSuave": "¡Uy! Esto no raspa para nada, es blandito y suave.",
+      "errorAspero": "¡Uy! Esto raspa, no es suave para el tobogán."
+    },
+    {
+      "id": "bolsas",
+      "mecanica": "misterio",
+      "etiqueta": "NIVEL 2",
+      "nombre": "¡Las bolsas misteriosas!",
+      "sub": "Solo con el dedo",
+      "cantidad": 4,
+      "suaves": [
+        "algodon",
+        "pompon",
+        "toalla",
+        "seda",
+        "almohada",
+        "gorro"
+      ],
+      "asperos": [
+        "lija",
+        "corteza",
+        "estropajo",
+        "piedra",
+        "coco",
+        "nuez"
+      ],
+      "presenta": "¡Ahora llegan bolsas misteriosas! No sabemos qué hay dentro.",
+      "explica": "Frota la bolsa con el dedo. ¡La bolsa desaparece y verás lo que tiene adentro! Luego llévalo a su lugar.",
+      "pregunta": "¿Qué habrá adentro? Frota la bolsa para descubrirlo.",
+      "suaveDescubierto": "¡Adentro hay algo suave!",
+      "asperoDescubierto": "¡Adentro hay algo áspero!",
+      "errorSuave": "¡Uy! Lo de adentro se siente blandito, no raspa.",
+      "errorAspero": "¡Uy! Eso raspa mucho, no es suave.",
+      "fin": "¡Descubriste todas las bolsas misteriosas!",
+      "siguiente": "¡Prepárate! Ahora la cinta va a moverse sola."
+    },
+    {
+      "id": "cinta",
+      "mecanica": "cinta",
+      "etiqueta": "NIVEL 3",
+      "nombre": "¡La cinta veloz!",
+      "sub": "Atrapa y clasifica",
+      "cantidad": 6,
+      "suaves": [
+        "lana",
+        "conejo",
+        "malvavisco",
+        "pollito",
+        "gorro",
+        "seda"
+      ],
+      "asperos": [
+        "pina",
+        "cepillo",
+        "ladrillo",
+        "rallador",
+        "nuez",
+        "piedra"
+      ],
+      "presenta": "¡La cinta se mueve sola! Los objetos pasan y pasan.",
+      "explica": "Atrapa un objeto con el dedo, siente cómo es y llévalo a su lugar. Si se te escapa, ¡vuelve a pasar!",
+      "pregunta": "¡Atrapa un objeto de la cinta!",
+      "errorSuave": "¡Uy! Eso es suavecito, no va en la trampilla.",
+      "errorAspero": "¡Uy! Eso raspa, no va en el tobogán suave.",
+      "escapa": "¡Se fue! No pasa nada, ya vuelve.",
+      "fin": "¡Atrapaste todos los objetos de la cinta!",
+      "siguiente": "¡Último reto! Vamos a llenar la máquina."
+    },
+    {
+      "id": "monton",
+      "mecanica": "monton",
+      "etiqueta": "NIVEL 4",
+      "nombre": "¡Llena la máquina!",
+      "sub": "Ordena todo el montón",
+      "cantidad": 8,
+      "suaves": [
+        "algodon",
+        "pompon",
+        "toalla",
+        "lana",
+        "conejo",
+        "malvavisco",
+        "seda",
+        "almohada",
+        "gorro",
+        "pollito"
+      ],
+      "asperos": [
+        "lija",
+        "corteza",
+        "estropajo",
+        "pina",
+        "cepillo",
+        "ladrillo",
+        "piedraPomez",
+        "rallador",
+        "nuez",
+        "piedra",
+        "coco"
+      ],
+      "presenta": "¡Oh, oh! La máquina dejó caer un montón de cosas revueltas.",
+      "explica": "Toca cada objeto para sentirlo y llévalo a su lugar. Cuando todo esté ordenado, ¡la máquina se encenderá!",
+      "pregunta": "¿Cuál quieres sentir primero?",
+      "errorSuave": "¡Uy! Ese es suave, búscale el tobogán.",
+      "errorAspero": "¡Uy! Ese raspa, va en la trampilla verde.",
+      "fin": "¡Todo ordenado! ¡La máquina se está encendiendo!",
+      "siguiente": ""
+    }
+  ],
+  "niveles": [
+    {
+      "id": "1",
+      "edad": "3-4 años",
+      "titulo": "El clasificador mágico: ¿suave o áspero?"
+    }
+  ]
+}

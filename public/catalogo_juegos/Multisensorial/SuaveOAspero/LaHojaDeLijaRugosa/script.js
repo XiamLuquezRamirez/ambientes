@@ -1,1754 +1,1014 @@
-/* Suave o áspero — Multisensorial */
-(function () {
-    "use strict";
+/**
+ * El clasificador mágico: ¿suave o áspero? — flujo del juego (Multisensorial, Suave o áspero, 3-4 años).
+ * El Laboratorio Mágico de Texturas de Zoe y Zeus, en 4 retos (config.json → retos). Cada reto trae una ronda de
+ * objetos (su protagonista y luego suaves y ásperos mezclados) que se exploran con la misma mecánica:
+ *   1. rascar:    la hoja de lija; se rasca con el dedo y se arrastra a la trampilla áspera (pule un bloque de madera).
+ *   2. presionar: la almohada de nube; se hunde con el dedo y se inclina el balancín hacia el tobogán.
+ *   3. lupa:      el tronco; la lupa descubre grietas, nudo, hormiga y granos; se toca un contenedor y la grúa lo lleva.
+ *   4. estirar:   la bufanda de lana; se estira del pompón, se enrolla y se lanza deslizando el dedo; abriga a Zoe.
+ *
+ * inicio → intro 3D → PedniaEdad → apertura (Zeus baja la palanca y el laboratorio se enciende; se puede omitir)
+ * → reto 1 (llega la lija, Zeus la presenta, demo sin respuesta) → «¡Comenzar a jugar!» → retos 2-4 (cartel,
+ * llegada, demo, a jugar) → cinemática final (desfile, cuatro indicadores, ✓ rosa y ✓ verde, Zoe y Zeus bailan)
+ * → «¿Quieres jugar nuevamente?».
+ *
+ * Aquí no se decide (ReglasLaboratorio, desde la escena) ni se dibuja (EscenaLaboratorio): se enlazan pantallas,
+ * voces, Zoe y Zeus 3D (su caja .guia-pj se coloca según el mundo de la escena), el progreso y el cierre. Las voces,
+ * la intro 3D y los menús son los del clasificador del peluche (ElPelucheEsponjoso/script.js).
+ */
+"use strict";
 
-    const L = window.SuaveAsperoLogica;
-    const IMG = {
-        pieza: "img/pieza_madera.svg",
-        piezaPulida: "img/pieza_madera_pulida.svg",
-        nube: "img/nube_feliz.svg",
-        cama: "img/cama_nube.svg"
+var gameConfig = null;
+var introConfig = null;
+var token = 0;
+var partidaIniciada = false;
+var jugando = false;
+var vozActiva = null;
+var vozLibreDesde = 0;
+var tPista = null;
+var volumenListo = false;
+var escenaLista = null;
+var audioFondo = null;
+var audioIniciado = false;
+var nivelCerrado = false;
+var turnoVoz = 0;
+var turnoFrase = 0;
+var dichos = {};
+
+var PJ = {
+    zoe: { x: -9999, y: 502, dy: 0, sel: "#guia .guia-pj" },
+    zeus: { x: 99999, y: 502, dy: 0, sel: "#guia-zeus .guia-pj" }
+};
+var ALTO_PJ = 300;
+
+function readText(ruta) {
+    var x = new XMLHttpRequest();
+    x.open("GET", ruta, false);
+    x.send(null);
+    return x.status >= 200 && x.status < 300 ? x.responseText : "";
+}
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function esc() { return window.EscenaLaboratorio && window.EscenaLaboratorio.listo() ? window.EscenaLaboratorio : null; }
+function sfx(nombre) {
+    var s = window.SonidosTextura;
+    if (s && typeof s[nombre] === "function") s[nombre]();
+}
+function acc() { return gameConfig.accesibilidad || {}; }
+function textos() { return gameConfig.textos || {}; }
+function juego() { return gameConfig.juego || {}; }
+function reto() { var n = esc() ? esc().nivel() : null; return n ? n.reto : ((gameConfig.retos || [])[0] || {}); }
+function mecanica() { return reto().mecanica || "rascar"; }
+function nivelActual() { var n = esc() ? esc().nivel() : null; return n ? n.nivel : 0; }
+function totalNiveles() { return (gameConfig.retos || []).length || 1; }
+function vivo(tk) { return tk === token; }
+function frase(lista, i) {
+    if (!lista) return "";
+    if (typeof lista === "string") return lista;
+    return lista[i % lista.length] || "";
+}
+
+// ------------------------------------------------------------------ música de fondo
+
+function volumenMusica() {
+    var n = Number(acc().volumenFondo);
+    return isFinite(n) ? Math.max(0, Math.min(100, n)) / 100 : 0.2;
+}
+
+function musicaFondo(on) {
+    if (!audioFondo) {
+        var ruta = gameConfig.audios && gameConfig.audios.fondo;
+        if (!ruta) return;
+        audioFondo = new Audio(ruta);
+        audioFondo.loop = true;
+        audioFondo.volume = volumenMusica();
+    }
+    if (!on) { audioFondo.pause(); return; }
+    var p = audioFondo.play();
+    if (p && p.catch) p.catch(function () { /* sin gesto todavía o sin archivo */ });
+}
+
+// ------------------------------------------------------------------ Zoe y Zeus 3D
+
+function guiaDe(pj) {
+    var g = pj === "zeus" ? window.Guia3DZeus : window.Guia3D;
+    return g && g.listo && g.listo() ? g : null;
+}
+
+function colocarPersonajes() {
+    var e = esc();
+    if (e) {
+        var r = e.aPantalla(0, 0), r2 = e.aPantalla(0, 720);
+        var escala = (r2.y - r.y) / 720;
+        ["zoe", "zeus"].forEach(function (n) {
+            var p = PJ[n];
+            var caja = document.querySelector(p.sel);
+            if (!caja) return;
+            var hpx = ALTO_PJ * escala, wpx = hpx * 0.64;
+            var pie = e.aPantalla(p.x, p.y + p.dy);
+            caja.style.width = Math.round(wpx) + "px";
+            caja.style.height = Math.round(hpx) + "px";
+            caja.style.left = Math.round(pie.x - wpx / 2) + "px";
+            caja.style.top = Math.round(pie.y - hpx) + "px";
+        });
+    }
+    requestAnimationFrame(colocarPersonajes);
+}
+
+/** Camina hasta x (mundo) en ms; mira hacia donde va y al llegar mira al frente (o `mirarFin`). */
+function caminarA(pj, x, ms, mirarFin) {
+    var p = PJ[pj];
+    var x0 = p.x;
+    var dur = ms || 1500;
+    var g = guiaDe(pj);
+    if (g) { g.mirar(x > x0 ? 1 : -1); g.caminar(true); }
+    var t0 = performance.now();
+    return new Promise(function (resolve) {
+        var listo = false;
+        var fin = function () {
+            if (listo) return;
+            listo = true;
+            p.x = x;
+            var gg = guiaDe(pj);
+            if (gg) { gg.caminar(false); gg.mirar(mirarFin != null ? mirarFin : 0); }
+            resolve();
+        };
+        var paso = function () {
+            if (listo) return;
+            var k = Math.min(1, (performance.now() - t0) / dur);
+            p.x = x0 + (x - x0) * (1 - Math.pow(1 - k, 2));
+            if (k >= 1) fin(); else requestAnimationFrame(paso);
+        };
+        requestAnimationFrame(paso);
+        setTimeout(fin, dur + 500);
+    });
+}
+
+/** Saltito (en el mundo): para celebrar. */
+function rebotar(pj, alto, ms) {
+    var p = PJ[pj];
+    var t0 = performance.now();
+    return new Promise(function (resolve) {
+        var paso = function () {
+            var k = Math.min(1, (performance.now() - t0) / ms);
+            p.dy = -Math.sin(k * Math.PI) * alto;
+            if (k < 1) requestAnimationFrame(paso); else { p.dy = 0; resolve(); }
+        };
+        requestAnimationFrame(paso);
+        setTimeout(function () { p.dy = 0; resolve(); }, ms + 400);
+    });
+}
+
+function gesto(pj, g) { var guia = guiaDe(pj); if (guia) guia.gesto(g); }
+function gestoAmbos(g) { gesto("zoe", g); gesto("zeus", g); }
+function mirar(pj, v) { var g = guiaDe(pj); if (g) g.mirar(v); }
+
+// ------------------------------------------------------------------ voces
+
+function plano(texto) { return (window.TextoVoz && TextoVoz.textoPlano) ? TextoVoz.textoPlano(texto) : texto; }
+
+function nube(idCaja, idTexto, texto, visible) {
+    var caja = document.getElementById(idCaja);
+    var span = document.getElementById(idTexto);
+    if (!caja || !span) return;
+    if (texto) span.textContent = plano(texto);
+    caja.hidden = !visible || !texto;
+}
+
+function enPantalla(pj) {
+    var e = esc();
+    var p = PJ[pj];
+    if (!e) return false;
+    var L = e.layout();
+    return p.x > -40 && p.x < L.W + 40;
+}
+
+function hablar(texto, pj, gestoNombre) {
+    var quien = pj === "zeus" ? "zeus" : "zoe";
+    var finalVisible = document.body.classList.contains("en-cinematica");
+    var visible = enPantalla(quien);
+    nube("zoe-nube", "zoe-nube-texto", quien === "zoe" ? texto : "", !finalVisible && enPantalla("zoe"));
+    nube("zeus-nube", "zeus-nube-texto", quien === "zeus" ? texto : "", !finalVisible && enPantalla("zeus"));
+    if (texto && !visible) mostrarPista(texto, quien, 3600);
+    var guia = guiaDe(quien);
+    if (gestoNombre && guia) guia.gesto(gestoNombre);
+    var id = quien === "zoe" ? "zoe-nube" : "zeus-nube";
+    var quitarNube = function () {
+        var span = document.getElementById(id + "-texto");
+        if (span && span.textContent === plano(texto)) {
+            setTimeout(function () { if (span.textContent === plano(texto)) nube(id, id + "-texto", "", false); }, 1200);
+        }
     };
-    const GESTO_ICONO = {
-        rascar: "fa-face-laugh-squint"
+    if (!texto || gameConfig.mostrarFeedBack === false || typeof TextoVoz === "undefined" || !TextoVoz.hablar) {
+        setTimeout(quitarNube, 2600);
+        return Promise.resolve();
+    }
+    if (window.SonidosTextura) window.SonidosTextura.agachar(true);
+    if (guia) guia.hablar(true);
+    var fin = function () {
+        if (guia) guia.hablar(false);
+        if (window.SonidosTextura) window.SonidosTextura.agachar(false);
+        quitarNube();
     };
-    const PARTICULAS = {
-        polvoBrillante: [{ n: 4, tipo: "polvo", dist: 45, gravedad: 30, ms: 650 }, { n: 2, tipo: "brillo", dist: 35, ms: 500 }],
-        polvo: [{ n: 5, tipo: "polvo", dist: 40, gravedad: 30, ms: 650 }],
-        dorada: [{ n: 3, tipo: "dorada", dist: 45, gravedad: -20, ms: 700 }],
-        chispitas: [{ n: 8, tipo: "brillo", dist: 70, ms: 650 }],
-        nube: [{ n: 4, tipo: "nube", dist: 60, gravedad: -30, ms: 1000 }],
-        migas: [{ n: 4, tipo: "migas", dist: 40, gravedad: 40, ms: 700 }]
-    };
-    const PUNTOS_GRIETA = L.muestrearGrietas(0.03);
-    const LUPA_ZOOM = 3;
+    var p = Promise.resolve(TextoVoz.hablar(texto, quien)).then(fin, fin);
+    vozActiva = p;
+    p.then(function () { if (vozActiva === p) vozActiva = null; });
+    return p;
+}
 
-    let introConfig = null;
-    let gameConfig = null;
-    let conversacionCancelada = false;
-    let cerrado = false;
-    let introTimers = [];
-    let audioFondo = null;
+/** Espera la voz que suena y luego habla, con tope por si el servidor de voz no responde. */
+function decir(texto, pj, gestoNombre, tope) {
+    var tk = token;
+    var espera = vozActiva ? Promise.race([vozActiva, sleep(900)]) : Promise.resolve();
+    return espera.then(function () {
+        if (!vivo(tk)) return;
+        vozActiva = null;
+        return Promise.race([hablar(texto, pj, gestoNombre), sleep(tope || 4000)]);
+    });
+}
 
-    let nivelElegido = null;
-    let indiceReto = 0;
-    let reto = null;
-    let juegoTerminado = false;
-    let fase = "";
-    let rondaGen = 0;
-    let tokenDialogo = 0;
-    let erroresReto = 0;
-    let demoActiva = false;
-    let gesto = null;
-    let exploracion = null;
-    let sobreDestino = null;
-    let ultimoGesto = 0;
-    let onda = { actividad: 0, calibrar: 0, raf: 0 };
-    let pista = { timer: null, fn: null, ms: 0 };
-    let audioCache = Object.create(null);
-    let imgCache = Object.create(null);
-    let imagenesPromise = null;
+/** Comentario breve en la partida: se omite si ya suena otra voz. */
+function decirRapido(texto, pj, gestoNombre) {
+    var ahora = Date.now();
+    if (!texto || vozActiva || ahora < vozLibreDesde) return false;
+    vozLibreDesde = ahora + (Number(juego().vozPausaMs) || 2400);
+    hablar(texto, pj, gestoNombre);
+    return true;
+}
 
-    function readText(ruta) {
-        const xhr = new XMLHttpRequest();
-        xhr.open("GET", ruta, false);
-        xhr.send();
-        return xhr.status === 200 ? xhr.responseText : null;
+/** Frase importante: corta lo que suene y habla ya. */
+function decirYa(texto, pj, gestoNombre) {
+    callar();
+    vozLibreDesde = Date.now() + (Number(juego().vozPausaMs) || 2400);
+    return hablar(texto, pj, gestoNombre);
+}
+
+function callar() {
+    vozActiva = null;
+    if (typeof TextoVoz !== "undefined") {
+        if (TextoVoz.vaciar) TextoVoz.vaciar();
+        if (TextoVoz.detener) TextoVoz.detener();
     }
+    if (window.SonidosTextura) window.SonidosTextura.agachar(false);
+}
 
-    function sleep(ms) {
-        return new Promise(function (resolve) { setTimeout(resolve, ms); });
+function mostrarPista(texto, pj, ms) {
+    var caja = document.getElementById("pista");
+    var p = document.getElementById("pista-texto");
+    var im = document.getElementById("pista-cara");
+    var nombre = document.getElementById("pista-nombre");
+    if (!caja || !p) return;
+    p.textContent = plano(texto);
+    if (im) im.src = pj === "zeus" ? "../../../img/zeus_normal.gif" : "../../../img/zoe_normal.gif";
+    if (nombre) nombre.textContent = pj === "zeus" ? "Zeus" : "Zoe";
+    caja.classList.toggle("es-zeus", pj === "zeus");
+    caja.hidden = false;
+    caja.classList.remove("sale");
+    void caja.offsetWidth;
+    caja.classList.add("sale");
+    clearTimeout(tPista);
+    tPista = setTimeout(function () { caja.hidden = true; }, ms || 2600);
+}
+
+// ------------------------------------------------------------------ intro 3D
+
+function sincronizarDialogoIntro3d() {
+    if (!window.INTRO_CONFIG) return;
+    if (!window.INTRO_CONFIG.dialogo) window.INTRO_CONFIG.dialogo = {};
+    var conversacion = textos().conversacion || [];
+    var personajesCfg = window.INTRO_CONFIG.personajes || [];
+    var cols = window.INTRO_CONFIG.dialogo.colores || {};
+    window.INTRO_CONFIG.dialogo.lineas = conversacion.map(function (linea) {
+        var indice = Number(linea.personaje);
+        var def = personajesCfg[isFinite(indice) ? indice : 0] || {};
+        var id = def.id || (indice === 1 ? "zoe" : "zeus");
+        return { personaje: id, nombre: id === "zoe" ? "Zoe" : "Zeus", color: cols[id] || (id === "zoe" ? "#8ec5ff" : "#f0c14d"), texto: plano(linea.texto) };
+    });
+}
+
+function mostrarIntro3d() {
+    var root = document.getElementById("intro3d-root");
+    if (!root) { setTimeout(empezarJuegoTrasIntro, 400); return; }
+    root.hidden = false;
+    document.body.classList.add("intro3d-activa");
+    window.dispatchEvent(new CustomEvent("intro3d-start"));
+}
+
+function destruirIntro3d() {
+    document.body.classList.remove("intro3d-activa");
+    var root = document.getElementById("intro3d-root");
+    if (!root) return;
+    root.hidden = true;
+    if (window.__introPhaser) {
+        try { window.__introPhaser.destroy(true); } catch (e) { /* noop */ }
+        window.__introPhaser = null;
     }
+    if (typeof window.__intro3dDispose === "function") window.__intro3dDispose();
+}
 
-    function $id(id) {
-        return document.getElementById(id);
+function omitirIntro3d() {
+    if (introCerrada) return;
+    var root = document.getElementById("intro3d-root");
+    if (!root || root.hidden) { empezarJuegoTrasIntro(); return; }
+    window.dispatchEvent(new CustomEvent("intro3d-omitir"));
+}
+
+var introCerrada = false;
+function empezarJuegoTrasIntro() {
+    if (introCerrada) return;
+    introCerrada = true;
+    if (typeof TextoVoz !== "undefined" && TextoVoz.detener) TextoVoz.detener();
+    destruirIntro3d();
+    if (esc()) esc().reacomodar();
+    iniciarPartida();
+}
+
+function empecemosJuego() {
+    var pantalla = document.getElementById("pantalla-inicio");
+    if (!pantalla || pantalla.hidden) return;
+    if (typeof TextoVoz !== "undefined" && TextoVoz.desbloquear) TextoVoz.desbloquear();
+    if (window.SonidosTextura) window.SonidosTextura.desbloquear();
+    audioIniciado = true;
+    musicaFondo(true);
+    if (!volumenListo && window.VolumenPolimotor && VolumenPolimotor.iniciar) {
+        volumenListo = true;
+        VolumenPolimotor.iniciar({ sonidos: window.SonidosTextura, fondoPorDefecto: acc().volumenFondo || 20, efectosPorDefecto: 85 });
     }
-
-    function textos() { return (gameConfig && gameConfig.textos) || {}; }
-    function acc() { return (gameConfig && gameConfig.accesibilidad) || {}; }
-    function material(id) { return (gameConfig.materiales || {})[id] || {}; }
-    function esLab() { return !!nivelElegido && nivelElegido.escenario === "laboratorio"; }
-    function vivo(gen) { return gen === rondaGen && !juegoTerminado; }
-
-    function volumenFondoPct() {
-        const n = Number(acc().volumenFondo);
-        return isFinite(n) ? Math.max(0, Math.min(100, n)) : 20;
-    }
-
-    function aplicarVolumenCalibrado(pct) {
-        const n = Math.max(0, Math.min(100, Number(pct) || 0));
-        if (!gameConfig.accesibilidad) gameConfig.accesibilidad = {};
-        gameConfig.accesibilidad.volumenFondo = n;
-        const vol = n / 100;
-        if (typeof TextoVoz !== "undefined" && typeof TextoVoz.definirVolumenFondo === "function") {
-            TextoVoz.definirVolumenFondo(vol);
-        } else if (audioFondo) {
-            audioFondo.volume = vol;
-        }
-        const icono = document.querySelector("#btn-menu-vol i");
-        if (icono) {
-            icono.className = n <= 0
-                ? "fa-solid fa-volume-xmark"
-                : (n < 40 ? "fa-solid fa-volume-low" : "fa-solid fa-volume-high");
-        }
-    }
-
-    function setMenuVol(abierto) {
-        const panel = $id("menu-vol-panel");
-        const btn = $id("btn-menu-vol");
-        if (!panel || !btn) return;
-        panel.hidden = !abierto;
-        btn.setAttribute("aria-expanded", abierto ? "true" : "false");
-    }
-
-    function pintarMenuVol() {
-        const pct = volumenFondoPct();
-        const slider = $id("rango-volumen");
-        const val = $id("vol-val");
-        if (slider) slider.value = String(pct);
-        if (val) val.textContent = String(pct);
-        aplicarVolumenCalibrado(pct);
-    }
-
-    function enlazarMenuVol() {
-        const btn = $id("btn-menu-vol");
-        const cerrar = $id("btn-cerrar-vol");
-        const slider = $id("rango-volumen");
-        if (btn) {
-            btn.addEventListener("click", function (ev) {
-                ev.stopPropagation();
-                const panel = $id("menu-vol-panel");
-                setMenuVol(panel && panel.hidden);
-            });
-        }
-        if (cerrar) cerrar.addEventListener("click", function () { setMenuVol(false); });
-        if (slider) {
-            slider.addEventListener("input", function () {
-                const n = Number(slider.value);
-                const val = $id("vol-val");
-                if (val) val.textContent = String(n);
-                aplicarVolumenCalibrado(n);
-            });
-        }
-        document.addEventListener("pointerdown", function (ev) {
-            const menu = $id("menu-vol");
-            if (!menu || menu.contains(ev.target)) return;
-            setMenuVol(false);
-        });
-        pintarMenuVol();
-    }
-
-    function aplicarLetterSpacing() {
-        const n = Number(acc().letterSpacing);
-        document.documentElement.style.setProperty(
-            "--mc-letter-spacing",
-            (isFinite(n) && n >= 0 ? n : 2) + "px"
-        );
-    }
-
-    function preloadUrl(url) {
-        return new Promise(function (resolve) {
-            if (!url) { resolve(); return; }
-            if (imgCache[url] && imgCache[url].complete) { resolve(imgCache[url]); return; }
-            const img = new Image();
-            const done = function () { imgCache[url] = img; resolve(img); };
-            img.onload = done;
-            img.onerror = function () { resolve(null); };
-            img.src = url;
-            setTimeout(function () {
-                if (!imgCache[url]) { imgCache[url] = img; resolve(img); }
-            }, 600);
-        });
-    }
-
-    function preloadAudio(ruta) {
-        return new Promise(function (resolve) {
-            if (!ruta) { resolve(); return; }
-            if (audioCache[ruta]) { resolve(audioCache[ruta]); return; }
-            try {
-                const audio = new Audio();
-                audio.preload = "auto";
-                const done = function () { audioCache[ruta] = audio; resolve(audio); };
-                audio.addEventListener("canplaythrough", done, { once: true });
-                audio.addEventListener("error", function () { resolve(null); }, { once: true });
-                audio.src = ruta;
-                setTimeout(function () {
-                    if (!audioCache[ruta]) { audioCache[ruta] = audio; resolve(audio); }
-                }, 400);
-            } catch (e) { resolve(null); }
-        });
-    }
-
-    function reproducirAudio(ruta, volumen, loop) {
-        if (!ruta) return null;
-        try {
-            let audio = audioCache[ruta];
-            if (!audio) {
-                audio = new Audio(ruta);
-                audioCache[ruta] = audio;
-            } else {
-                try { audio.pause(); audio.currentTime = 0; } catch (e) { /* noop */ }
-            }
-            audio.loop = !!loop;
-            audio.volume = volumen != null ? volumen : 0.8;
-            const p = audio.play();
-            if (p && p.catch) p.catch(function () {});
-            if (loop) audioFondo = audio;
-            return audio;
-        } catch (e) { return null; }
-    }
-
-    function urlsImagenesCriticas() {
-        const urls = Object.keys(IMG).map(function (k) { return IMG[k]; });
-        Object.keys(gameConfig.materiales || {}).forEach(function (id) { urls.push(gameConfig.materiales[id].img); });
-        return urls.filter(function (u, i) { return u && urls.indexOf(u) === i; });
-    }
-
-    function precargarImagenesCriticas() {
-        return Promise.all(urlsImagenesCriticas().map(preloadUrl));
-    }
-
-    function precargarMediaSecundaria() {
-        const urls = [
-            "../../../images/zoe_hablando.gif",
-            "../../../images/zeus_hablando.gif",
-            "../../../img/zoe_normal.gif",
-            "../../../img/zeus_normal.gif"
-        ];
-        const audios = [
-            gameConfig.audios && gameConfig.audios.cierre,
-            gameConfig.audios && gameConfig.audios.fondo
-        ];
-        return Promise.all(urls.map(preloadUrl).concat(audios.map(preloadAudio)));
-    }
-
-    function frasesFijasTts() {
-        const t = textos();
-        return [t.eligeNivel, t.demostracion, t.demostracionAcierto, t.demostracionFin].filter(Boolean);
-    }
-
-    function cancelarIntroPendiente() {
-        introTimers.forEach(function (id) {
-            clearTimeout(id);
-            clearInterval(id);
-        });
-        introTimers = [];
-    }
-
-    function sincronizarDialogoIntro3d() {
-        if (!window.INTRO_CONFIG) return;
-        if (!window.INTRO_CONFIG.dialogo) window.INTRO_CONFIG.dialogo = {};
-
-        const conversacion = (gameConfig.textos && gameConfig.textos.conversacion) || [];
-        const personajesCfg = window.INTRO_CONFIG.personajes || [];
-        const colores = (window.INTRO_CONFIG.dialogo.colores) || {};
-
-        window.INTRO_CONFIG.dialogo.lineas = conversacion.map(function (linea) {
-            const indice = Number(linea.personaje);
-            const def = personajesCfg[isFinite(indice) ? indice : 0] || personajesCfg[0] || {};
-            const id = def.id || (indice === 1 ? "zoe" : "zeus");
-            const nombre = (introConfig && introConfig.personajes && introConfig.personajes[indice] && introConfig.personajes[indice].nombre)
-                || (id === "zoe" ? "Zoe" : "Zeus");
-
-            return {
-                personaje: id,
-                nombre: nombre,
-                color: colores[id] || (id === "zoe" ? "#8ec5ff" : "#f0c14d"),
-                texto: TextoVoz.textoPlano(linea.texto)
-            };
-        });
-    }
-
-    function mostrarIntro3d() {
-        const root = $id("intro3d-root");
-        if (root) root.hidden = false;
-        document.body.classList.add("intro3d-activa");
-        window.dispatchEvent(new CustomEvent("intro3d-start"));
-    }
-
-    function destruirIntro3d() {
-        document.body.classList.remove("intro3d-activa");
-        const root = $id("intro3d-root");
-        if (root) {
-            root.classList.add("is-closing");
-            setTimeout(function () {
-                root.hidden = true;
-                if (window.__introPhaser) {
-                    try { window.__introPhaser.destroy(true); } catch (e) { /* noop */ }
-                    window.__introPhaser = null;
-                }
-                if (typeof window.__intro3dDispose === "function") {
-                    window.__intro3dDispose();
-                }
-                root.remove();
-            }, 450);
-        }
-    }
-
-    function omitirIntro3d() {
-        if (cerrado) return;
-        const root = $id("intro3d-root");
-        if (!root || root.hidden) {
-            empezarJuegoTrasIntro();
-            return;
-        }
-        window.dispatchEvent(new CustomEvent("intro3d-omitir"));
-    }
-
-    function empezarJuegoTrasIntro() {
-        if (cerrado) return;
-        cerrado = true;
-        conversacionCancelada = true;
-        cancelarIntroPendiente();
-        TextoVoz.detener();
-        asegurarAudioFondo();
-        TextoVoz.volumenFondo(TextoVoz.VOLUMEN_FONDO);
-        $("#fondo_blanco").stop(true, true).hide();
-        destruirIntro3d();
+    sincronizarDialogoIntro3d();
+    if (typeof TextoVoz !== "undefined" && TextoVoz.precargar) TextoVoz.precargar();
+    pantalla.classList.add("is-out");
+    mostrarIntro3d();
+    var oculto = false;
+    var ocultar = function () {
+        if (oculto) return;
+        oculto = true;
+        pantalla.hidden = true;
         document.body.classList.remove("esperando-inicio");
-        $("#principal").css("display", "flex").hide().fadeIn(800);
-        PedniaEdad.iniciarNivel({
-            niveles: (gameConfig && gameConfig.niveles) || [],
-            elegirManual: elegirNivel,
-            onElegido: function (nivel) {
-                if (nivel) window.confirmarNivel(nivel.id);
-            }
-        });
-    }
-
-    function empecemosJuego() {
-        const pantalla = $id("pantalla-inicio");
-        const btn = $id("btn-empecemos");
-        if (!pantalla || pantalla.hidden || pantalla.classList.contains("is-out")) return;
-        if (btn) btn.disabled = true;
-        TextoVoz.desbloquear();
-        if (window.SuaveAsperoSfx) SuaveAsperoSfx.desbloquear();
-        asegurarAudioFondo();
-        sincronizarDialogoIntro3d();
-        TextoVoz.precargar();
-        pantalla.classList.add("is-out");
-        mostrarIntro3d();
-
-        let oculto = false;
-        const ocultarPantalla = function () {
-            if (oculto) return;
-            oculto = true;
-            pantalla.hidden = true;
-            document.body.classList.remove("esperando-inicio");
-        };
-        pantalla.addEventListener("animationend", function (ev) {
-            if (ev.animationName === "inicioDisuelve") ocultarPantalla();
-        });
-        setTimeout(ocultarPantalla, 1250);
-    }
-
-    window.cerrar_anuncio = function cerrar_anuncio() {
-        empezarJuegoTrasIntro();
     };
+    pantalla.addEventListener("animationend", function (ev) { if (ev.animationName === "inicioDisuelve") ocultar(); });
+    setTimeout(ocultar, 1250);
+}
 
-    function asegurarAudioFondo() {
-        if (audioFondo) {
-            const p = audioFondo.play();
-            if (p && p.catch) p.catch(function () {});
-            return audioFondo;
-        }
-        return reproducirAudio(gameConfig.audios && gameConfig.audios.fondo, TextoVoz.VOLUMEN_FONDO, true);
+function iniciarPartida() {
+    if (window.PedniaEdad) {
+        PedniaEdad.iniciarNivel({ niveles: gameConfig.niveles || [], elegirManual: elegirNivel, onElegido: function () { iniciarJuego(); } });
+        return;
     }
+    iniciarJuego();
+}
 
-    /* ── Animación y efectos ─────────────────────────────────── */
+function elegirNivel() {
+    var botones = "";
+    (gameConfig.niveles || []).forEach(function (n) {
+        botones += '<div class="col-12 text-center mb-2"><button type="button" class="btn btn-success btn-eleccion" onclick="confirmarNivel(\'' + n.id + '\')">' +
+            "<strong>" + n.edad + "</strong><br><small>" + n.titulo + "</small></button></div>";
+    });
+    var titulo = textos().eligeNivel || "Elige tu edad";
+    if (typeof TextoVoz !== "undefined") TextoVoz.hablar(titulo, "zoe");
+    if (window.Swal) {
+        Swal.fire({ title: titulo, html: '<hr><div class="row justify-content-center">' + botones + "</div><hr>", showConfirmButton: false, allowOutsideClick: false, allowEscapeKey: false, heightAuto: false, scrollbarPadding: false, width: 420 });
+    } else iniciarJuego();
+}
 
-    function reducirMovimiento() {
-        return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    }
+function confirmarNivel() {
+    if (window.Swal) Swal.close();
+    iniciarJuego();
+}
+window.confirmarNivel = confirmarNivel;
 
-    function animar(el, frames, opts) {
-        if (!el || typeof el.animate !== "function") return Promise.resolve(null);
-        const o = Object.assign({ duration: 400, easing: "ease", fill: "forwards" }, opts || {});
-        if (reducirMovimiento()) o.duration = Math.min(o.duration, 120);
-        let a;
-        try { a = el.animate(frames, o); } catch (e) { return Promise.resolve(null); }
-        return Promise.race([
-            a.finished.catch(function () {}),
-            sleep(o.duration * (o.iterations && isFinite(o.iterations) ? o.iterations : 1) + (o.delay || 0) + 600)
-        ]).then(function () { return a; });
-    }
+// ------------------------------------------------------------------ accesibilidad y menús
 
-    function crearImg(src, clase) {
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = "";
-        img.draggable = false;
-        img.className = clase;
-        return img;
-    }
+function aplicarAccesibilidad() {
+    document.body.classList.toggle("alto-contraste", !!acc().altoContraste);
+    document.body.classList.toggle("sin-progreso", acc().mostrarProgreso === false);
+    var esp = Number(acc().letterSpacing);
+    document.documentElement.style.setProperty("--letter-spacing", (isFinite(esp) ? esp : 1) + "px");
+}
 
-    function rectDe(el) {
-        const r = el.getBoundingClientRect();
-        return { left: r.left, top: r.top, width: r.width, height: r.height };
-    }
+function setPanel(id, abierto) {
+    var panel = document.getElementById(id + "-panel");
+    var btn = document.getElementById("btn-" + id);
+    if (!panel || !btn) return;
+    panel.hidden = !abierto;
+    btn.setAttribute("aria-expanded", abierto ? "true" : "false");
+}
 
-    function centroDe(el) {
-        const r = el.getBoundingClientRect();
-        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-    }
-
-    function cajaEn(c, lado) {
-        return { left: c.x - lado / 2, top: c.y - lado / 2, width: lado, height: lado };
-    }
-
-    function caja(r, extra) {
-        return Object.assign({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" }, extra || {});
-    }
-
-    function volar(src, desde, hasta, opts) {
-        opts = opts || {};
-        const el = crearImg(src, "vuelo");
-        $id("capa-efectos").appendChild(el);
-        const frames = [caja(desde, { opacity: 1, transform: "rotate(0deg)" })];
-        if (opts.arco) {
-            frames.push({
-                offset: 0.5,
-                left: (desde.left + hasta.left) / 2 + "px",
-                top: Math.min(desde.top, hasta.top) - opts.arco + "px",
-                width: (desde.width + hasta.width) / 2 + "px",
-                height: (desde.height + hasta.height) / 2 + "px",
-                opacity: 1,
-                transform: "rotate(" + ((opts.giro || 0) / 2) + "deg)"
-            });
-        }
-        frames.push(caja(hasta, {
-            opacity: opts.opacidadFinal != null ? opts.opacidadFinal : 1,
-            transform: "rotate(" + (opts.giro || 0) + "deg)"
-        }));
-        return animar(el, frames, { duration: opts.ms || 650, easing: opts.easing || "cubic-bezier(.3,.7,.3,1)" })
-            .then(function () {
-                if (opts.conservar) return el;
-                el.remove();
-                return null;
-            });
-    }
-
-    function particulas(x, y, o) {
-        o = o || {};
-        if (reducirMovimiento()) return;
-        const capa = $id("capa-efectos");
-        const n = o.n || 14;
-        for (let i = 0; i < n; i++) {
-            const p = document.createElement("span");
-            p.className = "particula p-" + (o.tipo || "estrella");
-            p.style.left = x + (o.dispersionX ? (Math.random() - 0.5) * o.dispersionX : 0) + "px";
-            p.style.top = y + (o.dispersionY ? (Math.random() - 0.5) * o.dispersionY : 0) + "px";
-            capa.appendChild(p);
-            const ang = o.angulo != null
-                ? o.angulo + (Math.random() - 0.5) * (o.abanico != null ? o.abanico : 1)
-                : Math.random() * Math.PI * 2;
-            const dist = (o.dist || 90) * (0.5 + Math.random() * 0.7);
-            const dx = Math.cos(ang) * dist;
-            const dy = Math.sin(ang) * dist + (o.gravedad || 0);
-            const rot = Math.round(Math.random() * 360);
-            animar(p, [
-                { transform: "translate(-50%,-50%) rotate(0deg) scale(1)", opacity: 1 },
-                { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) rotate(" + rot + "deg) scale(.35)", opacity: 0 }
-            ], { duration: (o.ms || 900) * (0.7 + Math.random() * 0.6), easing: "cubic-bezier(.2,.7,.4,1)" })
-                .then(function () { p.remove(); });
-        }
-    }
-
-    function particulasDe(nombre, x, y, multiplicar) {
-        (PARTICULAS[nombre] || []).forEach(function (pc) {
-            particulas(x, y, Object.assign({}, pc, { n: pc.n * (multiplicar || 1) }));
+function pintarMenuAcc() {
+    var ops = document.getElementById("menu-acc-ops");
+    if (!ops) return;
+    ops.innerHTML = "";
+    [
+        { key: "mostrarFeedBack", label: "Voces y mensajes" },
+        { key: "altoContraste", label: "Alto contraste" },
+        { key: "mostrarIntro", label: "Mostrar demostración" },
+        { key: "ayudaAutomatica", label: "Ayuda visual" }
+    ].forEach(function (op) {
+        var lab = document.createElement("label");
+        lab.className = "panel-op";
+        lab.innerHTML = "<input type=\"checkbox\"> <span>" + op.label + "</span>";
+        var input = lab.querySelector("input");
+        input.checked = op.key === "mostrarFeedBack" ? gameConfig.mostrarFeedBack !== false : !!acc()[op.key];
+        input.addEventListener("change", function () {
+            if (op.key === "mostrarFeedBack") gameConfig.mostrarFeedBack = input.checked;
+            else gameConfig.accesibilidad[op.key] = input.checked;
+            if (!input.checked && op.key === "mostrarFeedBack") callar();
+            if (op.key === "ayudaAutomatica" && esc()) {
+                esc().ayudaAutomatica(input.checked);
+                if (!input.checked) esc().pista(null);
+            }
+            aplicarAccesibilidad();
         });
-    }
+        ops.appendChild(lab);
+    });
+}
 
-    /* ── Pista sin voz tras inactividad ───────────────────────── */
+function enlazarMenus() {
+    var on = function (id, fn) { var b = document.getElementById(id); if (b) b.addEventListener("click", fn); };
+    on("btn-menu-acc", function () { setPanel("menu-acc", document.getElementById("menu-acc-panel").hidden); setPanel("menu-vol", false); });
+    on("btn-cerrar-menu-acc", function () { setPanel("menu-acc", false); });
+    on("btn-menu-vol", function () { setPanel("menu-vol", document.getElementById("menu-vol-panel").hidden); setPanel("menu-acc", false); });
+    on("btn-cerrar-menu-vol", function () { setPanel("menu-vol", false); });
+    pintarMenuAcc();
+}
 
-    function cancelarPista() {
-        clearTimeout(pista.timer);
-        pista = { timer: null, fn: null, ms: 0 };
-        if (window.PedniaTutorial) PedniaTutorial.quitarManos();
-    }
+// ------------------------------------------------------------------ la mano de la demo
 
-    function programarPista(fn, ms) {
-        clearTimeout(pista.timer);
-        pista.fn = fn;
-        pista.ms = ms;
-        pista.timer = setTimeout(function () {
-            if (pista.fn !== fn) return;
-            Promise.resolve(fn()).then(function () {
-                if (pista.fn === fn) programarPista(fn, Math.max(ms, 4000) + 1500);
-            });
-        }, ms);
-    }
-
-    function reprogramarPista() {
-        if (!pista.fn) return;
-        if (window.PedniaTutorial) PedniaTutorial.quitarManos();
-        programarPista(pista.fn, Math.max(pista.ms, 5000));
-    }
-
-    /** Mano que frota el objeto (o lo presiona / recorre la grieta) sin decir la respuesta. */
-    function pistaExplorar() {
-        if (!window.PedniaTutorial || !exploracion || exploracion.listo || fase !== "explorar") {
-            if (exploracion && exploracion.listo) cancelarPista();
-            return Promise.resolve();
-        }
-        const fn = pista.fn;
-        const r = $id("objeto-img").getBoundingClientRect();
-        const tacto = exploracion.ex.tacto;
-        const opts = {
-            holdMs: 400,
-            cancelado: function () { return pista.fn !== fn || fase !== "explorar" || !exploracion || exploracion.listo; }
-        };
-        if (tacto === "hundir") {
-            opts.punto = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-        } else if (tacto === "grietas") {
-            const g = L.GRIETAS[0];
-            opts.punto = { x: r.left + g[0].x * r.width, y: r.top + g[0].y * r.height };
-            opts.arrastre = { dx: 0, dy: r.height * 0.55, durMs: 1100 };
-        } else {
-            opts.punto = { x: r.left + r.width * 0.25, y: r.top + r.height * 0.5 };
-            opts.arrastre = { dx: r.width * 0.5, dy: 0, durMs: 1000 };
-        }
-        return PedniaTutorial.animarMano(opts);
-    }
-
-    /* ── Sonido y voz ─────────────────────────────────────────── */
-
-    function efecto(nombre) {
-        if (!nombre) return;
-        const efectos = (gameConfig.audios && gameConfig.audios.efectos) || {};
-        const ruta = efectos[nombre];
-        if (ruta) {
-            const a = reproducirAudio(ruta, 0.85, false);
-            if (a) setTimeout(function () { try { a.pause(); } catch (e) { /* noop */ } }, 3000);
-            return;
-        }
-        if (window.SuaveAsperoSfx) SuaveAsperoSfx.sonar(nombre);
-    }
-
-    function avatarDe(voz, hablando) {
-        return "../../../images/" + voz + (hablando ? "_hablando.gif" : "_normal.gif");
-    }
-
-    function pintarDialogo(voz, texto, estado) {
-        const dialogo = $id("dialogo");
-        const avatar = $id("dialogo-avatar");
-        dialogo.dataset.voz = voz;
-        dialogo.classList.remove("es-acierto", "es-error");
-        if (estado) dialogo.classList.add("es-" + estado);
-        avatar.src = avatarDe(voz, true);
-        avatar.alt = voz === "zeus" ? "Zeus" : "Zoe";
-        $id("enunciado").textContent = texto;
-        dialogo.classList.remove("pop");
-        void dialogo.offsetWidth;
-        dialogo.classList.add("pop");
-    }
-
-    function silenciarAvatar() {
-        const dialogo = $id("dialogo");
-        $id("dialogo-avatar").src = avatarDe(dialogo.dataset.voz === "zeus" ? "zeus" : "zoe", false);
-    }
-
-    /** Muestra el texto cuando la voz empieza de verdad (no antes) y resuelve cuando termina. */
-    function decir(linea, opts) {
-        opts = opts || {};
-        if (!linea || !linea.texto) return Promise.resolve();
-        const token = ++tokenDialogo;
-        const voz = linea.voz === "zeus" ? "zeus" : "zoe";
-        let mostrado = false;
-        const mostrar = function () {
-            if (mostrado || token !== tokenDialogo) return;
-            mostrado = true;
-            pintarDialogo(voz, linea.texto, opts.estado);
-        };
-        const respaldo = setTimeout(mostrar, 6000);
-        let p;
-        try { p = TextoVoz.hablar(linea.texto, voz, { onInicio: mostrar }); } catch (e) { p = null; }
-        return Promise.race([
-            Promise.all([Promise.resolve(p).catch(function () {}), sleep(opts.minMs || 1200)]),
-            sleep(16000)
-        ]).then(function () {
-            clearTimeout(respaldo);
-            mostrar();
-            if (token === tokenDialogo) silenciarAvatar();
-        });
-    }
-
-    /* ── Edad ─────────────────────────────────────────────────── */
-
-    function elegirNivel() {
-        let botones = "";
-        gameConfig.niveles.forEach(function (nivel, i) {
-            const color = i === 0 ? "success" : "primary";
-            botones +=
-                '<div class="col-12 text-center mb-2">' +
-                '<button type="button" class="btn btn-' + color + ' btn-eleccion" onclick="confirmarNivel(\'' + nivel.id + '\')">' +
-                "<strong>" + nivel.edad + "</strong><br><small>" + nivel.titulo + "</small></button></div>";
-        });
-        TextoVoz.hablar(textos().eligeNivel || "Elige tu edad", "zoe");
-        Swal.fire({
-            title: textos().eligeNivel || "Elige tu edad",
-            html: '<hr><div class="row justify-content-center">' + botones + "</div><hr>",
-            showConfirmButton: false,
-            allowOutsideClick: false,
-            allowEscapeKey: false,
-            heightAuto: false,
-            scrollbarPadding: false,
-            width: 420
-        });
-    }
-
-    function lineasDelNivel(nivel) {
-        const lineas = [];
-        const sumar = function (l) { if (l && l.texto) lineas.push({ texto: l.texto, personaje: l.voz || "zoe" }); };
-        (nivel.retos || []).forEach(function (r) {
-            L.lineas(r.presentacion).forEach(sumar);
-            sumar(r.acierto);
-            sumar(r.error);
-        });
-        sumar(nivel.cierre);
-        return lineas;
-    }
-
-    function mostrarIntroActiva() {
-        return window.PedniaTutorial
-            ? PedniaTutorial.mostrarIntroActiva(acc())
-            : !!acc().mostrarIntro;
-    }
-
-    window.confirmarNivel = function confirmarNivel(id) {
-        nivelElegido = gameConfig.niveles.find(function (n) { return String(n.id) === String(id); });
-        Swal.close();
-        if (!nivelElegido) return;
-        rondaGen += 1;
-        const gen = rondaGen;
-        juegoTerminado = false;
-        indiceReto = 0;
-        TextoVoz.detener();
-        if (typeof TextoVoz.encolarFrases === "function") TextoVoz.encolarFrases(lineasDelNivel(nivelElegido));
-        montarEscenario();
-        Promise.resolve(imagenesPromise).then(function () {
-            if (!vivo(gen)) return;
-            if (mostrarIntroActiva()) iniciarDemo(gen);
-            else iniciarReto(gen);
-        });
+function demoConMano(e, tk) {
+    var T = window.PedniaTutorial;
+    var mano = null;
+    var mover = function (x, y, fase) {
+        if (!vivo(tk) || !T) return;
+        if (!mano || !mano.isConnected) { mano = T.crearMano(); mano.style.transition = "none"; }
+        var p = e.aPantalla(x, y);
+        T.faseMano(mano, fase === "presiona" ? "presionar" : "viajar");
+        mano.style.transition = fase === "aparece" ? "none" : "transform 160ms ease-out";
+        T.puntaManoEn(mano, p.x, p.y);
     };
+    var quitar = function () { if (T && T.quitarManos) T.quitarManos(); mano = null; };
+    return e.demo(mover).then(quitar, quitar);
+}
 
-    /* ── Escenario ────────────────────────────────────────────── */
+/** Demo con su voz; se puede omitir con el botón común. Si la demo está apagada, solo se dice el texto. */
+async function correrDemo(tk, texto, pj) {
+    var e = esc();
+    if (acc().mostrarIntro === false) { await decir(texto, pj, "senala", 9000); return; }
+    document.body.classList.add("demo-lock");
+    var habla = decir(texto, pj, "senala", 9000);
+    var demoMano = demoConMano(e, tk);
+    var demo = Promise.all([demoMano, habla]);
+    if (window.PedniaOmitirDemo) {
+        var omitida = null;
+        var alOmitir = new Promise(function (r) { omitida = r; });
+        await window.PedniaOmitirDemo.esperar(Promise.race([demo, alOmitir.then(function () { return demoMano; })]), function () {
+            e.cancelarDemo();
+            callar();
+            omitida();
+        });
+    } else await demo;
+    document.body.classList.remove("demo-lock");
+}
 
-    function montarEscenario() {
-        const lab = esLab();
-        $id("escenario").className = "escenario nivel-" + nivelElegido.escenario;
-        $id("zona-rotulo").textContent = lab ? "Cámara de Análisis" : "Escáner Sensorial";
-        pintarDestinos();
-        if (lab) requestAnimationFrame(iniciarOnda);
-        else detenerOnda();
-    }
+// ------------------------------------------------------------------ barra de retos (arriba): una insignia por reto
 
-    function pintarDestinos() {
-        const lab = esLab();
-        const cont = $id("destinos");
-        cont.innerHTML = "";
-        nivelElegido.destinos.forEach(function (d) {
-            const b = document.createElement("button");
-            b.type = "button";
-            b.className = "destino destino-" + d.id + (lab ? " modulo" : " contenedor");
-            b.dataset.id = d.id;
-            b.setAttribute("aria-label", d.nombre);
-            let deco = "";
-            if (lab) {
-                deco = '<span class="modulo-luz"></span><span class="modulo-muestra"></span>';
-            } else if (d.id === "suave") {
-                deco = '<span class="tobogan"></span><img class="cama" src="' + IMG.cama + '" alt="" draggable="false">';
-            } else {
-                deco = '<span class="trampilla"></span><span class="luz-verde"></span>';
+function iconoReto(r) {
+    var ic = window.DibujosLaboratorio && DibujosLaboratorio.iconos ? DibujosLaboratorio.iconos() : {};
+    return ic[r.icono || r.objeto] || "";
+}
+
+function armarBarraRetos() {
+    var caja = document.getElementById("estante-retos");
+    if (!caja) return;
+    caja.innerHTML = "";
+    (gameConfig.retos || []).forEach(function (r, i) {
+        var s = document.createElement("span");
+        s.className = "reto-slot";
+        s.title = r.nombre || "";
+        s.innerHTML = '<img alt="" src="' + iconoReto(r) + '"><i class="fa-solid fa-star"></i>';
+        s.dataset.reto = r.id || String(i);
+        caja.appendChild(s);
+    });
+}
+
+/** Pinta una casilla por objeto del reto y las insignias de los retos (solo cuentan las clasificaciones correctas). */
+function pintarProgreso(nuevoId, objetoNuevo) {
+    var e = esc();
+    var pr = e ? e.progreso() : { n: 0, total: 0, clases: [], hechos: {} };
+    var n = nivelActual();
+    var caja = document.getElementById("estante-slots");
+    if (caja) {
+        if (caja.children.length !== pr.total) {
+            caja.innerHTML = "";
+            for (var i = 0; i < pr.total; i++) {
+                var sl = document.createElement("span");
+                sl.className = "slot";
+                caja.appendChild(sl);
             }
-            b.innerHTML = deco + '<span class="destino-interior"></span><span class="destino-nombre"></span>';
-            b.querySelector(".destino-nombre").textContent = d.nombre;
-            cont.appendChild(b);
+        }
+        Array.prototype.forEach.call(caja.children, function (sl, k) {
+            var hecho = k < pr.n;
+            sl.classList.toggle("hecho", hecho);
+            sl.classList.toggle("nuevo", !!objetoNuevo && k === pr.n - 1);
+            sl.dataset.clase = hecho ? (pr.clases[k] || "") : "";
         });
     }
+    document.querySelectorAll("#estante-retos .reto-slot").forEach(function (s, k) {
+        var hecho = !!pr.hechos[s.dataset.reto];
+        s.classList.toggle("hecho", hecho);
+        s.classList.toggle("actual", !hecho && k === n && jugando);
+        s.classList.toggle("nuevo", !!nuevoId && s.dataset.reto === nuevoId);
+    });
+}
 
-    function destinoDe(id) {
-        return $id("destinos").querySelector('.destino[data-id="' + id + '"]');
+function pintarNivel() {
+    var r = reto();
+    var poner = function (id, v) { var el = document.getElementById(id); if (el && v != null) el.textContent = v; };
+    poner("estante-etq", (r.etiqueta || "RETO") + " / " + totalNiveles());
+    poner("estante-nombre", r.nombre || "");
+    document.body.classList.remove("nivel-1", "nivel-2", "nivel-3", "nivel-4");
+    document.body.classList.add("nivel-" + (nivelActual() + 1));
+    pintarProgreso();
+}
+
+/** La bufanda aparece puesta en el cuello de Zoe (reto 4). */
+function ponerBufandaZoe() {
+    var caja = document.getElementById("bufanda-zoe");
+    if (!caja) return;
+    var im = caja.querySelector("img");
+    var ic = window.DibujosLaboratorio ? DibujosLaboratorio.iconos() : {};
+    if (im && ic.bufandaCuello) im.src = ic.bufandaCuello;
+    caja.hidden = false;
+    caja.classList.remove("entra");
+    void caja.offsetWidth;
+    caja.classList.add("entra");
+}
+
+// ------------------------------------------------------------------ cinemática de apertura: el laboratorio se enciende
+
+async function apertura(tk) {
+    var e = esc();
+    var L = e.layout();
+    var t = textos();
+    PJ.zoe.x = -180;
+    PJ.zeus.x = L.W + 180;
+    var cine = e.apertura(function (paso) {
+        if (paso === "palanca") { mirar("zeus", -0.3); gesto("zeus", "senala"); }
+        if (paso === "contenedores") { gesto("zoe", "celebra"); gesto("zeus", "risa"); }
+    });
+    // Zoe y Zeus llegan en la oscuridad; Zeus baja la palanca
+    caminarA("zoe", L.zoeX, 1500, 0.5);
+    await caminarA("zeus", L.zeusX, 1500, -0.5);
+    if (!vivo(tk)) return;
+    await cine;
+    if (!vivo(tk)) return;
+    document.body.classList.add("sin-titulo");
+    gesto("zeus", "celebra");
+    await decir(t.aperturaZeus, "zeus", "celebra", 6000);
+    if (!vivo(tk)) return;
+    await decir(t.aperturaZoe, "zoe", "senala", 8000);
+}
+
+/** La apertura se puede omitir con el mismo botón de la demo. */
+async function correrApertura(tk) {
+    var e = esc();
+    var L = e.layout();
+    if (!window.PedniaOmitirDemo) { await apertura(tk); return; }
+    var omitida = null;
+    var alOmitir = new Promise(function (r) { omitida = r; });
+    var corre = apertura(tk);
+    await window.PedniaOmitirDemo.esperar(Promise.race([corre, alOmitir]), function () {
+        callar();
+        e.terminarApertura();
+        PJ.zoe.x = L.zoeX;
+        PJ.zeus.x = L.zeusX;
+        omitida();
+    });
+    e.terminarApertura();
+}
+
+// ------------------------------------------------------------------ flujo de los retos
+
+async function iniciarJuego() {
+    if (partidaIniciada) return;
+    partidaIniciada = true;
+    aplicarAccesibilidad();
+    var tk = ++token;
+    if (escenaLista) await escenaLista;
+    var e = esc();
+    if (!e || !vivo(tk)) return;
+    document.body.classList.add("demo-lock", "presentando");
+    e.entrada(false);
+    e.ayudaAutomatica(acc().ayudaAutomatica !== false);
+    try {
+        await e.cargarNivel(0);
+        pintarNivel();
+        await correrApertura(tk);
+        if (!vivo(tk)) return;
+        PJ.zoe.x = e.layout().zoeX;
+        PJ.zeus.x = e.layout().zeusX;
+        document.body.classList.remove("presentando");
+        document.body.classList.add("sin-titulo");
+        await presentarReto(tk, true);
+    } catch (err) {
+        console.warn("[Laboratorio] presentación", err);
     }
+    document.body.classList.remove("demo-lock", "presentando");
+    var sigue = await esperarBoton(tk, textos().botonComenzar || "¡Comenzar a jugar!");
+    if (!vivo(tk) || !sigue) return;
+    empezarAJugar();
+}
 
-    function destinos() {
-        return Array.prototype.slice.call($id("destinos").querySelectorAll(".destino"));
-    }
+/** Llega el objeto del reto, Zoe o Zeus lo presenta y corre la demo (sin completar nada). */
+async function presentarReto(tk, primero) {
+    var e = esc();
+    var r = reto();
+    nivelCerrado = false;
+    dichos = {};
+    e.entrada(false);
+    document.body.classList.add("demo-lock");
+    await e.iniciarNivel();
+    if (!vivo(tk)) return;
+    var pj = r.presentaPj || "zoe";
+    mirar(pj === "zoe" ? "zoe" : "zeus", pj === "zoe" ? 0.5 : -0.5);
+    gesto(pj, "senala");
+    await decir(r.presenta, pj, "senala", 7000);
+    if (!vivo(tk)) return;
+    e.estado("demo");
+    await correrDemo(tk, r.demo, "zoe");
+    if (!vivo(tk)) return;
+    if (primero && acc().mostrarIntro !== false) await decir(textos().demoFin, "zoe", "celebra", 3000);
+}
 
-    function datosDestino(id) {
-        return (nivelElegido.destinos || []).find(function (d) { return d.id === id; }) || {};
-    }
+function empezarAJugar() {
+    var e = esc();
+    document.body.classList.remove("demo-lock");
+    jugando = true;
+    document.body.classList.add("jugando");
+    e.aExplorar();
+    e.entrada(true);
+    pintarProgreso();
+}
 
-    function limpiarEscena() {
-        $id("capa-escena").innerHTML = "";
-        $id("escenario").classList.remove("lab-iluminado");
-        destinos().forEach(function (d) {
-            d.classList.remove("sobre", "pista", "calibrando", "rebota", "abierta", "abrazo", "ok", "luz-ok", "rustico");
-        });
-        ["zoe", "zeus"].forEach(function (voz) {
-            const pj = $id("pj-" + voz);
-            pj.style.zIndex = "";
-            pj.querySelector(".pj-img").style.transform = "";
-        });
-        quitarFantasma();
-        ocultarLupa();
-    }
+/** Paso al reto n: cartel, el laboratorio cambia, llega el objeto, demo y a jugar. */
+async function pasarAReto(tk, n) {
+    var e = esc();
+    jugando = false;
+    e.entrada(false);
+    document.body.classList.add("demo-lock");
+    await e.cerrarReto();
+    await e.cargarNivel(n);
+    if (!vivo(tk)) return;
+    pintarNivel();
+    var r = reto();
+    sfx("aparece");
+    await mostrarCartel((r.etiqueta || "RETO") + " DE " + totalNiveles(), r.nombre, r.sub, 2300);
+    if (!vivo(tk)) return;
+    await presentarReto(tk, false);
+    if (!vivo(tk)) return;
+    if (acc().mostrarIntro !== false) await decir(textos().demoFin, "zoe", "celebra", 2500);
+    if (!vivo(tk)) return;
+    empezarAJugar();
+}
 
-    function pintarGrietas(activas) {
-        const svg = $id("grietas");
-        svg.innerHTML = "";
-        if (!activas) return;
-        const ns = "http://www.w3.org/2000/svg";
-        L.GRIETAS.forEach(function (linea) {
-            const pl = document.createElementNS(ns, "polyline");
-            pl.setAttribute("points", linea.map(function (p) { return p.x + "," + p.y; }).join(" "));
-            pl.setAttribute("class", "grieta-guia");
-            pl.setAttribute("vector-effect", "non-scaling-stroke");
-            svg.appendChild(pl);
-        });
-    }
+/** Cartel grande «RETO n DE 4» con el nombre del reto. */
+function mostrarCartel(etiqueta, titulo, sub, ms) {
+    var c = document.getElementById("cartel");
+    if (!c) return sleep(ms || 2200);
+    document.getElementById("cartel-etiqueta").textContent = etiqueta || "";
+    document.getElementById("cartel-titulo").textContent = titulo || "";
+    document.getElementById("cartel-sub").textContent = sub || "";
+    c.hidden = false;
+    c.classList.remove("entra");
+    void c.offsetWidth;
+    c.classList.add("entra");
+    return sleep(ms || 2200).then(function () { c.hidden = true; });
+}
 
-    function marcarGrietaVista(i) {
-        const ns = "http://www.w3.org/2000/svg";
-        const p = PUNTOS_GRIETA[i];
-        const c = document.createElementNS(ns, "ellipse");
-        c.setAttribute("cx", p.x);
-        c.setAttribute("cy", p.y);
-        c.setAttribute("rx", 0.028);
-        c.setAttribute("ry", 0.028);
-        c.setAttribute("class", "grieta-vista");
-        $id("grietas").appendChild(c);
-    }
-
-    function prepararObjeto(matId, ex, opts) {
-        opts = opts || {};
-        const obj = $id("objeto");
-        const img = $id("objeto-img");
-        img.src = material(matId).img;
-        img.style.cssText = "";
-        obj.dataset.material = matId;
-        obj.className = "objeto t-" + ex.tacto + (opts.flota ? " flota" : "");
-        obj.style.cssText = "";
-        obj.setAttribute("aria-label", opts.nombre || "");
-        pintarGrietas(ex.tacto === "grietas");
-        exploracion = {
-            ex: ex,
-            medida: { recorrido: 0, ancho: Math.max(1, img.getBoundingClientRect().width), toques: 0, grietas: 0 },
-            visitados: {},
-            listo: false,
-            sonidoT: 0,
-            partT: 0
+/** El botón único (#comenzar-wrap): «¡Comenzar a jugar!». */
+function esperarBoton(tk, texto) {
+    return new Promise(function (resolve) {
+        var wrap = document.getElementById("comenzar-wrap");
+        var btn = document.getElementById("btn-comenzar");
+        if (!wrap || !btn) { resolve(true); return; }
+        var span = btn.querySelector(".btn-comenzar-texto");
+        if (span) span.textContent = texto;
+        wrap.hidden = false;
+        var listo = false;
+        var cerrar = function (ok) {
+            if (listo) return;
+            listo = true;
+            wrap.hidden = true;
+            btn.removeEventListener("click", alClick);
+            clearInterval(vigia);
+            resolve(ok);
         };
-        obj.style.setProperty("--progreso", "0");
-        $id("destinos").classList.remove("activos");
-    }
+        var alClick = function () { sfx("boton"); cerrar(vivo(tk)); };
+        btn.addEventListener("click", alClick);
+        var vigia = setInterval(function () { if (!vivo(tk)) cerrar(false); }, 200);
+    });
+}
 
-    /** El objeto llega por la cinta (3-4) o aparece escaneado en la cámara (5-6). */
-    async function llegaObjeto() {
-        const obj = $id("objeto");
-        if (esLab()) {
-            const zona = $id("zona-objeto");
-            zona.classList.add("escaneando");
-            efecto("escaneo");
-            await animar(obj, [
-                { transform: "translateY(-40px) scale(.3)", opacity: 0 },
-                { transform: "none", opacity: 1 }
-            ], { duration: 650, easing: "cubic-bezier(.3,1.4,.5,1)", fill: "none" });
-            setTimeout(function () { zona.classList.remove("escaneando"); }, 500);
-            return;
-        }
-        const cinta = $id("cinta");
-        const rc = cinta.getBoundingClientRect();
-        const r = obj.getBoundingClientRect();
-        const dy = (rc.top + rc.height / 2) - (r.top + r.height / 2);
-        const dx = rc.left - (r.left + r.width / 2);
-        cinta.classList.add("andando");
-        efecto("cinta");
-        await animar(obj, [
-            { transform: "translate(" + dx + "px," + dy + "px) scale(.4)", opacity: 0.4 },
-            { transform: "translate(0px," + dy + "px) scale(.4)", opacity: 1, offset: 0.55 },
-            { transform: "translate(0px,0px) scale(1)", opacity: 1 }
-        ], { duration: 1500, easing: "ease-in-out", fill: "none" });
-        cinta.classList.remove("andando");
-    }
+// ------------------------------------------------------------------ eventos de la escena
 
-    /* ── Exploración táctil ───────────────────────────────────── */
+function alExplora(info) {
+    if (!jugando || !info) return;
+    var r = reto();
+    var pj = info.prota ? (r.exploraPj || "zoe") : (info.clase === "suave" ? "zoe" : "zeus");
+    var g = info.prota ? (r.exploraGesto || "risa") : (info.clase === "suave" ? "timido" : "risa");
+    mirar(pj, pj === "zoe" ? 0.6 : -0.6);
+    if (info.tipo === "zona") return; // la lupa habla con alZona
+    var lista = info.prota ? r.exploraFrases : (info.clase === "suave" ? r.exploraSuave : r.exploraAspero);
+    var texto = frase(lista, Math.max(0, info.cuenta - 1));
+    if (!decirRapido(texto, pj, g)) gesto(pj, g);
+}
 
-    function puedeExplorar() {
-        return !juegoTerminado && !!exploracion && (demoActiva || fase === "presentacion" || fase === "explorar");
-    }
+function alZona(info) {
+    if (!jugando || !info) return;
+    var r = reto();
+    var t = info.prota ? (r.zonas || {})[info.id] : frase(info.clase === "suave" ? r.zonasSuave : r.zonasAspero, Math.max(0, (info.cuenta || 1) - 1));
+    var pj = info.prota || info.clase === "aspero" ? "zeus" : "zoe";
+    gesto(pj, info.clase === "suave" ? "timido" : "susto");
+    vozLibreDesde = 0;
+    decirRapido(t, pj, info.clase === "suave" ? "timido" : "susto");
+}
 
-    function hacerGesto(voz, g) {
-        if (!g || !GESTO_ICONO[g]) return;
-        const pj = $id("pj-" + voz);
-        Object.keys(GESTO_ICONO).forEach(function (k) { pj.classList.remove("gesto-" + k); });
-        void pj.offsetWidth;
-        pj.classList.add("gesto-" + g);
-        const burbuja = pj.querySelector(".pj-gesto");
-        burbuja.querySelector("i").className = "fa-solid " + GESTO_ICONO[g];
-        burbuja.hidden = false;
-        burbuja.style.animation = "none";
-        void burbuja.offsetWidth;
-        burbuja.style.animation = "";
-        clearTimeout(pj._gestoT);
-        pj._gestoT = setTimeout(function () {
-            pj.classList.remove("gesto-" + g);
-            burbuja.hidden = true;
-        }, 1150);
-    }
+function alPunto() {
+    if (!jugando || dichos.punto) return;
+    dichos.punto = true;
+    decirRapido(reto().puntoFrase, "zoe", "celebra");
+}
 
-    function frotarCepillos() {
-        const zona = $id("zona-objeto");
-        zona.classList.add("frotando");
-        clearTimeout(zona._frotaT);
-        zona._frotaT = setTimeout(function () { zona.classList.remove("frotando"); }, 280);
-    }
+function alExplorado(info) {
+    if (!jugando) return;
+    var r = reto();
+    gestoAmbos("celebra");
+    var texto = !info || info.prota ? r.explorado : (info.clase === "suave" ? r.exploradoSuave : r.exploradoAspero);
+    decirYa(texto, "zoe", "senala");
+    pintarProgreso();
+}
 
-    function mostrarLupa(x, y) {
-        if (!esLab()) return;
-        const lupa = $id("lupa");
-        const img = $id("objeto-img");
-        const r = img.getBoundingClientRect();
-        const zona = $id("zona-objeto").getBoundingClientRect();
-        const tam = lupa.offsetWidth || 130;
-        lupa.hidden = false;
-        lupa.style.backgroundImage = 'url("' + img.getAttribute("src") + '")';
-        lupa.style.backgroundSize = r.width * LUPA_ZOOM + "px " + r.height * LUPA_ZOOM + "px";
-        lupa.style.backgroundPosition = -((x - r.left) * LUPA_ZOOM - tam / 2) + "px " + -((y - r.top) * LUPA_ZOOM - tam / 2) + "px";
-        const izq = Math.min(zona.width - tam - 6, Math.max(6, x - zona.left + 50));
-        const arr = Math.min(zona.height - tam - 6, Math.max(6, y - zona.top - tam - 20));
-        lupa.style.left = izq + "px";
-        lupa.style.top = arr + "px";
-    }
+function alCorrecto(info) {
+    if (!info) return;
+    var tk = token;
+    var r = reto();
+    jugando = false;
+    document.body.classList.remove("jugando");
+    esc().entrada(false);
+    var pj = info.prota ? (r.aciertoPj || "zoe") : (info.clase === "suave" ? "zoe" : "zeus");
+    var obj = (gameConfig.objetos || {})[info.id] || {};
+    gestoAmbos("celebra");
+    rebotar(pj, 30, 450);
+    decirYa(info.prota ? r.acierto : frase(textos().animo, turnoFrase++) + " " + (obj.frase || ""), pj, "celebra");
+    setTimeout(function () { if (vivo(tk)) pintarProgreso(info.quedan ? null : r.id, true); }, 400);
+    Promise.resolve(info.anim).then(function () {
+        if (!vivo(tk)) return;
+        if (info.quedan > 0) siguienteObjeto(tk);
+        else cerrarReto(tk);
+    });
+}
 
-    function ocultarLupa() {
-        const lupa = $id("lupa");
-        if (lupa) lupa.hidden = true;
-    }
+/** Llega el siguiente objeto de la ronda y el niño vuelve a explorar. */
+async function siguienteObjeto(tk) {
+    var e = esc();
+    var r = reto();
+    dichos = {};
+    await e.siguiente();
+    if (!vivo(tk)) return;
+    await decir(r.pregunta, "zoe", "senala", 5000);
+    if (!vivo(tk)) return;
+    empezarAJugar();
+}
 
-    function marcarListo() {
-        if (!exploracion || exploracion.listo) return;
-        exploracion.listo = true;
-        $id("objeto").style.setProperty("--progreso", "1");
-        $id("objeto").classList.add("listo");
-        $id("destinos").classList.add("activos");
-        if (!demoActiva) {
-            cancelarPista();
-            efecto("magia");
-        }
-    }
-
-    /** Reacción del objeto bajo el dedo: peinar, raspar, hundir, seguir grietas o mecer. */
-    function explorar(x, y, o) {
-        o = o || {};
-        if (!exploracion) return;
-        const st = exploracion;
-        const ex = st.ex;
-        const obj = $id("objeto");
-        const img = $id("objeto-img");
-        const ahora = performance.now();
-        obj.classList.add("tocando");
-        clearTimeout(obj._tocaT);
-        obj._tocaT = setTimeout(function () { obj.classList.remove("tocando", "resiste"); }, 300);
-        if (!esLab()) frotarCepillos();
-        else {
-            mostrarLupa(x, y);
-            onda.actividad = 1;
-        }
-
-        const mov = Math.hypot(o.dx || 0, o.dy || 0);
-        if (mov) st.medida.recorrido += mov;
-        if (o.toque) st.medida.toques += 1;
-
-        let sonar = false;
-        if (ex.tacto === "peinar" && o.dx) {
-            obj.style.setProperty("--peine", (o.dx > 0 ? 12 : -12) + "deg");
-        }
-        if (ex.tacto === "raspar" && ex.resistencia && o.dx) {
-            obj.classList.add("resiste");
-            obj.style.setProperty("--resiste", Math.max(-14, Math.min(14, o.dx * 1.5)) + "px");
-        }
-        if (ex.tacto === "grietas") {
-            const r = img.getBoundingClientRect();
-            const p = { x: (x - r.left) / r.width, y: (y - r.top) / r.height };
-            const antes = Object.keys(st.visitados).length;
-            const nuevos = L.marcarGrietas(st.visitados, PUNTOS_GRIETA, p, 0.07);
-            if (nuevos) {
-                Object.keys(st.visitados).slice(antes).forEach(function (k) { marcarGrietaVista(Number(k)); });
-                st.medida.grietas = L.fraccion(st.visitados, PUNTOS_GRIETA.length);
-                sonar = ahora - st.sonidoT > 380;
-            }
-        } else if (ex.tacto === "hundir") {
-            sonar = !!o.toque;
-        } else {
-            sonar = !!o.toque || (mov > 0 && ahora - st.sonidoT > 420);
-        }
-
-        if (sonar) {
-            st.sonidoT = ahora;
-            efecto(ex.sonido);
-            if (esLab() && material(obj.dataset.material).clase === "aspero") {
-                obj.classList.remove("vibra");
-                void obj.offsetWidth;
-                obj.classList.add("vibra");
-            }
-            if (ex.gesto && ahora - ultimoGesto > 2600) {
-                ultimoGesto = ahora;
-                hacerGesto(ex.gesto.voz, ex.gesto.gesto);
-                setTimeout(function () { efecto("jeje"); }, 250);
-            }
-        }
-        if (ex.particula && (o.toque || ahora - st.partT > 140) && (sonar || mov)) {
-            st.partT = ahora;
-            particulasDe(ex.particula, x, y, o.toque ? 2 : 1);
-        }
-
-        const prog = L.progresoExploracion(ex, st.medida);
-        obj.style.setProperty("--progreso", String(prog));
-        if (prog >= 1) marcarListo();
-    }
-
-    function hundir(abajo) {
-        const obj = $id("objeto");
-        if (abajo) {
-            obj.classList.remove("resorte");
-            obj.classList.add("hundido");
-            return;
-        }
-        obj.classList.remove("hundido");
-        void obj.offsetWidth;
-        obj.classList.add("resorte");
-        clearTimeout(obj._resorteT);
-        obj._resorteT = setTimeout(function () { obj.classList.remove("resorte"); }, 700);
-    }
-
-    function pedirTacto() {
-        const obj = $id("objeto");
-        obj.classList.remove("pide-tacto");
-        void obj.offsetWidth;
-        obj.classList.add("pide-tacto");
-        if (fase === "explorar") programarPista(pistaExplorar, 300);
-    }
-
-    function zonasDestino() {
-        const z = {};
-        destinos().forEach(function (d) { z[d.dataset.id] = d.getBoundingClientRect(); });
-        return z;
-    }
-
-    function marcarSobre(id) {
-        destinos().forEach(function (d) { d.classList.toggle("sobre", d.dataset.id === id); });
-        if (id && id !== sobreDestino && !esLab()) efecto(datosDestino(id).sonido);
-        sobreDestino = id;
-    }
-
-    function moverFantasma(x, y) {
-        let f = document.querySelector(".fantasma");
-        if (!f) {
-            f = crearImg($id("objeto-img").getAttribute("src"), "fantasma");
-            $id("capa-efectos").appendChild(f);
-        }
-        f.style.left = x + "px";
-        f.style.top = y + "px";
-        marcarSobre(L.soltarEn({ x: x, y: y }, zonasDestino()));
-    }
-
-    function quitarFantasma() {
-        const f = document.querySelector(".fantasma");
-        if (f) f.remove();
-        marcarSobre(null);
-    }
-
-    function enlazarObjeto() {
-        const obj = $id("objeto");
-        obj.addEventListener("pointerdown", function (ev) {
-            if (gesto || demoActiva || !puedeExplorar()) return;
-            ev.preventDefault();
-            gesto = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, xUlt: ev.clientX, yUlt: ev.clientY, arrastre: false, fuera: false, avisado: false };
-            try { obj.setPointerCapture(ev.pointerId); } catch (e) { /* noop */ }
-            reprogramarPista();
-            if (exploracion.ex.tacto === "hundir") hundir(true);
-            explorar(ev.clientX, ev.clientY, { inicio: true });
-        });
-        obj.addEventListener("pointermove", function (ev) {
-            if (!gesto || gesto.id !== ev.pointerId || !puedeExplorar()) return;
-            const dx = ev.clientX - gesto.xUlt;
-            const dy = ev.clientY - gesto.yUlt;
-            gesto.xUlt = ev.clientX;
-            gesto.yUlt = ev.clientY;
-            if (!gesto.arrastre && L.clasificarGesto(ev.clientX - gesto.x0, ev.clientY - gesto.y0) === "arrastre") {
-                gesto.arrastre = true;
-            }
-            const p = { x: ev.clientX, y: ev.clientY };
-            if (L.dentro(p, $id("zona-objeto").getBoundingClientRect())) {
-                if (gesto.fuera) {
-                    gesto.fuera = false;
-                    quitarFantasma();
-                    obj.classList.remove("levantado");
-                }
-                if (L.dentro(p, $id("objeto-img").getBoundingClientRect())) explorar(p.x, p.y, { dx: dx, dy: dy });
-                else ocultarLupa();
-                return;
-            }
-            ocultarLupa();
-            if (fase === "explorar" && exploracion.listo) {
-                gesto.fuera = true;
-                obj.classList.add("levantado");
-                moverFantasma(p.x, p.y);
-            } else if (!gesto.avisado) {
-                gesto.avisado = true;
-                pedirTacto();
-            }
-        });
-        const fin = function (ev) {
-            if (!gesto || gesto.id !== ev.pointerId) return;
-            const g = gesto;
-            gesto = null;
-            ocultarLupa();
-            const tacto = exploracion && exploracion.ex.tacto;
-            if (tacto === "hundir") hundir(false);
-            if (ev.type === "pointercancel") {
-                quitarFantasma();
-                obj.classList.remove("levantado");
-                return;
-            }
-            const p = { x: ev.clientX, y: ev.clientY };
-            if (g.fuera) {
-                const destino = L.soltarEn(p, zonasDestino());
-                quitarFantasma();
-                if (destino && fase === "explorar") {
-                    clasificar(destino, p);
-                } else {
-                    volar($id("objeto-img").getAttribute("src"), cajaEn(p, 120), rectDe($id("objeto-img")), { ms: 380 })
-                        .then(function () { obj.classList.remove("levantado"); });
-                }
-                return;
-            }
-            if (tacto === "hundir") {
-                if (!g.fuera) explorar(p.x, p.y, { toque: true });
-            } else if (!g.arrastre) {
-                explorar(p.x, p.y, { toque: true });
-            }
-        };
-        obj.addEventListener("pointerup", fin);
-        obj.addEventListener("pointercancel", fin);
-
-        $id("destinos").addEventListener("click", function (ev) {
-            const b = ev.target.closest(".destino");
-            if (!b || demoActiva || juegoTerminado || fase !== "explorar") return;
-            if (!exploracion || !exploracion.listo) {
-                pedirTacto();
-                return;
-            }
-            clasificar(b.dataset.id, null);
-        });
-    }
-
-    /* ── Flujo de retos ───────────────────────────────────────── */
-
-    async function iniciarReto(gen) {
-    if (window.PedniaTutorial && PedniaTutorial.soltarVozDemo) PedniaTutorial.soltarVozDemo();
-        if (!vivo(gen)) return;
-        reto = nivelElegido.retos[indiceReto];
-        if (!reto) {
-            granCierre(gen);
-            return;
-        }
-        fase = "presentacion";
-        erroresReto = 0;
-        cancelarPista();
-        limpiarEscena();
-        prepararObjeto(reto.material, reto.exploracion, { flota: reto.flota, nombre: reto.nombre });
-        await llegaObjeto();
-        if (!vivo(gen)) return;
-        exploracion.medida.ancho = Math.max(1, $id("objeto-img").getBoundingClientRect().width);
-        const ls = L.lineas(reto.presentacion);
-        for (let i = 0; i < ls.length; i++) {
-            await decir(ls[i]);
-            if (!vivo(gen)) return;
-        }
-        if (fase === "presentacion") {
-            fase = "explorar";
-            if (!exploracion.listo) programarPista(pistaExplorar, 5000);
-        }
-    }
-
-    async function retoCompletado(gen) {
-        await sleep(900);
-        if (!vivo(gen)) return;
-        indiceReto += 1;
-        iniciarReto(gen);
-    }
-
-    function guardarEnDestino(destino, matId) {
-        const interior = destino.querySelector(".destino-interior");
-        if (!interior) return;
-        const img = crearImg(material(matId).img, "guardado");
-        interior.appendChild(img);
-        animar(img, [
-            { transform: "scale(.2)", opacity: 0 },
-            { transform: "scale(1)", opacity: 1 }
-        ], { duration: 420, easing: "cubic-bezier(.3,1.5,.5,1)", fill: "none" });
-    }
-
-    async function clasificar(id, punto) {
-        if (fase !== "explorar" || juegoTerminado || !reto) return;
-        const gen = rondaGen;
-        cancelarPista();
-        const destino = destinoDe(id);
-        if (!destino) return;
-        const obj = $id("objeto");
-        const desde = punto ? cajaEn(punto, 120) : rectDe($id("objeto-img"));
-        obj.classList.add("oculto");
-        obj.classList.remove("levantado");
-        if (L.esCorrecta(reto, id)) {
-            fase = "respuesta";
-            destinos().forEach(function (d) { d.classList.remove("pista"); });
-            efecto("magia");
-            await responder(destino, desde, gen);
-            if (!vivo(gen)) return;
-            guardarEnDestino(destino, reto.material);
-            await retoCompletado(gen);
-            return;
-        }
-        fase = "error";
-        erroresReto += 1;
-        const voz = decir(L.lineaError(reto, id), { estado: "error" });
-        await rechazar(destino, desde);
-        if (gen !== rondaGen) return;
-        obj.classList.remove("oculto");
-        await voz;
-        if (gen !== rondaGen) return;
-        if (erroresReto >= 3) {
-            const ok = destinoDe(reto.correcta);
-            if (ok) ok.classList.add("pista");
-        }
-        fase = "explorar";
-    }
-
-    /** El contenedor equivocado rebota (Boing), expulsa flotando o emite la onda de calibración amarilla. */
-    async function rechazar(destino, desde) {
-        const src = material(reto.material).img;
-        const r = destino.getBoundingClientRect();
-        const lado = Math.min(110, r.height * 0.6);
-        const meta = cajaEn({ x: r.left + r.width / 2, y: r.top + r.height * 0.4 }, lado);
-        const origen = rectDe($id("objeto-img"));
-        const llegada = await volar(src, desde, meta, { ms: 420, conservar: true });
-        if (llegada) llegada.remove();
-        if (reto.rechazo === "calibrar") {
-            destino.classList.add("calibrando");
-            onda.calibrar = performance.now();
-            efecto("calibracion");
-            await sleep(800);
-            destino.classList.remove("calibrando");
-            await volar(src, meta, origen, { arco: 60, ms: 520 });
-            return;
-        }
-        if (reto.rechazo === "expulsar") {
-            efecto(datosDestino(destino.dataset.id).sonido);
-            const el = crearImg(src, "vuelo");
-            $id("capa-efectos").appendChild(el);
-            const frames = [];
-            const pasos = 6;
-            for (let i = 0; i <= pasos; i++) {
-                const t = i / pasos;
-                const vaiven = Math.sin(t * Math.PI * 3) * 40 * (1 - t);
-                frames.push(caja({
-                    left: meta.left + (origen.left - meta.left) * t + vaiven,
-                    top: meta.top + (origen.top - meta.top) * t - Math.sin(t * Math.PI) * 120,
-                    width: meta.width + (origen.width - meta.width) * t,
-                    height: meta.height + (origen.height - meta.height) * t
-                }, { transform: "rotate(" + vaiven / 3 + "deg)" }));
-            }
-            setTimeout(function () { efecto("fluff"); }, 200);
-            await animar(el, frames, { duration: 1600, easing: "ease-in-out" });
-            el.remove();
-            return;
-        }
-        destino.classList.add("rebota");
-        efecto("boing");
-        await volar(src, meta, origen, { arco: 140, ms: 720, easing: "cubic-bezier(.2,.9,.3,1.1)" });
-        destino.classList.remove("rebota");
-    }
-
-    function responder(destino, desde, gen) {
-        switch (reto.respuesta) {
-            case "camita": return respCamita(destino, desde);
-            case "pulir": return respPulir(destino, desde, gen, false);
-            case "almohada": return respAlmohada(destino, desde);
-            case "abrazaNube": return respAbrazaNube(destino, desde);
-            case "pulirBloque": return respPulir(destino, desde, gen, true);
-            case "iluminar": return respIluminar(destino, desde);
-            case "encajar": return respEncajar(destino, desde);
-            default: return decir(reto.acierto, { estado: "acierto" });
-        }
-    }
-
-    /* ── Respuestas 3-4 ───────────────────────────────────────── */
-
-    /** El peluche baja por el tobogán de algodón, da un salto y se acomoda en la camita esponjosa. */
-    async function respCamita(destino, desde) {
-        const src = material(reto.material).img;
-        const r = destino.getBoundingClientRect();
-        const cama = destino.querySelector(".cama").getBoundingClientRect();
-        const lado = Math.min(96, r.height * 0.5);
-        const arriba = cajaEn({ x: r.left + lado * 0.6, y: r.top + lado * 0.3 }, lado);
-        const abajo = cajaEn({ x: cama.left + cama.width / 2, y: cama.top + cama.height * 0.15 }, lado);
-        const voz = decir(reto.acierto, { estado: "acierto" });
-        const el = await volar(src, desde, arriba, { arco: 40, ms: 480, conservar: true });
-        efecto("tobogan");
-        await animar(el, [caja(arriba, { transform: "rotate(0deg)" }), caja(abajo, { transform: "rotate(-12deg)" })], { duration: 700, easing: "ease-in" });
-        efecto("boing");
-        const salto = Object.assign({}, abajo, { top: abajo.top - 70 });
-        await animar(el, [
-            caja(abajo), caja(salto, { offset: 0.45 }), caja(abajo, { offset: 0.8 }),
-            caja({ left: abajo.left, top: abajo.top + 6, width: abajo.width, height: abajo.height - 6 })
-        ], { duration: 800, easing: "ease-in-out" });
-        efecto("fluff");
-        particulas(cama.left + cama.width / 2, cama.top + cama.height * 0.3, { n: 10, tipo: "nube", dist: 80, gravedad: -20, ms: 900 });
-        await sleep(300);
-        el.remove();
-        await voz;
-    }
-
-    /** La lija pule una pieza de madera en tiempo real (3-4: dentro de la trampilla con luz verde; 5-6: en la cámara). */
-    async function respPulir(destino, desde, gen, lab) {
-        const src = material(reto.material).img;
-        let base;
-        if (lab) {
-            base = $id("objeto-img").getBoundingClientRect();
-        } else {
-            destino.classList.add("abierta");
-            efecto("clack");
-            const r = destino.getBoundingClientRect();
-            await volar(src, desde, cajaEn({ x: r.left + r.width / 2, y: r.top + 30 }, 50), { arco: 50, ms: 480, opacidadFinal: 0.3 });
-            base = { left: r.left + r.width * 0.25, top: r.top - r.height * 0.35, width: r.width * 0.5, height: r.height * 0.8 };
-        }
-        const pieza = crearImg(IMG.pieza, "pieza-fija");
-        Object.assign(pieza.style, caja(base));
-        $id("capa-efectos").appendChild(pieza);
-        await animar(pieza, [
-            { transform: "scale(.2)", opacity: 0 },
-            { transform: "scale(1)", opacity: 1 }
-        ], { duration: 420, easing: "cubic-bezier(.3,1.5,.5,1)" });
-        const tam = Math.min(base.width, base.height) * 0.5;
-        const sobre = cajaEn({ x: base.left + base.width / 2, y: base.top + base.height * 0.35 }, tam);
-        const lija = await volar(src, lab ? desde : cajaEn({ x: base.left + base.width / 2, y: base.top + base.height }, 50), sobre, { arco: 40, ms: 450, conservar: true });
-        if (!vivo(gen)) { if (lija) lija.remove(); pieza.remove(); return; }
-        const iv = setInterval(function () {
-            efecto("rascrasc");
-            const c = lija ? centroDe(lija) : centroDe(pieza);
-            particulas(c.x, c.y + tam * 0.3, { n: 6, tipo: "polvo", dist: 60, gravedad: 40, ms: 700 });
-        }, 360);
-        setTimeout(function () { pieza.src = IMG.piezaPulida; }, 360 * 3);
-        await animar(lija, [
-            { transform: "translateX(-50px) rotate(-10deg)" },
-            { transform: "translateX(50px) rotate(8deg)" }
-        ], { duration: 340, iterations: 6, direction: "alternate", easing: "ease-in-out" });
-        clearInterval(iv);
-        if (lija) lija.remove();
-        pieza.src = IMG.piezaPulida;
-        pieza.classList.add("brilla");
-        const c = centroDe(pieza);
-        particulas(c.x, c.y, { n: 14, tipo: "brillo", dist: 120, ms: 900 });
-        efecto(lab ? "pffding" : "clackding");
-        destino.classList.add(lab ? "ok" : "luz-ok");
-        const voz = decir(reto.acierto, { estado: "acierto" });
-        if (lab) {
-            await sleep(500);
-            await volar(src, rectDe(pieza), cajaEn(centroDe(destino), 60), { arco: 50, ms: 520, opacidadFinal: 0.4 });
-        }
-        await sleep(700);
-        await animar(pieza, [{ opacity: 1 }, { opacity: 0 }], { duration: 350 });
-        pieza.remove();
-        destino.classList.remove("abierta");
-        await voz;
-    }
-
-    function relativoEscenario(r) {
-        const e = $id("escenario").getBoundingClientRect();
-        return { left: r.left - e.left, top: r.top - e.top, width: r.width, height: r.height };
-    }
-
-    /** El algodón se une a las nubes y forma una almohada gigante donde Zoe salta de alegría. */
-    async function respAlmohada(destino, desde) {
-        const src = material(reto.material).img;
-        const r = destino.getBoundingClientRect();
-        const voz = decir(reto.acierto, { estado: "acierto" });
-        await volar(src, desde, cajaEn({ x: r.left + r.width / 2, y: r.top + r.height * 0.4 }, 80), { arco: 60, ms: 600, opacidadFinal: 0.5 });
-        efecto("fluff");
-        const pequena = relativoEscenario({ left: r.left + r.width * 0.3, top: r.top + r.height * 0.2, width: r.width * 0.4, height: r.height * 0.4 });
-        const grande = relativoEscenario({ left: r.left - r.width * 0.1, top: r.top - r.height * 0.75, width: r.width * 1.2, height: r.height * 1.3 });
-        const almohada = crearImg(IMG.nube, "almohada-gigante");
-        $id("capa-escena").appendChild(almohada);
-        await animar(almohada, [caja(pequena, { opacity: 0 }), caja(grande, { opacity: 1 })], { duration: 700, easing: "cubic-bezier(.3,1.4,.5,1)" });
-        const pj = $id("pj-zoe");
-        const zoe = pj.querySelector(".pj-img");
-        const zr = zoe.getBoundingClientRect();
-        const ga = $id("capa-escena").lastElementChild.getBoundingClientRect();
-        const dx = ga.left + ga.width / 2 - (zr.left + zr.width / 2);
-        const dy = ga.top + ga.height * 0.45 - zr.bottom;
-        pj.style.zIndex = "14";
-        const sobre = "translate(" + dx + "px," + dy + "px) scale(.6)";
-        const alto = "translate(" + dx + "px," + (dy - 60) + "px) scale(.6)";
-        setTimeout(function () { efecto("boing"); }, 900);
-        setTimeout(function () { efecto("boing"); }, 1500);
-        await animar(zoe, [
-            { transform: "none" },
-            { transform: "translate(" + dx / 2 + "px," + (dy - 140) + "px) scale(.75)", offset: 0.2 },
-            { transform: sobre, offset: 0.35 },
-            { transform: alto, offset: 0.48 },
-            { transform: sobre, offset: 0.6 },
-            { transform: alto, offset: 0.72 },
-            { transform: sobre, offset: 0.84 },
-            { transform: "none" }
-        ], { duration: 2600, easing: "ease-in-out", fill: "none" });
-        pj.style.zIndex = "";
-        const c = centroDe(almohada);
-        particulas(c.x, c.y, { n: 16, tipo: "nube", dist: 160, ms: 1100 });
-        await animar(almohada, [{ opacity: 1 }, { opacity: 0 }], { duration: 400 });
-        almohada.remove();
-        await voz;
-    }
-
-    /* ── Respuestas 5-6 ───────────────────────────────────────── */
-
-    /** El peluche abraza la nube del módulo Suave y se enciende el indicador verde. */
-    async function respAbrazaNube(destino, desde) {
-        const src = material(reto.material).img;
-        const nube = crearImg(IMG.nube, "modulo-nube");
-        destino.appendChild(nube);
-        const voz = decir(reto.acierto, { estado: "acierto" });
-        await volar(src, desde, cajaEn(centroDe(destino), 70), { arco: 80, ms: 650 });
-        efecto("swooshsoft");
-        destino.classList.add("abrazo", "ok");
-        const c = centroDe(destino);
-        particulas(c.x, c.y, { n: 12, tipo: "estrella", dist: 90 });
-        await sleep(1200);
-        nube.remove();
-        destino.classList.remove("abrazo");
-        await voz;
-    }
-
-    /** El algodón entra al módulo Suave e ilumina todo el laboratorio. */
-    async function respIluminar(destino, desde) {
-        const src = material(reto.material).img;
-        const voz = decir(reto.acierto, { estado: "acierto" });
-        await volar(src, desde, cajaEn(centroDe(destino), 70), { arco: 80, ms: 650 });
-        efecto("pufffluff");
-        destino.classList.add("ok");
-        $id("escenario").classList.add("lab-iluminado");
-        setTimeout(function () { efecto("chispas"); }, 250);
-        const e = $id("escenario").getBoundingClientRect();
-        particulas(e.left + e.width / 2, e.top + e.height / 2, { n: 24, tipo: "brillo", dist: 360, ms: 1300 });
-        await sleep(1600);
-        $id("escenario").classList.remove("lab-iluminado");
-        await voz;
-    }
-
-    /** La corteza encaja en la estructura rústica del módulo verde. */
-    async function respEncajar(destino, desde) {
-        const src = material(reto.material).img;
-        destino.classList.add("rustico");
-        const voz = decir(reto.acierto, { estado: "acierto" });
-        const el = await volar(src, desde, cajaEn(centroDe(destino), 70), { arco: 80, ms: 650, conservar: true });
-        efecto("crocrasch");
-        await animar(el, [
-            { transform: "scale(1.3)" }, { transform: "scale(.9)", offset: 0.6 }, { transform: "scale(1)" }
-        ], { duration: 420, easing: "ease-out" });
-        el.remove();
-        efecto("clack");
-        destino.classList.add("ok");
-        const c = centroDe(destino);
-        particulas(c.x, c.y, { n: 10, tipo: "migas", dist: 70, gravedad: 30 });
-        await sleep(600);
-        await voz;
-    }
-
-    /* ── Escáner de fricción (5-6) ────────────────────────────── */
-
-    function claseActual() {
-        const id = $id("objeto").dataset.material;
-        return (id && material(id).clase) || "suave";
-    }
-
-    function ajustarOnda() {
-        const cv = $id("onda");
-        const r = cv.getBoundingClientRect();
-        const dpr = Math.min(2, window.devicePixelRatio || 1);
-        cv.width = Math.max(1, Math.round(r.width * dpr));
-        cv.height = Math.max(1, Math.round(r.height * dpr));
-        cv._w = r.width;
-        cv._h = r.height;
-        cv.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function pintarOnda(ts) {
-        const cv = $id("onda");
-        if (!cv._w) ajustarOnda();
-        const ctx = cv.getContext("2d");
-        const w = cv._w;
-        const h = cv._h;
-        ctx.clearRect(0, 0, w, h);
-        ctx.strokeStyle = "rgba(116, 192, 252, 0.25)";
-        ctx.lineWidth = 1;
-        for (let x = 0; x < w; x += 24) {
-            ctx.beginPath();
-            ctx.moveTo(x, 0);
-            ctx.lineTo(x, h);
-            ctx.stroke();
-        }
-        const calibrando = performance.now() - onda.calibrar < 1500;
-        onda.actividad *= 0.95;
-        const clase = calibrando ? "calibracion" : claseActual();
-        const amp = calibrando ? 1 : Math.max(0.06, onda.actividad);
-        const vals = L.curvaFriccion(clase, 90, ts / 1000 * (clase === "aspero" ? 1.4 : 0.5));
-        ctx.strokeStyle = calibrando ? "#fcc419" : "#3bc9db";
-        ctx.lineWidth = 3;
-        ctx.lineJoin = "round";
-        ctx.beginPath();
-        vals.forEach(function (v, i) {
-            const x = (i / (vals.length - 1)) * w;
-            const y = h / 2 - v * amp * h * 0.42;
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-        });
-        ctx.stroke();
-        onda.raf = requestAnimationFrame(pintarOnda);
-    }
-
-    function iniciarOnda() {
-        detenerOnda();
-        ajustarOnda();
-        onda.raf = requestAnimationFrame(pintarOnda);
-    }
-
-    function detenerOnda() {
-        if (onda.raf) cancelAnimationFrame(onda.raf);
-        onda.raf = 0;
-    }
-
-    /* ── Demostración (material que no es un reto real) ───────── */
-
-    function detenerDemo() {
-        demoActiva = false;
-        if (window.PedniaTutorial) PedniaTutorial.detenerDemo();
-        else document.body.classList.remove("demo-activa");
-    }
-
-    async function iniciarDemo(gen) {
-        const d = gameConfig.demo || {};
-        if (!d.material || !material(d.material).img || !window.PedniaTutorial) {
-            iniciarReto(gen);
-            return;
-        }
-        demoActiva = true;
-        fase = "";
-        await PedniaTutorial.activarDemo();
-        limpiarEscena();
-        prepararObjeto(d.material, d.exploracion, { nombre: d.nombre });
-        await llegaObjeto();
-        const t = textos();
-        await decir({ voz: "zoe", texto: t.demostracion }, { minMs: 2500 });
-        if (!vivo(gen) || !demoActiva) return;
-        const cancelado = function () { return !demoActiva || !vivo(gen); };
-        const img = $id("objeto-img");
-        const r = img.getBoundingClientRect();
-        const x0 = r.left + r.width * 0.25;
-        const y0 = r.top + r.height * 0.5;
-        const dx = r.width * 0.5;
-        const dur = 1400;
-        let iv = null;
-        await PedniaTutorial.animarMano({
-            punto: { x: x0, y: y0 },
-            holdMs: 300,
-            arrastre: { dx: dx, dy: 0, durMs: dur },
-            cancelado: cancelado,
-            onPresionar: function () {
-                const t0 = performance.now();
-                let xUlt = x0;
-                explorar(x0, y0, { inicio: true });
-                iv = setInterval(function () {
-                    const k = Math.min(1, (performance.now() - t0) / dur);
-                    const x = x0 + dx * k;
-                    explorar(x, y0, { dx: x - xUlt });
-                    xUlt = x;
-                    if (k >= 1) clearInterval(iv);
-                }, 90);
-            },
-            onSoltar: function () { clearInterval(iv); }
-        });
-        clearInterval(iv);
-        if (cancelado()) return;
-        marcarListo();
-        const destino = destinoDe(material(d.material).clase);
-        const c = centroDe(img);
-        const cd = centroDe(destino);
-        const obj = $id("objeto");
-        await PedniaTutorial.animarMano({
-            punto: c,
-            holdMs: 300,
-            arrastre: { dx: cd.x - c.x, dy: cd.y - c.y, durMs: 1100, soltarEnDestino: true },
-            cancelado: cancelado,
-            onDuranteArrastre: function () {
-                obj.classList.add("oculto");
-                destino.classList.add("is-demo-target");
-                volar(img.getAttribute("src"), rectDe(img), cajaEn(cd, 90), { ms: 1100, easing: "ease" });
-            },
-            onSoltar: function () {
-                efecto(datosDestino(destino.dataset.id).sonido || "magia");
-                efecto("magia");
-                particulas(cd.x, cd.y, { n: 12, tipo: "estrella", dist: 90 });
-                destino.classList.add(esLab() ? "ok" : "luz-ok");
-            }
-        });
-        if (!vivo(gen) || !demoActiva) return;
-        destino.classList.remove("is-demo-target");
-        await decir({ voz: "zoe", texto: t.demostracionAcierto }, { estado: "acierto", minMs: 1800 });
-        if (!vivo(gen)) return;
-        await decir({ voz: "zoe", texto: t.demostracionFin }, { minMs: 1500 });
-        detenerDemo();
-        if (!vivo(gen)) return;
-        indiceReto = 0;
-        iniciarReto(gen);
-    }
-
-    /* ── Gran cierre ──────────────────────────────────────────── */
-
-    async function granCierre(gen) {
-        fase = "";
-        juegoTerminado = true;
-        cancelarPista();
-        detenerOnda();
-        const ce = nivelElegido.cierreEscena || { tipo: "tubo", titulo: "" };
-        const capa = $id("gran-final");
-        capa.innerHTML = "";
-        capa.className = "gran-final final-" + ce.tipo;
-        capa.hidden = false;
-        const titulo = document.createElement("h2");
-        titulo.className = "gran-final-titulo";
-        titulo.textContent = ce.titulo;
-        capa.appendChild(titulo);
-        const escena = document.createElement("div");
-        escena.className = "gran-final-escena";
-        capa.appendChild(escena);
-        void capa.offsetWidth;
-        capa.classList.add("visible");
-        efecto("fanfarria");
-
-        if (ce.tipo === "tubo") await finalTubo(escena);
-        else await finalMatriz(escena);
-
-        await new Promise(function (resolve) {
-            const t = setTimeout(resolve, 4500);
-            capa.addEventListener("pointerdown", function (ev) {
-                if (ev.target.closest(".tubo-objeto")) return;
-                clearTimeout(t);
-                resolve();
-            });
-        });
-        if (gen !== rondaGen) return;
-        mostrarCierre();
-    }
-
-    /** Los objetos clasificados vuelven a pasar por el tubo y caen en su contenedor (tocarlos los hace sonar). */
-    async function finalTubo(escena) {
-        const RUTAS = {
-            suave: "M 20 50 H 300 Q 380 50 380 130 Q 380 210 260 262",
-            aspero: "M 20 50 H 300 Q 380 50 380 130 Q 380 210 500 262"
-        };
-        const zoe = crearImg("../../../img/zoe_normal.gif", "gf-personaje");
-        const zeus = crearImg("../../../img/zeus_normal.gif", "gf-personaje");
-        const circuito = document.createElement("div");
-        circuito.className = "circuito";
-        circuito.innerHTML =
-            '<svg class="circuito-tubo" viewBox="0 0 760 360" aria-hidden="true">' +
-            Object.keys(RUTAS).map(function (k) { return '<path class="tubo-vidrio" d="' + RUTAS[k] + '"/>'; }).join("") +
-            Object.keys(RUTAS).map(function (k) { return '<path class="tubo-brillo" d="' + RUTAS[k] + '"/>'; }).join("") +
-            "</svg>" +
-            '<div class="circuito-bin bin-suave" data-id="suave"></div>' +
-            '<div class="circuito-bin bin-aspero" data-id="aspero"></div>';
-        escena.appendChild(zoe);
-        escena.appendChild(circuito);
-        escena.appendChild(zeus);
-        const soportaRuta = !!(window.CSS && CSS.supports && CSS.supports("offset-path", "path('M 0 0 H 1')"));
-        await sleep(500);
-        const viajes = nivelElegido.retos.map(function (r, i) {
-            return sleep(i * 750).then(function () {
-                const el = crearImg(material(r.material).img, "tubo-objeto");
-                el.addEventListener("pointerdown", function () {
-                    efecto(r.exploracion.sonido);
-                    const c = centroDe(el);
-                    particulas(c.x, c.y, { n: 8, tipo: "estrella", dist: 60 });
-                });
-                circuito.appendChild(el);
-                efecto("tubo");
-                const bin = circuito.querySelector('.circuito-bin[data-id="' + r.correcta + '"]');
-                let viaje;
-                if (soportaRuta) {
-                    el.style.offsetPath = "path('" + RUTAS[r.correcta] + "')";
-                    viaje = animar(el, [{ offsetDistance: "0%" }, { offsetDistance: "100%" }], { duration: 2200, easing: "ease-in-out" });
-                } else {
-                    el.style.transform = "translate(-50%,-50%)";
-                    viaje = animar(el, [
-                        { left: "20px", top: "50px" },
-                        { left: "380px", top: "130px" },
-                        { left: (r.correcta === "suave" ? 260 : 500) + "px", top: "262px" }
-                    ], { duration: 2200, easing: "ease-in-out" });
-                }
-                return viaje.then(function () {
-                    efecto(datosDestino(r.correcta).sonido);
-                    bin.classList.remove("recibe");
-                    void bin.offsetWidth;
-                    bin.classList.add("recibe");
-                    const c = centroDe(bin);
-                    particulas(c.x, c.y - 20, { n: 12, tipo: "estrella", dist: 80 });
-                });
-            });
-        });
-        await Promise.all(viajes);
-        await sleep(600);
-    }
-
-    /** Panel con los materiales analizados, su textura y su curva de fricción. */
-    async function finalMatriz(escena) {
-        const panel = document.createElement("div");
-        panel.className = "matriz";
-        panel.innerHTML =
-            '<div class="matriz-fila matriz-cabeza"><span>Material</span><span>Textura</span><span>Curva de fricción</span></div>';
-        escena.appendChild(panel);
-        for (let i = 0; i < nivelElegido.retos.length; i++) {
-            const r = nivelElegido.retos[i];
-            const fila = document.createElement("div");
-            fila.className = "matriz-fila";
-            fila.innerHTML =
-                '<span class="matriz-material"><img alt="" draggable="false"><span></span></span>' +
-                '<span class="matriz-textura textura-' + r.correcta + '"></span>' +
-                '<canvas class="matriz-curva"></canvas>';
-            fila.querySelector("img").src = material(r.material).img;
-            fila.querySelector(".matriz-material span").textContent = r.nombre;
-            fila.querySelector(".matriz-textura").textContent = datosDestino(r.correcta).nombre;
-            panel.appendChild(fila);
-            dibujarCurva(fila.querySelector("canvas"), material(r.material).clase, i * 0.37);
-            efecto("ding");
-            animar(fila, [
-                { transform: "translateX(-40px)", opacity: 0 },
-                { transform: "none", opacity: 1 }
-            ], { duration: 450, easing: "cubic-bezier(.3,1.4,.5,1)" });
-            await sleep(650);
-        }
-        await sleep(600);
-    }
-
-    function dibujarCurva(cv, clase, fase) {
-        const r = cv.getBoundingClientRect();
-        const dpr = Math.min(2, window.devicePixelRatio || 1);
-        cv.width = Math.max(1, Math.round(r.width * dpr));
-        cv.height = Math.max(1, Math.round(r.height * dpr));
-        const ctx = cv.getContext("2d");
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const vals = L.curvaFriccion(clase, 80, fase || 0);
-        ctx.strokeStyle = clase === "aspero" ? "#2b8a3e" : "#d6336c";
-        ctx.lineWidth = 3;
-        ctx.lineJoin = "round";
-        ctx.beginPath();
-        vals.forEach(function (v, i) {
-            const x = (i / (vals.length - 1)) * r.width;
-            const y = r.height / 2 - v * r.height * 0.42;
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-        });
-        ctx.stroke();
-    }
-
-    function prepararPremio() {
-        const premio = nivelElegido.premio || {};
-        const contenido = document.querySelector("#victoria .contenido");
-        const trofeo = contenido && contenido.querySelector("img.trofeo");
-        if (!trofeo) return;
-        trofeo.style.display = "none";
-        const cajaPremio = document.createElement("div");
-        cajaPremio.className = "trofeo premio";
-        cajaPremio.innerHTML =
-            '<i class="premio-icono fa-solid ' + (premio.icono || "fa-medal") + '"></i>' +
-            '<span class="premio-textos"><span class="premio-titulo"></span><strong class="premio-nombre"></strong></span>';
-        cajaPremio.querySelector(".premio-titulo").textContent = premio.titulo;
-        cajaPremio.querySelector(".premio-nombre").textContent = premio.nombre;
-        contenido.appendChild(cajaPremio);
-    }
-
-    function mostrarCierre() {
-        const cierre = nivelElegido.cierre || { voz: "zoe", texto: "¡Excelente!" };
-        const texto = $id("texto_final");
-        if (texto) {
-            texto.textContent = cierre.texto;
-            texto.classList.toggle("largo", cierre.texto.length > 60);
-        }
-        prepararPremio();
-        reproducirAudio(gameConfig.audios && gameConfig.audios.cierre, 0.9, false);
-        TextoVoz.hablar(cierre.texto, cierre.voz === "zeus" ? "zeus" : "zoe");
+function alIncorrecto(info) {
+    if (!info || !jugando) return;
+    var r = reto();
+    var t = textos();
+    var prota = !!(esc().actual() || {}).prota;
+    var pj = prota ? (r.errorPj || "zeus") : "zeus";
+    gesto(pj, "risa");
+    rebotar(pj, 18, 380);
+    decirYa(prota ? r.error : (info.clase === "suave" ? r.errorSuave : r.errorAspero), pj, "risa");
+    var tras = Number(juego().errorPistaTras) || 2;
+    if (info.errores >= tras) {
         setTimeout(function () {
-            const cajaFinal = $id("final");
-            if (cajaFinal) {
-                cajaFinal.hidden = false;
-                cajaFinal.style.display = "block";
-            }
-            if (typeof iniciarSecuenciaVictoria === "function") {
-                iniciarSecuenciaVictoria();
-            } else if (typeof iniciarVictoria === "function") {
-                iniciarVictoria();
-            }
-        }, 400);
+            if (!jugando) return;
+            esc().pista(info.clase);
+            decir(info.clase === "suave" ? t.pistaSuave : t.pistaAspero, "zoe", "senala", 5000);
+        }, 2800);
     }
+}
 
-    /* ── Boot ─────────────────────────────────────────────────── */
+function alAyuda(info) {
+    if (!jugando || acc().ayudaAutomatica === false || !info) return;
+    vozLibreDesde = 0;
+    var r = reto();
+    var prota = !!(esc().actual() || {}).prota;
+    decirRapido(info.estado === "exploracion" ? (prota ? r.ayuda : r.ayudaOtro) : r.ayudaClasificar, "zoe", "senala");
+}
 
-    $(document).ready(function () {
-        gameConfig = JSON.parse(readText("config.json"));
-        introConfig = JSON.parse(readText("../../../intro.json"));
-        introConfig.conversacion = (gameConfig.textos && gameConfig.textos.conversacion) || [];
-        aplicarLetterSpacing();
+function alToqueVacio(info) {
+    if (!jugando || dichos.vacio || !info) return;
+    dichos.vacio = true;
+    vozLibreDesde = 0;
+    var r = reto();
+    var prota = !!(esc().actual() || {}).prota;
+    decirRapido(info.estado === "exploracion" ? (prota ? r.ayuda : r.ayudaOtro) : r.ayudaClasificar, "zoe", "senala");
+}
 
-        const errores = L.validarConfig(gameConfig);
-        if (errores.length) console.warn("[SuaveOAspero] config:", errores);
+function alToqueObjeto() {
+    if (!jugando || dichos.toqueObjeto) return;
+    dichos.toqueObjeto = true;
+    vozLibreDesde = 0;
+    decirRapido(reto().toqueObjeto, "zeus", "senala");
+}
 
-        TextoVoz.iniciar(gameConfig, introConfig, {
-            obtenerAudioFondo: function () { return audioFondo; },
-            volumenFondo: volumenFondoPct() / 100,
-            frasesExtra: frasesFijasTts()
-        });
-        enlazarMenuVol();
-        if (window.PedniaMenuAcc) PedniaMenuAcc.iniciar(gameConfig, aplicarLetterSpacing);
-        enlazarObjeto();
-        window.addEventListener("pagehide", function () { TextoVoz.vaciar(); });
-        window.addEventListener("resize", function () {
-            if (esLab() && onda.raf) ajustarOnda();
-        });
-        imagenesPromise = precargarImagenesCriticas();
-        precargarMediaSecundaria();
+function alDebil() {
+    if (!jugando) return;
+    vozLibreDesde = 0;
+    decirRapido(reto().debil, "zoe", "senala");
+}
 
-        sincronizarDialogoIntro3d();
-        $id("btn-empecemos").addEventListener("click", empecemosJuego);
-        const btnOmitirIntro = $id("btn-omitir-intro3d");
-        if (btnOmitirIntro) {
-            btnOmitirIntro.addEventListener("click", omitirIntro3d);
+/** El reto se completó (una sola vez): celebra y pasa al siguiente o a la cinemática final. */
+async function cerrarReto(tk) {
+    if (nivelCerrado) return;
+    nivelCerrado = true;
+    var e = esc();
+    var r = reto();
+    e.pista(null);
+    var n = nivelActual();
+    var ultimo = n >= totalNiveles() - 1;
+    try {
+        await sleep(400);
+        gestoAmbos("celebra");
+        rebotar("zoe", 30, 450);
+        rebotar("zeus", 30, 450);
+        var fiesta = e.celebrarReto();
+        await decir(r.fin, "zoe", "celebra", 6000);
+        await fiesta;
+        if (!vivo(tk)) return;
+        if (!ultimo) {
+            if (r.siguiente) await decir(r.siguiente, "zeus", "mira", 5000);
+            if (!vivo(tk)) return;
+            await pasarAReto(tk, n + 1);
+            return;
         }
-        const btnContinuarIntro = $id("btn-continuar-intro3d");
-        if (btnContinuarIntro) {
-            btnContinuarIntro.addEventListener("click", function (ev) {
-                ev.preventDefault();
-                empezarJuegoTrasIntro();
-            });
-        }
-        window.addEventListener("victory-continue", empezarJuegoTrasIntro);
+        await cinematicaFinal(tk);
+    } catch (err) {
+        console.warn("[Laboratorio] fin de reto", err);
+    }
+}
 
-        window.addEventListener("message", function (ev) {
-            if (ev.origin !== window.location.origin) return;
-            if (ev.data && ev.data.type === "pednia:perfil") {
-                window.__PEDNIA_PERFIL__ = ev.data.perfil;
-            }
+// ------------------------------------------------------------------ cinemática final
+
+async function cinematicaFinal(tk) {
+    var e = esc();
+    var t = textos();
+    var L = e.layout();
+    jugando = false;
+    document.body.classList.add("demo-lock", "en-cinematica");
+    nube("zoe-nube", "zoe-nube-texto", "", false);
+    nube("zeus-nube", "zeus-nube-texto", "", false);
+    var cine = e.cinematica(function (paso) {
+        if (paso === "indicador") { gestoAmbos("aplaude"); }
+        if (paso === "fiesta") {
+            // Zoe y Zeus salen al frente a bailar
+            caminarA("zoe", L.cx - 200, 1100, 0.3).then(function () { gesto("zoe", "final"); });
+            caminarA("zeus", L.cx + 200, 1100, -0.3).then(function () { gesto("zeus", "final"); });
+        }
+    });
+    gesto("zoe", "mira");
+    gesto("zeus", "mira");
+    await cine;
+    if (!vivo(tk)) return;
+    rebotar("zoe", 36, 500);
+    rebotar("zeus", 36, 500);
+    await decir(t.cierre, "zoe", "final", 8000);
+    if (!vivo(tk)) return;
+    gestoAmbos("final");
+    await decir(t.finalZeus, "zeus", "final", 6000);
+    if (!vivo(tk)) return;
+    e.fiesta(true);
+    await sleep(500);
+    mostrarOtraVez();
+}
+
+function mostrarOtraVez() {
+    var caja = document.getElementById("otra-vez");
+    if (!caja) return;
+    var p = caja.querySelector(".otra-vez-pregunta");
+    if (p) p.textContent = textos().otraVez || "¿Quieres jugar nuevamente?";
+    caja.hidden = false;
+    decir(textos().otraVez, "zoe", "saluda", 4000);
+}
+
+// ------------------------------------------------------------------ arranque
+
+document.addEventListener("DOMContentLoaded", function () {
+    gameConfig = JSON.parse(readText("config.json?v=20261130Q"));
+    var introCrudo = readText("../../../intro.json");
+    introConfig = introCrudo ? JSON.parse(introCrudo) : { personajes: [] };
+    introConfig.conversacion = textos().conversacion || [];
+    if (!gameConfig.accesibilidad) gameConfig.accesibilidad = {};
+    sincronizarDialogoIntro3d();
+    if (typeof TextoVoz !== "undefined" && TextoVoz.iniciar) {
+        TextoVoz.iniciar(gameConfig, introConfig, { obtenerAudioFondo: function () { return audioFondo; }, volumenFondo: volumenMusica() });
+    }
+    var t = textos();
+    var r = (gameConfig.retos || [])[0] || {};
+    var poner = function (id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+    poner("titulo-juego-kicker", t.tituloJuego);
+    poner("titulo-juego-nombre", t.tituloIntro);
+    poner("estante-etq", (r.etiqueta || "RETO 1") + " / " + totalNiveles());
+    poner("estante-nombre", r.nombre);
+    armarBarraRetos();
+    enlazarMenus();
+    aplicarAccesibilidad();
+
+    var E = window.EscenaLaboratorio;
+    if (E) {
+        E.al("explora", alExplora);
+        E.al("zona", alZona);
+        E.al("punto", alPunto);
+        E.al("explorado", alExplorado);
+        E.al("correcto", alCorrecto);
+        E.al("incorrecto", alIncorrecto);
+        E.al("ayuda", alAyuda);
+        E.al("toqueVacio", alToqueVacio);
+        E.al("toqueObjeto", alToqueObjeto);
+        E.al("debil", alDebil);
+        E.al("bufandaZoe", ponerBufandaZoe);
+        E.al("elige", function (info) { if (info) mirar(info.destino === "suave" ? "zoe" : "zeus", info.destino === "suave" ? 0.2 : -0.2); });
+        E.al("cerca", function (info) { if (jugando && info) mirar(info.destino === "suave" ? "zoe" : "zeus", info.destino === "suave" ? 0.2 : -0.2); });
+        escenaLista = E.montar(document.getElementById("escenario"), gameConfig).then(function (ok) {
+            if (!ok) console.warn("[Laboratorio] la escena no se pudo montar");
+            else E.apagar();
+            return ok;
+        });
+    }
+    requestAnimationFrame(colocarPersonajes);
+
+    var on = function (id, fn) { var b = document.getElementById(id); if (b) b.addEventListener("click", fn); };
+    on("btn-empecemos", empecemosJuego);
+    on("btn-omitir-intro3d", omitirIntro3d);
+    on("btn-continuar-intro3d", function (ev) { ev.preventDefault(); empezarJuegoTrasIntro(); });
+    window.addEventListener("victory-continue", empezarJuegoTrasIntro);
+    window.addEventListener("resize", function () {
+        var e = esc();
+        if (!e) return;
+        var antes = e.layout();
+        var W0 = antes.W;
+        e.reacomodar();
+        var L = e.layout();
+        ["zoe", "zeus"].forEach(function (n) {
+            var p = PJ[n];
+            if (p.x > -40 && p.x < W0 + 40) p.x = (n === "zoe" ? L.zoeX : L.zeusX) + (p.x - (n === "zoe" ? antes.zoeX : antes.zeusX));
         });
     });
-})();
+    window.addEventListener("pagehide", function () {
+        if (window.SonidosTextura) window.SonidosTextura.detenerTodo();
+        if (typeof TextoVoz !== "undefined" && TextoVoz.vaciar) TextoVoz.vaciar();
+    });
+    window.__PEDNIA_PARAR_AUDIO__ = function () {
+        callar();
+        if (window.SonidosTextura) window.SonidosTextura.detenerTodo();
+        musicaFondo(false);
+    };
+    document.addEventListener("visibilitychange", function () {
+        var e = esc();
+        if (document.visibilityState !== "visible") { if (e) e.pausar(true); return; }
+        if (e) e.pausar(false);
+        if (!audioIniciado) return;
+        if (window.SonidosTextura && window.SonidosTextura.reanudar) window.SonidosTextura.reanudar();
+        if (window.VolumenPolimotor && VolumenPolimotor.refrescar) VolumenPolimotor.refrescar();
+        musicaFondo(true);
+    });
+    // pruebas: estado y salto a un reto (sin apertura ni demo, salvo que se pida)
+    window.__laboratorio = {
+        PJ: PJ,
+        estado: function () {
+            var e = esc();
+            var n = e ? e.nivel() : null;
+            return { reto: n ? n.nivel + 1 : null, mecanica: n ? n.mecanica : null, estado: e ? e.estado() : null, progreso: e ? e.progreso() : null, actual: e ? e.actual() : null, jugando: jugando };
+        },
+        entrar: async function (n, conDemo) {
+            var tk = ++token;
+            partidaIniciada = true;
+            await escenaLista;
+            var e = esc();
+            var L = e.layout();
+            document.body.classList.remove("esperando-inicio", "presentando", "demo-lock");
+            document.body.classList.add("sin-titulo");
+            var ini = document.getElementById("pantalla-inicio");
+            if (ini) ini.hidden = true;
+            destruirIntro3d();
+            e.terminarApertura();
+            PJ.zoe.x = L.zoeX; PJ.zeus.x = L.zeusX;
+            await e.cargarNivel(n || 0);
+            if (!vivo(tk)) return;
+            pintarNivel();
+            if (!conDemo) gameConfig.accesibilidad.mostrarIntro = false;
+            await presentarReto(tk, false);
+            if (!vivo(tk)) return;
+            empezarAJugar();
+        },
+        cinematica: function () { return cinematicaFinal(token); }
+    };
+});

@@ -1,131 +1,451 @@
 {
-  "nombre": "¡La Hoja De Lija Rugosa!",
+  "nombre": "El clasificador mágico: ¿suave o áspero?",
+  "mostrarFeedBack": true,
+  "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
+    "letterSpacing": 2,
+    "volumenFondo": 20,
+    "rate": 5
+  },
+  "audios": {
+    "tema": "multisensorial",
+    "fondo": "../../../sounds/fondo_multisensorial.wav"
+  },
   "textos": {
+    "tituloJuego": "SUAVE O ÁSPERO",
+    "tituloIntro": "El clasificador mágico",
+    "botonComenzar": "¡Comenzar a jugar!",
     "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: pasa el dedo sobre el objeto para sentir su textura y llévalo a su lugar.",
-    "demostracionAcierto": "¡Así se clasifica! La pluma es suave.",
-    "demostracionFin": "¡Ahora te toca a ti!",
     "conversacion": [
       {
         "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Vamos a jugar! Pasa el dedo sobre cada objeto y descubre cómo se siente."
+        "texto": "¡Hola! Soy Zoe. Bienvenido a nuestro Laboratorio Mágico de Texturas."
       },
       {
         "personaje": 0,
-        "texto": "¡Yo soy Zeus! Si se siente suave o áspero, ¡llévalo a su lugar!"
+        "texto": "¡Y yo soy Zeus! Construimos una máquina clasificadora para descubrir si las cosas son suaves o ásperas."
       },
       {
         "personaje": 1,
-        "texto": "Siente, compara y clasifica. ¡Tú puedes!"
+        "texto": "Tócalas, explóralas y llévalas a su lugar. ¡Tú puedes!"
       }
-    ]
+    ],
+    "aperturaZeus": "¡Voy a encender la máquina! ¡El clasificador mágico está listo!",
+    "aperturaZoe": "Los objetos llegan por la cinta. Las cosas suaves van al tobogán rosa y las ásperas a la trampilla verde.",
+    "demoFin": "¡Ahora te toca a ti!",
+    "pistaSuave": "Las cosas suaves van al tobogán rosa.",
+    "pistaAspero": "Las cosas ásperas van a la trampilla verde.",
+    "animo": [
+      "¡Muy bien!",
+      "¡Eso es!",
+      "¡Qué buen tacto!",
+      "¡Genial!"
+    ],
+    "cierre": "¡Lo lograste! ¡Ahora sabes reconocer las cosas suaves y las cosas ásperas!",
+    "finalZeus": "¡Gracias por ayudarnos en el laboratorio!",
+    "otraVez": "¿Quieres jugar nuevamente?"
   },
-  "accesibilidad": {
-    "letterSpacing": 2,
-    "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+  "juego": {
+    "ayudaMs": 9000,
+    "vozPausaMs": 2400,
+    "errorPistaTras": 2,
+    "lanzaDx": 90,
+    "lanzaV": 320
   },
-  "audios": {
-    "cierre": "../../../sounds/victory.mp3",
-    "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "material": "pluma",
-    "nombre": "Pluma",
-    "exploracion": {
-      "tacto": "mecer",
-      "sonido": "fluff",
-      "particula": "nube",
-      "meta": 1
-    }
-  },
-  "materiales": {
-    "peluche": {
-      "img": "img/peluche.svg",
-      "clase": "suave"
-    },
+  "objetos": {
     "lija": {
-      "img": "img/lija.svg",
-      "clase": "aspero"
+      "nombre": "Hoja de lija",
+      "clase": "aspero",
+      "frase": "¡La lija raspa!"
     },
-    "algodon": {
-      "img": "img/algodon.svg",
-      "clase": "suave"
+    "almohada": {
+      "nombre": "Almohada de nube",
+      "clase": "suave",
+      "frase": "¡Blandita como una nube!"
     },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "clase": "aspero"
+    "tronco": {
+      "nombre": "Tronco",
+      "clase": "aspero",
+      "frase": "¡La corteza es rugosa!"
+    },
+    "bufanda": {
+      "nombre": "Bufanda de lana",
+      "clase": "suave",
+      "frase": "¡La lana es suave!"
+    },
+    "seda": {
+      "nombre": "Pañuelo de seda",
+      "clase": "suave",
+      "frase": "¡La seda es suavecita!"
+    },
+    "toalla": {
+      "nombre": "Toalla",
+      "clase": "suave",
+      "frase": "¡Una toalla suavecita!"
     },
     "pluma": {
-      "img": "img/pluma.svg",
-      "clase": "suave"
+      "nombre": "Pluma",
+      "clase": "suave",
+      "frase": "¡La pluma es suavecita!"
+    },
+    "conejo": {
+      "nombre": "Conejito de peluche",
+      "clase": "suave",
+      "frase": "¡Un conejito suave!"
+    },
+    "pompon": {
+      "nombre": "Pompón",
+      "clase": "suave",
+      "frase": "¡Un pompón blandito!"
+    },
+    "pollito": {
+      "nombre": "Pollito de peluche",
+      "clase": "suave",
+      "frase": "¡Un pollito suavecito!"
+    },
+    "malvavisco": {
+      "nombre": "Malvaviscos",
+      "clase": "suave",
+      "frase": "¡Blanditos y suaves!"
+    },
+    "gorro": {
+      "nombre": "Gorro de lana",
+      "clase": "suave",
+      "frase": "¡El gorro de lana es suave!"
+    },
+    "lana": {
+      "nombre": "Ovillo de lana",
+      "clase": "suave",
+      "frase": "¡La lana es suave!"
+    },
+    "estropajo": {
+      "nombre": "Estropajo",
+      "clase": "aspero",
+      "frase": "¡El estropajo raspa!"
+    },
+    "corteza": {
+      "nombre": "Corteza de árbol",
+      "clase": "aspero",
+      "frase": "¡La corteza es rugosa!"
+    },
+    "ladrillo": {
+      "nombre": "Ladrillo",
+      "clase": "aspero",
+      "frase": "¡El ladrillo es rasposo!"
+    },
+    "rallador": {
+      "nombre": "Rallador",
+      "clase": "aspero",
+      "frase": "¡El rallador raspa mucho!"
+    },
+    "piedraPomez": {
+      "nombre": "Piedra pómez",
+      "clase": "aspero",
+      "frase": "¡Llena de huequitos rasposos!"
+    },
+    "piedra": {
+      "nombre": "Piedra rugosa",
+      "clase": "aspero",
+      "frase": "¡La piedra tiene bultitos que raspan!"
+    },
+    "coco": {
+      "nombre": "Coco",
+      "clase": "aspero",
+      "frase": "¡El coco es peludo y rasposo!"
+    },
+    "nuez": {
+      "nombre": "Nuez",
+      "clase": "aspero",
+      "frase": "¡La nuez es rugosa!"
+    },
+    "pina": {
+      "nombre": "Piña",
+      "clase": "aspero",
+      "frase": "¡La piña pica y raspa!"
+    },
+    "cepillo": {
+      "nombre": "Cepillo",
+      "clase": "aspero",
+      "frase": "¡Las cerdas raspan!"
+    },
+    "cintaSeda": {
+      "nombre": "Cinta de seda",
+      "clase": "suave",
+      "frase": "¡La cinta de seda es lisa y suavecita!"
+    },
+    "soga": {
+      "nombre": "Soga",
+      "clase": "aspero",
+      "frase": "¡La soga raspa y pica!"
+    },
+    "fique": {
+      "nombre": "Cuerda de fique",
+      "clase": "aspero",
+      "frase": "¡El fique tiene pelitos que pican!"
     }
   },
+  "retos": [
+    {
+      "id": "lija",
+      "mecanica": "rascar",
+      "objeto": "lija",
+      "icono": "lija",
+      "etiqueta": "RETO 1",
+      "nombre": "¡La hoja de lija rugosa!",
+      "sub": "Rasca y descubre",
+      "exploracion": {
+        "meta": 3,
+        "trazoMin": 180
+      },
+      "presenta": "¡Cuidado con este material! Acaríciala con tu dedo... ¿Cómo se siente?",
+      "presentaPj": "zeus",
+      "demo": "¡Mira! Paso el dedo de un lado a otro sobre la lija. Después la llevo hacia un lugar... ¿cuál será?",
+      "exploraPj": "zeus",
+      "exploraGesto": "risa",
+      "exploraFrases": [
+        "¡Rasc, rasc!",
+        "¡Je, je! ¡Me pica el brazo!",
+        "¡Uy, cómo raspa!"
+      ],
+      "explorado": "¡Raspa mucho! Ahora arrástrala a su lugar: ¿el tobogán rosa o la trampilla verde?",
+      "ayuda": "Pasa el dedo sobre la lija, de un lado a otro.",
+      "ayudaClasificar": "Arrastra la lija hasta el tobogán rosa o hasta la trampilla verde.",
+      "acierto": "¡Genial! La lija es muy áspera y rasposa.",
+      "aciertoPj": "zeus",
+      "error": "Parece que este lugar no es para materiales ásperos y rasposos, intenta con otro.",
+      "errorPj": "zeus",
+      "fin": "¡Clasificaste todo lo que rascaste!",
+      "siguiente": "¡Ahora vamos a apretar cosas!",
+      "cantidad": 5,
+      "suaves": [
+        "seda",
+        "toalla",
+        "pluma",
+        "conejo"
+      ],
+      "asperos": [
+        "estropajo",
+        "corteza",
+        "ladrillo",
+        "rallador",
+        "piedraPomez"
+      ],
+      "metaResto": 2,
+      "exploraSuave": [
+        "¡Mmm, el dedo resbala!",
+        "¡No raspa nada!",
+        "¡Qué suavecito!"
+      ],
+      "exploraAspero": [
+        "¡Rasc, rasc!",
+        "¡Uy, cómo raspa!",
+        "¡Me pica el dedo!"
+      ],
+      "pregunta": "¡Llegó otro objeto! Pásale el dedo de un lado a otro. ¿Raspa o es suave?",
+      "exploradoSuave": "¡Se siente suave! Arrástralo a su lugar.",
+      "exploradoAspero": "¡Se siente áspero y rasposo! Arrástralo a su lugar.",
+      "errorSuave": "¡Uy! Eso no raspa para nada, es suavecito. Prueba el otro lugar.",
+      "errorAspero": "Parece que este lugar no es para cosas ásperas y rasposas, intenta con otro.",
+      "ayudaOtro": "Pasa el dedo sobre el objeto, de un lado a otro."
+    },
+    {
+      "id": "almohada",
+      "mecanica": "presionar",
+      "objeto": "almohada",
+      "icono": "almohada",
+      "etiqueta": "RETO 2",
+      "nombre": "¡La almohada de nube saltarina!",
+      "sub": "Aprieta y siente",
+      "exploracion": {
+        "meta": 3,
+        "presionMs": 220
+      },
+      "presenta": "¡Mira qué nube tan gordita! Apriétala con tu dedo... ¿Se hunde?",
+      "presentaPj": "zoe",
+      "demo": "¡Mira! Aprieto la almohada con el dedo y la dejo inflarse. Después toco un botón del balancín.",
+      "exploraPj": "zoe",
+      "exploraGesto": "timido",
+      "exploraFrases": [
+        "¡Se hunde! ¡Qué blandita!",
+        "¡Se vuelve a inflar solita!",
+        "¡Ahhh! Me da sueño de lo suave."
+      ],
+      "puntoFrase": "¡Salieron plumitas!",
+      "explorado": "¡Es blandita! Ahora toca un botón del balancín: ¿hacia el tobogán rosa o hacia la trampilla verde?",
+      "ayuda": "Aprieta la nube con tu dedo y déjalo un ratito.",
+      "ayudaClasificar": "Toca el botón rosa o el botón verde del balancín.",
+      "acierto": "¡Muy bien! La almohada es suave y esponjosa.",
+      "aciertoPj": "zoe",
+      "error": "¡Uy! Esta almohada es blandita y suave, no rasposa. Prueba el otro lado.",
+      "errorPj": "zeus",
+      "fin": "¡Todo lo que apretaste está en su lugar!",
+      "siguiente": "¡Ahora vamos a mirar de cerca!",
+      "cantidad": 5,
+      "suaves": [
+        "pollito",
+        "malvavisco",
+        "conejo",
+        "pompon",
+        "gorro"
+      ],
+      "asperos": [
+        "piedra",
+        "coco",
+        "nuez",
+        "pina",
+        "ladrillo"
+      ],
+      "metaResto": 2,
+      "exploraSuave": [
+        "¡Se hunde! ¡Qué blandito!",
+        "¡Y vuelve a inflarse!",
+        "¡Esponjoso!"
+      ],
+      "exploraAspero": [
+        "¡Toc, toc! ¡No se hunde!",
+        "¡Está duro y raspa!",
+        "¡Ay, qué rasposo!"
+      ],
+      "pregunta": "¡Otro objeto! Apriétalo con tu dedo. ¿Se hunde?",
+      "exploradoSuave": "¡Es blandito y suave! Toca un botón del balancín.",
+      "exploradoAspero": "¡No se hunde: es duro y áspero! Toca un botón del balancín.",
+      "errorSuave": "¡Uy! Eso es blandito y suave, no rasposo. Prueba el otro lado.",
+      "errorAspero": "¡Uy! Eso está duro y raspa, no es suave. Prueba el otro lado.",
+      "ayudaOtro": "Aprieta el objeto con tu dedo y déjalo un ratito."
+    },
+    {
+      "id": "tronco",
+      "mecanica": "lupa",
+      "objeto": "tronco",
+      "icono": "tronco",
+      "etiqueta": "RETO 3",
+      "nombre": "¡El tronco rugoso y la lupa mágica!",
+      "sub": "Mira de cerca",
+      "exploracion": {
+        "meta": 3
+      },
+      "presenta": "¡Qué tronco tan raro! Usa la lupa mágica y mira de cerca su piel.",
+      "presentaPj": "zeus",
+      "demo": "¡Mira! Muevo la lupa sobre el tronco para verlo de cerca. Después toco el lugar donde va.",
+      "exploraPj": "zeus",
+      "exploraGesto": "susto",
+      "zonas": {
+        "grieta": "¡Una grieta!",
+        "nudo": "¡Un nudo duro!",
+        "hormiga": "¡Hola, hormiguita!",
+        "granos": "¡Cuántos bultitos!"
+      },
+      "explorado": "¡Tiene grietas y bultitos! Toca el lugar donde va y la grúa lo llevará.",
+      "ayuda": "Mueve la lupa sobre el tronco.",
+      "ayudaClasificar": "Toca el tobogán rosa o la trampilla verde.",
+      "toqueObjeto": "El tronco pesa mucho. Toca el tobogán o la trampilla y la grúa lo llevará.",
+      "acierto": "¡Bravo! La corteza del tronco es áspera y dura.",
+      "aciertoPj": "zeus",
+      "error": "Mmm... el tronco tiene grietas y bultitos. Es áspero, busca la trampilla.",
+      "errorPj": "zoe",
+      "fin": "¡Descubriste todo con la lupa!",
+      "siguiente": "¡Brrr! Empieza a hacer frío en el laboratorio...",
+      "cantidad": 5,
+      "suaves": [
+        "lana",
+        "pompon",
+        "toalla",
+        "pluma",
+        "seda"
+      ],
+      "asperos": [
+        "pina",
+        "cepillo",
+        "piedraPomez",
+        "nuez",
+        "coco",
+        "estropajo"
+      ],
+      "metaResto": 2,
+      "zonasSuave": [
+        "¡Pelitos suaves!",
+        "¡Qué esponjoso!",
+        "¡Fibras blanditas!"
+      ],
+      "zonasAspero": [
+        "¡Bultitos!",
+        "¡Grietas y puntas!",
+        "¡Uy, cómo raspa!"
+      ],
+      "pregunta": "¡Otro objeto para la lupa! Míralo de cerca.",
+      "exploradoSuave": "¡Tiene pelitos suaves! Toca el lugar donde va y la grúa lo llevará.",
+      "exploradoAspero": "¡Tiene bultitos y grietas! Toca el lugar donde va y la grúa lo llevará.",
+      "errorSuave": "Mmm... tiene pelitos blanditos. Es suave, busca el tobogán.",
+      "errorAspero": "Mmm... tiene bultitos y grietas. Es áspero, busca la trampilla.",
+      "ayudaOtro": "Mueve la lupa sobre el objeto."
+    },
+    {
+      "id": "bufanda",
+      "mecanica": "estirar",
+      "objeto": "bufanda",
+      "icono": "bufanda",
+      "etiqueta": "RETO 4",
+      "nombre": "¡La bufanda estirable de Zoe!",
+      "sub": "Estira y lanza",
+      "exploracion": {
+        "meta": 3,
+        "estiradaMin": 120
+      },
+      "presenta": "¡Brrr, qué frío! Estira la bufanda... ¿Es suavecita?",
+      "presentaPj": "zoe",
+      "demo": "¡Mira! Tiro del pompón para estirar la bufanda. Después la lanzo hacia un lugar.",
+      "exploraPj": "zoe",
+      "exploraGesto": "timido",
+      "exploraFrases": [
+        "¡Se estira y es blandita!",
+        "¡Uiii! ¡Y vuelve a su lugar!",
+        "¡Qué calientita se ve!"
+      ],
+      "explorado": "¡Es suavecita! Ahora lánzala: desliza el dedo hacia el tobogán rosa o hacia la trampilla verde.",
+      "ayuda": "Tira del pompón de la bufanda.",
+      "ayudaClasificar": "Toma la bufanda y desliza el dedo hacia un lado para lanzarla.",
+      "debil": "¡Un poquito más fuerte! Desliza el dedo hacia un lado.",
+      "acierto": "¡Gracias! La lana es suave y calientita.",
+      "aciertoPj": "zoe",
+      "error": "¡Esta bufanda es suave y calientita! No es para la trampilla.",
+      "errorPj": "zeus",
+      "fin": "¡Todo está en su lugar y Zoe ya no tiene frío!",
+      "siguiente": "",
+      "cantidad": 4,
+      "suaves": [
+        "cintaSeda"
+      ],
+      "asperos": [
+        "soga",
+        "fique"
+      ],
+      "metaResto": 2,
+      "exploraSuave": [
+        "¡Se estira y es blandita!",
+        "¡Uiii! ¡Vuelve a su lugar!",
+        "¡Qué lisita!"
+      ],
+      "exploraAspero": [
+        "¡No se estira! ¡Raspa!",
+        "¡Ay, tiene pelitos que pican!",
+        "¡Qué tiesa y rasposa!"
+      ],
+      "pregunta": "¡Otra cosa en la caja! Tira de la punta. ¿Se estira suavecito?",
+      "exploradoSuave": "¡Es suavecita! Lánzala: desliza el dedo hacia un lado.",
+      "exploradoAspero": "¡Es áspera y pica! Lánzala: desliza el dedo hacia un lado.",
+      "errorSuave": "¡Eso es suave y lisito! No es para la trampilla.",
+      "errorAspero": "¡Eso raspa y pica! No es para el tobogán.",
+      "ayudaOtro": "Tira de la punta y estíralo."
+    }
+  ],
   "niveles": [
     {
-      "id": "3",
+      "id": "1",
       "edad": "3-4 años",
-      "titulo": "El Clasificador Mágico: ¿Suave o Áspero?",
-      "escenario": "clasificador",
-      "destinos": [
-        {
-          "id": "suave",
-          "nombre": "El Tobogán de la Suavidad",
-          "sonido": "suave"
-        },
-        {
-          "id": "aspero",
-          "nombre": "La Trampilla Áspera",
-          "sonido": "carrasposo"
-        }
-      ],
-      "retos": [
-        {
-          "id": "lija",
-          "material": "lija",
-          "nombre": "Lija",
-          "correcta": "aspero",
-          "presentacion": {
-            "voz": "zeus",
-            "texto": "¡Cuidado con este material! Acarícialo con tu dedo... ¿Cómo se siente?"
-          },
-          "exploracion": {
-            "tacto": "raspar",
-            "sonido": "rascrasc",
-            "particula": "polvoBrillante",
-            "gesto": {
-              "voz": "zeus",
-              "gesto": "rascar"
-            },
-            "meta": 1.2
-          },
-          "respuesta": "pulir",
-          "acierto": {
-            "voz": "zeus",
-            "texto": "¡Genial! La lija es muy áspera y rasposa."
-          },
-          "rechazo": "rebote",
-          "error": {
-            "voz": "zeus",
-            "texto": "Parece ser que este material no es áspero y rasposo, intenta con otro"
-          },
-          "iOrigen": 1
-        }
-      ],
-      "cierreEscena": {
-        "tipo": "tubo",
-        "titulo": "La Gran Prueba del Tubo Clasificador"
-      },
-      "premio": {
-        "titulo": "Insignia",
-        "nombre": "Especialista en Texturas Suaves y Ásperas",
-        "icono": "fa-award"
-      },
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Zoe y Zeus te entregan la insignia de Especialista en Texturas Suaves y Ásperas!"
-      }
+      "titulo": "El clasificador mágico: ¿suave o áspero?"
     }
   ]
 }

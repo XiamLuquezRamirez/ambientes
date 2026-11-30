@@ -474,6 +474,32 @@
       ],
       "port": 8062,
       "autoPort": false
+    },
+    {
+      "name": "juegos-clasificador",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8063",
+        "--directory",
+        "public"
+      ],
+      "port": 8063,
+      "autoPort": false
+    },
+    {
+      "name": "juegos-lija",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8064",
+        "--directory",
+        "public"
+      ],
+      "port": 8064,
+      "autoPort": false
     }
   ]
 }

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<title>El clasificador mágico: ¿suave o áspero?</title>
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<link rel="stylesheet" href="../../../../assets/css/bootstrap/css/bootstrap.min.css">
+	<link rel="stylesheet" href="../../../../assets/css/fontawesome/css/all.min.css">
+	<link rel="stylesheet" href="../../../../assets/css/sweetalert2.min.css">
+	<script src="../../../../assets/js/jquery-4.0.0.min.js"></script>
+	<script src="../../../../assets/js/sweetalert.js"></script>
+	<link rel="stylesheet" href="../../../Polimotor/comun/inicio-fondo.css?v=20261030d">
+	<script src="../../../Polimotor/comun/inicio-fondo.js?v=20261030d"></script>
+	<script src="../../../Polimotor/comun/inicio-puertas.js?v=20261125h" data-transicion="acercamiento"></script>
+	<script src="../../../Polimotor/comun/volumen.js?v=20261123vol6"></script>
+	<script src="../../../Polimotor/comun/omitir-demo.js?v=20261127c"></script>
+	<link rel="stylesheet" href="../../../intro3d/css/intro.css">
+	<link rel="stylesheet" href="../../../tutorial/tutorial.css?v=20261005a">
+	<link rel="stylesheet" href="style.css?v=20261130g">
+	<link rel="stylesheet" href="../../../Polimotor/comun/interfaz.css?v=20261022o">
+	<link rel="stylesheet" href="../../../Polimotor/comun/inicio-puertas.css?v=20261125h">
+</head>
+<body class="esperando-inicio">
+
+	<div id="pantalla-inicio" class="pantalla-inicio">
+		<button type="button" id="btn-inicio-volver" class="inicio-volver" hidden>
+			<img src="../../../../assets/images/selector-aula/volver.png" alt="Volver">
+		</button>
+		<div class="inicio-mancha" aria-hidden="true"></div>
+		<div class="inicio-contenido">
+			<img class="inicio-icono" src="clasificador.svg" alt="" aria-hidden="true">
+			<p class="inicio-kicker">El clasificador mágico: ¿suave o áspero?</p>
+			<button type="button" id="btn-empecemos" class="btn-empecemos">
+				<span class="btn-empecemos-anillo" aria-hidden="true"></span>
+				<span class="btn-empecemos-anillo btn-empecemos-anillo-2" aria-hidden="true"></span>
+				<span class="btn-empecemos-texto">¡Empecemos!</span>
+			</button>
+		</div>
+	</div>
+
+	<div id="intro3d-root" hidden>
+		<div id="three-container"></div>
+		<div id="phaser-container"></div>
+		<button type="button" id="btn-omitir-intro3d" class="btn btn-warning" style="position:absolute;z-index:5;top:18px;left:18px;width:auto;padding:6pt 10pt;border-radius:8pt;font-size:24px;color:#000;">
+			Omitir <i class="fa fa-forward" aria-hidden="true"></i>
+		</button>
+		<div id="intro3d-continuar" hidden>
+			<div class="intro3d-continuar-card">
+				<div class="intro3d-titulo-wrap">
+					<span class="intro3d-ray intro3d-ray-l1" aria-hidden="true"></span>
+					<span class="intro3d-ray intro3d-ray-l2" aria-hidden="true"></span>
+					<span class="intro3d-ray intro3d-ray-l3" aria-hidden="true"></span>
+					<h2>¡Listo!</h2>
+					<span class="intro3d-ray intro3d-ray-r1" aria-hidden="true"></span>
+					<span class="intro3d-ray intro3d-ray-r2" aria-hidden="true"></span>
+					<span class="intro3d-ray intro3d-ray-r3" aria-hidden="true"></span>
+				</div>
+				<p>Toca el botón para empezar el juego</p>
+				<div class="intro3d-btn-wrap">
+					<span class="intro3d-ray intro3d-ray-bl1" aria-hidden="true"></span>
+					<span class="intro3d-ray intro3d-ray-bl2" aria-hidden="true"></span>
+					<button type="button" id="btn-continuar-intro3d">
+						<span class="intro3d-btn-shine" aria-hidden="true"></span>
+						<span class="intro3d-play" aria-hidden="true"></span>
+						<span>CONTINUAR</span>
+					</button>
+					<span class="intro3d-ray intro3d-ray-br1" aria-hidden="true"></span>
+					<span class="intro3d-ray intro3d-ray-br2" aria-hidden="true"></span>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div id="principal">
+		<!-- El laboratorio sensorial (Phaser): cinta transportadora, escáner con cepillos y los dos contenedores. -->
+		<div id="escenario" class="escenario" role="application" aria-label="Laboratorio sensorial: acaricia el objeto, siente si es suave o áspero y llévalo al tobogán rosa o a la trampilla verde"></div>
+		<!-- Título: solo en la presentación. -->
+		<header id="titulo-juego" class="titulo-juego" aria-live="off">
+			<span id="titulo-juego-kicker" class="titulo-kicker">SUAVE O ÁSPERO</span>
+			<strong id="titulo-juego-nombre" class="titulo-nombre"></strong>
+		</header>
+
+		<!-- Progreso (arriba): nivel, una casilla por objeto clasificado bien y una estrella por nivel. -->
+		<div id="estante" class="estante" aria-live="polite">
+			<div class="estante-reto"><span id="estante-etq" class="estante-etq">NIVEL 1</span><strong id="estante-nombre" class="estante-nombre"></strong></div>
+			<div class="estante-centro">
+				<div class="estante-barra" aria-hidden="true">
+					<i class="fa-solid fa-cloud estante-herr suave"></i>
+					<div class="estante-pista">
+						<div id="estante-relleno" class="estante-relleno"></div>
+						<div id="estante-slots" class="estante-slots"></div>
+					</div>
+					<i class="fa-solid fa-mountain estante-herr aspero"></i>
+				</div>
+			</div>
+			<div id="estante-estrellas" class="estante-estrellas" title="Niveles"></div>
+		</div>
+		<!-- Zoe y Zeus 3D en sus tarimas del laboratorio (script.js coloca su caja según el mundo de la escena). -->
+		<aside id="guia" class="guia" aria-live="polite">
+			<div class="guia-pj">
+				<img id="guia-img" src="../../../img/zoe_normal.gif" alt="">
+				<div id="zoe-nube" class="nube" hidden><b class="nube-nombre">Zoe</b><span id="zoe-nube-texto"></span></div>
+			</div>
+		</aside>
+		<aside id="guia-zeus" class="guia-zeus">
+			<div class="guia-pj">
+				<img id="guia-zeus-img" src="../../../img/zeus_normal.gif" alt="">
+				<div id="zeus-nube" class="nube" hidden><b class="nube-nombre">Zeus</b><span id="zeus-nube-texto"></span></div>
+			</div>
+		</aside>
+	</div>
+
+	<!-- Arriba a la derecha: reiniciar y salir (los mismos botones e íconos de los demás juegos, comun/interfaz.css). -->
+	<div class="controles-arriba hud-nav">
+		<button type="button" onclick="location.reload()" class="btn btn-warning btn-round" title="Reiniciar"><i class="fa-solid fa-rotate"></i></button>
+		<button type="button" onclick="history.back()" class="btn btn-danger btn-round" title="Salir"><i class="fa-solid fa-arrow-left"></i></button>
+	</div>
+
+	<div id="pista" hidden>
+		<img id="pista-cara" src="../../../img/zoe_normal.gif" alt="">
+		<p><b id="pista-nombre">Zoe</b><span id="pista-texto"></span></p>
+	</div>
+
+	<div id="cartel" class="cartel" hidden>
+		<span id="cartel-etiqueta" class="cartel-etiqueta"></span>
+		<strong id="cartel-titulo"></strong>
+		<span id="cartel-sub" class="cartel-sub"></span>
+	</div>
+
+	<div id="comenzar-wrap" class="comenzar-wrap" hidden>
+		<button type="button" id="btn-comenzar" class="btn-comenzar"><i class="fa-solid fa-play"></i><span class="btn-comenzar-texto">¡Comenzar a jugar!</span></button>
+	</div>
+
+	<!-- Después de la cinemática final: volver a jugar o salir. -->
+	<div id="otra-vez" class="otra-vez" hidden>
+		<p class="otra-vez-pregunta">¿Quieres jugar nuevamente?</p>
+		<div class="otra-vez-botones">
+			<button type="button" class="btn btn-success" onclick="window.location.reload()"><i class="fa-solid fa-play"></i> Sí</button>
+			<button type="button" class="btn btn-danger" onclick="history.back()"><i class="fa-solid fa-home"></i> No</button>
+		</div>
+	</div>
+
+	<!-- Abajo a la derecha: accesibilidad y volumen. -->
+	<div id="menu-acc" class="control-flotante">
+		<button type="button" id="btn-menu-acc" class="menu-acc-fab" aria-expanded="false" aria-controls="menu-acc-panel" title="Accesibilidad">
+			<i class="fa-solid fa-universal-access"></i>
+		</button>
+		<div id="menu-acc-panel" class="panel-flotante" hidden>
+			<div class="panel-cab">
+				<strong>Accesibilidad</strong>
+				<button type="button" id="btn-cerrar-menu-acc" class="panel-cerrar" aria-label="Cerrar">&times;</button>
+			</div>
+			<div id="menu-acc-ops" class="panel-ops"></div>
+		</div>
+	</div>
+
+	<div id="menu-vol" class="control-flotante">
+		<button type="button" id="btn-menu-vol" class="menu-acc-fab" aria-expanded="false" aria-controls="menu-vol-panel" title="Sonido">
+			<i class="fa-solid fa-volume-high"></i>
+		</button>
+		<div id="menu-vol-panel" class="panel-flotante" hidden>
+			<div class="panel-cab">
+				<strong>Sonido</strong>
+				<button type="button" id="btn-cerrar-menu-vol" class="panel-cerrar" aria-label="Cerrar">&times;</button>
+			</div>
+		</div>
+	</div>
+
+	<script src="../../../texto_voz.js?v=20261119vol"></script>
+	<script src="../../../shared/edad-nivel.js"></script>
+	<script src="../../../../assets/vendor/phaser/phaser.min.js"></script>
+	<script src="../../../intro3d/js/config.js?v=20261007a"></script>
+	<script src="../../../intro3d/js/ambientes-tema.js?v=20261105a"></script>
+	<script type="importmap">
+	{
+	  "imports": {
+	    "three": "../../../../assets/vendor/three/three.module.js",
+	    "three/addons/": "../../../../assets/vendor/three/addons/"
+	  }
+	}
+	</script>
+	<script type="module" src="../../../intro3d/js/three-scene.js?v=20261105a"></script>
+	<script src="../../../tutorial/tutorial.js?v=20261019c"></script>
+	<script src="../../../intro3d/js/intro.js?v=20261028p4"></script>
+	<script src="../../../shared/aplicar-perfil-juego.js?v=20261013a"></script>
+	<script src="../../../shared/pin-accesibilidad.js?v=20261019c"></script>
+	<script src="reglas.js?v=20261130g"></script>
+	<script src="sonidos.js?v=20261130g"></script>
+	<script src="objetos.js?v=20261130g"></script>
+	<script src="dibujos.js?v=20261130g"></script>
+	<script src="escena-clasificador.js?v=20261130g"></script>
+	<script src="script.js?v=20261130g"></script>
+	<script type="module" src="guia-3d.js?v=20261130g"></script>
+</body>
+</html>
