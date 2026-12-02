@@ -500,6 +500,44 @@
       ],
       "port": 8064,
       "autoPort": false
+    },
+    {
+      "name": "juegos-oso",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8066",
+        "--directory",
+        "public"
+      ],
+      "port": 8066,
+      "autoPort": false
+    },
+    {
+      "name": "juegos-copo",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8067",
+        "--directory",
+        "public"
+      ],
+      "port": 8067,
+      "autoPort": false
+    },
+    {
+      "name": "juegos-corteza",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8068",
+        "--directory",
+        "public"
+      ],
+      "port": 8068
     }
   ]
 }

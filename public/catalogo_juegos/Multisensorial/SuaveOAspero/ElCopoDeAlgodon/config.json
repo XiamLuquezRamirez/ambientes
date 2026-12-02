@@ -1,138 +1,311 @@
 {
   "nombre": "¡El Copo De Algodón!",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: pasa el dedo sobre el objeto para sentir su textura y llévalo a su lugar.",
-    "demostracionAcierto": "¡Así se clasifica! La pluma es suave.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Vamos a jugar! Pasa el dedo sobre cada objeto y descubre cómo se siente."
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Si se siente suave o áspero, ¡llévalo a su lugar!"
-      },
-      {
-        "personaje": 1,
-        "texto": "Siente, compara y clasifica. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
-    "cierre": "../../../sounds/victory.mp3",
+    "tema": "multisensorial",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "material": "pluma",
-    "nombre": "Pluma",
-    "exploracion": {
-      "tacto": "mecer",
-      "sonido": "fluff",
-      "particula": "nube",
-      "meta": 1
-    }
-  },
-  "materiales": {
-    "peluche": {
-      "img": "img/peluche.svg",
-      "clase": "suave"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "clase": "aspero"
-    },
-    "algodon": {
-      "img": "img/algodon.svg",
-      "clase": "suave"
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "clase": "aspero"
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "clase": "suave"
-    }
   },
   "niveles": [
     {
       "id": "5",
       "edad": "5-6 años",
-      "titulo": "Laboratorio de Análisis y Discriminación Táctil",
-      "escenario": "laboratorio",
-      "destinos": [
-        {
-          "id": "suave",
-          "nombre": "Suave"
-        },
-        {
-          "id": "aspero",
-          "nombre": "Áspero"
-        },
-        {
-          "id": "liso",
-          "nombre": "Liso"
-        },
-        {
-          "id": "rugoso",
-          "nombre": "Rugoso"
-        },
-        {
-          "id": "esponjoso",
-          "nombre": "Esponjoso"
-        }
-      ],
-      "retos": [
-        {
-          "id": "algodon",
-          "material": "algodon",
-          "nombre": "Copo de algodón",
-          "correcta": "suave",
-          "flota": true,
-          "presentacion": {
-            "voz": "zoe",
-            "texto": "¡Examina este material! Pásale el dedo y comprueba su textura."
-          },
-          "exploracion": {
-            "tacto": "hundir",
-            "sonido": "pufffluff",
-            "particula": "nube",
-            "meta": 1
-          },
-          "respuesta": "iluminar",
-          "acierto": {
-            "voz": "zoe",
-            "texto": "¡Muy bien! El algodón tiene una textura suave."
-          },
-          "rechazo": "calibrar",
-          "error": {
-            "voz": "zoe",
-            "texto": "Este material no parece ser muy suave, intenta con otro"
-          },
-          "iOrigen": 2
-        }
-      ],
-      "cierreEscena": {
-        "tipo": "matriz",
-        "titulo": "Matriz de Clasificación Completa"
-      },
-      "premio": {
-        "titulo": "Medalla",
-        "nombre": "Científico Máster en Análisis de Texturas",
-        "icono": "fa-medal"
-      },
-      "cierre": {
-        "voz": "zeus",
-        "texto": "¡Recibes la medalla de Científico Máster en Análisis de Texturas!"
-      }
+      "titulo": "Laboratorio de Análisis y Discriminación Táctil"
     }
-  ]
+  ],
+  "textos": {
+    "tituloJuego": "SUAVE O ÁSPERO",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      {
+        "personaje": 1,
+        "texto": "¡Hola! Soy Zoe. ¡Bienvenidos al laboratorio de las nubes!"
+      },
+      {
+        "personaje": 0,
+        "texto": "¡Yo soy Zeus! Aquí apretamos, mojamos, frotamos y alumbramos cada material."
+      },
+      {
+        "personaje": 1,
+        "texto": "Después lo llevamos a su módulo: suave, áspero, liso, rugoso o esponjoso. ¡A investigar!"
+      }
+    ],
+    "presentaLab": "¡El laboratorio está encendido! Mira la plataforma de nubes y los cinco módulos.",
+    "presentaZeus": "Primero se explora el material con el dedo. Cuando el sensor se llena, los módulos se abren.",
+    "demoTexto": "¡Mira! Aprieto la muestra con el dedo y el sensor mide cuánto se hunde. Después tú eliges su módulo.",
+    "demoFin": "¡Ahora te toca a ti!",
+    "modulosListos": "¡Análisis listo! Los módulos se abrieron. ¿Cuál es su cualidad principal?",
+    "primero": {
+      "comprimir": "¡Primero aprieta la muestra con tu dedo!",
+      "esponja": "¡Primero lleva la muestra al agua y luego exprímela sobre el vaso!",
+      "superficie": "¡Primero toca el disco para que resbale por la pista!",
+      "escaner": "¡Primero mueve la linterna sobre la cámara oscura!"
+    },
+    "ayudaElige": "¿Cuál es su cualidad principal? Toca uno de los cinco módulos.",
+    "comenta": {
+      "suave": "¡Se siente delicadito!",
+      "aspero": "¡Uy, raspa y se frena!",
+      "liso": "¡Resbala, fiiiu!",
+      "rugoso": "¡Tiene bultos y grietas!",
+      "esponjoso": "¡Se hunde mucho y vuelve despacito!"
+    },
+    "relieve": {
+      "suave": "¡Con la luz se ven fibritas finitas!",
+      "aspero": "¡Se ven granitos puntiagudos!",
+      "liso": "¡Brilla y no tiene relieve!",
+      "rugoso": "¡Se ven bultos y grietas!",
+      "esponjoso": "¡Está llena de agujeritos!"
+    },
+    "pistas": {
+      "suave": "Pista: se siente delicado, como una caricia.",
+      "aspero": "Pista: raspa y frena el movimiento.",
+      "liso": "Pista: resbala sin tropezar con nada.",
+      "rugoso": "Pista: tiene bultos y grietas grandes.",
+      "esponjoso": "Pista: tiene agujeritos, se hunde mucho y guarda agua."
+    },
+    "aciertos": {
+      "suave": "¡Excelente análisis! Es suave.",
+      "aspero": "¡Excelente análisis! Es áspero: raspa.",
+      "liso": "¡Excelente análisis! Es liso: resbala.",
+      "rugoso": "¡Excelente análisis! Es rugoso: tiene bultos.",
+      "esponjoso": "¡Excelente análisis! Es esponjoso: se hunde y guarda agua."
+    },
+    "errorGenerico": "Mmm… el sensor necesita calibrarse. Explora otra vez y prueba otro módulo.",
+    "finalTitulo": "¡Científico Máster en Análisis de Texturas!",
+    "cierre": "¡Lo lograste! Apretaste, mojaste, frotaste y alumbraste. ¡Cada material quedó en su módulo!",
+    "finalZeus": "¡Recibes la medalla de Científico Máster en Análisis de Texturas!",
+    "victoria": "¡CIENTÍFICO MÁSTER EN TEXTURAS!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "juego": {
+    "metaComprimir": 1.6,
+    "metaEscaner": 0.6,
+    "ayudaMs": 8000,
+    "vozPausaMs": 2400,
+    "errorPistaTras": 2,
+    "empujes": 2
+  },
+  "demo": {
+    "objeto": "piedraPomez"
+  },
+  "retos": [
+    {
+      "id": "copo",
+      "mecanica": "comprimir",
+      "etiqueta": "RETO 1",
+      "nombre": "El Copo de Algodón",
+      "sub": "Compresión: aprieta y siente cómo se hunde",
+      "cantidad": 4,
+      "primero": "algodon",
+      "banco": [
+        "pluma",
+        "pompon",
+        "conejo",
+        "lana",
+        "esponja",
+        "malvavisco",
+        "almohada",
+        "cuchara",
+        "globo",
+        "manzana",
+        "corteza",
+        "nuez",
+        "estropajo",
+        "lija"
+      ],
+      "presentacion": "¡Examina este material! Pásale el dedo y comprueba su textura.",
+      "vozPresentacion": "zoe",
+      "acierto": "¡Muy bien! El algodón tiene una textura suave.",
+      "vozAcierto": "zoe",
+      "error": "Este material no parece ser muy suave, intenta con otro.",
+      "vozError": "zoe",
+      "pistaError": "Pista: el algodón es delicado como una caricia. ¡Se hunde un poquito y suelta motas de nube!",
+      "pregunta": "¡Otra muestra! Apriétala y siente cómo se hunde.",
+      "fin": "¡Reto de compresión completado! Sentiste lo que se hunde y lo que no.",
+      "siguiente": "¡Ahora vamos a la Esponja Mágica!"
+    },
+    {
+      "id": "esponja",
+      "mecanica": "esponja",
+      "etiqueta": "RETO 2",
+      "nombre": "La Esponja Mágica",
+      "sub": "Absorción y liberación: moja y exprime",
+      "cantidad": 4,
+      "primero": "esponja",
+      "banco": [
+        "almohada",
+        "malvavisco",
+        "lana",
+        "seda",
+        "pompon",
+        "toalla",
+        "cuchara",
+        "globo",
+        "cantoBlanco",
+        "manzana",
+        "corteza",
+        "estropajo"
+      ],
+      "presenta": "¡Llegó la Esponja Mágica! Aquí cada material se moja en el agua y después se exprime.",
+      "explica": "Arrastra la muestra al agua y déjala un ratito. Luego llévala al vaso y apriétala: ¿cuánta agua suelta?",
+      "pregunta": "¡Otra muestra! Mójala y exprímela.",
+      "fin": "¡Reto de absorción completado! Lo esponjoso guarda mucha agua.",
+      "siguiente": "¡Vamos al Taller de las Superficies!"
+    },
+    {
+      "id": "superficie",
+      "mecanica": "superficie",
+      "etiqueta": "RETO 3",
+      "nombre": "El Taller de las Superficies",
+      "sub": "Resistencia al deslizamiento: ¿hasta dónde resbala el disco?",
+      "cantidad": 4,
+      "banco": [
+        "seda",
+        "conejo",
+        "pluma",
+        "lija",
+        "estropajo",
+        "rallador",
+        "cuchara",
+        "cantoBlanco",
+        "manzana",
+        "corteza",
+        "pina",
+        "nuez",
+        "almohada",
+        "esponja"
+      ],
+      "presenta": "¡Bienvenido al Taller de las Superficies! La pista está forrada con el material.",
+      "explica": "Toca el disco y mira hasta dónde llega. Sobre lo liso resbala lejos; sobre lo áspero se frena rápido. ¡Hazlo dos veces!",
+      "pregunta": "¡Otra pista! Toca el disco y mira hasta dónde llega.",
+      "fin": "¡Reto de las superficies completado! Viste qué resbala y qué frena.",
+      "siguiente": "¡Último reto: el Escáner de Texturas!"
+    },
+    {
+      "id": "escaner",
+      "mecanica": "escaner",
+      "etiqueta": "RETO 4",
+      "nombre": "El Escáner de Texturas",
+      "sub": "Linterna y revelado de relieve",
+      "cantidad": 4,
+      "banco": [
+        "corteza",
+        "pina",
+        "nuez",
+        "lija",
+        "rallador",
+        "estropajo",
+        "pluma",
+        "seda",
+        "lana",
+        "globo",
+        "cuchara",
+        "esponja",
+        "malvavisco",
+        "conejo"
+      ],
+      "presenta": "¡La cámara del escáner está a oscuras! Hay un material escondido.",
+      "explica": "Mueve la linterna con el dedo sobre la cámara oscura: la luz revela el material y su relieve.",
+      "pregunta": "¡Otra muestra escondida! Alúmbrala con la linterna.",
+      "fin": "¡Reto del escáner completado! La luz mostró cada relieve.",
+      "siguiente": ""
+    }
+  ],
+  "objetos": {
+    "algodon": {
+      "nombre": "Copo de algodón",
+      "clase": "suave",
+      "especial": "copo"
+    },
+    "pluma": {
+      "nombre": "Pluma",
+      "clase": "suave"
+    },
+    "seda": {
+      "nombre": "Pañuelo de seda",
+      "clase": "suave"
+    },
+    "pompon": {
+      "nombre": "Pompón",
+      "clase": "suave"
+    },
+    "conejo": {
+      "nombre": "Conejito de peluche",
+      "clase": "suave"
+    },
+    "lana": {
+      "nombre": "Ovillo de lana",
+      "clase": "suave"
+    },
+    "toalla": {
+      "nombre": "Toalla",
+      "clase": "suave"
+    },
+    "lija": {
+      "nombre": "Lija",
+      "clase": "aspero"
+    },
+    "estropajo": {
+      "nombre": "Estropajo",
+      "clase": "aspero"
+    },
+    "rallador": {
+      "nombre": "Rallador",
+      "clase": "aspero"
+    },
+    "piedraPomez": {
+      "nombre": "Piedra pómez",
+      "clase": "aspero",
+      "soloDemo": true
+    },
+    "cantoBlanco": {
+      "nombre": "Piedra de río",
+      "clase": "liso"
+    },
+    "cuchara": {
+      "nombre": "Cuchara",
+      "clase": "liso"
+    },
+    "globo": {
+      "nombre": "Globo",
+      "clase": "liso"
+    },
+    "manzana": {
+      "nombre": "Manzana",
+      "clase": "liso"
+    },
+    "corteza": {
+      "nombre": "Corteza de árbol",
+      "clase": "rugoso"
+    },
+    "pina": {
+      "nombre": "Piña",
+      "clase": "rugoso"
+    },
+    "nuez": {
+      "nombre": "Nuez",
+      "clase": "rugoso"
+    },
+    "esponja": {
+      "nombre": "Esponja",
+      "clase": "esponjoso",
+      "especial": "esponja"
+    },
+    "malvavisco": {
+      "nombre": "Malvavisco",
+      "clase": "esponjoso"
+    },
+    "almohada": {
+      "nombre": "Almohada",
+      "clase": "esponjoso"
+    }
+  }
 }
