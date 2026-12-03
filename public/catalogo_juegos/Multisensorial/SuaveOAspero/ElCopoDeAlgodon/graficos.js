@@ -2,7 +2,7 @@
  * GraficosCopo — los dibujos de «¡El Copo de Algodón!» (window.GraficosCopo): todo SVG propio rasterizado a lienzos
  * antes de montar la escena. El copo de algodón, la esponja, la toalla, el vaso medidor, la linterna, el disco
  * deslizador, las gotas, las motas de nube, la medalla y los cinco íconos de los módulos clasificadores. Las demás
- * muestras vienen de objetos.js (ObjetosTextura).
+ * muestras vienen del inventario común ../comun/inventario-texturas.js (InventarioTexturas).
  *
  *   preparar()       → Promise: rasteriza todo una sola vez.
  *   lienzo(clave)    → canvas (con __escala) o null.   claves() → lista de claves.
@@ -468,14 +468,13 @@
         ];
     }
 
-    /** Muestras que trae objetos.js (las mismas de «Encuentra la textura»). */
-    var DE_OBJETOS = ["pluma", "pompon", "conejo", "lana", "malvavisco", "corteza", "estropajo", "pina", "rallador", "seda", "nuez", "cantoBlanco", "cuchara", "globo", "manzana", "piedraPomez", "lija"];
-
-    function listaCompleta() {
-        var otros = (global.ObjetosTextura && global.ObjetosTextura.lista ? global.ObjetosTextura.lista() : [])
-            .filter(function (p) { return DE_OBJETOS.indexOf(p[0]) >= 0; })
-            .map(function (p) { return ["obj-" + p[0], p[1], 1.4]; });
-        return lista().concat(otros);
+    /** Objetos para tocar: vienen del inventario común (../comun/inventario-texturas.js); si este juego ya dibuja
+     *  uno a su manera (arriba, en lista()), manda el propio. `ids`: solo los objetos que el juego va a usar. */
+    function listaCompleta(ids) {
+        var propios = lista(), salvo = {};
+        propios.forEach(function (p) { salvo[p[0]] = true; });
+        var inv = global.InventarioTexturas;
+        return propios.concat(inv ? inv.dibujos(ids, 1.4, salvo) : []);
     }
 
     function rasterizar(clave, fuente, k) {
@@ -495,8 +494,8 @@
         });
     }
 
-    function preparar() {
-        if (!listo) listo = Promise.all(listaCompleta().map(function (p) { return rasterizar(p[0], p[1], p[2]); }));
+    function preparar(ids) {
+        if (!listo) listo = Promise.all(listaCompleta(ids).map(function (p) { return rasterizar(p[0], p[1], p[2]); }));
         return listo;
     }
 

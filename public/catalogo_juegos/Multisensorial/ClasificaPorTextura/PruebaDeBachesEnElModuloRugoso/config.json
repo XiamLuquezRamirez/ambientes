@@ -1,248 +1,182 @@
 {
   "nombre": "¡Prueba De Baches En El Módulo Rugoso!",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: toca el objeto para sentir su textura y llévalo a su grupo.",
-    "demostracionAcierto": "¡Así se clasifica! La pluma es suave.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a clasificar objetos según su textura!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Toca cada objeto para sentirlo y llévalo a su grupo."
-      },
-      {
-        "personaje": 1,
-        "texto": "Siente, compara y clasifica. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
-    "cierre": "../../../sounds/victory.mp3",
+    "tema": "multisensorial",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
   },
-  "demo": {
-    "material": "pluma"
-  },
-  "materiales": {
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Algodón",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.15
-    },
-    "peluche": {
-      "img": "img/peluche.svg",
-      "nombre": "Peluche",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.2
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Seda",
-      "texturas": [
-        "suave",
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "seda",
-      "friccion": 0.05
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "squish",
-      "friccion": 0.3
-    },
-    "tela": {
-      "img": "img/tela_algodon.svg",
-      "nombre": "Tela de algodón",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.2
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "aspero",
-      "sonido": "rasc",
-      "friccion": 1
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza de árbol",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "rugoso",
-      "sonido": "croc",
-      "friccion": 0.85
-    },
-    "piedra_rugosa": {
-      "img": "img/piedra_rugosa.svg",
-      "nombre": "Piedra rugosa",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "rugoso",
-      "sonido": "croc",
-      "friccion": 0.8
-    },
-    "carton": {
-      "img": "img/carton.svg",
-      "nombre": "Cartón",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "tap",
-      "friccion": 0.35
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "ting",
-      "friccion": 0
-    },
-    "piedra_lisa": {
-      "img": "img/piedra_lisa.svg",
-      "nombre": "Piedra lisa",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "toc",
-      "friccion": 0.1
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.05
-    }
-  },
   "niveles": [
+    { "id": "5", "edad": "5-6 años", "titulo": "El Módulo Rugoso" }
+  ],
+  "textos": {
+    "tituloJuego": "CLASIFICA POR TEXTURA",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      { "personaje": 1, "texto": "¡Hola! Soy Zoe. ¡Bienvenidos al Módulo Rugoso del laboratorio de texturas!" },
+      { "personaje": 0, "texto": "¡Yo soy Zeus! Aquí buscamos superficies con bultos, grietas y relieves." },
+      { "personaje": 1, "texto": "Hay cuatro actividades: el módulo, el detector, la montaña y el taller. ¡Vamos!" }
+    ],
+    "presentaSala": "¡Mira! Este es el Módulo Rugoso. Sus sensores encuentran los bultos y las grietas.",
+    "demoTexto": "Mira cómo se prueba: acerco un objeto al módulo y sus sensores lo revisan.",
+    "demoFin": "¡Ahora te toca a ti! Nosotros salimos para que trabajes.",
+    "ayuda": "Toca un objeto para sentirlo y llévalo al módulo si es rugoso.",
+    "pista": "Pista: lo rugoso tiene bultos, grietas y granitos. Lo liso es parejito y brilla.",
+    "cierre": "¡Excelente! Clasificaste los objetos según su textura.",
+    "finalZeus": "¡Eres un Ingeniero Junior de Discriminación Táctil!",
+    "medalla": "Ingeniero Junior de Discriminación Táctil",
+    "victoria": "¡INGENIERO JUNIOR\nDE DISCRIMINACIÓN TÁCTIL!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "juego": {
+    "ayudaMs": 10000,
+    "vozPausaMs": 2200,
+    "pistaTras": 2
+  },
+  "objetos": {
+    "corteza": { "nombre": "Corteza de árbol", "sonido": "corteza", "comportamiento": { "relieve": 0.9, "grietas": 0.9, "brillo": 0.1 } },
+    "lija": { "nombre": "Lija", "sonido": "lija", "comportamiento": { "relieve": 0.6, "grietas": 0.2, "brillo": 0.05 } },
+    "piedra": { "nombre": "Piedra rugosa", "sonido": "piedra", "comportamiento": { "relieve": 0.9, "grietas": 0.6, "brillo": 0.1 } },
+    "estropajo": { "nombre": "Esponja áspera", "sonido": "lija", "comportamiento": { "relieve": 0.7, "grietas": 0.3, "brillo": 0.05 } },
+    "cemento": { "nombre": "Cemento irregular", "sonido": "piedra", "comportamiento": { "relieve": 0.8, "grietas": 0.7, "brillo": 0.05 } },
+    "maderaSinPulir": { "nombre": "Madera sin pulir", "clase": "rugoso", "color": "#c08a50", "frase": "¡La madera sin pulir tiene astillas y relieves!", "sonido": "corteza", "comportamiento": { "relieve": 0.7, "grietas": 0.8, "brillo": 0.1 } },
+    "cartonCorrugado": { "nombre": "Cartón corrugado", "clase": "rugoso", "color": "#d9a066", "frase": "¡El cartón corrugado tiene ondas y bultitos!", "sonido": "carton", "comportamiento": { "relieve": 0.6, "grietas": 0.4, "brillo": 0.1 } },
+    "ladrillo": { "nombre": "Ladrillo", "sonido": "piedra", "comportamiento": { "relieve": 0.7, "grietas": 0.5, "brillo": 0.05 } },
+    "piedraPomez": { "nombre": "Piedra pómez", "sonido": "piedra", "comportamiento": { "relieve": 0.8, "grietas": 0.4, "brillo": 0.05 } },
+    "pina": { "nombre": "Piña", "sonido": "corteza", "comportamiento": { "relieve": 0.9, "grietas": 0.5, "brillo": 0.15 } },
+    "nuez": { "nombre": "Nuez", "sonido": "corteza", "comportamiento": { "relieve": 0.8, "grietas": 0.8, "brillo": 0.1 } },
+    "coco": { "nombre": "Coco", "sonido": "corteza", "comportamiento": { "relieve": 0.7, "grietas": 0.4, "brillo": 0.05 } },
+    "vidrio": { "nombre": "Vidrio", "clase": "liso", "color": "#a5d8ff", "frase": "¡El vidrio es liso y brilla!", "sonido": "ting", "comportamiento": { "relieve": 0, "grietas": 0, "brillo": 1 } },
+    "seda": { "nombre": "Seda", "clase": "liso", "sonido": "seda", "comportamiento": { "relieve": 0, "grietas": 0, "brillo": 0.7 } },
+    "cantoBlanco": { "nombre": "Piedra lisa", "sonido": "ting", "comportamiento": { "relieve": 0, "grietas": 0, "brillo": 0.6 } },
+    "espejo": { "nombre": "Espejo", "sonido": "ting", "comportamiento": { "relieve": 0, "grietas": 0, "brillo": 1 } },
+    "canica": { "nombre": "Canica", "sonido": "ting", "comportamiento": { "relieve": 0, "grietas": 0, "brillo": 0.9 } },
+    "taza": { "nombre": "Taza", "sonido": "ting", "comportamiento": { "relieve": 0, "grietas": 0, "brillo": 0.8 } },
+    "plato": { "nombre": "Plato", "sonido": "ting", "comportamiento": { "relieve": 0, "grietas": 0, "brillo": 0.8 } },
+    "huevo": { "nombre": "Huevo", "sonido": "ting", "comportamiento": { "relieve": 0, "grietas": 0, "brillo": 0.5 } },
+    "cuchara": { "nombre": "Cuchara", "sonido": "ting", "comportamiento": { "relieve": 0, "grietas": 0, "brillo": 0.9 } },
+    "globo": { "nombre": "Globo", "sonido": "ting", "comportamiento": { "relieve": 0, "grietas": 0, "brillo": 0.8 } },
+    "boton": { "nombre": "Botón", "sonido": "ting", "comportamiento": { "relieve": 0, "grietas": 0, "brillo": 0.7 } },
+    "maderaPulida": { "nombre": "Madera pulida", "clase": "liso", "color": "#e8b77a", "frase": "¡La madera pulida es lisa y brilla!", "sonido": "ting", "comportamiento": { "relieve": 0, "grietas": 0, "brillo": 0.7 } }
+  },
+  "superficies": {
+    "cortezaTramo": { "nombre": "Corteza rugosa", "clase": "rugoso", "icono": "corteza", "colores": ["#a0703c", "#5c3a1a"] },
+    "piedraIrregular": { "nombre": "Piedra irregular", "clase": "rugoso", "icono": "piedra", "colores": ["#adb5bd", "#495057"] },
+    "lijaTramo": { "nombre": "Lija", "clase": "rugoso", "icono": "lija", "colores": ["#e0b872", "#9c6b2f"] },
+    "cementoTramo": { "nombre": "Cemento áspero", "clase": "rugoso", "icono": "cemento", "colores": ["#ced4da", "#6c757d"] },
+    "empedrado": { "nombre": "Empedrado", "clase": "rugoso", "icono": "piedra", "colores": ["#adb5bd", "#495057"] },
+    "grava": { "nombre": "Grava", "clase": "rugoso", "icono": "ladrillo", "colores": ["#ced4da", "#6c757d"] },
+    "cristalTramo": { "nombre": "Cristal liso", "clase": "liso", "icono": "vidrio", "colores": ["#e7f5ff", "#a5d8ff"] },
+    "maderaPulidaTramo": { "nombre": "Madera pulida", "clase": "liso", "icono": "maderaPulida", "colores": ["#ffd8a8", "#e8590c"] },
+    "sedaTramo": { "nombre": "Seda", "clase": "liso", "icono": "seda", "colores": ["#f3d9fa", "#da77f2"] },
+    "losa": { "nombre": "Piedra lisa", "clase": "liso", "icono": "cantoBlanco", "colores": ["#e9ecef", "#adb5bd"] },
+    "espejoTramo": { "nombre": "Espejo", "clase": "liso", "icono": "espejo", "colores": ["#dbe4ff", "#748ffc"] },
+    "hielo": { "nombre": "Hielo", "clase": "liso", "icono": "vidrio", "colores": ["#f1f9ff", "#c5e4ff"] }
+  },
+  "piezas": {
+    "placaLija": { "nombre": "Placa de lija", "clase": "rugoso", "icono": "lija" },
+    "bloqueCemento": { "nombre": "Bloque de cemento", "clase": "rugoso", "icono": "cemento" },
+    "ladrilloPieza": { "nombre": "Ladrillo", "clase": "rugoso", "icono": "ladrillo" },
+    "placaCorteza": { "nombre": "Placa de corteza", "clase": "rugoso", "icono": "corteza" },
+    "tapeteAgarre": { "nombre": "Tapete de agarre", "clase": "rugoso", "icono": "felpudo" },
+    "pomezPieza": { "nombre": "Piedra pómez", "clase": "rugoso", "icono": "piedraPomez" },
+    "tablaSinPulir": { "nombre": "Tabla sin pulir", "clase": "rugoso", "icono": "maderaSinPulir" },
+    "ventanaVidrio": { "nombre": "Ventana de vidrio", "clase": "liso", "icono": "vidrio" },
+    "espejoPieza": { "nombre": "Espejo", "clase": "liso", "icono": "espejo" },
+    "esferaCanica": { "nombre": "Esfera de canica", "clase": "liso", "icono": "canica" },
+    "discoPlato": { "nombre": "Disco de plato", "clase": "liso", "icono": "plato" },
+    "botonPieza": { "nombre": "Botón", "clase": "liso", "icono": "boton" },
+    "placaPiedraLisa": { "nombre": "Placa de piedra lisa", "clase": "liso", "icono": "cantoBlanco" }
+  },
+  "demo": { "objeto": "pluma" },
+  "guia": { "objeto": "pompon" },
+  "retos": [
     {
-      "id": "5",
-      "edad": "5-6 años",
-      "titulo": "La Estación de Clasificación de Materiales",
-      "escenario": "estacion",
-      "grupos": [
-        {
-          "id": "suave",
-          "nombre": "Módulo Suave",
-          "detalle": "Cojín de aire flotante",
-          "textura": "suave"
-        },
-        {
-          "id": "aspero",
-          "nombre": "Módulo Áspero",
-          "detalle": "Tolva abrasiva",
-          "textura": "aspero"
-        },
-        {
-          "id": "liso",
-          "nombre": "Módulo Liso",
-          "detalle": "Rampa de cristal",
-          "textura": "liso"
-        },
-        {
-          "id": "rugoso",
-          "nombre": "Módulo Rugoso",
-          "detalle": "Trituradora de relieves",
-          "textura": "rugoso"
-        }
-      ],
-      "retos": [
-        {
-          "id": "rugoso",
-          "titulo": "¡Prueba de Baches en el Módulo Rugoso!",
-          "grupo": "rugoso",
-          "objetos": [
-            "corteza",
-            "lija",
-            "piedra_rugosa",
-            "vidrio",
-            "seda"
-          ],
-          "correctos": [
-            "corteza",
-            "piedra_rugosa",
-            "lija"
-          ],
-          "presentacion": {
-            "voz": "zeus",
-            "texto": "¡Desafío final de precisión! Buscamos objetos con grietas y bordes desiguales. Selecciona y lleva al grupo de objetos rugosos todos los objetos rugosos."
-          },
-          "colocar": {
-            "efecto": "escanear3d",
-            "sonido": "clackcrocding"
-          },
-          "completo": {
-            "voz": "zeus",
-            "texto": "¡Muy bien! Clasificaste los objetos rugosos."
-          },
-          "rechazo": {
-            "efecto": "reboteSuave",
-            "sonido": "boing"
-          },
-          "error": {
-            "voz": "zoe",
-            "texto": "¡Esa superficie es uniforme y plana! Observa nuevamente. ¡Inténtalo otra vez!"
-          },
-          "iOrigen": 3
-        }
-      ],
-      "cierreEscena": null,
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Excelente! Clasificaste los objetos según su textura."
-      },
-      "premio": {
-        "titulo": "Diploma",
-        "nombre": "Ingeniero Junior de Discriminación Táctil",
-        "icono": "fa-scroll",
-        "tipo": "diploma"
-      },
-      "celebracion": "confetiTexturas"
+      "id": "modulo",
+      "mecanica": "modulo",
+      "etiqueta": "ACTIVIDAD 1",
+      "nombre": "¡Prueba de Baches en el Módulo Rugoso!",
+      "sub": "Lleva al Módulo Rugoso todos los objetos rugosos",
+      "color": "#ff922b",
+      "mezclas": [[2, 2], [1, 3]],
+      "imanPx": 120,
+      "banco": ["corteza", "lija", "piedra", "maderaSinPulir", "estropajo", "cartonCorrugado", "cemento",
+                "vidrio", "seda", "cantoBlanco", "espejo", "canica", "taza"],
+      "respaldo": ["corteza", "lija", "vidrio", "seda"],
+      "presentacion": { "voz": "zeus", "texto": "¡Desafío final de precisión! Buscamos objetos con grietas y bordes desiguales. Selecciona y lleva al grupo de objetos rugosos todos los objetos rugosos." },
+      "acierto": { "onomatopeya": "¡Clack-croc-ding!", "voz": "zeus", "texto": "¡Excelente! ¡Detecté muchos relieves y pequeñas irregularidades!" },
+      "rechazo": { "onomatopeya": "¡Boing!", "voz": "zoe", "texto": "¡Esa superficie es uniforme y plana! Observa nuevamente. ¡Inténtalo otra vez!" },
+      "completo": { "voz": "zeus", "texto": "¡Muy bien! ¡Clasificaste los objetos rugosos!" },
+      "ayuda": "Arrastra un objeto rugoso hasta la placa del Módulo Rugoso."
+    },
+    {
+      "id": "detector",
+      "mecanica": "detector",
+      "etiqueta": "ACTIVIDAD 2",
+      "nombre": "El Detector de Relieves y Grietas",
+      "sub": "Elige un objeto, pásale el detector y ponle su insignia",
+      "color": "#3bc9db",
+      "mezclas": [[2, 2]],
+      "imanPx": 100,
+      "escaneoMs": 1600,
+      "banco": ["corteza", "lija", "piedra", "cemento", "ladrillo", "piedraPomez", "pina", "nuez", "coco", "maderaSinPulir", "cartonCorrugado",
+                "vidrio", "cantoBlanco", "espejo", "canica", "plato", "huevo", "taza", "cuchara", "globo", "boton"],
+      "respaldo": ["piedra", "cemento", "espejo", "canica"],
+      "presentacion": { "voz": "zoe", "texto": "¡Vamos a investigar! Busca los objetos que tienen bultos, grietas o pequeños relieves. ¡Usa tu detector mágico!" },
+      "aciertoRugoso": { "voz": "zeus", "texto": "¡Lo encontré! ¡Esta superficie tiene muchos relieves!" },
+      "aciertoLiso": { "voz": "zoe", "texto": "¡Mira qué superficie tan uniforme! No tiene bultos ni grietas." },
+      "rechazo": { "voz": "zoe", "texto": "¡Mira otra vez la pantalla! ¿Tiene bultos y grietas, o es uniforme?" },
+      "escaneaPrimero": "Primero lleva el detector encima del objeto.",
+      "completo": { "voz": "zoe", "texto": "¡Fantástico! ¡Descubriste todos los relieves y superficies lisas!" },
+      "ayuda": "Toca un objeto y arrastra el detector encima de él."
+    },
+    {
+      "id": "montana",
+      "mecanica": "montana",
+      "etiqueta": "ACTIVIDAD 3",
+      "nombre": "La Montaña de las Texturas Irregulares",
+      "sub": "Toca el camino, mira a Pipo y elige la señal",
+      "color": "#51cf66",
+      "mezclas": [[2, 2]],
+      "maxSeguidos": 2,
+      "banco": ["cortezaTramo", "piedraIrregular", "lijaTramo", "cementoTramo", "empedrado", "grava",
+                "cristalTramo", "maderaPulidaTramo", "sedaTramo", "losa", "espejoTramo", "hielo"],
+      "respaldo": ["lijaTramo", "cristalTramo", "empedrado", "sedaTramo"],
+      "presentacion": { "voz": "zeus", "texto": "¡Ayuda a nuestro explorador! Busca las superficies rugosas que tienen muchos relieves y pequeñas irregularidades." },
+      "aciertoRugoso": { "voz": "zeus", "texto": "¡Esta superficie tiene muchos baches y relieves!" },
+      "aciertoLiso": { "voz": "zoe", "texto": "¡Qué superficie tan uniforme y suave!" },
+      "rechazo": { "voz": "zoe", "texto": "¡Mira cómo camina Pipo! ¿Tiene baches o es uniforme?" },
+      "pruebaPrimero": "Primero toca el camino que brilla para que Pipo lo pruebe.",
+      "completo": { "voz": "zeus", "texto": "¡Excelente! ¡Reconociste todas las superficies de la montaña!" },
+      "ayuda": "Toca el camino que brilla para que Pipo lo pruebe."
+    },
+    {
+      "id": "taller",
+      "mecanica": "taller",
+      "etiqueta": "ACTIVIDAD 4",
+      "nombre": "El Taller de Reparación de Superficies Rugosas",
+      "sub": "Golpea la pieza tres veces con el martillo y baja una palanca",
+      "color": "#fcc419",
+      "mezclas": [[2, 2]],
+      "golpes": 3,
+      "banco": ["placaLija", "bloqueCemento", "ladrilloPieza", "placaCorteza", "tapeteAgarre", "pomezPieza", "tablaSinPulir",
+                "ventanaVidrio", "espejoPieza", "esferaCanica", "discoPlato", "botonPieza", "placaPiedraLisa"],
+      "respaldo": ["placaLija", "bloqueCemento", "ventanaVidrio", "esferaCanica"],
+      "presentacion": { "voz": "zoe", "texto": "¡Bienvenido al taller! Vamos a revisar las superficies. Busca las que tienen bultos, grietas y relieves para comprobar cuáles son rugosas." },
+      "aciertoRugoso": { "voz": "zeus", "texto": "¡Muy bien! ¡Esta pieza tiene relieves y pequeñas irregularidades!" },
+      "aciertoLiso": { "voz": "zoe", "texto": "¡Esta pieza es lisa! No necesita una revisión de relieves." },
+      "rechazo": { "voz": "zoe", "texto": "¡Escucha el martillo otra vez! ¿Hace toc-trrr o ting?" },
+      "golpeaPrimero": "Primero golpea la pieza con el martillo. Tócala tres veces.",
+      "completo": { "voz": "zoe", "texto": "¡Lo lograste! ¡Nuestro taller ya reconoce todas las texturas!" },
+      "ayuda": "Toca una pieza del banco y después tócala tres veces para usar el martillo."
     }
   ]
 }

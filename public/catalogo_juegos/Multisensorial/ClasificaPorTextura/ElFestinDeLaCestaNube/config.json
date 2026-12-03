@@ -1,240 +1,138 @@
 {
-  "nombre": "¡El Festín De La Cesta Nube!",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: toca el objeto para sentir su textura y llévalo a su grupo.",
-    "demostracionAcierto": "¡Así se clasifica! La pluma es suave.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a clasificar objetos según su textura!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Toca cada objeto para sentirlo y llévalo a su grupo."
-      },
-      {
-        "personaje": 1,
-        "texto": "Siente, compara y clasifica. ¡Tú puedes!"
-      }
-    ]
-  },
+  "nombre": "Las Cestas Sensoriales: Clasifica por Textura",
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
-    "cierre": "../../../sounds/victory.mp3",
+    "tema": "multisensorial",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "material": "pluma"
-  },
-  "materiales": {
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Algodón",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.15
-    },
-    "peluche": {
-      "img": "img/peluche.svg",
-      "nombre": "Peluche",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.2
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Seda",
-      "texturas": [
-        "suave",
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "seda",
-      "friccion": 0.05
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "squish",
-      "friccion": 0.3
-    },
-    "tela": {
-      "img": "img/tela_algodon.svg",
-      "nombre": "Tela de algodón",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.2
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "aspero",
-      "sonido": "rasc",
-      "friccion": 1
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza de árbol",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "rugoso",
-      "sonido": "croc",
-      "friccion": 0.85
-    },
-    "piedra_rugosa": {
-      "img": "img/piedra_rugosa.svg",
-      "nombre": "Piedra rugosa",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "rugoso",
-      "sonido": "croc",
-      "friccion": 0.8
-    },
-    "carton": {
-      "img": "img/carton.svg",
-      "nombre": "Cartón",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "tap",
-      "friccion": 0.35
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "ting",
-      "friccion": 0
-    },
-    "piedra_lisa": {
-      "img": "img/piedra_lisa.svg",
-      "nombre": "Piedra lisa",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "toc",
-      "friccion": 0.1
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.05
-    }
   },
   "niveles": [
     {
       "id": "3",
       "edad": "3-4 años",
-      "titulo": "Las Cestas Sensoriales: Clasifica por Textura",
-      "escenario": "cestas",
-      "grupos": [
-        {
-          "id": "nube",
-          "nombre": "Cesta Nube Suave",
-          "textura": "suave",
-          "img": "img/cesta_nube.svg",
-          "reaccion": "swooshfluff"
-        },
-        {
-          "id": "roca",
-          "nombre": "Cesta Roca Áspera",
-          "textura": "aspero",
-          "img": "img/cesta_roca.svg",
-          "reaccion": "clackcroc"
-        }
-      ],
-      "retos": [
-        {
-          "id": "festin",
-          "titulo": "¡El Festín de la Cesta Nube!",
-          "grupo": "nube",
-          "objetos": [
-            "algodon",
-            "peluche",
-            "seda",
-            "lija"
-          ],
-          "correctos": [
-            "algodon",
-            "peluche",
-            "seda"
-          ],
-          "presentacion": {
-            "voz": "zoe",
-            "texto": "¡Hola! Vamos a llenar la Cesta Nube. Selecciona y lleva a la cesta todos los objetos que sean suaves. ¡Muy suaves!"
-          },
-          "colocar": {
-            "efecto": "brillaSalta",
-            "sonido": "dingfluff"
-          },
-          "completo": {
-            "voz": "zoe",
-            "texto": "¡Muy bien! Clasificaste los objetos suaves."
-          },
-          "rechazo": {
-            "efecto": "rebote",
-            "sonido": "boingrasc"
-          },
-          "error": {
-            "voz": "zeus",
-            "texto": "¡Uy! La lija raspa mucho, no encaja en la Cesta Nube. ¡Inténtalo otra vez!"
-          },
-          "iOrigen": 0
-        }
-      ],
-      "cierreEscena": {
-        "tipo": "desfile",
-        "titulo": "Desfile Sensorial de Cestas"
-      },
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Excelente! Clasificaste los objetos según su textura."
-      },
-      "premio": {
-        "titulo": "Medalla",
-        "nombre": "Gran Clasificador Sensorial",
-        "icono": "fa-medal",
-        "tipo": "medalla"
-      },
-      "celebracion": "baile"
+      "titulo": "Las Cestas Sensoriales"
     }
-  ]
+  ],
+  "textos": {
+    "tituloJuego": "CLASIFICA POR TEXTURA",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      { "personaje": 1, "texto": "¡Hola! Soy Zoe. ¡Bienvenidos a la sala de las Cestas Sensoriales!" },
+      { "personaje": 0, "texto": "¡Yo soy Zeus! Aquí tocamos los objetos para sentir si son suaves o ásperos." },
+      { "personaje": 1, "texto": "Y los llevamos a su cesta. ¡Vamos a clasificar por textura!" }
+    ],
+    "presentaSala": "¡Mira! Arriba está la mesa de objetos y en el centro, la Cesta Nube Suave.",
+    "demoTexto": "Primero toco el objeto para sentirlo. Si es suave, lo llevo a la Cesta Nube.",
+    "demoRechazo": "¡Uy! Este raspa. La Cesta Nube no lo recibe: se queda afuera, en el cojín de espera.",
+    "demoFin": "¡Ahora te toca a ti! Nosotros salimos para que juegues.",
+    "explorar": {
+      "algodon": "¡El algodón se aplasta, blandito!",
+      "peluche": "¡Mira cómo se mueven los pelitos del peluche!",
+      "seda": "¡La seda hace olitas, suavecita!",
+      "lija": "¡Rasc, rasc! La lija tiene granitos que raspan.",
+      "corteza": "¡La corteza tiene grietas y bultitos!",
+      "piedra": "¡Toc! La piedra rugosa es dura y áspera.",
+      "esponja": "¡La esponja se aprieta y vuelve!",
+      "telaAlgodon": "¡La tela de algodón es suavecita!"
+    },
+    "ayuda": "Toca un objeto para sentirlo y llévalo a la cesta.",
+    "ayudaVacio": "Arrastra un objeto hasta la cesta.",
+    "pistaSuave": "Pista: busca lo blandito, lo que se siente como una caricia.",
+    "pistaAspero": "Pista: busca lo que raspa y tiene bultitos.",
+    "nubeAcierto": [
+      "¡A la Cesta Nube!",
+      "¡Qué suavecito!",
+      "¡Otro más!"
+    ],
+    "rocaAcierto": [
+      "¡A la Cesta Roca!",
+      "¡Qué áspero!",
+      "¡Otro más!"
+    ],
+    "cierre": "¡Excelente! Clasificaste los objetos según su textura.",
+    "finalZeus": "¡Ganaste la medalla de Gran Clasificador Sensorial! ¡A bailar!",
+    "medalla": "Gran Clasificador Sensorial",
+    "desfile": "Desfile Sensorial de Cestas",
+    "victoria": "¡GRAN CLASIFICADOR\nSENSORIAL!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "cestas": {
+    "nube": { "nombre": "Cesta Nube Suave", "textura": "suave", "voz": "¡Swoosh-fluff!" },
+    "roca": { "nombre": "Cesta Roca Áspera", "textura": "aspero", "voz": "¡Clack-croc!" }
+  },
+  "objetos": {
+    "algodon": { "nombre": "Algodón", "reaccion": "algodon" },
+    "peluche": { "nombre": "Peluche", "reaccion": "peluche" },
+    "seda": { "nombre": "Seda", "reaccion": "seda" },
+    "lija": { "nombre": "Lija", "reaccion": "lija" },
+    "corteza": { "nombre": "Corteza de árbol", "reaccion": "corteza" },
+    "piedra": { "nombre": "Piedra rugosa", "reaccion": "piedra" },
+    "esponja": { "nombre": "Esponja", "reaccion": "esponja" },
+    "telaAlgodon": { "nombre": "Tela de algodón", "reaccion": "tela" },
+    "pluma": { "reaccion": "pluma" },
+    "pompon": { "reaccion": "algodon" },
+    "lana": { "reaccion": "peluche" },
+    "estropajo": { "reaccion": "lija" }
+  },
+  "demo": {
+    "cesta": "nube",
+    "objetos": ["pluma", "pompon", "lana", "estropajo"],
+    "suaves": ["pluma", "pompon", "lana"],
+    "aspero": "estropajo"
+  },
+  "retos": [
+    {
+      "id": "festin",
+      "etiqueta": "RETO 1",
+      "nombre": "¡El Festín de la Cesta Nube!",
+      "sub": "Lleva a la cesta los objetos suaves",
+      "cesta": "nube",
+      "objetos": ["algodon", "peluche", "seda", "lija"],
+      "correctos": ["algodon", "peluche", "seda"],
+      "presentacion": { "voz": "zoe", "texto": "¡Hola! Vamos a llenar la Cesta Nube. Selecciona y lleva a la cesta todos los objetos que sean suaves. ¡Muy suaves!" },
+      "acierto": { "efecto": "nube", "sonido": "dingFluff", "onomatopeya": "¡Ding-fluff!" },
+      "rechazo": { "efecto": "rebote", "sonido": "boingRasc", "onomatopeya": "¡Boing-rasc!", "voz": "zeus", "texto": "¡Uy! La lija raspa mucho, no encaja en la Cesta Nube. ¡Inténtalo otra vez!" },
+      "completo": { "voz": "zoe", "texto": "¡Muy bien! Clasificaste los objetos suaves." }
+    },
+    {
+      "id": "coleccion",
+      "etiqueta": "RETO 2",
+      "nombre": "¡La Colección de la Cesta Roca!",
+      "sub": "Lleva a la cesta los objetos ásperos",
+      "cesta": "roca",
+      "objetos": ["lija", "corteza", "piedra", "algodon"],
+      "correctos": ["lija", "corteza", "piedra"],
+      "presentacion": { "voz": "zeus", "texto": "¡Ahora necesitamos construir una colección rústica! Selecciona todos los objetos ásperos y rugosos." },
+      "acierto": { "efecto": "roca", "sonido": "clackCroc", "onomatopeya": "¡Clack-croc!" },
+      "rechazo": { "efecto": "flotar", "sonido": "flotar", "onomatopeya": "¡Fiuuu!", "voz": "zoe", "texto": "¡Ese algodón es demasiado blando y suave para esta cesta! Observa nuevamente. ¡Inténtalo otra vez!" },
+      "completo": { "voz": "zeus", "texto": "¡Muy bien! Clasificaste los objetos ásperos." }
+    },
+    {
+      "id": "granero",
+      "etiqueta": "RETO 3",
+      "nombre": "¡El Gran Granero de Texturas!",
+      "sub": "Busca los suaves: hay uno que raspa",
+      "cesta": "nube",
+      "objetos": ["esponja", "telaAlgodon", "peluche", "corteza"],
+      "correctos": ["esponja", "telaAlgodon", "peluche"],
+      "presentacion": { "voz": "zoe", "texto": "¡Último desafío! Selecciona y lleva al grupo de objetos suaves los que correspondan." },
+      "acierto": { "efecto": "estrellitas", "sonido": "puffYay", "onomatopeya": "¡Puff-yay!" },
+      "rechazo": { "efecto": "vibrar", "sonido": "vibrar", "onomatopeya": "¡Brrr!", "voz": "zeus", "texto": "¡Esa corteza es áspera y rugosa! Prueba con otro objeto." },
+      "completo": { "voz": "zoe", "texto": "¡Muy bien! Clasificaste los objetos suaves." }
+    }
+  ],
+  "juego": {
+    "ayudaMs": 9000,
+    "vozPausaMs": 2200,
+    "pistaTras": 2,
+    "zonaCesta": { "rx": 235, "ry": 165 }
+  }
 }

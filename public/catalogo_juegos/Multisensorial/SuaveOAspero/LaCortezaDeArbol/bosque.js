@@ -54,6 +54,11 @@
     function hsv(h, s, v) { return Phaser.Display.Color.HSVToRGB(((h % 1) + 1) % 1, s, v).color; }
     function mecanica() { return (S.reto && S.reto.mecanica) || "trazo"; }
     function cfgObj(id) { return S.objetos[id] || {}; }
+    /** Objetos del juego y los dibujos que piden (para rasterizar solo esos). */
+    function idsConDibujo() {
+        var ids = Object.keys(S.objetos);
+        return ids.concat(ids.map(function (id) { return S.objetos[id].dibujo; }).filter(Boolean));
+    }
     function hex(n) { return "#" + n.toString(16).padStart(6, "0"); }
     function info(o, extra) {
         var d = { id: o.id, clase: o.clase, especial: o.especial === "corteza", mecanica: o.mec || mecanica(), nombre: o.nombre, demo: !!o.demo };
@@ -1657,13 +1662,15 @@
         montar: function (contenedor, config) {
             el = contenedor;
             S.cfg = config;
-            S.objetos = config.objetos || {};
+            // objetos: ficha del inventario común + lo que cambie el config.json del juego (ver ../comun/inventario-texturas.js)
+            S.objetos = global.InventarioTexturas ? global.InventarioTexturas.combinar(config, { binario: true, edad: 5 }) : (config.objetos || {});
+            config.objetos = S.objetos;
             S.retos = config.retos || [];
             S.juego = config.juego || {};
             ponerNivel(0);
             S.retos.forEach(function (r) { var av = R.revisarReto(r, S.objetos); if (av.length) console.warn("[Corteza] avisos del reto " + (r.id || ""), av); });
             if (!Phaser || !el || !G) return Promise.resolve(false);
-            return Promise.all([fuentesListas(), G.preparar()]).then(function () {
+            return Promise.all([fuentesListas(), G.preparar(idsConDibujo())]).then(function () {
                 return new Promise(function (resolve) {
                     espera = resolve;
                     juego = new Phaser.Game({

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <radialGradient id="n" cx="0.42" cy="0.3" r="0.75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e5dbff"/></radialGradient>
+    <linearGradient id="i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd8a8"/><stop offset="1" stop-color="#ffec99"/></linearGradient>
+  </defs>
+  <!-- granero -->
+  <path d="M20 104 L120 36 L220 104 Z" fill="#a47148" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="38" y="100" width="164" height="118" fill="#f28b82" stroke="#ffffff" stroke-width="7"/>
+  <g stroke="#d9635a" stroke-width="2" opacity="0.8"><line x1="58" y1="104" x2="58" y2="216"/><line x1="78" y1="104" x2="78" y2="216"/><line x1="162" y1="104" x2="162" y2="216"/><line x1="182" y1="104" x2="182" y2="216"/></g>
+  <rect x="82" y="128" width="76" height="90" fill="url(#i)" stroke="#ffffff" stroke-width="6"/>
+  <circle cx="120" cy="80" r="15" fill="#ffe8a3" stroke="#ffffff" stroke-width="6"/>
+  <!-- estrellitas -->
+  <g fill="#ffd43b" stroke="#ffffff" stroke-width="2">
+    <path d="M30 40 l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1 Z"/>
+    <path d="M208 30 l3 7 l8 1 l-6 5 l2 8 l-7 -4 l-7 4 l2 -8 l-6 -5 l8 -1 Z"/>
+  </g>
+  <!-- Cesta Nube con su cara -->
+  <g transform="translate(120 186)">
+    <g fill="url(#n)" stroke="#9775fa" stroke-width="4">
+      <circle cx="-38" cy="0" r="22"/><circle cx="-14" cy="-10" r="26"/><circle cx="14" cy="-10" r="26"/><circle cx="38" cy="0" r="22"/>
+      <rect x="-56" y="-4" width="112" height="34" rx="17"/>
+    </g>
+    <rect x="-52" y="2" width="104" height="26" rx="13" fill="#ffffff"/>
+    <circle cx="-14" cy="8" r="4.5" fill="#5f3dc4"/><circle cx="14" cy="8" r="4.5" fill="#5f3dc4"/>
+    <path d="M-8 16 q8 7 16 0" stroke="#5f3dc4" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <circle cx="-28" cy="16" r="5" fill="#ff8fab" opacity="0.6"/><circle cx="28" cy="16" r="5" fill="#ff8fab" opacity="0.6"/>
+  </g>
+</svg>

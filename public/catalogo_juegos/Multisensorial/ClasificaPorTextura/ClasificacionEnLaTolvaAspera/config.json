@@ -1,248 +1,215 @@
 {
   "nombre": "¡Clasificación En La Tolva Áspera!",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: toca el objeto para sentir su textura y llévalo a su grupo.",
-    "demostracionAcierto": "¡Así se clasifica! La pluma es suave.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a clasificar objetos según su textura!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Toca cada objeto para sentirlo y llévalo a su grupo."
-      },
-      {
-        "personaje": 1,
-        "texto": "Siente, compara y clasifica. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
-    "cierre": "../../../sounds/victory.mp3",
+    "tema": "multisensorial",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "material": "pluma"
-  },
-  "materiales": {
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Algodón",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.15
-    },
-    "peluche": {
-      "img": "img/peluche.svg",
-      "nombre": "Peluche",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.2
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Seda",
-      "texturas": [
-        "suave",
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "seda",
-      "friccion": 0.05
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "squish",
-      "friccion": 0.3
-    },
-    "tela": {
-      "img": "img/tela_algodon.svg",
-      "nombre": "Tela de algodón",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.2
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "aspero",
-      "sonido": "rasc",
-      "friccion": 1
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza de árbol",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "rugoso",
-      "sonido": "croc",
-      "friccion": 0.85
-    },
-    "piedra_rugosa": {
-      "img": "img/piedra_rugosa.svg",
-      "nombre": "Piedra rugosa",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "rugoso",
-      "sonido": "croc",
-      "friccion": 0.8
-    },
-    "carton": {
-      "img": "img/carton.svg",
-      "nombre": "Cartón",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "tap",
-      "friccion": 0.35
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "ting",
-      "friccion": 0
-    },
-    "piedra_lisa": {
-      "img": "img/piedra_lisa.svg",
-      "nombre": "Piedra lisa",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "toc",
-      "friccion": 0.1
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.05
-    }
   },
   "niveles": [
     {
       "id": "5",
       "edad": "5-6 años",
-      "titulo": "La Estación de Clasificación de Materiales",
-      "escenario": "estacion",
-      "grupos": [
-        {
-          "id": "suave",
-          "nombre": "Módulo Suave",
-          "detalle": "Cojín de aire flotante",
-          "textura": "suave"
-        },
-        {
-          "id": "aspero",
-          "nombre": "Módulo Áspero",
-          "detalle": "Tolva abrasiva",
-          "textura": "aspero"
-        },
-        {
-          "id": "liso",
-          "nombre": "Módulo Liso",
-          "detalle": "Rampa de cristal",
-          "textura": "liso"
-        },
-        {
-          "id": "rugoso",
-          "nombre": "Módulo Rugoso",
-          "detalle": "Trituradora de relieves",
-          "textura": "rugoso"
-        }
-      ],
-      "retos": [
-        {
-          "id": "aspero",
-          "titulo": "¡Clasificación en la Tolva Áspera!",
-          "grupo": "aspero",
-          "objetos": [
-            "lija",
-            "corteza",
-            "piedra_rugosa",
-            "carton",
-            "seda"
-          ],
-          "correctos": [
-            "lija",
-            "corteza",
-            "piedra_rugosa"
-          ],
-          "presentacion": {
-            "voz": "zeus",
-            "texto": "¡Hora de separar elementos de alta fricción! Selecciona y lleva al grupo de objetos ásperos todos los objetos ásperos."
-          },
-          "colocar": {
-            "efecto": "triturar",
-            "sonido": "crocclack"
-          },
-          "completo": {
-            "voz": "zeus",
-            "texto": "¡Muy bien! Clasificaste los objetos ásperos."
-          },
-          "rechazo": {
-            "efecto": "deslizarFuera",
-            "sonido": "deslizar"
-          },
-          "error": {
-            "voz": "zoe",
-            "texto": "¡Ese material no raspa! El cartón es plano y la seda es suave. ¡Inténtalo otra vez!"
-          },
-          "iOrigen": 1
-        }
-      ],
-      "cierreEscena": null,
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Excelente! Clasificaste los objetos según su textura."
-      },
-      "premio": {
-        "titulo": "Diploma",
-        "nombre": "Ingeniero Junior de Discriminación Táctil",
-        "icono": "fa-scroll",
-        "tipo": "diploma"
-      },
-      "celebracion": "confetiTexturas"
+      "titulo": "La Estación de Clasificación de Materiales"
     }
-  ]
+  ],
+  "textos": {
+    "tituloJuego": "CLASIFICA POR TEXTURA",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      {
+        "personaje": 0,
+        "texto": "¡Hola! Soy Zeus. ¡Bienvenidos a la Estación de Clasificación de Materiales!"
+      },
+      {
+        "personaje": 1,
+        "texto": "¡Yo soy Zoe! Hoy encendemos la Tolva Áspera, la máquina que reconoce los materiales que raspan."
+      },
+      {
+        "personaje": 0,
+        "texto": "Hay cuatro niveles: explorar y arrastrar, la prensa de fricción, la cinta veloz y las cápsulas misteriosas."
+      }
+    ],
+    "presentaSala": "¡Mira! Arriba está la cinta con los materiales. En el centro trabaja el brazo robótico, y abajo está la Tolva Áspera con sus rodillos de fricción.",
+    "demoTexto": "Primero toco un material: la lupa me muestra su superficie. Si raspa, lo arrastro hasta la boca de la tolva.",
+    "demoRechazo": "¡Uy! El pompón es suavecito. La tolva lo devuelve deslizándolo a la cinta.",
+    "demoFin": "¡Ahora te toca a ti! Nosotros salimos para que trabajes.",
+    "explorar": {
+      "lija": "¡Mira los granitos de la lija! La pinza vibra: rasc, rasc.",
+      "corteza": "¡La corteza tiene surcos profundos y grietitas!",
+      "piedra": "¡La piedra tiene bultos y bordes disparejos!",
+      "carton": "¡El cartón es plano y sus bordes son rectos!",
+      "seda": "¡La seda hace pliegues y brilla suavecito!"
+    },
+    "ayuda": "Toca un material para mirarlo con la lupa y arrástralo a la boca de la tolva.",
+    "ayudaVacio": "Lleva el material hasta la boca de la Tolva Áspera.",
+    "pista": "Pista: lo áspero tiene granitos, surcos o bultos que raspan.",
+    "aciertos": [
+      "¡A la tolva!",
+      "¡Eso sí raspa!"
+    ],
+    "cierre": "¡La Tolva Áspera clasificó todos los materiales que raspan! ¡La estación funciona perfecto!",
+    "finalZeus": "¡Eres un gran técnico de materiales!",
+    "completada": "¡Tolva Áspera completa!",
+    "retoCompletado": "¡Reto completado!",
+    "medalla": "Técnico de la Tolva Áspera",
+    "victoria": "¡GRAN TÉCNICO\nDE MATERIALES!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "cestas": {
+    "aspero": {
+      "nombre": "Tolva Áspera",
+      "textura": "aspero"
+    }
+  },
+  "objetos": {
+    "lija": { "nombre": "Lija", "reaccion": "lija" },
+    "corteza": { "nombre": "Corteza de árbol", "reaccion": "corteza" },
+    "piedra": { "nombre": "Piedra rugosa", "reaccion": "piedra" },
+    "carton": { "nombre": "Cartón", "clase": "liso", "cualidad": "liso", "color": "#d8a066", "frase": "¡El cartón es plano!", "reaccion": "carton" },
+    "seda": { "nombre": "Seda", "reaccion": "seda" },
+    "estropajo": { "reaccion": "lija" },
+    "pollito": { "reaccion": "peluche" },
+    "ladrillo": { "reaccion": "piedra" },
+    "cobija": { "reaccion": "tela" },
+    "felpudo": { "reaccion": "lija" },
+    "ramita": { "reaccion": "corteza" },
+    "oveja": { "reaccion": "algodon" },
+    "cemento": { "reaccion": "piedra" },
+    "conejo": { "reaccion": "peluche" },
+    "rallador": { "reaccion": "lija" },
+    "toalla": { "reaccion": "tela" },
+    "almohada": { "reaccion": "esponja" },
+    "nuez": { "reaccion": "corteza" },
+    "gorro": { "reaccion": "tela" },
+    "lima": { "reaccion": "lija" },
+    "malvavisco": { "reaccion": "esponja" },
+    "piedraPomez": { "reaccion": "piedra" },
+    "cepillo": { "reaccion": "lija" },
+    "pompon": { "reaccion": "algodon" }
+  },
+  "demo": {
+    "cesta": "aspero",
+    "objetos": ["cepillo", "pompon"],
+    "correctos": ["cepillo"],
+    "fuera": "pompon"
+  },
+  "retos": [
+    {
+      "id": "aspero",
+      "etiqueta": "NIVEL 1",
+      "nombre": "¡Clasificación en la Tolva Áspera!",
+      "sub": "Toca para explorar y arrastra lo áspero a la tolva",
+      "cesta": "aspero",
+      "mecanica": "arrastrar",
+      "color": "#69db7c",
+      "objetos": ["lija", "corteza", "piedra", "carton", "seda"],
+      "correctos": ["lija", "corteza", "piedra"],
+      "presentacion": {
+        "voz": "zeus",
+        "texto": "¡Hora de separar elementos de alta fricción! Selecciona y lleva al grupo de objetos ásperos todos los objetos ásperos."
+      },
+      "acierto": { "sonido": "crocClack", "onomatopeya": "¡Croc-clack!" },
+      "rechazo": {
+        "sonido": "deslizar",
+        "onomatopeya": "¡Fiuuu!",
+        "voz": "zoe",
+        "texto": "¡Ese material no raspa! El cartón es plano y la seda es suave. ¡Inténtalo otra vez!"
+      },
+      "completo": { "voz": "zeus", "texto": "¡Muy bien! Clasificaste los objetos ásperos." }
+    },
+    {
+      "id": "prensa",
+      "etiqueta": "NIVEL 2",
+      "nombre": "¡La prensa de fricción!",
+      "sub": "Aprieta cada material y decide a dónde va",
+      "cesta": "aspero",
+      "mecanica": "prensa",
+      "color": "#ff922b",
+      "objetos": ["estropajo", "pollito", "ladrillo", "cobija", "felpudo"],
+      "correctos": ["estropajo", "ladrillo", "felpudo"],
+      "presentacion": {
+        "voz": "zoe",
+        "texto": "¡La prensa de fricción prueba los materiales! Mantén el dedo para apretar. Lo áspero raspa y saca chispas: llévalo a la tolva. Lo suave se hunde: llévalo a revisión."
+      },
+      "acierto": { "sonido": "crocClack", "onomatopeya": "¡Croc-clack!" },
+      "rechazo": {
+        "sonido": "deslizar",
+        "onomatopeya": "¡Fiuuu!",
+        "voz": "zoe",
+        "texto": "¡Ese material se hundió y no raspa! Va a la bandeja de revisión. ¡Inténtalo otra vez!"
+      },
+      "aprieta": "¡Primero apriétalo! Deja el dedo quieto sobre la prensa.",
+      "revision": "¡Muy bien! Lo suave va a revisión.",
+      "revisionNo": "¡Ese sacó chispas y raspa! Llévalo a la Tolva Áspera.",
+      "ayuda": "Deja el dedo sobre el material para apretarlo y luego arrástralo.",
+      "completo": { "voz": "zeus", "texto": "¡Excelente! La prensa de fricción encontró todos los materiales ásperos." }
+    },
+    {
+      "id": "cinta",
+      "etiqueta": "NIVEL 3",
+      "nombre": "¡La cinta veloz!",
+      "sub": "Toca lo áspero cuando pase",
+      "cesta": "aspero",
+      "mecanica": "cinta",
+      "color": "#ffd43b",
+      "objetos": ["ramita", "oveja", "cemento", "conejo", "rallador", "toalla"],
+      "correctos": ["ramita", "cemento", "rallador"],
+      "presentacion": {
+        "voz": "zeus",
+        "texto": "¡La cinta se mueve rápido! Toca los objetos ásperos cuando pasen y el brazo los llevará a la tolva. Deja que lo suave siga su camino."
+      },
+      "acierto": { "sonido": "crocClack", "onomatopeya": "¡Croc-clack!" },
+      "rechazo": {
+        "sonido": "deslizar",
+        "onomatopeya": "¡Fiuuu!",
+        "voz": "zoe",
+        "texto": "¡Ese es suave y no raspa! La tolva no lo necesita. Déjalo pasar."
+      },
+      "escapa": "¡Se fue un material áspero! No pasa nada: volverá a pasar.",
+      "dejaPasar": "¡Bien! Lo suave sigue su camino.",
+      "ayuda": "Espera a que pase un material áspero y tócalo.",
+      "completo": { "voz": "zoe", "texto": "¡Qué rapidez! Atrapaste todos los materiales ásperos." }
+    },
+    {
+      "id": "capsulas",
+      "etiqueta": "NIVEL 4",
+      "nombre": "¡Las cápsulas misteriosas!",
+      "sub": "Mira con la lupa y lleva lo áspero a la tolva",
+      "cesta": "aspero",
+      "mecanica": "capsulas",
+      "color": "#b197fc",
+      "objetos": ["almohada", "nuez", "gorro", "lima", "malvavisco", "piedraPomez"],
+      "correctos": ["nuez", "lima", "piedraPomez"],
+      "presentacion": {
+        "voz": "zoe",
+        "texto": "¡Estas cápsulas esconden materiales! Arrastra la lupa sobre cada cápsula para ver su superficie. Si es áspera, lleva la cápsula a la tolva."
+      },
+      "acierto": { "sonido": "crocClack", "onomatopeya": "¡Croc-clack!" },
+      "rechazo": {
+        "sonido": "deslizar",
+        "onomatopeya": "¡Fiuuu!",
+        "voz": "zeus",
+        "texto": "¡Era suave! Mira otra vez con la lupa: lo áspero tiene granitos, surcos o bultos. ¡Inténtalo otra vez!"
+      },
+      "sinLupa": "¡Primero mírala con la lupa!",
+      "mira": "¿Granitos que raspan o fibras suaves?",
+      "ayuda": "Arrastra la lupa sobre una cápsula para ver qué hay adentro.",
+      "completo": { "voz": "zeus", "texto": "¡Increíble! Descubriste todos los materiales ásperos escondidos." }
+    }
+  ],
+  "juego": {
+    "ambiente": "estacion",
+    "ayudaMs": 9000,
+    "vozPausaMs": 2200,
+    "pistaTras": 2
+  }
 }

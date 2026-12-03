@@ -1,0 +1,283 @@
+/**
+ * SonidosCestas — efectos de la Estación de Materiales (Tolva Áspera) sintetizados con Web Audio (window.SonidosCestas).
+ * Copia de los de «Las Cestas Sensoriales» más los de la tolva: crocClack (acierto), chispitas, recibe, rechazo,
+ * deslizar (el material sale suave de la tolva), tolvaSube y el toque del cartón. Nada estridente: volúmenes bajos.
+ * Dos buses (fondo y efectos) para Polimotor/comun/volumen.js. Cada efecto tiene su tope de repetición.
+ *
+ * Cestas:  swooshFluff (la Cesta Nube aparece / recibe), clackCroc (la Cesta Roca), dingFluff (cascabel del acierto
+ *          suave), puffYay (estrellitas y aplausos suaves), boingRasc (rebote con chispita), flotar (el algodón sale
+ *          flotando), vibrar (la cesta vibra y expulsa).
+ * Texturas al tocar: algodon, peluche, seda, lija, corteza, piedra, esponja, tela, pluma.
+ */
+(function (global) {
+    "use strict";
+
+    var ctx = null, maestro = null, busFondo = null, busEfectos = null, ruido = null;
+    var nivelFondo = 0.14, nivelEfectos = 0.85, mudo = false;
+    var ultimo = {};
+
+    function crear() {
+        if (ctx) return ctx;
+        var AC = global.AudioContext || global.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+        var comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -14; comp.ratio.value = 6;
+        maestro = ctx.createGain(); maestro.gain.value = 1;
+        busFondo = ctx.createGain(); busFondo.gain.value = nivelFondo;
+        busEfectos = ctx.createGain(); busEfectos.gain.value = nivelEfectos;
+        busFondo.connect(maestro); busEfectos.connect(comp); comp.connect(maestro); maestro.connect(ctx.destination);
+        ruido = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+        var d = ruido.getChannelData(0);
+        for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        return ctx;
+    }
+    function ahora() { return ctx ? ctx.currentTime : 0; }
+    function listo() { return !!(crear() && ctx.state === "running" && !mudo); }
+    function libre(n, ms) { var t = Date.now(); if (ultimo[n] && t - ultimo[n] < ms) return false; ultimo[n] = t; return true; }
+
+    function tono(f, dur, o) {
+        if (!listo()) return;
+        o = o || {};
+        var t = ahora() + (o.retraso || 0);
+        var os = ctx.createOscillator(), g = ctx.createGain();
+        os.type = o.tipo || "sine";
+        os.frequency.setValueAtTime(f, t);
+        if (o.hasta) os.frequency.exponentialRampToValueAtTime(o.hasta, t + dur);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(o.vol || 0.3, t + (o.ataque || 0.01));
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        os.connect(g); g.connect(busEfectos);
+        os.start(t); os.stop(t + dur + 0.05);
+    }
+    function soplo(dur, o) {
+        if (!listo()) return;
+        o = o || {};
+        var t = ahora() + (o.retraso || 0);
+        var s = ctx.createBufferSource(); s.buffer = ruido;
+        s.playbackRate.value = o.rate || 1;
+        var fl = ctx.createBiquadFilter(); fl.type = o.filtro || "bandpass";
+        fl.frequency.setValueAtTime(o.f || 2000, t);
+        if (o.hasta) fl.frequency.exponentialRampToValueAtTime(o.hasta, t + dur);
+        fl.Q.value = o.q || 1.2;
+        var g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(o.vol || 0.3, t + (o.ataque || 0.01));
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        s.connect(fl); fl.connect(g); g.connect(busEfectos);
+        s.start(t, Math.random() * 1.5); s.stop(t + dur + 0.05);
+    }
+    function cascabel(base, retraso, vol) {
+        [1, 1.5, 2.01, 2.99].forEach(function (k, i) { tono(base * k, 0.5 - i * 0.08, { vol: (vol || 0.16) / (i + 1), retraso: (retraso || 0) + i * 0.006 }); });
+    }
+
+    // ------------------------------------------------------------------ las cestas
+
+    /** ¡Swoosh-fluff!: un soplo que sube (swoosh) y uno grave y algodonoso (fluff). */
+    function swooshFluff() {
+        if (!libre("swooshFluff", 300)) return;
+        soplo(0.32, { f: 500, hasta: 2600, q: 0.9, vol: 0.16, ataque: 0.07 });
+        soplo(0.4, { f: 700, hasta: 260, filtro: "lowpass", vol: 0.24, ataque: 0.04, retraso: 0.28 });
+    }
+    /** ¡Ding-fluff!: cascabel suave y el fluff de la nube que se aprieta. */
+    function dingFluff() {
+        cascabel(1318, 0, 0.18);
+        cascabel(1760, 0.12, 0.12);
+        soplo(0.35, { f: 800, hasta: 300, filtro: "lowpass", vol: 0.2, ataque: 0.03, retraso: 0.2 });
+    }
+    /** ¡Clack-croc!: dos golpes secos de piedra y un crujido. */
+    function clackCroc() {
+        tono(260, 0.09, { tipo: "triangle", hasta: 120, vol: 0.3 });
+        soplo(0.06, { f: 1800, q: 3, vol: 0.24 });
+        tono(190, 0.1, { tipo: "triangle", hasta: 90, vol: 0.26, retraso: 0.13 });
+        soplo(0.05, { f: 1200, q: 4, vol: 0.2, retraso: 0.13 });
+        for (var i = 0; i < 4; i++) soplo(0.03, { f: 2600 + Math.random() * 1500, q: 5, vol: 0.12, retraso: 0.26 + i * 0.045 });
+        [988, 1318].forEach(function (f, i) { tono(f, 0.3, { vol: 0.08, retraso: 0.42 + i * 0.09 }); });
+    }
+    /** ¡Puff-yay!: un puff de nube, campanitas de colores y aplausos suaves. */
+    function puffYay() {
+        soplo(0.3, { f: 600, hasta: 240, filtro: "lowpass", vol: 0.22, ataque: 0.02 });
+        [1046, 1318, 1568, 2093].forEach(function (f, i) { tono(f, 0.35, { tipo: "triangle", vol: 0.1, retraso: 0.15 + i * 0.07 }); });
+        for (var i = 0; i < 10; i++) soplo(0.04, { f: 1500 + Math.random() * 900, q: 1.4, vol: 0.06 + Math.random() * 0.04, retraso: 0.4 + i * 0.07 + Math.random() * 0.03 });
+    }
+    /** ¡Boing-rasc!: un resorte que rebota y una chispita de raspado. */
+    function boingRasc() {
+        tono(170, 0.36, { tipo: "sine", hasta: 520, vol: 0.2 });
+        tono(340, 0.3, { tipo: "sine", hasta: 260, vol: 0.08, retraso: 0.12 });
+        soplo(0.12, { f: 3200, q: 2.2, vol: 0.14, retraso: 0.3 });
+        soplo(0.08, { f: 4200, q: 3, vol: 0.1, retraso: 0.44 });
+        tono(2600, 0.08, { tipo: "square", vol: 0.03, retraso: 0.32 });
+    }
+    /** El algodón sale flotando: fiuuu que sube y baja. */
+    function flotar() {
+        tono(500, 0.9, { tipo: "sine", hasta: 1100, vol: 0.1, ataque: 0.15 });
+        tono(1100, 0.8, { tipo: "sine", hasta: 700, vol: 0.06, ataque: 0.2, retraso: 0.8 });
+        soplo(1.2, { f: 1200, hasta: 2600, q: 0.7, vol: 0.06, ataque: 0.3 });
+    }
+    /** La cesta vibra y expulsa: brrr grave y un empujoncito. */
+    function vibrar() {
+        tono(90, 0.5, { tipo: "sawtooth", vol: 0.07, ataque: 0.02 });
+        tono(96, 0.5, { tipo: "square", vol: 0.03, ataque: 0.02 });
+        soplo(0.25, { f: 500, hasta: 1400, q: 1.2, vol: 0.12, retraso: 0.45 });
+        tono(330, 0.15, { tipo: "triangle", hasta: 220, vol: 0.12, retraso: 0.5 });
+    }
+    /** La cesta abre la boca cuando el objeto pasa por encima. */
+    function abrir() { if (libre("abrir", 500)) tono(600, 0.14, { tipo: "sine", hasta: 900, vol: 0.06 }); }
+    /** La cesta grande entra o sale del centro. */
+    function entraCesta(tipo) {
+        if (tipo === "roca") { soplo(0.6, { f: 300, hasta: 160, filtro: "lowpass", vol: 0.25, ataque: 0.1 }); tono(80, 0.5, { tipo: "triangle", vol: 0.12, ataque: 0.05 }); }
+        else swooshFluff();
+    }
+
+    // ------------------------------------------------------------------ texturas al tocar
+
+    function algodon() { if (!libre("algodon", 260)) return; soplo(0.28, { f: 520, hasta: 240, filtro: "lowpass", vol: 0.22, ataque: 0.03 }); soplo(0.25, { f: 1400, hasta: 700, q: 0.8, vol: 0.06, retraso: 0.16 }); }
+    function peluche() { if (!libre("peluche", 300)) return; soplo(0.32, { f: 900, hasta: 1500, q: 0.6, vol: 0.09, ataque: 0.08 }); tono(880, 0.18, { tipo: "triangle", hasta: 1100, vol: 0.05, retraso: 0.12 }); }
+    function seda() { if (!libre("seda", 280)) return; soplo(0.45, { f: 2600, hasta: 5200, q: 0.9, vol: 0.08, ataque: 0.12 }); tono(1760, 0.4, { vol: 0.04, ataque: 0.1, retraso: 0.1 }); }
+    function tela() { if (!libre("tela", 280)) return; soplo(0.35, { f: 1800, hasta: 900, q: 0.7, vol: 0.08, ataque: 0.08 }); }
+    function pluma() { if (!libre("pluma", 280)) return; soplo(0.4, { f: 3200, hasta: 4800, q: 0.8, vol: 0.05, ataque: 0.15 }); }
+    function lija(v) {
+        if (!libre("lija", 200)) return;
+        v = Math.max(0.3, Math.min(1, Number(v) || 0.7));
+        var vol = 0.12 + v * 0.14;
+        soplo(0.09, { f: 2800 + v * 1600, q: 2.5, vol: vol, rate: 0.8 });
+        soplo(0.11, { f: 3600 + v * 1400, q: 2, vol: vol * 0.9, retraso: 0.11, rate: 0.9 });
+        for (var i = 0; i < 4; i++) soplo(0.02, { f: 5200, q: 6, vol: vol * 0.6, retraso: i * 0.05 });
+    }
+    function corteza() {
+        if (!libre("corteza", 220)) return;
+        soplo(0.05, { f: 600, q: 3, vol: 0.22 });
+        tono(150, 0.07, { tipo: "triangle", hasta: 80, vol: 0.14 });
+        soplo(0.12, { f: 2200, hasta: 1400, q: 1.6, vol: 0.12, retraso: 0.06 });
+    }
+    function piedra() { if (!libre("piedra", 220)) return; tono(210, 0.12, { tipo: "triangle", hasta: 110, vol: 0.26 }); soplo(0.05, { f: 1500, q: 3, vol: 0.14 }); }
+    /** Cartón: toc sordo y plano, sin raspado. */
+    function carton() { if (!libre("carton", 240)) return; tono(150, 0.1, { tipo: "sine", hasta: 110, vol: 0.18 }); soplo(0.08, { f: 700, hasta: 400, filtro: "lowpass", vol: 0.12 }); }
+    function esponja() { if (!libre("esponja", 300)) return; soplo(0.25, { f: 700, hasta: 1600, q: 2, vol: 0.12 }); tono(240, 0.2, { tipo: "triangle", hasta: 200, vol: 0.06 }); }
+
+    // ------------------------------------------------------------------ la estación (Módulo Suave)
+
+    /** ¡Swoosh-ding!: el cojín de aire absorbe con un soplo y suena la campanita del LED verde. */
+    function swooshDing() {
+        soplo(0.42, { f: 400, hasta: 2400, q: 0.8, vol: 0.2, ataque: 0.08 });
+        soplo(0.35, { f: 900, hasta: 250, filtro: "lowpass", vol: 0.18, ataque: 0.04, retraso: 0.3 });
+        cascabel(1568, 0.38, 0.2);
+        tono(2093, 0.5, { tipo: "sine", vol: 0.08, retraso: 0.48 });
+    }
+    /** ¡Rasc-boing!: raspado de la lija contra la barrera y el rebote del módulo. */
+    function rascBoing() {
+        for (var i = 0; i < 5; i++) soplo(0.06, { f: 3000 + Math.random() * 1500, q: 2.4, vol: 0.2, retraso: i * 0.05 });
+        tono(120, 0.25, { tipo: "sawtooth", hasta: 80, vol: 0.06, retraso: 0.02 });
+        tono(160, 0.42, { tipo: "sine", hasta: 560, vol: 0.22, retraso: 0.28 });
+        tono(560, 0.3, { tipo: "sine", hasta: 300, vol: 0.1, retraso: 0.6 });
+    }
+    /** Zumbido del electroimán al encender la pinza. */
+    function iman() { if (!libre("iman", 250)) return; tono(110, 0.3, { tipo: "sawtooth", vol: 0.04, ataque: 0.04 }); tono(220, 0.25, { tipo: "sine", hasta: 330, vol: 0.06, ataque: 0.03 }); }
+    /** Motor del brazo robótico. */
+    function servo() { if (!libre("servo", 220)) return; tono(300, 0.22, { tipo: "square", hasta: 420, vol: 0.025, ataque: 0.03 }); soplo(0.2, { f: 1200, q: 4, vol: 0.03 }); }
+    /** La lupa térmica escanea: barrido que sube. */
+    function escaneo() { if (!libre("escaneo", 400)) return; tono(700, 0.35, { tipo: "sine", hasta: 1800, vol: 0.06, ataque: 0.05 }); tono(1400, 0.08, { tipo: "triangle", vol: 0.05, retraso: 0.36 }); }
+    /** Un LED se enciende. */
+    function led() { if (!libre("led", 90)) return; tono(1760, 0.12, { tipo: "triangle", vol: 0.1 }); tono(2637, 0.1, { tipo: "sine", vol: 0.05, retraso: 0.06 }); }
+    /** La estación cambia de nivel: persianas metálicas. */
+    function transforma() {
+        if (!libre("transforma", 400)) return;
+        soplo(0.45, { f: 300, hasta: 1500, q: 1.5, vol: 0.12, ataque: 0.05 });
+        tono(90, 0.45, { tipo: "triangle", hasta: 140, vol: 0.1 });
+        tono(220, 0.08, { tipo: "square", vol: 0.04, retraso: 0.45 });
+    }
+    /** La cinta arranca. */
+    function cinta() { if (!libre("cinta", 600)) return; tono(70, 0.8, { tipo: "sawtooth", hasta: 110, vol: 0.04, ataque: 0.2 }); soplo(0.7, { f: 500, q: 2, vol: 0.05, ataque: 0.2 }); }
+    /** Pistón de la prensa de aire. */
+    function prensa() { if (!libre("prensa", 300)) return; soplo(0.6, { f: 1800, hasta: 600, q: 0.9, vol: 0.14, ataque: 0.05 }); tono(140, 0.4, { tipo: "triangle", hasta: 90, vol: 0.08 }); }
+    /** El material cae en la bandeja de revisión. */
+    function revision() { tono(180, 0.12, { tipo: "triangle", hasta: 110, vol: 0.25 }); soplo(0.06, { f: 1500, q: 3, vol: 0.16 }); tono(660, 0.2, { tipo: "triangle", vol: 0.07, retraso: 0.15 }); }
+    /** Se abre una cápsula misteriosa. */
+    function capsula() { soplo(0.25, { f: 2500, hasta: 900, q: 1, vol: 0.12 }); tono(880, 0.25, { tipo: "sine", hasta: 1320, vol: 0.08, retraso: 0.05 }); }
+
+    // ------------------------------------------------------------------ la Tolva Áspera
+
+    /** ¡Croc-clack!: crujido de los rodillos (croc), un clack metálico redondo y su campanita verde. */
+    function crocClack() {
+        if (!libre("crocClack", 300)) return;
+        for (var i = 0; i < 5; i++) soplo(0.05, { f: 1400 + Math.random() * 1200, q: 3, vol: 0.16, retraso: i * 0.045 });
+        tono(180, 0.12, { tipo: "triangle", hasta: 90, vol: 0.22, retraso: 0.02 });
+        tono(240, 0.1, { tipo: "triangle", hasta: 120, vol: 0.2, retraso: 0.26 });
+        tono(1200, 0.07, { tipo: "square", vol: 0.03, retraso: 0.27 });
+        soplo(0.06, { f: 2600, q: 5, vol: 0.14, retraso: 0.27 });
+        cascabel(1568, 0.42, 0.14);
+    }
+    /** Chispitas sonoras: campanitas finas y rápidas. */
+    function chispitas() {
+        if (!libre("chispitas", 250)) return;
+        for (var i = 0; i < 7; i++) tono(2200 + Math.random() * 1600, 0.12, { tipo: "sine", vol: 0.045, retraso: i * 0.055 + Math.random() * 0.02 });
+    }
+    /** El material llega a la boca de la tolva. */
+    function recibe() { if (libre("recibe", 200)) { tono(330, 0.12, { tipo: "triangle", hasta: 260, vol: 0.12 }); soplo(0.1, { f: 900, q: 1.5, vol: 0.06 }); } }
+    /** La tolva lo nota: dos «bup» graves y amables (no es una alarma). */
+    function rechazo() {
+        if (!libre("rechazo", 400)) return;
+        tono(260, 0.14, { tipo: "sine", hasta: 200, vol: 0.14 });
+        tono(220, 0.18, { tipo: "sine", hasta: 160, vol: 0.13, retraso: 0.18 });
+        tono(90, 0.3, { tipo: "triangle", vol: 0.05, ataque: 0.03 });
+    }
+    /** El material sale deslizándose: fiuuu que baja, suavecito. */
+    function deslizar() {
+        if (!libre("deslizar", 300)) return;
+        soplo(0.55, { f: 2400, hasta: 700, q: 1.1, vol: 0.1, ataque: 0.05 });
+        tono(900, 0.5, { tipo: "sine", hasta: 420, vol: 0.06, ataque: 0.05 });
+    }
+    /** La tolva sube del piso y encaja. */
+    function tolvaSube() {
+        tono(70, 0.8, { tipo: "triangle", hasta: 140, vol: 0.1, ataque: 0.2 });
+        soplo(0.6, { f: 400, hasta: 1500, q: 1.2, vol: 0.08, ataque: 0.2 });
+        tono(260, 0.1, { tipo: "triangle", hasta: 130, vol: 0.18, retraso: 0.75 });
+        soplo(0.06, { f: 2000, q: 4, vol: 0.12, retraso: 0.75 });
+    }
+
+    // ------------------------------------------------------------------ sala y objetos
+
+    function agarrar() { if (libre("agarrar", 120)) tono(660, 0.07, { tipo: "triangle", vol: 0.12 }); }
+    function soltar() { if (libre("soltar", 120)) tono(440, 0.08, { tipo: "triangle", vol: 0.1 }); }
+    function regreso() { if (libre("regreso", 150)) tono(700, 0.18, { tipo: "sine", hasta: 420, vol: 0.08 }); }
+    function aparece() { if (libre("aparece", 90)) tono(420, 0.22, { hasta: 1100, vol: 0.1 }); }
+    function cojin() { if (libre("cojin", 150)) soplo(0.22, { f: 450, hasta: 200, filtro: "lowpass", vol: 0.2, ataque: 0.02 }); }
+    function encender() {
+        tono(196, 0.9, { tipo: "sine", hasta: 392, vol: 0.08, ataque: 0.2 });
+        [523, 659, 784, 1046].forEach(function (f, i) { tono(f, 0.3, { tipo: "triangle", vol: 0.09, retraso: 0.4 + i * 0.12 }); });
+    }
+    function completo() {
+        [523, 659, 784, 1046, 1318].forEach(function (f, i) { tono(f, 0.32, { tipo: "triangle", vol: 0.15, retraso: i * 0.09 }); });
+        cascabel(2093, 0.5, 0.1);
+    }
+    function fanfarria() {
+        [[523, 0], [659, 0.15], [784, 0.3], [1046, 0.45], [784, 0.62], [1046, 0.78], [1318, 0.95]].forEach(function (n) { tono(n[0], 0.32, { tipo: "triangle", vol: 0.17, retraso: n[1] }); });
+    }
+    /** Pasito del desfile (las cestas marchan). */
+    function marcha(i) { if (libre("marcha", 180)) { var f = [392, 523, 440, 587][(i || 0) % 4]; tono(f, 0.16, { tipo: "triangle", vol: 0.1 }); soplo(0.04, { f: 900, q: 2, vol: 0.06 }); } }
+    function medalla() { tono(784, 0.3, { vol: 0.14 }); tono(1175, 0.5, { vol: 0.12, retraso: 0.12 }); cascabel(1568, 0.3, 0.12); }
+    function chispa() { if (libre("chispa", 70)) tono(1800 + Math.random() * 1400, 0.08, { vol: 0.04 }); }
+
+    // ------------------------------------------------------------------ volumen (comun/volumen.js)
+
+    function desbloquear() { try { if (crear() && ctx.state === "suspended") ctx.resume(); } catch (e) { /* sin audio */ } }
+    function volumenFondo(p) { nivelFondo = Math.max(0, Math.min(100, Number(p) || 0)) / 100 * 0.7; if (busFondo) busFondo.gain.setTargetAtTime(nivelFondo, ahora(), 0.08); }
+    function volumenEfectos(p) { nivelEfectos = Math.max(0, Math.min(100, Number(p) || 0)) / 100; if (busEfectos) busEfectos.gain.setTargetAtTime(nivelEfectos, ahora(), 0.08); }
+    function silenciar(on) { mudo = !!on; if (maestro) maestro.gain.setTargetAtTime(mudo ? 0 : 1, ahora(), 0.05); }
+    function agachar(on) { if (busEfectos) busEfectos.gain.setTargetAtTime(on ? nivelEfectos * 0.6 : nivelEfectos, ahora(), 0.15); }
+    function detenerTodo() { silenciar(true); }
+    function reanudar() { desbloquear(); silenciar(false); }
+
+    global.SonidosCestas = {
+        swooshFluff: swooshFluff, dingFluff: dingFluff, clackCroc: clackCroc, puffYay: puffYay, boingRasc: boingRasc,
+        flotar: flotar, vibrar: vibrar, abrir: abrir, entraCesta: entraCesta,
+        crocClack: crocClack, chispitas: chispitas, recibe: recibe, rechazo: rechazo, deslizar: deslizar, tolvaSube: tolvaSube, carton: carton,
+        algodon: algodon, peluche: peluche, seda: seda, tela: tela, pluma: pluma, lija: lija, corteza: corteza, piedra: piedra, esponja: esponja,
+        agarrar: agarrar, soltar: soltar, regreso: regreso, aparece: aparece, cojin: cojin, encender: encender, completo: completo,
+        swooshDing: swooshDing, rascBoing: rascBoing, iman: iman, servo: servo, escaneo: escaneo, led: led, transforma: transforma, cinta: cinta, prensa: prensa, revision: revision, capsula: capsula,
+        fanfarria: fanfarria, marcha: marcha, medalla: medalla, chispa: chispa,
+        desbloquear: desbloquear, volumenFondo: volumenFondo, volumenEfectos: volumenEfectos, silenciar: silenciar,
+        agachar: agachar, detenerTodo: detenerTodo, reanudar: reanudar,
+        get contexto() { return ctx; }
+    };
+})(typeof window !== "undefined" ? window : globalThis);

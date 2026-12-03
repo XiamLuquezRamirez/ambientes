@@ -224,14 +224,14 @@
         "seda",
         "toalla",
         "pluma",
-        "conejo"
+        "conejo", "cobija", "guante"
       ],
       "asperos": [
         "estropajo",
         "corteza",
         "ladrillo",
         "rallador",
-        "piedraPomez"
+        "piedraPomez", "felpudo", "cemento"
       ],
       "metaResto": 2,
       "exploraSuave": [
@@ -289,14 +289,14 @@
         "malvavisco",
         "conejo",
         "pompon",
-        "gorro"
+        "gorro", "cojin", "oveja", "pantuflas", "colchon", "pelotaEspuma"
       ],
       "asperos": [
         "piedra",
         "coco",
         "nuez",
         "pina",
-        "ladrillo"
+        "ladrillo", "cemento", "ramita", "aguacate"
       ],
       "metaResto": 2,
       "exploraSuave": [
@@ -354,7 +354,7 @@
         "pompon",
         "toalla",
         "pluma",
-        "seda"
+        "seda", "oveja", "muneca", "plumero"
       ],
       "asperos": [
         "pina",
@@ -362,7 +362,7 @@
         "piedraPomez",
         "nuez",
         "coco",
-        "estropajo"
+        "estropajo", "ramita", "felpudo", "aguacate"
       ],
       "metaResto": 2,
       "zonasSuave": [

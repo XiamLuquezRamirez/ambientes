@@ -2,7 +2,7 @@
  * GraficosLija — los dibujos de «¡La Hoja de Lija!» (window.GraficosLija): todo SVG propio rasterizado a lienzos
  * antes de montar la escena. La hoja de lija, la bandeja, el bloque y la medalla que se pulen, la palanca de la rampa,
  * la rueda abrasiva con su manivela, la caja misteriosa con el guante sensor, la lupa de latón, los cinco íconos de
- * los cajones clasificadores, el aserrín y las chispas. Las muestras comunes vienen de objetos.js (ObjetosTextura).
+ * los cajones clasificadores, el aserrín y las chispas. Las muestras comunes vienen del inventario común ../comun/inventario-texturas.js.
  *
  *   preparar()       → Promise: rasteriza todo una sola vez.
  *   lienzo(clave)    → canvas (con __escala) o null.   claves() → lista de claves.
@@ -401,14 +401,13 @@
         ];
     }
 
-    /** Muestras que trae objetos.js (las mismas de «Encuentra la textura»). */
-    var DE_OBJETOS = ["pluma", "pompon", "conejo", "lana", "malvavisco", "corteza", "estropajo", "pina", "rallador", "seda", "nuez", "cantoBlanco", "cuchara", "globo", "manzana", "piedraPomez", "lija"];
-
-    function listaCompleta() {
-        var otros = (global.ObjetosTextura && global.ObjetosTextura.lista ? global.ObjetosTextura.lista() : [])
-            .filter(function (p) { return DE_OBJETOS.indexOf(p[0]) >= 0; })
-            .map(function (p) { return ["obj-" + p[0], p[1], 1.4]; });
-        return lista().concat(otros);
+    /** Objetos para tocar: vienen del inventario común (../comun/inventario-texturas.js); si este juego ya dibuja
+     *  uno a su manera (arriba, en lista()), manda el propio. `ids`: solo los objetos que el juego va a usar. */
+    function listaCompleta(ids) {
+        var propios = lista(), salvo = {};
+        propios.forEach(function (p) { salvo[p[0]] = true; });
+        var inv = global.InventarioTexturas;
+        return propios.concat(inv ? inv.dibujos(ids, 1.4, salvo) : []);
     }
 
     function rasterizar(clave, fuente, k) {
@@ -428,8 +427,8 @@
         });
     }
 
-    function preparar() {
-        if (!listo) listo = Promise.all(listaCompleta().map(function (p) { return rasterizar(p[0], p[1], p[2]); }));
+    function preparar(ids) {
+        if (!listo) listo = Promise.all(listaCompleta(ids).map(function (p) { return rasterizar(p[0], p[1], p[2]); }));
         return listo;
     }
 

@@ -902,7 +902,7 @@ function mostrarOtraVez() {
 // ------------------------------------------------------------------ arranque
 
 document.addEventListener("DOMContentLoaded", function () {
-    gameConfig = JSON.parse(readText("config.json?v=20261130Q"));
+    gameConfig = JSON.parse(readText("config.json?v=20261202inv2"));
     var introCrudo = readText("../../../intro.json");
     introConfig = introCrudo ? JSON.parse(introCrudo) : { personajes: [] };
     introConfig.conversacion = textos().conversacion || [];

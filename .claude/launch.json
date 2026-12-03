@@ -538,6 +538,97 @@
         "public"
       ],
       "port": 8068
+    },
+    {
+      "name": "juegos-cestas",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8070",
+        "--directory",
+        "public"
+      ],
+      "port": 8070,
+      "autoPort": false
+    },
+    {
+      "name": "juegos-inventario",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8069",
+        "--directory",
+        "public"
+      ],
+      "port": 8069,
+      "autoPort": false
+    },
+    {
+      "name": "juegos-roca",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8071",
+        "--directory",
+        "public"
+      ],
+      "port": 8071,
+      "autoPort": false
+    },
+    {
+      "name": "juegos-suave",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8072",
+        "--directory",
+        "public"
+      ],
+      "port": 8072,
+      "autoPort": false
+    },
+    {
+      "name": "juegos-tolva",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8073",
+        "--directory",
+        "public"
+      ],
+      "port": 8073,
+      "autoPort": false
+    },
+    {
+      "name": "juegos-liso",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8074",
+        "--directory",
+        "public"
+      ],
+      "port": 8074,
+      "autoPort": false
+    },
+    {
+      "name": "juegos-rugoso",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8075",
+        "--directory",
+        "public"
+      ],
+      "port": 8075,
+      "autoPort": false
     }
   ]
 }

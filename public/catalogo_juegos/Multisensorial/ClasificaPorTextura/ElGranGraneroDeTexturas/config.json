@@ -1,240 +1,322 @@
 {
   "nombre": "¡El Gran Granero De Texturas!",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: toca el objeto para sentir su textura y llévalo a su grupo.",
-    "demostracionAcierto": "¡Así se clasifica! La pluma es suave.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a clasificar objetos según su textura!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Toca cada objeto para sentirlo y llévalo a su grupo."
-      },
-      {
-        "personaje": 1,
-        "texto": "Siente, compara y clasifica. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
-    "cierre": "../../../sounds/victory.mp3",
+    "tema": "multisensorial",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "material": "pluma"
-  },
-  "materiales": {
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Algodón",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.15
-    },
-    "peluche": {
-      "img": "img/peluche.svg",
-      "nombre": "Peluche",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.2
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Seda",
-      "texturas": [
-        "suave",
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "seda",
-      "friccion": 0.05
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "squish",
-      "friccion": 0.3
-    },
-    "tela": {
-      "img": "img/tela_algodon.svg",
-      "nombre": "Tela de algodón",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.2
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "aspero",
-      "sonido": "rasc",
-      "friccion": 1
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza de árbol",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "rugoso",
-      "sonido": "croc",
-      "friccion": 0.85
-    },
-    "piedra_rugosa": {
-      "img": "img/piedra_rugosa.svg",
-      "nombre": "Piedra rugosa",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "rugoso",
-      "sonido": "croc",
-      "friccion": 0.8
-    },
-    "carton": {
-      "img": "img/carton.svg",
-      "nombre": "Cartón",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "tap",
-      "friccion": 0.35
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "ting",
-      "friccion": 0
-    },
-    "piedra_lisa": {
-      "img": "img/piedra_lisa.svg",
-      "nombre": "Piedra lisa",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "toc",
-      "friccion": 0.1
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.05
-    }
   },
   "niveles": [
     {
       "id": "3",
       "edad": "3-4 años",
-      "titulo": "Las Cestas Sensoriales: Clasifica por Textura",
-      "escenario": "cestas",
-      "grupos": [
-        {
-          "id": "nube",
-          "nombre": "Cesta Nube Suave",
-          "textura": "suave",
-          "img": "img/cesta_nube.svg",
-          "reaccion": "swooshfluff"
-        },
-        {
-          "id": "roca",
-          "nombre": "Cesta Roca Áspera",
-          "textura": "aspero",
-          "img": "img/cesta_roca.svg",
-          "reaccion": "clackcroc"
-        }
-      ],
-      "retos": [
-        {
-          "id": "granero",
-          "titulo": "¡El Gran Granero de Texturas!",
-          "grupo": "nube",
-          "objetos": [
-            "esponja",
-            "tela",
-            "peluche",
-            "corteza"
-          ],
-          "correctos": [
-            "esponja",
-            "tela",
-            "peluche"
-          ],
-          "presentacion": {
-            "voz": "zoe",
-            "texto": "¡Último desafío! Selecciona y lleva al grupo de objetos suaves los que correspondan."
-          },
-          "colocar": {
-            "efecto": "estrellasMulticolor",
-            "sonido": "puffyay"
-          },
-          "completo": {
-            "voz": "zoe",
-            "texto": "¡Muy bien! Clasificaste los objetos suaves."
-          },
-          "rechazo": {
-            "efecto": "vibraExpulsa",
-            "sonido": "vibra"
-          },
-          "error": {
-            "voz": "zeus",
-            "texto": "¡Esa corteza es áspera y rugosa! Prueba con otro objeto."
-          },
-          "iOrigen": 2
-        }
-      ],
-      "cierreEscena": {
-        "tipo": "desfile",
-        "titulo": "Desfile Sensorial de Cestas"
-      },
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Excelente! Clasificaste los objetos según su textura."
-      },
-      "premio": {
-        "titulo": "Medalla",
-        "nombre": "Gran Clasificador Sensorial",
-        "icono": "fa-medal",
-        "tipo": "medalla"
-      },
-      "celebracion": "baile"
+      "titulo": "El Gran Granero de Texturas"
     }
-  ]
+  ],
+  "textos": {
+    "tituloJuego": "CLASIFICA POR TEXTURA",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      {
+        "personaje": 1,
+        "texto": "¡Hola! Soy Zoe. ¡Bienvenidos al Gran Granero de Texturas!"
+      },
+      {
+        "personaje": 0,
+        "texto": "¡Yo soy Zeus! Aquí tocamos los objetos para sentir si son suaves o ásperos."
+      },
+      {
+        "personaje": 1,
+        "texto": "¡Hay tres granjas! Los objetos caen por todas partes: los buscamos con el mapa y los llevamos en la carretilla al granero."
+      }
+    ],
+    "presentaSala": "¡Mira! Aquí dentro del granero vive la Cesta Nube Suave. Afuera, en la granja, van a caer objetos del cielo.",
+    "demoTexto": "Pongo el dedo sobre la carretilla y la arrastro hasta el objeto: se sube solito. Luego la arrastro hasta la puerta del granero.",
+    "demoRechazo": "¡Uy! Este raspa: la carretilla traquetea y lo deja en la caja de afuera.",
+    "demoFin": "¡Ahora te toca a ti! Nosotros salimos para que juegues.",
+    "explorar": {
+      "peluche": "¡Mira cómo se mueven los pelitos del peluche!",
+      "corteza": "¡La corteza tiene grietas y bultitos!",
+      "esponja": "¡La esponja se aprieta y vuelve!",
+      "telaAlgodon": "¡La tela de algodón es suavecita!",
+      "pollito": "¡El pollito es suavecito y esponjoso!",
+      "conejo": "¡El conejito tiene el pelo muy suave!",
+      "cobija": "¡La cobija es suave y calientita!",
+      "sapo": "¡La piel del sapo tiene bultitos!",
+      "piedra": "¡La piedra es dura y raspa!",
+      "guante": "¡El guante de lana es suave y abriga!",
+      "pantuflas": "¡Las pantuflas son peluditas!",
+      "almohada": "¡La almohada se hunde, es blandita!",
+      "malvavisco": "¡El malvavisco se aplasta y vuelve!",
+      "ramita": "¡La ramita es áspera y tiene nudos!",
+      "piedraPomez": "¡La piedra pómez tiene huequitos y raspa!"
+    },
+    "ayuda": "Arrastra la carretilla con el dedo. Mira el mapa y sigue la flecha amarilla.",
+    "ayudaVacio": "¡Pon el dedo sobre la carretilla y arrástrala!",
+    "pistaSuave": "Pista: busca lo blandito, lo que se siente como una caricia.",
+    "nubeAcierto": [
+      "¡A la Cesta Nube!",
+      "¡Qué suavecito!",
+      "¡Otro más!"
+    ],
+    "cierre": "¡Excelente! Clasificaste los objetos según su textura.",
+    "finalZeus": "¡Ganaste la medalla de Gran Clasificador Sensorial! ¡A bailar en el granero!",
+    "medalla": "Gran Clasificador Sensorial",
+    "desfile": "¡Fiesta en el Granero!",
+    "victoria": "¡GRAN CLASIFICADOR\nSENSORIAL!",
+    "otraVez": "¿Quieres jugar nuevamente?",
+    "empuja": "¡Ahora arrastra la carretilla hasta la puerta del granero! Sigue la flecha.",
+    "usaCarretilla": "¡Llévalo en la carretilla!",
+    "carroOcupado": "La carretilla ya va llena. Llévala al granero o tócala para bajar el objeto.",
+    "sigueEmpujando": "¡Sigue hasta la puerta del granero!",
+    "caen": "¡Cayeron objetos por toda la granja! Arrastra la carretilla y búscalos con el mapa."
+  },
+  "cestas": {
+    "nube": {
+      "nombre": "Cesta Nube Suave",
+      "textura": "suave",
+      "voz": "¡Swoosh-fluff!"
+    }
+  },
+  "objetos": {
+    "peluche": {
+      "nombre": "Peluche",
+      "reaccion": "peluche"
+    },
+    "corteza": {
+      "nombre": "Corteza de árbol",
+      "reaccion": "corteza"
+    },
+    "esponja": {
+      "nombre": "Esponja",
+      "reaccion": "esponja"
+    },
+    "telaAlgodon": {
+      "nombre": "Tela de algodón",
+      "reaccion": "tela"
+    },
+    "pluma": {
+      "reaccion": "pluma"
+    },
+    "pompon": {
+      "reaccion": "algodon"
+    },
+    "lana": {
+      "reaccion": "peluche"
+    },
+    "estropajo": {
+      "reaccion": "lija"
+    },
+    "pollito": {
+      "nombre": "Pollito de peluche",
+      "reaccion": "peluche"
+    },
+    "conejo": {
+      "nombre": "Conejo de peluche",
+      "reaccion": "peluche"
+    },
+    "cobija": {
+      "nombre": "Cobija",
+      "reaccion": "tela"
+    },
+    "sapo": {
+      "nombre": "Sapo",
+      "reaccion": "piedra"
+    },
+    "piedra": {
+      "nombre": "Piedra",
+      "reaccion": "piedra"
+    },
+    "guante": {
+      "nombre": "Guante de lana",
+      "reaccion": "tela"
+    },
+    "pantuflas": {
+      "nombre": "Pantuflas",
+      "reaccion": "peluche"
+    },
+    "almohada": {
+      "nombre": "Almohada",
+      "reaccion": "esponja"
+    },
+    "malvavisco": {
+      "nombre": "Malvavisco",
+      "reaccion": "esponja"
+    },
+    "ramita": {
+      "nombre": "Ramita",
+      "reaccion": "corteza"
+    },
+    "piedraPomez": {
+      "nombre": "Piedra pómez",
+      "reaccion": "piedra"
+    }
+  },
+  "demo": {
+    "cesta": "nube",
+    "objetos": [
+      "pluma",
+      "pompon",
+      "lana",
+      "estropajo"
+    ],
+    "suaves": [
+      "pluma",
+      "pompon",
+      "lana"
+    ],
+    "aspero": "estropajo",
+    "mundo": "pradera"
+  },
+  "retos": [
+    {
+      "id": "granja-pradera",
+      "etiqueta": "NIVEL 1",
+      "nombre": "La Granja de la Pradera",
+      "sub": "Busca los objetos en la pradera y lleva los suaves al granero",
+      "cesta": "nube",
+      "ambiente": "granero",
+      "marcas": "estrellas",
+      "icono": "fa-sun",
+      "objetos": [
+        "esponja",
+        "telaAlgodon",
+        "peluche",
+        "corteza"
+      ],
+      "correctos": [
+        "esponja",
+        "telaAlgodon",
+        "peluche"
+      ],
+      "presentacion": {
+        "voz": "zoe",
+        "texto": "¡Vamos a la pradera! Busca los objetos y lleva los suaves al granero."
+      },
+      "acierto": {
+        "efecto": "estrellitas",
+        "sonido": "puffYay",
+        "onomatopeya": "¡Puff-yay!"
+      },
+      "rechazo": {
+        "efecto": "vibrar",
+        "sonido": "vibrar",
+        "onomatopeya": "¡Brrr!",
+        "voz": "zeus",
+        "texto": "¡Esa corteza es áspera y rugosa! Prueba con otro objeto."
+      },
+      "completo": {
+        "voz": "zoe",
+        "texto": "¡Muy bien! Clasificaste los objetos suaves."
+      },
+      "mundo": "pradera"
+    },
+    {
+      "id": "granja-rio",
+      "etiqueta": "NIVEL 2",
+      "nombre": "La Granja del Río",
+      "sub": "Cruza el río por los puentes y lleva los suaves al granero",
+      "cesta": "nube",
+      "ambiente": "granero",
+      "marcas": "estrellas",
+      "icono": "fa-water",
+      "objetos": [
+        "pollito",
+        "conejo",
+        "cobija",
+        "sapo",
+        "piedra"
+      ],
+      "correctos": [
+        "pollito",
+        "conejo",
+        "cobija"
+      ],
+      "presentacion": {
+        "voz": "zoe",
+        "texto": "¡Un río cruza la granja! Pasa por los puentes y lleva los objetos suaves al granero."
+      },
+      "acierto": {
+        "efecto": "estrellitas",
+        "sonido": "puffYay",
+        "onomatopeya": "¡Puff-yay!"
+      },
+      "rechazo": {
+        "efecto": "vibrar",
+        "sonido": "vibrar",
+        "onomatopeya": "¡Brrr!",
+        "voz": "zeus",
+        "texto": "¡Eso es áspero y raspa! Prueba con otro objeto."
+      },
+      "completo": {
+        "voz": "zoe",
+        "texto": "¡Muy bien! Clasificaste los objetos suaves."
+      },
+      "mundo": "rio"
+    },
+    {
+      "id": "granja-nieve",
+      "etiqueta": "NIVEL 3",
+      "nombre": "La Granja Nevada",
+      "sub": "Busca en la nieve y lleva los suaves al granero",
+      "cesta": "nube",
+      "ambiente": "granero",
+      "marcas": "estrellas",
+      "icono": "fa-snowflake",
+      "objetos": [
+        "guante",
+        "pantuflas",
+        "almohada",
+        "malvavisco",
+        "ramita",
+        "piedraPomez"
+      ],
+      "correctos": [
+        "guante",
+        "pantuflas",
+        "almohada",
+        "malvavisco"
+      ],
+      "presentacion": {
+        "voz": "zoe",
+        "texto": "¡Último desafío! Selecciona y lleva al grupo de objetos suaves los que correspondan."
+      },
+      "acierto": {
+        "efecto": "estrellitas",
+        "sonido": "puffYay",
+        "onomatopeya": "¡Puff-yay!"
+      },
+      "rechazo": {
+        "efecto": "vibrar",
+        "sonido": "vibrar",
+        "onomatopeya": "¡Brrr!",
+        "voz": "zeus",
+        "texto": "¡Eso es áspero y raspa! Prueba con otro objeto."
+      },
+      "completo": {
+        "voz": "zoe",
+        "texto": "¡Muy bien! Clasificaste los objetos suaves."
+      },
+      "mundo": "nieve"
+    }
+  ],
+  "juego": {
+    "ayudaMs": 9000,
+    "vozPausaMs": 2200,
+    "pistaTras": 2,
+    "zonaCesta": {
+      "rx": 235,
+      "ry": 165
+    },
+    "ambiente": "granero",
+    "mecanica": "mundo"
+  }
 }

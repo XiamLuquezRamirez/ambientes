@@ -273,7 +273,7 @@
         "almohada",
         "lana",
         "conejo",
-        "toalla"
+        "toalla", "oveja", "cobija"
       ],
       "asperos": [
         "piedra",
@@ -281,7 +281,7 @@
         "lija",
         "corteza",
         "rallador",
-        "nuez"
+        "nuez", "felpudo", "ramita"
       ],
       "presentacion": "¡Llegó un nuevo objeto! Antes de clasificarlo, pásale el dedo para probar su textura. ¿Se siente suave o áspero?",
       "descubierto": "¡Se siente suave y esponjoso! Ahora llévalo a su lugar.",
@@ -309,7 +309,7 @@
         "toalla",
         "seda",
         "almohada",
-        "gorro"
+        "gorro", "cojin", "guante", "pantuflas", "colchon"
       ],
       "asperos": [
         "lija",
@@ -317,7 +317,7 @@
         "estropajo",
         "piedra",
         "coco",
-        "nuez"
+        "nuez", "cemento", "felpudo", "aguacate"
       ],
       "presenta": "¡Ahora llegan bolsas misteriosas! No sabemos qué hay dentro.",
       "explica": "Frota la bolsa con el dedo. ¡La bolsa desaparece y verás lo que tiene adentro! Luego llévalo a su lugar.",
@@ -342,7 +342,7 @@
         "malvavisco",
         "pollito",
         "gorro",
-        "seda"
+        "seda", "muneca", "plumero", "oveja", "pelotaEspuma"
       ],
       "asperos": [
         "pina",
@@ -350,7 +350,7 @@
         "ladrillo",
         "rallador",
         "nuez",
-        "piedra"
+        "piedra", "ramita", "cemento"
       ],
       "presenta": "¡La cinta se mueve sola! Los objetos pasan y pasan.",
       "explica": "Atrapa un objeto con el dedo, siente cómo es y llévalo a su lugar. Si se te escapa, ¡vuelve a pasar!",
@@ -378,7 +378,7 @@
         "seda",
         "almohada",
         "gorro",
-        "pollito"
+        "pollito", "cobija", "cojin", "oveja", "muneca", "pantuflas", "guante", "plumero", "colchon", "pelotaEspuma"
       ],
       "asperos": [
         "lija",
@@ -391,7 +391,7 @@
         "rallador",
         "nuez",
         "piedra",
-        "coco"
+        "coco", "felpudo", "cemento", "ramita", "aguacate"
       ],
       "presenta": "¡Oh, oh! La máquina dejó caer un montón de cosas revueltas.",
       "explica": "Toca cada objeto para sentirlo y llévalo a su lugar. Cuando todo esté ordenado, ¡la máquina se encenderá!",

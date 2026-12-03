@@ -47,6 +47,11 @@
     }
     function mecanica() { return (S.reto && S.reto.mecanica) || "rascar"; }
     function cfgObj(id) { return S.objetos[id] || {}; }
+    /** Objetos del juego y los dibujos que piden (para rasterizar solo esos). */
+    function idsConDibujo() {
+        var ids = Object.keys(S.objetos);
+        return ids.concat(ids.map(function (id) { return S.objetos[id].dibujo; }).filter(Boolean));
+    }
 
     // ------------------------------------------------------------------ distribución (mundo de alto 720, ancho variable)
 
@@ -2822,7 +2827,9 @@
         montar: function (contenedor, config) {
             el = contenedor;
             S.cfg = config;
-            S.objetos = config.objetos || {};
+            // objetos: ficha del inventario común + lo que cambie el config.json del juego (ver ../comun/inventario-texturas.js)
+            S.objetos = global.InventarioTexturas ? global.InventarioTexturas.combinar(config, { binario: true, edad: 3 }) : (config.objetos || {});
+            config.objetos = S.objetos;
             S.retos = config.retos || [];
             S.juego = config.juego || {};
             ponerNivel(0);
@@ -2831,7 +2838,7 @@
                 if (avisos.length) console.warn("[Laboratorio] avisos del reto " + (r.id || ""), avisos);
             });
             if (!Phaser || !el || !D) return Promise.resolve(false);
-            return Promise.all([fuentesListas(), D.preparar()]).then(function () {
+            return Promise.all([fuentesListas(), D.preparar(idsConDibujo())]).then(function () {
                 return new Promise(function (resolve) {
                     espera = resolve;
                     crearJuego();

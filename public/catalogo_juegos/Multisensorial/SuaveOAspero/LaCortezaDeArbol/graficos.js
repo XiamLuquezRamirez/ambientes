@@ -3,7 +3,7 @@
  * lienzos antes de montar la escena. La corteza grande del escáner se dibuja A PARTIR de sus grietas (las mismas
  * líneas que sigue el dedo), así lo que se ilumina cae siempre dentro del canal. Lo mismo la pluma de la demo.
  * Además: partículas (aserrín, hojitas, polvo), íconos SUAVE / ÁSPERO, crayón, hoja de calco, hormiga, musgo,
- * copo de algodón y la medalla del explorador. Las demás muestras vienen de objetos.js (ObjetosTextura).
+ * copo de algodón y la medalla del explorador. Las demás muestras vienen del inventario común ../comun/inventario-texturas.js.
  *
  *   preparar()       → Promise: rasteriza todo una sola vez.
  *   lienzo(clave)    → canvas (con __escala) o null.   claves() → lista de claves.
@@ -355,14 +355,13 @@
         ];
     }
 
-    /** Muestras que trae objetos.js (las mismas de «Encuentra la textura»). */
-    var DE_OBJETOS = ["pluma", "pompon", "conejo", "lana", "seda", "corteza", "estropajo", "pina", "nuez", "lija", "cepillo", "piedraPomez", "rallador"];
-
-    function listaCompleta() {
-        var otros = (global.ObjetosTextura && global.ObjetosTextura.lista ? global.ObjetosTextura.lista() : [])
-            .filter(function (p) { return DE_OBJETOS.indexOf(p[0]) >= 0; })
-            .map(function (p) { return ["obj-" + p[0], p[1], 2.2]; });
-        return lista().concat(otros);
+    /** Objetos para tocar: vienen del inventario común (../comun/inventario-texturas.js); si este juego ya dibuja
+     *  uno a su manera (arriba, en lista()), manda el propio. `ids`: solo los objetos que el juego va a usar. */
+    function listaCompleta(ids) {
+        var propios = lista(), salvo = {};
+        propios.forEach(function (p) { salvo[p[0]] = true; });
+        var inv = global.InventarioTexturas;
+        return propios.concat(inv ? inv.dibujos(ids, 2.2, salvo) : []);
     }
 
     function rasterizar(clave, fuente, k) {
@@ -382,8 +381,8 @@
         });
     }
 
-    function preparar() {
-        if (!listo) listo = Promise.all(listaCompleta().map(function (p) { return rasterizar(p[0], p[1], p[2]); }));
+    function preparar(ids) {
+        if (!listo) listo = Promise.all(listaCompleta(ids).map(function (p) { return rasterizar(p[0], p[1], p[2]); }));
         return listo;
     }
 

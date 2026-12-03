@@ -119,7 +119,7 @@
         "corteza",
         "nuez",
         "estropajo",
-        "lija"
+        "lija", "cojin", "oveja", "pan", "boton", "ramita", "felpudo", "mani", "huevo", "patito", "aguacate", "ponque", "pelotaEspuma"
       ],
       "presentacion": "¡Examina este material! Pásale el dedo y comprueba su textura.",
       "vozPresentacion": "zoe",
@@ -152,7 +152,7 @@
         "cantoBlanco",
         "manzana",
         "corteza",
-        "estropajo"
+        "estropajo", "pan", "cobija", "guante", "taza", "canica", "cemento", "tortuga", "plato", "brocoli", "colchon", "mantecada", "espejo"
       ],
       "presenta": "¡Llegó la Esponja Mágica! Aquí cada material se moja en el agua y después se exprime.",
       "explica": "Arrastra la muestra al agua y déjala un ratito. Luego llévala al vaso y apriétala: ¿cuánta agua suelta?",
@@ -181,7 +181,7 @@
         "pina",
         "nuez",
         "almohada",
-        "esponja"
+        "esponja", "felpudo", "lima", "boton", "taza", "tortuga", "mani", "plumero", "cojin", "espejo", "banano", "sapo", "almendra", "colchon"
       ],
       "presenta": "¡Bienvenido al Taller de las Superficies! La pista está forrada con el material.",
       "explica": "Toca el disco y mira hasta dónde llega. Sobre lo liso resbala lejos; sobre lo áspero se frena rápido. ¡Hazlo dos veces!",
@@ -210,7 +210,7 @@
         "cuchara",
         "esponja",
         "malvavisco",
-        "conejo"
+        "conejo", "mani", "tortuga", "cemento", "felpudo", "canica", "boton", "pantuflas", "pan", "huevo", "plato", "aguacate", "brocoli", "mantecada", "pelotaEspuma"
       ],
       "presenta": "¡La cámara del escáner está a oscuras! Hay un material escondido.",
       "explica": "Mueve la linterna con el dedo sobre la cámara oscura: la luz revela el material y su relieve.",

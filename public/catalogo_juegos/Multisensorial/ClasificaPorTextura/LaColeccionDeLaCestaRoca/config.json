@@ -1,240 +1,362 @@
 {
   "nombre": "¡La Colección De La Cesta Roca!",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: toca el objeto para sentir su textura y llévalo a su grupo.",
-    "demostracionAcierto": "¡Así se clasifica! La pluma es suave.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a clasificar objetos según su textura!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Toca cada objeto para sentirlo y llévalo a su grupo."
-      },
-      {
-        "personaje": 1,
-        "texto": "Siente, compara y clasifica. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
-    "cierre": "../../../sounds/victory.mp3",
+    "tema": "multisensorial",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "material": "pluma"
-  },
-  "materiales": {
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Algodón",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.15
-    },
-    "peluche": {
-      "img": "img/peluche.svg",
-      "nombre": "Peluche",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.2
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Seda",
-      "texturas": [
-        "suave",
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "seda",
-      "friccion": 0.05
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "squish",
-      "friccion": 0.3
-    },
-    "tela": {
-      "img": "img/tela_algodon.svg",
-      "nombre": "Tela de algodón",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.2
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "aspero",
-      "sonido": "rasc",
-      "friccion": 1
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza de árbol",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "rugoso",
-      "sonido": "croc",
-      "friccion": 0.85
-    },
-    "piedra_rugosa": {
-      "img": "img/piedra_rugosa.svg",
-      "nombre": "Piedra rugosa",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "rugoso",
-      "sonido": "croc",
-      "friccion": 0.8
-    },
-    "carton": {
-      "img": "img/carton.svg",
-      "nombre": "Cartón",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "tap",
-      "friccion": 0.35
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "ting",
-      "friccion": 0
-    },
-    "piedra_lisa": {
-      "img": "img/piedra_lisa.svg",
-      "nombre": "Piedra lisa",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "toc",
-      "friccion": 0.1
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.05
-    }
   },
   "niveles": [
     {
       "id": "3",
       "edad": "3-4 años",
-      "titulo": "Las Cestas Sensoriales: Clasifica por Textura",
-      "escenario": "cestas",
-      "grupos": [
-        {
-          "id": "nube",
-          "nombre": "Cesta Nube Suave",
-          "textura": "suave",
-          "img": "img/cesta_nube.svg",
-          "reaccion": "swooshfluff"
-        },
-        {
-          "id": "roca",
-          "nombre": "Cesta Roca Áspera",
-          "textura": "aspero",
-          "img": "img/cesta_roca.svg",
-          "reaccion": "clackcroc"
-        }
-      ],
-      "retos": [
-        {
-          "id": "coleccion",
-          "titulo": "¡La Colección de la Cesta Roca!",
-          "grupo": "roca",
-          "objetos": [
-            "lija",
-            "corteza",
-            "piedra_rugosa",
-            "algodon"
-          ],
-          "correctos": [
-            "lija",
-            "corteza",
-            "piedra_rugosa"
-          ],
-          "presentacion": {
-            "voz": "zeus",
-            "texto": "¡Ahora necesitamos construir una colección rústica! Selecciona todos los objetos ásperos y rugosos."
-          },
-          "colocar": {
-            "efecto": "destellosVerdes",
-            "sonido": "clackcroc"
-          },
-          "completo": {
-            "voz": "zeus",
-            "texto": "¡Muy bien! Clasificaste los objetos ásperos."
-          },
-          "rechazo": {
-            "efecto": "flotar",
-            "sonido": "fluff"
-          },
-          "error": {
-            "voz": "zoe",
-            "texto": "¡Ese algodón es demasiado blando y suave para esta cesta! Observa nuevamente. ¡Inténtalo otra vez!"
-          },
-          "iOrigen": 1
-        }
-      ],
-      "cierreEscena": {
-        "tipo": "desfile",
-        "titulo": "Desfile Sensorial de Cestas"
-      },
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Excelente! Clasificaste los objetos según su textura."
-      },
-      "premio": {
-        "titulo": "Medalla",
-        "nombre": "Gran Clasificador Sensorial",
-        "icono": "fa-medal",
-        "tipo": "medalla"
-      },
-      "celebracion": "baile"
+      "titulo": "La Colección de la Cesta Roca"
     }
-  ]
+  ],
+  "textos": {
+    "tituloJuego": "CLASIFICA POR TEXTURA",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      {
+        "personaje": 1,
+        "texto": "¡Hola! Soy Zoe. ¡Bienvenidos al claro de las rocas!"
+      },
+      {
+        "personaje": 0,
+        "texto": "¡Yo soy Zeus! Aquí vive la Cesta Roca Áspera. Solo le gustan las cosas que raspan."
+      },
+      {
+        "personaje": 1,
+        "texto": "Hay cuatro niveles: arrastrar, atrapar, desenterrar y el trencito. ¡Llevamos los ásperos a la cesta!"
+      }
+    ],
+    "presentaSala": "¡Mira! Arriba, en la mesa de madera, están los objetos. En el centro vive la Cesta Roca Áspera.",
+    "demoTexto": "Primero toco el objeto para sentirlo. Si raspa, lo arrastro hasta la Cesta Roca.",
+    "demoRechazo": "¡Uy! Esta pluma es suavecita. La Cesta Roca no la quiere: sale flotando hasta la canasta de espera.",
+    "demoFin": "¡Ahora te toca a ti! Nosotros salimos para que juegues.",
+    "explorar": {
+      "lija": "¡Rasc, rasc! La lija tiene granitos que raspan.",
+      "corteza": "¡La corteza tiene grietas y bultitos!",
+      "piedra": "¡Toc! La piedra rugosa es dura y áspera.",
+      "algodon": "¡El algodón se aplasta, blandito!",
+      "pina": "¡La piña tiene escamitas que pican!",
+      "cepillo": "¡Las cerdas del cepillo pican!",
+      "nuez": "¡La nuez es dura y arrugada!",
+      "ladrillo": "¡El ladrillo es áspero!",
+      "coco": "¡El coco tiene pelitos duros que raspan!",
+      "tortuga": "¡El caparazón tiene bultos!",
+      "rallador": "¡El rallador tiene puntitas!",
+      "pollito": "¡El pollito es suavecito!",
+      "gorro": "¡El gorro de lana es blandito!"
+    },
+    "ayuda": "Toca un objeto para sentirlo y arrástralo a la Cesta Roca.",
+    "ayudaVacio": "Arrastra un objeto hasta la cesta.",
+    "pistaAspero": "Pista: busca lo que raspa y tiene bultitos.",
+    "rocaAcierto": [
+      "¡A la Cesta Roca!",
+      "¡Qué áspero!",
+      "¡Otro más!"
+    ],
+    "cierre": "¡La Cesta Roca tiene su colección rústica completa!",
+    "completada": "¡Colección completa!",
+    "victoria": "¡GRAN COLECCIONISTA\nRÚSTICO!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "cestas": {
+    "roca": {
+      "nombre": "Cesta Roca Áspera",
+      "textura": "aspero",
+      "voz": "¡Clack-croc!"
+    }
+  },
+  "objetos": {
+    "lija": {
+      "nombre": "Lija",
+      "reaccion": "lija"
+    },
+    "corteza": {
+      "nombre": "Corteza de árbol",
+      "reaccion": "corteza"
+    },
+    "piedra": {
+      "nombre": "Piedra rugosa",
+      "reaccion": "piedra"
+    },
+    "algodon": {
+      "nombre": "Algodón",
+      "reaccion": "algodon"
+    },
+    "estropajo": {
+      "reaccion": "lija"
+    },
+    "ramita": {
+      "reaccion": "corteza"
+    },
+    "piedraPomez": {
+      "reaccion": "piedra"
+    },
+    "pluma": {
+      "reaccion": "pluma"
+    },
+    "pina": {
+      "reaccion": "corteza"
+    },
+    "cepillo": {
+      "reaccion": "lija"
+    },
+    "nuez": {
+      "reaccion": "piedra"
+    },
+    "ladrillo": {
+      "reaccion": "piedra"
+    },
+    "pompon": {
+      "reaccion": "algodon"
+    },
+    "conejo": {
+      "reaccion": "peluche"
+    },
+    "lana": {
+      "reaccion": "peluche"
+    },
+    "coco": {
+      "reaccion": "corteza"
+    },
+    "tortuga": {
+      "reaccion": "piedra"
+    },
+    "rallador": {
+      "reaccion": "lija"
+    },
+    "pollito": {
+      "reaccion": "peluche"
+    },
+    "gorro": {
+      "reaccion": "tela"
+    },
+    "cemento": {
+      "reaccion": "piedra"
+    },
+    "felpudo": {
+      "reaccion": "lija"
+    },
+    "sapo": {
+      "reaccion": "corteza"
+    },
+    "brocoli": {
+      "reaccion": "corteza"
+    },
+    "oveja": {
+      "reaccion": "peluche"
+    },
+    "cojin": {
+      "reaccion": "algodon"
+    }
+  },
+  "demo": {
+    "cesta": "roca",
+    "objetos": [
+      "estropajo",
+      "ramita",
+      "piedraPomez",
+      "pluma"
+    ],
+    "correctos": [
+      "estropajo",
+      "ramita"
+    ],
+    "fuera": "pluma"
+  },
+  "retos": [
+    {
+      "id": "coleccion",
+      "etiqueta": "NIVEL 1",
+      "nombre": "¡La Colección de la Cesta Roca!",
+      "sub": "Lleva a la cesta los objetos ásperos",
+      "cesta": "roca",
+      "objetos": [
+        "lija",
+        "corteza",
+        "piedra",
+        "algodon"
+      ],
+      "correctos": [
+        "lija",
+        "corteza",
+        "piedra"
+      ],
+      "presentacion": {
+        "voz": "zeus",
+        "texto": "¡Ahora necesitamos construir una colección rústica! Selecciona todos los objetos ásperos y rugosos."
+      },
+      "acierto": {
+        "efecto": "roca",
+        "sonido": "clackCroc",
+        "onomatopeya": "¡Clack-croc!"
+      },
+      "rechazo": {
+        "efecto": "flotar",
+        "sonido": "flotar",
+        "onomatopeya": "¡Fiuuu!",
+        "voz": "zoe",
+        "texto": "¡Ese algodón es demasiado blando y suave para esta cesta! Observa nuevamente. ¡Inténtalo otra vez!"
+      },
+      "completo": {
+        "voz": "zeus",
+        "texto": "¡Muy bien! Clasificaste los objetos ásperos."
+      },
+      "mecanica": "arrastrar"
+    },
+    {
+      "id": "lluvia",
+      "etiqueta": "NIVEL 2",
+      "nombre": "¡Lluvia del risco!",
+      "sub": "Mueve la cesta y atrapa lo áspero",
+      "cesta": "roca",
+      "mecanica": "atrapar",
+      "objetos": [
+        "pina",
+        "cepillo",
+        "nuez",
+        "ladrillo",
+        "pompon",
+        "conejo",
+        "lana"
+      ],
+      "correctos": [
+        "pina",
+        "cepillo",
+        "nuez",
+        "ladrillo"
+      ],
+      "presentacion": {
+        "voz": "zoe",
+        "texto": "¡Del risco caen objetos colgados de hojas! Mueve la Cesta Roca con el dedo y atrapa solo los que son ásperos."
+      },
+      "acierto": {
+        "efecto": "roca",
+        "sonido": "clackCroc",
+        "onomatopeya": "¡Clack-croc!"
+      },
+      "rechazo": {
+        "efecto": "flotar",
+        "sonido": "flotar",
+        "onomatopeya": "¡Fiuuu!",
+        "voz": "zoe",
+        "texto": "¡Ese es suave y blandito! La Cesta Roca no lo quiere. ¡Déjalo caer al suelo!"
+      },
+      "escapa": "¡Uy, se escapó! No pasa nada: volverá a caer.",
+      "dejaPasar": "¡Muy bien! Lo suave no va en la Cesta Roca.",
+      "ayuda": "Pon el dedo en el suelo y mueve la cesta hasta debajo del objeto.",
+      "completo": {
+        "voz": "zeus",
+        "texto": "¡Qué buenas atrapadas! Atrapaste todos los objetos ásperos."
+      }
+    },
+    {
+      "id": "tesoros",
+      "etiqueta": "NIVEL 3",
+      "nombre": "¡Tesoros bajo la tierra!",
+      "sub": "Frota la tierra y toca lo áspero",
+      "cesta": "roca",
+      "mecanica": "excavar",
+      "objetos": [
+        "coco",
+        "tortuga",
+        "rallador",
+        "pollito",
+        "gorro"
+      ],
+      "correctos": [
+        "coco",
+        "tortuga",
+        "rallador"
+      ],
+      "presentacion": {
+        "voz": "zeus",
+        "texto": "¡Hay tesoros escondidos en la tierra! Frota los montones para descubrirlos y toca los que son ásperos y rugosos."
+      },
+      "acierto": {
+        "efecto": "roca",
+        "sonido": "clackCroc",
+        "onomatopeya": "¡Clack-croc!"
+      },
+      "rechazo": {
+        "efecto": "flotar",
+        "sonido": "flotar",
+        "onomatopeya": "¡Fiuuu!",
+        "voz": "zoe",
+        "texto": "¡Ese tesoro es suavecito! No es para la Cesta Roca. Busca otro."
+      },
+      "frota": "¡Frota más fuerte, de un lado a otro!",
+      "descubre": "¡Apareció un tesoro! ¿Es áspero o suave?",
+      "ayuda": "Frota la tierra con el dedo, de un lado a otro.",
+      "completo": {
+        "voz": "zoe",
+        "texto": "¡Encontraste todos los tesoros ásperos! ¡Eres un gran explorador!"
+      }
+    },
+    {
+      "id": "tren",
+      "etiqueta": "NIVEL 4",
+      "nombre": "¡El trencito de la mina!",
+      "sub": "Toca lo áspero cuando pase",
+      "cesta": "roca",
+      "mecanica": "vagoneta",
+      "objetos": [
+        "cemento",
+        "felpudo",
+        "sapo",
+        "brocoli",
+        "oveja",
+        "cojin"
+      ],
+      "correctos": [
+        "cemento",
+        "felpudo",
+        "sapo",
+        "brocoli"
+      ],
+      "presentacion": {
+        "voz": "zeus",
+        "texto": "¡Chuu-chuu! El trencito de la mina trae objetos. Cuando pase, toca los ásperos para que salten a la Cesta Roca."
+      },
+      "acierto": {
+        "efecto": "roca",
+        "sonido": "clackCroc",
+        "onomatopeya": "¡Clack-croc!"
+      },
+      "rechazo": {
+        "efecto": "flotar",
+        "sonido": "flotar",
+        "onomatopeya": "¡Fiuuu!",
+        "voz": "zoe",
+        "texto": "¡Ese es blandito y suave! Déjalo seguir su viaje en el tren."
+      },
+      "ayuda": "Espera a que pase el tren y toca un objeto áspero.",
+      "completo": {
+        "voz": "zeus",
+        "texto": "¡Chuu-chuu! ¡Lo lograste! El tren dejó todos los ásperos en la Cesta Roca."
+      }
+    }
+  ],
+  "juego": {
+    "ambiente": "rustico",
+    "cierre": "coleccion",
+    "ayudaMs": 9000,
+    "vozPausaMs": 2200,
+    "pistaTras": 2,
+    "zonaCesta": {
+      "rx": 250,
+      "ry": 180
+    }
+  }
 }

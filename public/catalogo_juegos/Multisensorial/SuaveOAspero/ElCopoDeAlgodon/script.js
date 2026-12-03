@@ -633,7 +633,7 @@ function victoria() {
 // ------------------------------------------------------------------ arranque de la página
 
 document.addEventListener("DOMContentLoaded", function () {
-    cfg = JSON.parse(leer("config.json?v=20261202d"));
+    cfg = JSON.parse(leer("config.json?v=20261202inv2"));
     var crudo = leer("../../../intro.json");
     introCfg = crudo ? JSON.parse(crudo) : { personajes: [] };
     introCfg.conversacion = txt().conversacion || [];

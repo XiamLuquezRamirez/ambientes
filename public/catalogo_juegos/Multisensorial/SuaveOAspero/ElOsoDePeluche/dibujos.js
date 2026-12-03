@@ -788,15 +788,13 @@
         ];
     }
 
-    /** Lo que trae objetos.js (solo los objetos que este juego usa). */
-    var DE_OBJETOS = ["pluma", "pompon", "conejo", "malvavisco", "lija", "corteza", "estropajo", "pina", "rallador", "seda", "nuez", "cantoBlanco", "cuchara", "globo", "manzana", "piedraPomez"];
-
-    function listaCompleta() {
-        var propios = lista();
-        var otros = (global.ObjetosTextura && global.ObjetosTextura.lista ? global.ObjetosTextura.lista() : [])
-            .filter(function (p) { return DE_OBJETOS.indexOf(p[0]) >= 0; })
-            .map(function (p) { return ["obj-" + p[0], p[1], 1.4]; });
-        return propios.concat(otros);
+    /** Objetos para tocar: vienen del inventario común (../comun/inventario-texturas.js); si este juego ya dibuja
+     *  uno a su manera (arriba, en lista()), manda el propio. `ids`: solo los objetos que el juego va a usar. */
+    function listaCompleta(ids) {
+        var propios = lista(), salvo = {};
+        propios.forEach(function (p) { salvo[p[0]] = true; });
+        var inv = global.InventarioTexturas;
+        return propios.concat(inv ? inv.dibujos(ids, 1.4, salvo) : []);
     }
 
     function rasterizar(clave, s, k) {
@@ -819,8 +817,8 @@
         });
     }
 
-    function preparar() {
-        if (!listo) listo = Promise.all(listaCompleta().map(function (p) { return rasterizar(p[0], p[1], p[2]); }));
+    function preparar(ids) {
+        if (!listo) listo = Promise.all(listaCompleta(ids).map(function (p) { return rasterizar(p[0], p[1], p[2]); }));
         return listo;
     }
 

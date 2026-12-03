@@ -6,7 +6,7 @@
  * clasificador del peluche (ElPelucheEsponjoso/dibujos.js); aquí se suman los cuatro retos: la hoja de lija y el
  * bloque de madera, la almohada de nube (hoyo, arrugas, plumas, globo y balancín), el tronco con su versión de
  * detalle para la lupa, la grúa y la placa, la bufanda tejida por tramos, la nieve y la palanca de la apertura.
- * Los demás objetos de cada reto vienen de objetos.js (window.ObjetosTextura) más gorro, pollito, piedra y coco
+ * Los demás objetos de cada reto vienen del inventario común ../comun/inventario-texturas.js (window.InventarioTexturas) más gorro, pollito, piedra y coco
  * (del peluche) y las cuerdas del reto 4 (cinta de seda, soga y fique).
  */
 (function (global) {
@@ -982,13 +982,13 @@
         ];
     }
 
-    /** Lo que trae objetos.js (solo los objetos que este juego usa), con más detalle para la lupa. */
-    var DE_OBJETOS = ["pluma", "pompon", "toalla", "lana", "conejo", "malvavisco", "corteza", "estropajo", "pina", "cepillo", "ladrillo", "piedraPomez", "seda", "rallador", "nuez"];
-    function listaCompleta() {
-        var otros = (global.ObjetosTextura && global.ObjetosTextura.lista ? global.ObjetosTextura.lista() : [])
-            .filter(function (p) { return DE_OBJETOS.indexOf(p[0]) >= 0; })
-            .map(function (p) { return ["obj-" + p[0], p[1], 2]; });
-        return lista().concat(otros);
+    /** Objetos para tocar: vienen del inventario común (../comun/inventario-texturas.js); si este juego ya dibuja
+     *  uno a su manera (arriba, en lista()), manda el propio. `ids`: solo los objetos que el juego va a usar. */
+    function listaCompleta(ids) {
+        var propios = lista(), salvo = {};
+        propios.forEach(function (p) { salvo[p[0]] = true; });
+        var inv = global.InventarioTexturas;
+        return propios.concat(inv ? inv.dibujos(ids, 2, salvo) : []);
     }
 
     /** Íconos de los retos para el DOM (barra de progreso y bufanda de Zoe): data-URL SVG, sin lienzo. */
@@ -1021,8 +1021,8 @@
         });
     }
 
-    function preparar() {
-        if (!listo) listo = Promise.all(listaCompleta().map(function (p) { return rasterizar(p[0], p[1], p[2]); }));
+    function preparar(ids) {
+        if (!listo) listo = Promise.all(listaCompleta(ids).map(function (p) { return rasterizar(p[0], p[1], p[2]); }));
         return listo;
     }
 
