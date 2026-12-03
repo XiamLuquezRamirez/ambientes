@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <radialGradient id="fo" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22124a"/></radialGradient>
+    <linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset=".45" stop-color="#ffd43b"/><stop offset="1" stop-color="#b07b00"/></linearGradient>
+    <linearGradient id="li" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d29b"/><stop offset="1" stop-color="#c98b4a"/></linearGradient>
+    <linearGradient id="co" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a2a10"/><stop offset=".5" stop-color="#8d6340"/><stop offset="1" stop-color="#5c3a1a"/></linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="114" fill="url(#fo)"/>
+  <circle cx="120" cy="120" r="106" fill="none" stroke="url(#or)" stroke-width="10"/>
+  <g fill="none" stroke="#ffd43b" stroke-width="5" stroke-linecap="round" opacity=".7">
+    <path d="M120 58a62 62 0 0 1 60 46"/><path d="M120 182a62 62 0 0 1-60-46"/>
+  </g>
+  <!-- hoja de lija con la esquina doblada -->
+  <g transform="translate(78 122) rotate(-8)">
+    <ellipse cx="0" cy="42" rx="34" ry="7" fill="#000" opacity=".25"/>
+    <path d="M-30 -38h46l14 14v62h-60z" fill="url(#li)" stroke="#8a5a2b" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M16 -38v14h14z" fill="#fff3bf" stroke="#8a5a2b" stroke-width="3" stroke-linejoin="round"/>
+    <g fill="#7a4a1e" opacity=".75">
+      <rect x="-24" y="-30" width="3" height="3"/><rect x="-14" y="-22" width="3" height="3"/><rect x="-4" y="-31" width="3" height="3"/>
+      <rect x="6" y="-18" width="3" height="3"/><rect x="-22" y="-12" width="3" height="3"/><rect x="-10" y="-6" width="3" height="3"/>
+      <rect x="2" y="-2" width="3" height="3"/><rect x="16" y="-6" width="3" height="3"/><rect x="-24" y="6" width="3" height="3"/>
+      <rect x="-12" y="12" width="3" height="3"/><rect x="0" y="16" width="3" height="3"/><rect x="14" y="10" width="3" height="3"/>
+      <rect x="-20" y="26" width="3" height="3"/><rect x="-6" y="28" width="3" height="3"/><rect x="10" y="26" width="3" height="3"/>
+    </g>
+    <g fill="#fff" opacity=".7">
+      <rect x="-18" y="-26" width="2" height="2"/><rect x="0" y="-12" width="2" height="2"/><rect x="-16" y="0" width="2" height="2"/>
+      <rect x="8" y="2" width="2" height="2"/><rect x="-4" y="20" width="2" height="2"/><rect x="18" y="20" width="2" height="2"/>
+    </g>
+  </g>
+  <!-- trozo de corteza con grietas -->
+  <g transform="translate(164 122) rotate(7)">
+    <ellipse cx="0" cy="42" rx="30" ry="7" fill="#000" opacity=".25"/>
+    <path d="M-24 -40q24 -8 48 0q6 40 0 80q-24 6 -48 0q-6 -40 0 -80z" fill="url(#co)" stroke="#3b2208" stroke-width="3"/>
+    <g fill="none" stroke="#2a1606" stroke-width="3" stroke-linecap="round">
+      <path d="M-14 -36q4 18 -2 34q-3 18 3 36"/><path d="M0 -38q-4 22 3 40q3 16 -2 34"/><path d="M13 -36q4 20 -1 38q-3 14 2 32"/>
+    </g>
+    <g fill="none" stroke="#c49a6c" stroke-width="2" stroke-linecap="round" opacity=".7">
+      <path d="M-10 -30q3 14 -1 26"/><path d="M5 -28q-3 16 2 30"/>
+    </g>
+  </g>
+  <!-- granitos dorados entre los dos -->
+  <g fill="#ffd43b">
+    <rect x="116" y="96" width="6" height="6" transform="rotate(20 119 99)"/><rect x="122" y="120" width="5" height="5" transform="rotate(-15 124 122)"/>
+    <rect x="113" y="142" width="6" height="6" transform="rotate(35 116 145)"/>
+  </g>
+  <path d="M120 70l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff3bf"/>
+</svg>

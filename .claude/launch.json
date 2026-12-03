@@ -629,6 +629,19 @@
       ],
       "port": 8075,
       "autoPort": false
+    },
+    {
+      "name": "juegos-pareja",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8076",
+        "--directory",
+        "public"
+      ],
+      "port": 8076,
+      "autoPort": false
     }
   ]
 }

@@ -182,665 +182,511 @@ El pedido proponía un escáner, dos cajas y un camino de segmentos. Esas tres i
 
 La esencia que une las cuatro: **lo liso deja deslizar y brilla; lo rugoso frena, se agarra y hace ruido.** Cada actividad pide reconocer esa diferencia con un gesto distinto:
 
-| # | Actividad | Gesto del niño | Qué decide el niño | Destino del objeto |
-|---|---|---|---|---|
-| 1 | ¡Deslizamiento en el Módulo Liso! | Arrastrar a una rampa | Qué objetos son lisos | Colector al pie de la rampa |
-| 2 | El Guante Escáner de Zoe | Tocar, frotar y luego tocar un sello | Si cada objeto es liso o rugoso | Se queda en su sitio, marcado con un sello |
-| 3 | El Parque del Tobogán y la Pared de Escalar | Arrastrar a un hueco de construcción | Qué pieza sirve para deslizar y cuál para agarrarse | Pasa a ser parte de una estructura |
-| 4 | El Viaje de Lumi hasta la Estrella | Tocar el calzado para cada tramo | Con qué se cruza cada superficie | El tramo se enciende y Lumi avanza |
-
-### 8.2 Personajes y escenario común
-
-- **Zoe y Zeus** siempre en 3D (`personajes-3d.js` del motor de la Estación). Nunca GIF ni imagen. Presentan cada actividad, dan las voces y celebran el cierre desde un lado. Durante la partida las voces suenan sin el modelo, salvo en la presentación y el cierre de cada actividad (§ 4).
-- **Lumi, la gota patinadora**: asistente nuevo dibujado en Phaser (gota de agua con brillo, ojos y patines). No es Zoe ni Zeus, así que puede ser 2D. Aparece en las actividades 3 y 4 y como mascota del Módulo Liso en las demás. No va al SQL.
-- **Laboratorio de texturas**: las cuatro escenas comparten paleta (azul cristal para lo liso, naranja tierra para lo rugoso, fondo índigo profundo), el mismo suelo de baldosas de laboratorio y un letrero del Módulo Liso. Cada actividad cambia el decorado del fondo para que se sienta otro lugar.
-- **Fondo reactivo** en todas: lo liso deja luz o estela que se queda; lo rugoso genera ondas de fricción, polvo o vibración breve. Ninguna reacción del fondo delata la respuesta antes del gesto del niño.
-
-### 8.3 Actividad 1 — ¡Deslizamiento en el Módulo Liso!
-
-**Foco:** plano y sin relieve frente a texturas rugosas o ásperas. **Mecánica:** arrastrar a la Rampa de Cristal y comprobar si el objeto se desliza.
-
-**Escenario:** laboratorio con la Rampa de Cristal en diagonal (de arriba a la izquierda a abajo a la derecha) con rieles de luz, un colector brillante al pie con tantos zócalos como objetos lisos se sortearon, y una mesa de objetos abajo. Al fondo, ventanales con reflejos que se mueven despacio.
-
-**Objetos por partida:** 4, sorteados del banco liso/rugoso (§ 8.7). Mezcla permitida: 3 lisos + 1 rugoso, o 2 lisos + 2 rugosos (sorteo 50/50). El niño debe llevar a la rampa todos los lisos que salieron, no necesariamente vidrio, piedra lisa y seda.
-
-**Presentación:** los 4 objetos entran a la mesa uno por uno, rebotando. La rampa se enciende de abajo hacia arriba.
-
-- Audio de Zoe: «¡Atención! Buscamos objetos sin poros ni bultos. Selecciona y lleva al grupo de objetos lisos todos los objetos lisos».
-
-**Interacción:** tocar un objeto lo hace temblar con su sonido de textura (exploración libre, no cuenta). Arrastrarlo sobre la boca de la rampa y soltarlo es la jugada.
-
-**Respuesta correcta (objeto liso):**
-- El objeto baja la rampa a gran velocidad con reflejos brillantes que lo siguen.
-- Sonido fluido «¡Fiiiiuuu-ding!».
-- La rampa se ilumina entera un instante y el ventanal del fondo devuelve un destello.
-- El objeto cae en su zócalo del colector, que queda encendido: clasificado.
-
-**Respuesta incorrecta (objeto rugoso):**
-- La rampa se frena: el objeto avanza un poco, se traba y vibra (resistencia).
-- Sonido «¡Scratch!» y ondas de fricción naranjas desde el punto de freno.
-- Zeus: «¡Ese objeto tiene grumos o hendiduras! No se desliza de forma lisa. ¡Inténtalo otra vez!».
-- El objeto vuelve a su lugar de la mesa. No se pierde nada.
-
-**Cierre automático:** cuando todos los lisos están en el colector, los zócalos se encienden en cadena, los objetos lisos dan una última pasada por la rampa juntos y salen chispas de cristal.
-- Zoe: «¡Muy bien! Clasificaste los objetos lisos».
-- Transición automática a la actividad 2 (barrido de luz de izquierda a derecha).
-
-### 8.4 Actividad 2 — El Guante Escáner de Zoe
-
-**Foco:** reconocer la superficie por exploración táctil simulada. **Mecánica:** frotar el objeto con el dedo y luego elegir el sello que describe lo que se sintió.
-
-**Escenario:** mesa de exploración redonda bajo una lámpara de laboratorio. Atrás, una vitrina con dos repisas vacías: la de arriba con borde de cristal azul (lisos) y la de abajo con borde de piedra naranja (rugosos). En el centro, el atril de exploración, un cojín de luz donde el objeto se ve en grande. A la derecha, dos sellos grandes: **Sello Gota** (gota brillante, liso) y **Sello Piedrita** (piedra con bultos, rugoso).
-
-**Objetos por partida:** 4, siempre 2 lisos + 2 rugosos. Al empezar se ven en gris y sin brillo (apariencia neutra): ni el reflejo ni el relieve se dibujan todavía.
-
-**Presentación:** Zoe se pone un guante de luz que se convierte en el puntero.
-- Audio de Zoe: «¡Mi guante escáner siente las superficies! Toca un objeto, frótalo con tu dedo y después elige su sello: gota si es liso, piedrita si es rugoso».
-
-**Interacción:**
-1. Tocar un objeto de la mesa: sube al atril, más grande.
-2. Frotar con el dedo sobre él. El guante sigue al dedo y escanea:
-   - **Liso:** el guante patina un poco por delante del dedo (inercia), deja una cinta de luz continua y suave y suena un «fiuuu» sostenido. Al frotar aparecen el color y los reflejos del objeto.
-   - **Rugoso:** el guante da saltitos, la estela se corta en pulsos de luz, suena «trrr-tac» a golpes y aparecen sombras de relieve.
-3. Cuando el dedo recorrió lo suficiente (unos 350 px, alrededor de un segundo) el objeto queda «escaneado»: termina de colorearse y los dos sellos laten.
-4. Tocar un sello.
-
-Las voces que describen la textura suenan **después** de elegir, para que el sello no sea un regalo.
-
-**Respuesta correcta:** el sello cae sobre el objeto con un «¡pum!» y el objeto vuela a su repisa de la vitrina, que se enciende.
-- Liso: brillo de cristal en la repisa. Zoe: «¡Qué superficie tan suave y lisa!».
-- Rugoso: polvito naranja y la repisa vibra. Zeus: «¡Mira! Tiene pequeños relieves y asperezas».
-
-**Respuesta incorrecta:** el sello rebota sin marcar, el objeto se queda en el atril y el guante parpadea invitando a frotar otra vez.
-- Zoe: «¡Observa bien su superficie! ¿Es lisa o rugosa?».
-- Puede frotar de nuevo o elegir el otro sello. Lo ya clasificado se queda.
-
-**Cierre automático:** los 4 objetos se iluminan en la vitrina con su sello. La lámpara barre la vitrina de lado a lado.
-- Zoe: «¡Excelente! ¡Descubriste las texturas con tu escáner mágico!».
-- Transición a la actividad 3.
-
-### 8.5 Actividad 3 — El Parque del Tobogán y la Pared de Escalar
-
-**Foco:** diferenciar superficies lisas y rugosas por lo que sirven: lo liso para deslizar, lo rugoso para agarrarse. **Mecánica:** clasificación espacial construyendo dos estructuras de un parque.
-
-**Escenario:** un parque mágico dentro del laboratorio, con césped de luz y faroles. A la izquierda, el **Tobogán de Zoe** (azul cristal) con 2 huecos de tramo sin terminar. A la derecha, la **Pared de Escalar de Zeus** (naranja tierra) con 2 huecos de agarre. Arriba, una plataforma entre las dos. Abajo, la mesa de trabajo con los 4 objetos. Lumi espera al pie de la pared.
-
-**Objetos por partida:** 4, siempre 2 lisos + 2 rugosos (uno por hueco). Banco del pedido: vidrio, seda, piedra lisa, plástico liso (patito de hule, globo, taza) frente a esponja de fregar (estropajo), corteza, lija, piedra áspera, felpudo (en lugar de tela rugosa) y piña. El cartón queda fuera: en la Tolva Áspera cuenta como liso y aquí confundiría.
-
-**Presentación:** las dos estructuras se arman a medias con un tintineo y sus huecos laten con la silueta neutra de una pieza.
-- Audio de Zeus: «¡Construyamos el parque! Las piezas lisas van en el tobogán para deslizarse. Las rugosas van en la pared para agarrarse».
-
-**Interacción:** arrastrar un objeto hacia un hueco.
-- Al acercarlo (menos de unos 90 px) el hueco brilla y lo atrae un poco (imán suave); el objeto se estira hacia él.
-- Al soltarlo dentro, se prueba la pieza.
-
-**Respuesta correcta:**
-- **Liso en el tobogán:** el objeto se funde en un tramo brillante del tobogán. Una canica de prueba baja por él con estela («¡Fiiiu!»). Partículas de cristal.
-- **Rugoso en la pared:** el objeto se vuelve un agarre con relieve. Lumi sube, lo agarra firme y vuelve a bajar («¡Toc, firme!»). Polvito dorado.
-- Zoe o Zeus felicitan (Zoe en el tobogán, Zeus en la pared).
-
-**Respuesta incorrecta:**
-- **Liso en la pared:** Lumi intenta agarrarse, resbala («¡Ziuuu!») y cae en un cojín de aire. El hueco se cierra suave y el objeto rebota a la mesa.
-- **Rugoso en el tobogán:** la canica se traba («¡Trrr!»), el tramo vibra y el objeto rebota a la mesa.
-- Animación de duda: el objeto se inclina y aparece un signo de pregunta de luz.
-- Zoe: «¡Observa bien su superficie! ¿Es lisa o rugosa?».
-- Un objeto rebotado vuelve a su lugar de la mesa, nunca desaparece.
-
-**Cierre automático:** las dos estructuras se iluminan. Lumi trepa la pared usando los 2 agarres, cruza la plataforma y baja por el tobogán sobre los 2 tramos lisos con estela, hasta caer en una lluvia de chispas. Los faroles se encienden en cadena.
-- Zeus: «¡Magnífico! ¡Organizaste todas las superficies correctamente!».
-- Transición a la actividad 4.
-
-### 8.6 Actividad 4 — El Viaje de Lumi hasta la Estrella
-
-**Foco:** experimentar qué pasa al moverse sobre cada superficie y resolver un recorrido. **Mecánica:** antes de cada tramo, elegir el calzado de Lumi; Lumi avanza solo y la superficie responde.
-
-**Escenario:** un camino que cruza el cielo nocturno del laboratorio, de izquierda a derecha, hasta una estrella grande apagada. El camino tiene 4 tramos. Cada tramo muestra la superficie dibujada como textura (hielo, seda, losa pulida, corteza, lija, empedrado…) y, sobre su inicio, el ícono del objeto de inventario que la representa. Abajo, dos botones grandes: **Patines** (para deslizar) y **Botas de agarre** (con tacos, para no resbalar).
-
-**Tramos por partida:** 4, sorteados del banco de superficies (§ 8.7). Mezcla: 2 + 2 o 3 lisos + 1 rugoso, siempre con al menos uno de cada clase. El orden se baraja. No hay más de dos tramos seguidos de la misma clase.
-
-**Presentación:** la cámara recorre el camino de Lumi a la estrella y vuelve.
-- Audio de Zoe: «¡Lumi quiere llegar a la estrella! Mira el camino y elige: patines para lo liso, botas para lo rugoso».
-
-**Interacción:** el tramo siguiente late. El niño toca Patines o Botas. Lumi se los pone y cruza el tramo sin que el niño tenga que guiarlo.
-
-**Respuesta correcta:**
-- **Patines en un tramo liso:** Lumi se desliza suave, deja una estela brillante que se queda en el cielo y las estrellas pequeñas del fondo parpadean a su paso. Partículas luminosas. Zoe: «¡Qué fácil se desliza por aquí!».
-- **Botas en un tramo rugoso:** Lumi cruza con pasos firmes («toc, toc, toc»), sin resbalar, y a cada paso brota una florecita de luz en el borde. Zeus: «¡Con botas de agarre no se resbala!».
-- La estrella se enciende un cuarto más.
-
-**Respuesta incorrecta:**
-- **Patines en un tramo rugoso:** Lumi intenta avanzar y se detiene suave, sonido de fricción («¡Crrr!»), el tramo vibra y sale polvo. Zeus: «¡Esta superficie tiene muchos relieves! Con patines no se puede».
-- **Botas en un tramo liso:** Lumi da un resbalón cómico, gira y vuelve al inicio del tramo. Zoe: «¡Uy, es muy lisa! Con patines se desliza mejor».
-- Lumi se queda al inicio del mismo tramo. Los tramos ya cruzados siguen encendidos.
-
-**Cierre automático:** Lumi llega a la estrella, que se enciende entera. Explosión suave de partículas y luces; las estelas del camino se encienden a la vez.
-- Zoe: «¡Lo lograste! ¡Encontraste el camino hasta la estrella!».
-- Después, cierre global del juego: el confeti con texturas brillantes y el diploma «Ingeniero Junior de Discriminación Táctil» que ya están en `config.json` (`celebracion`, `premio`), con el mensaje «¡Excelente! Clasificaste los objetos según su textura.» y luego `#final`.
-
-### 8.7 Objetos, superficies y sorteo
-
-**Clases.** El juego es binario: `liso` o `rugoso`. Del inventario común se toma la cualidad del objeto. `liso` queda igual; `rugoso` y `aspero` cuentan como `rugoso`. Se excluyen `suave` y `esponjoso`, salvo las dos excepciones de abajo.
-
-**Banco de objetos (actividades 1, 2 y 3):**
-
-| Clase | Objetos | Origen |
-|---|---|---|
-| liso | vidrio, piedra lisa, seda, espejo, canica, plato, taza, cuchara, patito de hule, globo, botón, huevo | inventario (`cantoBlanco` = piedra lisa); `vidrio` con dibujo propio en `graficos.js`; `seda` con `clase: "liso"` en la ficha del juego (en el inventario es suave) |
-| rugoso | corteza, lija, piedra rugosa, estropajo (esponja de fregar), piedra pómez, ladrillo, felpudo, piña, coco, nuez | inventario (`piedra`, `estropajo`, `piedraPomez`, …) |
-
-Cada actividad puede acotar su banco (`banco`), pero nunca por debajo de 4 lisos y 4 rugosos. Quedan fuera cartón (liso en la Tolva) y rallador (filo).
-
-**Banco de superficies (actividad 4):**
-
-| Clase | Superficies | Ícono de inventario |
-|---|---|---|
-| liso | hielo de cristal, seda, losa de piedra pulida, madera barnizada, espejo, tobogán de plástico | vidrio, seda, cantoBlanco, (propio), espejo, globo |
-| rugoso | corteza, lija, empedrado, arena áspera, grava, felpudo | corteza, lija, piedra, (propio), piedraPomez, felpudo |
-
-Cada superficie es una textura de tramo dibujada en `graficos.js` (franja con reflejos o con relieve).
-
-**Ficha de cada objeto o superficie** (datos en `config.json`, separados de la lógica):
-
-```json
-"vidrio": {
-  "nombre": "Vidrio",
-  "clase": "liso",
-  "dibujo": "vidrio",
-  "sonido": "ting",
-  "friccion": 0
-}
-```
-
-- `clase` decide el acierto. El nombre visible nunca decide nada (§ 4).
-- `dibujo` apunta a `InventarioTexturas.dibujos()` o a un dibujo propio del juego (los propios mandan).
-- `sonido` y `friccion` solo cambian la respuesta animada, no la regla.
-
-**Sorteo (`reglas.js`, puro, probable en Node):**
-
-1. Corre **al empezar cada actividad**, antes de su presentación. Nunca durante una interacción.
-2. Elige una mezcla de `actividad.mezclas` (p. ej. `[[3,1],[2,2]]` = lisos, rugosos).
-3. Toma lisos y rugosos sin reemplazo de `actividad.banco` y baraja posiciones. Sin repetidos dentro de la actividad.
-4. Prefiere objetos que no salieron en la actividad anterior de la misma partida (si alcanza el banco).
-5. Guarda la firma de la combinación (ids ordenados) en `sessionStorage`; si al volver a jugar sale la misma firma de la última vez, vuelve a sortear (hasta 5 intentos).
-6. Valida: 4 elementos, ninguno repetido, todos con ficha y dibujo, al menos un liso (y al menos un rugoso donde la mecánica compara). En la actividad 4, no más de dos tramos seguidos de la misma clase.
-7. Si el banco no alcanza o algo no valida, usa `actividad.respaldo` (4 ids fijos válidos) y avisa con `console.warn`. Nunca entrega una partida imposible.
-8. El botón de reiniciar vuelve a sortear la actividad en curso.
-
-Funciones (`ReglasLiso` en `reglas.js`): `sortear(reto, fichas, rng, { previos, firmaAnterior })`, `validarSorteo(ids, reto, fichas)`, `nuevoEstado(reto, ids, fichas)`, `evaluar(estado, id, destino)` (devuelve `acierto`, `rechazo`, `repetido` o `ajeno`, con `completo`), `progreso` y `pendientes`. `rng` se pasa como parámetro para poder probar con semilla. La firma de la última combinación se guarda en `sessionStorage` (`pednia-liso-<id>`).
-
-### 8.8 Datos en `config.json`
-
-Se mantiene el contrato del § 6 (`nombre`, `mostrarFeedBack`, `accesibilidad`, `audios`, `textos`, `niveles`). La mecánica añade:
-
-```json
-"objetos": { "…": "fichas del § 8.7" },
-"superficies": { "…": "fichas de tramos de la actividad 4" },
-"retos": [
-  { "id": "rampa",  "mecanica": "rampa",  "nombre": "¡Deslizamiento en el Módulo Liso!",
-    "mezclas": [[3,1],[2,2]], "banco": ["…"], "respaldo": ["vidrio","cantoBlanco","seda","corteza"],
-    "presentacion": { "voz": "zoe", "texto": "…" }, "acierto": { "sonido": "fiuuding", "onomatopeya": "¡Fiiiiuuu-ding!" },
-    "rechazo": { "sonido": "scratch", "onomatopeya": "¡Scratch!", "voz": "zeus", "texto": "…" },
-    "completo": { "voz": "zoe", "texto": "¡Muy bien! Clasificaste los objetos lisos." } },
-  { "id": "guante", "mecanica": "guante", "mezclas": [[2,2]], "frotarPx": 350, "…": "…" },
-  { "id": "parque", "mecanica": "parque", "mezclas": [[2,2]], "imanPx": 90, "…": "…" },
-  { "id": "viaje",  "mecanica": "viaje",  "mezclas": [[2,2],[3,1]], "maxSeguidos": 2, "…": "…" }
-]
-```
-
-- La clave es `retos[]` con `mecanica`, igual que en el Módulo Suave y la Tolva Áspera, para reutilizar su `script.js`. Son actividades, no niveles: no tienen `edad` ni cambian con la edad.
-- Todas las voces (presentación, acierto por clase, error por caso, cierre) van en el reto, no en el código.
-- Los números de la mecánica (`frotarPx`, `imanPx`, `maxSeguidos`) van en el reto, nunca dentro de `accesibilidad`.
-- `retos[0]` deja de tener `objetos` y `correctos` fijos: salen del sorteo.
-
-### 8.9 Demo automática
-
-Una sola demo al comienzo de cada actividad, si `accesibilidad.mostrarIntro`. Bloquea el input (`body.demo-lock`), no cuenta y se puede omitir con el botón común. La mano del tutorial muestra el gesto **sin revelar respuestas**: usa un objeto de demo ajeno a la partida (pluma o pompón, que no son lisos ni rugosos) o la jugada equivocada.
-
-| Actividad | Qué muestra la demo |
-|---|---|
-| 1 | La mano arrastra la pluma a la rampa: baja despacio y se queda flotando. «¡Mira cómo se prueba!» |
-| 2 | La mano toca el pompón, lo frota (estela de prueba gris) y señala los dos sellos sin tocarlos. |
-| 3 | La mano acerca el pompón a un hueco: el hueco brilla y lo atrae; lo suelta y el pompón vuelve a la mesa. |
-| 4 | La mano señala un tramo de prueba gris, luego los dos botones, sin elegir. |
-
-Después, el botón único «¡Comenzar a jugar!» (§ 4). Apagar la demo no quita el botón.
-
-### 8.10 Integración con el paquete existente
-
-- **Rehacer en su sitio**, como sus hermanos: copiar el motor de la Tolva Áspera (`escena.js`, `graficos.js`, `reglas.js`, `sonidos.js`, `personajes-3d.js`, `script.js`) y adaptar. Cuando el motor nuevo cargue sin errores, borrar `logica.js`, `sfx.js` e `img/` (salvo el ícono de catálogo, que se mueve a la raíz).
-- `escena.js` (Phaser 4, mundo 1280×720) gana cuatro montajes, uno por `mecanica`: `montarRampa`, `montarGuante`, `montarParque`, `montarViaje`. Comparten fondo de laboratorio, partículas, Lumi y el desmontaje entre actividades. Una sola instancia de juego para la partida (§ 5).
-- `script.js` encadena las cuatro: sortear → presentación (Zoe/Zeus 3D) → demo → partida → cierre de la actividad → transición. Después de la cuarta, cierre global y `#final`.
-- `sonidos.js` añade: `fiuuding`, `scratch`, `frote` (continuo, liso), `pulsoRugoso`, `sello`, `encajeTramo`, `agarre`, `resbalon`, `pasoFirme`, `friccion`, `estrella`. Todos Web Audio, sin archivos nuevos.
-- Las animaciones que el flujo espera devuelven Promises con respaldo por tiempo; antes de leer un toque, `scale.updateBounds()`; el contenedor lleva `touch-action: none`. Agarre con `pointerupoutside` y liberación en `blur`/`visibilitychange`, como el arreglo de la Tolva.
-- **Base de datos:** la fila `deslizamiento-en-el-modulo-liso` ya existe. Solo se actualiza su `descripcion` (y la imagen si cambia el ícono) en `database/ambientes.sql` y en la BD local. No se crea base ni se reimporta. Lumi no va al SQL.
-- **Edad:** `niveles[0].edad` sigue en `5-6 años`, como la fila actual. Los gestos se diseñan al alcance de 3-4 años: objetivos grandes, imán en los huecos, sin tiempo límite, sin precisión fina.
-- `?v=AAAAMMDDx` nuevo en cada script tocado.
-
-### 8.11 Requisitos técnicos y visuales
-
-- HTML, CSS y JavaScript vanilla con Phaser 4.2.1 y GSAP del cascarón. Sin React, Vue ni frameworks.
-- Solo PC y tableta horizontal. La escena escala con `Scale.FIT` sobre 1280×720; botones y objetos de al menos 96 px en la tableta. Sin layout de teléfono vertical.
-- Objetos con volumen: sombra proyectada, luz arriba a la izquierda, brillo especular en los lisos y sombreado de relieve en los rugosos.
-- Cada actividad tiene entrada (los elementos aparecen con rebote) y salida (barrido de luz) animadas.
-- Sin vidas, sin puntaje negativo, sin tiempo límite. El error dice qué pasó y deja reintentar el mismo objeto.
-- Interfaz mínima: botones comunes (inicio, reiniciar, accesibilidad, volumen) sin cambiar sus íconos y, si `mostrarProgreso`, cuatro gemas de progreso (una por actividad).
-
-### 8.12 Comprobación
-
-| Actividad | Gesto | Elementos interactivos | Sorteo | Distinta de las otras porque… |
-|---|---|---|---|---|
-| 1 Rampa | arrastrar a un destino único | 4 objetos | 3+1 o 2+2 del banco de objetos | prueba física: el objeto baja o se frena |
-| 2 Guante | tocar, frotar, elegir sello | 4 objetos | 2+2 del banco de objetos | explora sin mover el objeto y responde con un símbolo |
-| 3 Parque | arrastrar a huecos de dos estructuras | 4 objetos | 2+2 del banco de objetos | clasifica por uso (deslizar o agarrar) y construye |
-| 4 Viaje | tocar el calzado por tramo | 4 tramos | 2+2 o 3+1 del banco de superficies | el niño no mueve objetos: decide cómo cruzar y ve la consecuencia |
-
-Prueba en Node: `node public/catalogo_juegos/Multisensorial/ClasificaPorTextura/DeslizamientoEnElModuloLiso/docs/reglas.test.js` corre `sortear` 1 000 veces por actividad y comprueba 4 elementos, sin repetidos, mezcla permitida, al menos uno de cada clase donde se compara, el tope de tramos seguidos de la actividad 4 y que cada partida se pueda completar.
-
-**Estado (2026-12-03): implementado.** Pruebas en el navegador sin portada: `__liso.entrar(n)` (n = 0 a 3), `__liso.resolver()` resuelve la actividad en curso, `__liso.final()`. Servidor estático `juegos-liso` (puerto 8074) en `.claude/launch.json`.
-
-## 9. Ampliación: ¡Prueba de Baches en el Módulo Rugoso! (4 actividades)
-
-Este paquete tampoco cuelga de `Polimotor/`. Vive en `public/catalogo_juegos/Multisensorial/ClasificaPorTextura/PruebaDeBachesEnElModuloRugoso/` y su fila de `juegos` ya existe (`prueba-de-baches-en-el-modulo-rugoso`). Tiene las mismas tres diferencias de ambiente del § 8: no carga `Polimotor/comun/` para la mecánica, el fondo sonoro es `sounds/fondo_multisensorial.wav` y los objetos salen del inventario común `Multisensorial/SuaveOAspero/comun/inventario-texturas.js`.
-
-**Qué hay hoy.** El paquete está en el motor anterior: `logica.js`, `sfx.js`, un `script.js` de unos 73 KB e `img/` con 14 SVG sueltos. Juega un solo reto fijo dentro de `niveles[0].retos`: 5 objetos siempre iguales (corteza, lija, piedra rugosa, vidrio, seda), 3 correctos fijos, edad `5-6 años`. No hay sorteo.
-
-**Qué cambia.** La actividad original se conserva como la primera, con sus voces y su sonido «¡Clack-croc-ding!», pero sortea sus objetos. Se le suman tres actividades con mecánicas propias. Igual que en el § 8, no son niveles: el niño pasa por las cuatro en orden, cada una con su escenario, su gesto, su demo y su cierre. `niveles[]` sigue siendo solo el contrato de edad del § 6.
-
-**Edad.** El pedido es para 3-4 años: `niveles[0].edad` pasa de `5-6 años` a `3-4 años`. La fila de `juegos` no guarda edad (§ 1), así que no hay que tocar la base por esto. Es la única diferencia de edad con sus hermanos de la Estación (Módulo Suave, Tolva Áspera, Módulo Liso), que siguen en 5-6.
-
-### 9.1 Cuatro mecánicas distintas
-
-La idea que une las cuatro: **lo rugoso tiene bultos, grietas y granitos. Atrapa la luz en sombras, vibra, frena y suena a golpes. Lo liso es uniforme. Refleja la luz entera, se desliza y suena limpio.** Cada actividad pide reconocer esa diferencia con un gesto que no se repite:
-
-| # | Actividad | Gesto del niño | Cómo explora | Cómo decide | Qué pasa con el elemento |
+| # | Actividad | Gesto del niño | Cómo explora | Cómo decide | Qué pasa con la pareja |
 |---|---|---|---|---|---|
-| 1 | ¡Prueba de Baches en el Módulo Rugoso! | Arrastrar a un destino único | Al acercar el objeto, los sensores del módulo lo escanean | Solo lleva los rugosos; los lisos se quedan en la mesa | El rugoso encaja en una ranura del módulo |
-| 2 | El Detector de Relieves y Grietas | Elegir un objeto, arrastrar la herramienta encima, tocar una insignia | La lupa escanea y la pantalla holográfica muestra la textura ampliada | Insignia Piedrita (rugoso) o Insignia Gota (liso) | Se queda en su pedestal, marcado con la insignia |
-| 3 | La Montaña de las Texturas Irregulares | Tocar el tramo del sendero, mirar al explorador, tocar una señal | El explorador Pipo camina sobre el tramo y el terreno responde | Señal Escalón (rugoso) o Señal Brillo (liso) | El tramo se transforma (escalones o puente de cristal) y Pipo sube |
-| 4 | El Taller de Reparación de Superficies Rugosas | Tocar la pieza para dar martillazos y luego tocar una palanca | Cada toque es un golpe del martillo explorador; la pieza vibra o suena «ting» | Palanca Piedrita (rugosa) o Palanca Gota (lisa) | La pieza se monta en la máquina y la repara |
+| 1 | ¡Buscando la Pareja Delicada de la Seda! — el Espejo de los Hilos de Luz | **Trazar** con el dedo un hilo de luz entre la seda del marco y una opción (en cualquier sentido) | Tocar una opción sin trazar la hace «susurrar» su textura | El hilo que llega a una opción la elige | El hilo se tensa, las dos viajan al espejo, se trenzan y quedan en una insignia |
+| 2 | ¡El Jardín de las Telas Susurrantes! | Tocar una opción que flota para detenerla; tocarla otra vez **o** arrastrarla hasta la tela modelo | La opción se detiene, «susurra» su textura y mueve a sus vecinas | Segundo toque o soltarla sobre el modelo | Viaja a la tela modelo y las dos forman un banderín de la guirnalda |
+| 3 | ¡Los Ovillos Misteriosos! | **Girar** el dedo en círculos sobre un ovillo para desenrollarlo; después **deslizar** (o empujar de un golpe) el objeto hasta la cesta de la seda | El ovillo se desenrolla y el objeto que guardaba aparece y hace su gesto | Soltar el objeto en la cesta o lanzarlo hacia ella | El hilo del ovillo los envuelve juntos y la pareja sube a la repisa |
+| 4 | ¡El Telar Giratorio de los Hilos Gemelos! | **Girar** la rueda de bobinas (o tocar una bobina para traerla) hasta dejar una bajo la aguja y **mantener pisado** el pedal 0,7 s | La bobina que llega a la aguja hace su gesto | Pedal mantenido: la aguja baja y un hilo de luz compara | La lanzadera teje una franja nueva en la tela con las dos bordadas |
 
-Distintas también de las del Módulo Liso, para que el niño no juegue lo mismo con otro dibujo:
+Por qué son distintas, y no cuatro veces «tocar la correcta»:
 
-- **Detector ≠ Guante Escáner.** En el guante, el dedo frota el objeto. Aquí el niño mueve una herramienta sobre un objeto quieto y la textura se lee en otra pantalla, ampliada y con profundidad.
-- **Montaña ≠ Viaje de Lumi.** En el viaje, el niño elige el calzado antes de cruzar y ve la consecuencia. Aquí el explorador prueba primero el tramo, el niño observa y después lo nombra con una señal que construye el sendero.
-- **Taller.** Es la única actividad de golpes rítmicos (tres toques). El niño oye la textura (golpe sordo y vibración frente a «ting» limpio) además de verla.
+- **Espejo ≠ Jardín.** En el espejo las opciones están quietas en pedestales y se elige **dibujando un trazo** continuo desde el modelo; tocar no decide. En el jardín las opciones **vuelan en ocho**; hay que **detener** una y decidir con un segundo gesto. Es la única donde tocar una opción **mueve a las demás**.
+- **Jardín ≠ Ovillos.** En el jardín todo está a la vista. En los ovillos las opciones están **escondidas** y el gesto para descubrirlas es **circular y sostenido** (dar vueltas con el dedo), no un toque; elegir es un **deslizamiento** con dirección (soltar en la cesta o un empujón rápido hacia ella).
+- **Ovillos ≠ Telar.** En el telar nada se arrastra: las opciones giran en una **rueda** que el niño mueve (con inercia y encaje suave) y la decisión es una **presión sostenida** en otro lugar (el pedal), separada de la opción. Es la única actividad con dos manos posibles: una gira, la otra pisa.
+- Distintas también de los § 10 y § 11: ninguna usa el toque-elige del espejo, los cajones del baúl, las huellas ni el arrastre a la máquina de la fábrica.
 
-### 9.2 Reglas comunes a las cuatro
+### 12.3 Reglas comunes a las cuatro
 
-- Exactamente **4 elementos interactivos** por actividad (objetos, tramos o piezas), sorteados al empezar la actividad (§ 9.9) y fijos hasta que termina.
-- Sin repetidos dentro de una actividad. Mezcla siempre con al menos un rugoso y un liso.
-- Instrucción inicial con la voz de Zoe o Zeus. Retroalimentación visual, sonora y animada en cada gesto.
-- Sin vidas, sin puntaje negativo, sin tiempo límite. Un error dice qué pasó, devuelve el elemento a su sitio y deja reintentar. Lo ya resuelto se queda resuelto.
-- Cierre automático de cada actividad al cumplir su objetivo, con transición animada a la siguiente.
-- Las voces que **nombran** la textura («¡tiene muchos relieves!», «¡es lisa!») suenan **después** de que el niño elige en las actividades 2, 3 y 4, como en el § 8.4. La exploración muestra la evidencia (luz, sombras, vibración, sonido) pero no dice la respuesta. Así la decisión es del niño.
-- Datos de los elementos en `config.json`; reglas en `reglas.js`; dibujo y animación en `escena.js` y `graficos.js` (§ 5).
+- **4 retos por actividad, 16 en total.**
+  - Actividades 2, 3 y 4: retos 1 y 2 con **3 opciones**, retos 3 y 4 con **4 opciones**.
+  - Actividad 1: el reto 1 es **el original con 4 opciones** (lo pide el enunciado: es su seña). Es fácil a pesar de las cuatro, porque sus tres distractores son del mismo grupo lejano (`rasposo`) y ninguno se parece a una tela. Los retos 2, 3 y 4 siguen la progresión: **3, 4 y 4** opciones. Total de la actividad 1: 4, 3, 4, 4.
+- **Modelos por reto** (igual en las cuatro actividades):
+  - Reto 1: **manta de seda** (la protagonista abre cada actividad). En la actividad 1 la pareja es la **tela suave** (fija, el original); en las demás, la pareja se sortea dentro de `delicado`.
+  - Retos 2 y 3: modelo sorteado de `delicado`, distinto de la seda (pañuelo, tela aterciopelada, algodón, pluma, peluche…).
+  - Reto 4, **reto fino**: modelo de `delicado` **que tenga gemelo** (§ 12.9). El gemelo siempre aparece como distractor.
+- **Siempre una sola respuesta correcta**: la única opción de `delicado`. Ningún distractor es delicado y ninguno es ambiguo (§ 12.9, «Quedan fuera»).
+- **Retos 1 y 2 (fáciles):** distractores **lejanos**: un `rasposo` y un `duro`. Nunca `blando` (la esponja y la espuma también se sienten blanditas). La **brisa** es la pista evidente: en reposo, solo lo flexible ondula con el viento del escenario; lo rígido flota entero sin doblarse. El reto 1 de la actividad 1 es la excepción fija del original: tres `rasposo`.
+- **Retos 3 y 4 (de observación):** un distractor de cada grupo no delicado (`rasposo`, `duro`, `blando`), y uno de ellos es el **gemelo** del modelo cuando existe (obligatorio en el reto 4). La brisa deja de ser pista: el gemelo de tela (saco de yute, felpudo) también ondula, y los objetos que no son de tela flotan igual que el modelo. Hay que mirar la textura (fibras finas y brillo frente a tramado grueso, granitos, huequitos o reflejo duro).
+- Sin vidas, sin puntos, sin temporizador, sin «game over». Un error se explica, todo vuelve a su sitio y se reintenta **con las mismas opciones**. La opción equivocada **sigue disponible**.
+- La voz que **nombra** la semejanza («Seda y tela suave tienen texturas semejantes») suena **después** del gesto del niño. La exploración muestra la evidencia (ondula, susurra, raspa, rebota, brilla duro) sin decir cuál es la pareja.
+- Entre retos, transición corta (≈1,2 s) propia del escenario. Al cuarto reto, cierre de la actividad y transición automática a la siguiente.
+- Datos en `config.json`; reglas en `reglas.js`; dibujo y animación en `escena.js` y `graficos.js` (§ 5). Una mecánica solo pregunta a `reglas.js` «¿esta opción es del grupo del modelo?».
 
-### 9.3 Personajes y escenario común
+### 12.4 Personajes y escenario común
 
-- **Zoe y Zeus** siempre en 3D (`personajes-3d.js` del motor de la Estación). Nunca GIF ni imagen. Presentan cada actividad, dan las voces y celebran cada cierre desde un lado. Durante la partida las voces suenan sin el modelo (§ 4).
-- **Pipo, el ratoncito explorador:** asistente nuevo dibujado en Phaser (casco con linterna, mochila, cola enroscada). No es Zoe ni Zeus, así que puede ser 2D, como Lumi en el § 8.2. Protagoniza la actividad 3 y asoma como mascota en las otras (mira desde una esquina y aplaude en los cierres). No va al SQL.
-- **Bip y Bop, robots exploradores:** decorado de la actividad 2 (2D, Phaser). Ruedan por la estantería, se asoman cuando el detector encuentra algo y bailan en el cierre.
-- **Paleta común:** naranja tierra y ocre para lo rugoso, azul cristal para lo liso, fondo de laboratorio cobre y verde petróleo (distinto del índigo del Módulo Liso). Letrero del Módulo Rugoso en las cuatro escenas.
-- **Fondo reactivo** en todas: lo rugoso produce polvo, vibración corta y sombras que se marcan; lo liso deja reflejos y estelas que se quedan un momento. Ninguna reacción delata la respuesta antes del gesto del niño.
-- **Progreso:** si `mostrarProgreso`, cuatro gemas (una por actividad) con forma de piedrita facetada que se enciende al cerrar cada actividad.
+- **Zoe y Zeus** siempre en 3D (`personajes-3d.js`). Se eliminan los GIF del paquete actual. **Zoe** es la anfitriona del taller de telas: presenta las actividades 1 y 2 (aparece con una pequeña animación de bienvenida, **señala la seda** con el brazo y luego gira la cabeza hacia las opciones) y da los aciertos de las actividades 1, 2 y 3 y las pistas de error de la 4. **Zeus** presenta las actividades 3 y 4, da las pistas de error de las actividades 1, 2 y 3 y el acierto de la 4. Así cada voz repite el reparto del pedido. Durante el reto, los dos quedan pequeños en las esquinas inferiores (Zoe a la izquierda, Zeus a la derecha, ≈160 px de alto) con animación de reposo, y **reaccionan**: aplauden y saltan en el acierto, ladean la cabeza en el error. Si el equipo no da para dos modelos 3D en vivo (tableta), se ocultan durante el reto y solo aparecen en presentaciones, aciertos y cierres, como en el § 10 (§ 4).
+- **Sedita, la gusanita de seda:** mascota guía nueva dibujada en Phaser 2D (como Mota en el § 10 y Rasqui en el § 11). Gusanita color crema con mejillas rosadas, antenitas con bolitas de luz y un capullo de hilo dorado a la espalda como mochila. Vive sobre una hoja de morera en el borde de cada escenario. Mira hacia la opción que el niño toca, se enrolla avergonzada en su hoja con los errores (sin señalar nada) y en los aciertos teje un corazoncito de hilo dorado en el aire. No va al SQL.
+- **Paleta común:** violeta del juego (`#a855f7`) con lavanda, rosa perla y dorado mágico; maderas claras. El color de acento de `delicado` (rosa perla) solo aparece **después** de acertar, para no delatar.
+- **Instrucción visual superior** en las cuatro actividades: una cinta de seda con tres íconos grandes, sin texto que leer: el modelo en miniatura, un signo «=» de dos manos que se juntan y un signo «?» que late. Así el niño de 3 años entiende «busca el que es igual a este».
+- **Fondo reactivo:** tres capas de paralaje (fondo, medio, primer plano); elementos en reposo lentos y de bajo contraste; reacción fuerte solo a un gesto o a un cierre (§ 12.13). Los elementos decorativos reaccionan al puntero o al dedo: una tela colgada, una flor o una bobina tocadas fuera de la zona de juego se mecen y suenan suave (no cuenta como jugada).
+- **Progreso y contador de parejas:** si `mostrarProgreso`, arriba a la derecha cuatro gemas con forma de **carrete de hilo dorado** (una por actividad) y bajo la gema en curso cuatro **ranuras de insignia** (una por reto). Cada acierto lanza una insignia (medallón con las dos miniaturas unidas por un hilo) que vuela a su ranura.
 
-### 9.4 Actividad 1 — ¡Prueba de Baches en el Módulo Rugoso! (original, conservada)
+### 12.5 Actividad 1 — ¡Buscando la Pareja Delicada de la Seda! (original, conservada)
 
-**Foco:** reconocer superficies con relieves, bultos, grietas, irregularidades y granos ásperos frente a superficies lisas y uniformes. **Mecánica:** arrastrar cada objeto rugoso al Módulo Rugoso; el módulo lo escanea al acercarse.
+**Foco:** asociación suave / lisa / delicada. **Mecánica (`hilo`):** poner el dedo en la seda del marco y llevarlo hasta la opción semejante; un hilo de luz dorado sigue al dedo. También vale al revés (de la opción al marco). La opción bajo la punta del hilo se ilumina (radio `trazoPx`, 120 px). Tocar una opción sin trazar solo la hace susurrar su textura; nunca elige.
 
-**Escenario:** laboratorio mágico de texturas en tres capas.
-- Fondo: estanterías con frascos de muestras (arena, piedritas, cortezas) que tintinean, un ventanal con nubes lentas y un tubo de vapor que suelta bocanadas cada pocos segundos.
-- Centro: el **Módulo Rugoso**, máquina grande con volumen (cara frontal, lateral en perspectiva y sombra en el suelo). Tiene:
-  - una **placa de inspección** con relieve de hexágonos, donde se apoya el objeto;
-  - **tres sensores luminosos** en el arco superior, como ojos que se abren;
-  - **engranajes visibles** a los lados (dos grandes y uno pequeño) que giran despacio en reposo;
-  - **tubos transparentes** con burbujas que suben;
-  - un **indicador de textura**: dial con aguja que va de una gota (liso) a una piedrita (rugoso);
-  - una **boca de recepción** con compuerta y tantas **ranuras** como rugosos salieron en el sorteo;
-  - una **línea de escaneo** que barre la placa cada 4 s mientras espera.
-- Abajo: la mesa con los 4 objetos, cada uno sobre su sombra.
+**Escenario: «El Espejo de los Hilos de Luz»**, un taller mágico de telas, en capas:
+- **Fondo:** pared de madera clara con arcos; **estanterías** altas con rollos de tela de colores, bobinas de hilo, frascos de botones y cristales; telas largas que cuelgan del techo y **ondulan** despacio; una ventana grande con cortinas de gasa por donde entra luz dorada; **cristales** colgados que proyectan arcoíris lentos sobre la pared.
+- **Medio:** **telas flotantes** (pañuelos de colores) que cruzan el taller muy despacio con la brisa; **cintas de seda** que se enroscan en el aire; **hilos luminosos** que van de una bobina a otra como una tela de araña dorada; una rueca de hilar que gira sola; motas de luz en el rayo de la ventana.
+- **Izquierda:** el **marco iluminado** dorado con volutas, de pie sobre una peana. Dentro, la **manta de seda** (§ 12.9): tela fina color lavanda perla, superficie lisa con un **reflejo** que la recorre de un lado al otro cada pocos segundos, **ondulaciones** naturales que viajan de un borde al otro como si la empujara una brisa, bordes ligeramente curvos y un dobladillo que se levanta. Debe leerse sin duda como tela delicada, nunca como una lámina rígida.
+- **Centro:** el **espejo mágico** grande, ovalado, de **marco dorado** con hojas y flores talladas; superficie de azogue que ondula como agua; dos hilos de luz giran a su alrededor en sentidos opuestos. Un camino de luz tenue lo une con el marco.
+- **Derecha:** las **opciones**, cada una sobre su **pedestal de cristal flotante** (disco con sombra en el suelo) que sube y baja a ritmo distinto, en arco para que todas queden a la misma distancia del espejo. 4 pedestales en el reto 1, 3 en el reto 2 y 4 en los retos 3 y 4. Cada opción tiene volumen, tamaño ≥110 px en tableta y su animación de reposo (§ 12.9).
+- **Primer plano:** borde de una mesa de costura con un costurero abierto, un alfiletero con forma de tomate, tijeras de juguete de punta redonda y una cinta métrica que cuelga y se mece; se mueven un poco con el puntero (paralaje).
+- **Arriba:** la cinta de instrucción (§ 12.4). Sedita asoma en su hoja junto al marco.
 
-**Objetos por partida:** 4, sorteados del banco de la actividad (§ 9.8). Mezcla: 2 rugosos + 2 lisos o 3 rugosos + 1 liso. El niño lleva al módulo **todos los rugosos que salieron**, no una lista fija.
+**Presentación de la actividad (pedido, en orden):**
+1. Las lámparas se encienden, las telas del techo ondulan más fuerte un instante y el espejo despierta con una onda.
+2. **Zoe 3D** aparece junto al marco con una pequeña animación de bienvenida (saluda con la mano y da un saltito).
+3. Zoe **señala la manta de seda**.
+4. La tela **se mueve suavemente** (una ola recorre la manta).
+5. Un **brillo recorre su superficie** de un borde al otro.
+6. Las cuatro opciones **se iluminan brevemente** una tras otra (blanco, nunca dorado), para invitar a observarlas. Zoe se retira a su esquina.
+- Audio de Zoe (reto 1, automático): «¡Subimos de nivel! Mira qué lisa y delicada es la seda. Encuentra el objeto que tiene una textura parecida a la seda.»
 
-**Presentación:** el módulo se arma: los engranajes arrancan, los tubos se llenan y los sensores se encienden de abajo arriba. Los objetos entran a la mesa uno por uno, rebotando.
-- Audio de Zeus: «¡Desafío final de precisión! Buscamos objetos con grietas y bordes desiguales. Selecciona y lleva al grupo de objetos rugosos todos los objetos rugosos».
+**Retos:**
 
-**Interacción:**
-- Tocar un objeto lo hace temblar con su sonido de textura. Es exploración libre y no cuenta.
-- Arrastrarlo hacia el módulo. A menos de 120 px de la placa de inspección:
-  - los tres sensores se encienden;
-  - una luz recorre la superficie del objeto de arriba abajo;
-  - el objeto gira lento (±15°) para mostrar su textura;
-  - se dibujan sus relieves según la ficha: bultos y grietas con sombra si es rugoso, una superficie limpia con reflejo si es liso.
-- Soltarlo sobre la placa es la jugada.
+| Reto | Modelo | Opciones | Cómo se arma |
+|---|---|---|---|
+| 1 | Manta de seda (fija) | 4 | Pareja: **tela suave**. Distractores: **piedra rugosa**, **corteza de árbol** y **hoja de lija** (los del original). Las cuatro fijas, **posición al azar** (ya no siempre en el tercer lugar). |
+| 2 | Sorteado de `delicado` (no seda) | 3 | Pareja `delicado`; distractores 1 `rasposo` + 1 `duro` sorteados (§ 12.10). |
+| 3 | Sorteado de `delicado` | 4 | Pareja `delicado`; 1 `rasposo`, 1 `duro`, 1 `blando`; uno es el gemelo del modelo si existe. |
+| 4 | `delicado` con gemelo | 4 | Igual que el 3, con el gemelo obligatorio. |
 
-**Respuesta correcta (objeto rugoso):**
-- El módulo escanea sus hendiduras en 3D: el objeto se divide en tres capas que se separan un instante (efecto de profundidad) y vuelven a unirse.
-- Los relieves se iluminan brevemente en naranja.
-- Se activan los engranajes internos (giro rápido) y la aguja del dial salta hacia la piedrita.
-- El objeto encaja en su ranura con la compuerta.
-- Sonido «¡Clack-croc-ding!».
-- Partículas mecánicas (tuercas y resortes pequeños) y chispas mágicas.
-- El escenario responde: los frascos del fondo tintinean y el tubo de vapor suelta una bocanada.
-- Zeus: «¡Excelente! ¡Detecté muchos relieves y pequeñas irregularidades!».
-
-**Respuesta incorrecta (objeto liso):**
-- El sensor no detecta relieve: la placa se ilumina con una luz uniforme azul y la aguja no se mueve.
-- El objeto rebota suavemente (aplastamiento y estiramiento) sin desaparecer. Sonido «boing» suave.
-- Animación de rechazo amigable: los sensores parpadean como si negaran con la cabeza.
-- Zoe: «¡Esa superficie es uniforme y plana! Observa nuevamente. ¡Inténtalo otra vez!».
-- El objeto vuelve a su posición inicial en la mesa.
-
-**Cierre automático** (todos los rugosos en sus ranuras):
-- El módulo se activa por completo: los engranajes giran a la vez, las luces recorren la estructura de abajo arriba y los tubos burbujean.
-- Celebración de partículas (piedritas de luz y chispas) y los objetos rugosos asoman en sus ranuras con un brillo.
-- Pipo aplaude desde la esquina.
-- Zeus: «¡Muy bien! ¡Clasificaste los objetos rugosos!».
-- Transición automática a la actividad 2: la línea de escaneo del módulo barre toda la pantalla.
-
-### 9.5 Actividad 2 — El Detector de Relieves y Grietas
-
-**Foco:** reconocer irregularidades, hendiduras y relieves mediante exploración visual y táctil simulada. **Mecánica:** exploración con una herramienta. Nada se lleva a un recipiente.
-
-**Escenario:** laboratorio de exploración con profundidad.
-- Fondo: estantería con Bip y Bop rodando, y dos pantallas holográficas pequeñas que muestran rejillas vacías.
-- Atrás, en el centro: la **máquina de materiales**, una cúpula con antena y luces que laten despacio.
-- Arriba: la **pantalla holográfica grande** (marco cian con líneas de escaneo horizontales que suben en bucle).
-- A los lados: dos **paneles de profundidad**, columnas de barras que reaccionan al escaneo.
-- Delante: la **mesa de análisis** en perspectiva (borde frontal grueso, sombra) con 4 pedestales. Cada pedestal tiene su propio cono de luz.
-- A la derecha: el **Detector de Relieves**, una lupa tecnológica grande con aro de LEDs y mango, en su base.
-
-**Objetos por partida:** 4, siempre 2 rugosos + 2 lisos, en pedestales barajados. Se ven con su textura normal; el detector la amplía.
-
-**Presentación:** los focos se encienden uno por uno sobre cada objeto. El detector se eleva de su base y gira.
-- Audio de Zoe: «¡Vamos a investigar! Busca los objetos que tienen bultos, grietas o pequeños relieves. ¡Usa tu detector mágico!».
+Presentación de los retos 2 a 4 (voz corta de Zoe): «¡Mira {el modelo}! Es suave y delicad{a|o}. ¿Cuál se siente parecido?».
 
 **Interacción:**
-1. **Elegir:** tocar un objeto. Su foco se intensifica y el objeto sube un poco. Tocar otro cambia la elección.
-2. **Escanear:** arrastrar el detector desde su base hasta el objeto elegido. A menos de 100 px se engancha encima (imán suave) y escanea solo durante unos 1,6 s: el aro de LEDs gira y una línea de luz baja por el objeto. Si se suelta lejos, el detector vuelve a su base sin efecto. Arrastrarlo sobre un objeto no elegido lo elige y lo escanea.
-3. **Ver ampliado:** la pantalla holográfica muestra el objeto a ×3 dentro de un círculo:
-   - **Rugoso:** los relieves se iluminan, aparecen sombras pequeñas en las grietas y la imagen se separa en tres capas (animación de profundidad). Los paneles laterales suben en zigzag. Sonido de descubrimiento «¡Bip-bup-tiii!». Bip y Bop se asoman.
-   - **Liso:** la luz recorre la superficie de forma uniforme, pasa un reflejo diagonal suave y los paneles muestran una línea plana. Sonido «ting» claro.
-4. **Marcar:** bajo la pantalla aparecen dos insignias grandes (al menos 120 px): **Insignia Piedrita** (piedra con bultos, naranja) para rugoso e **Insignia Gota** (gota brillante, azul) para liso. El niño toca una.
+- Pasar el puntero (PC) sobre una opción la levanta un poco y la ilumina en blanco (el dorado es del acierto). En la tableta no hay hover.
+- La seda del marco late con un aro de luz suave: de ahí sale el hilo.
+- **Trazar es la elección.** El hilo sigue al dedo con chispitas; al soltar sobre una opción (tras un trazo de más de 40 px) el hilo **se tensa** en línea recta, la opción hace su **animación de selección** y después se evalúa. Soltar en el aire no es error: el hilo se enrolla de vuelta.
+- Mientras se evalúa una opción, nada más responde (se evita el doble trazo).
+
+**Respuesta correcta (seda + tela suave en el reto 1), en el orden del pedido:**
+1. La tela suave se ilumina con **contorno dorado** pulsante.
+2. La manta de seda y la tela suave **comienzan a flotar** fuera del marco y del pedestal.
+3. Las dos se **acercan lentamente al espejo** mágico, ondulando en el camino.
+4. Aparecen **pequeños hilos luminosos** que salen de los bordes de cada tela y se buscan.
+5. Las dos telas **se entrelazan** de forma delicada: se cruzan en una trenza suave de dos colores frente al espejo.
+6. Una **corriente mágica** (luz que viaja como una ola) **recorre las fibras** de la trenza.
+7. El espejo emite una **onda de luz** (anillo que se expande por toda la escena y empuja un poco las telas flotantes del fondo).
+8. **Destellos dorados y partículas suaves** (motas y pétalos de luz) caen despacio.
+9. Las dos telas quedan unidas dentro de una **insignia de pareja encontrada** (medallón dorado con la trenza dentro) que sale del espejo y vuela a su ranura del contador.
+10. Audio de Zoe: «¡Muy bien! Seda y tela suave tienen texturas semejantes.» (en los demás retos: «¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes.»). **Después del audio**, melodía corta de éxito (`armonia` + `estrellitas`).
+11. **Celebración:** Zoe celebra con una animación alegre (salta y gira); el espejo se ilumina por completo; las dos telas hacen una **pequeña danza flotante** (dos giros en espiral) antes de entrar en la insignia; el taller reacciona: lámparas más brillantes, telas del techo que ondulan en ola, bobinas que giran, arcoíris más intensos; Sedita teje su corazoncito.
+12. Avance automático al siguiente reto tras ≈1,2 s.
+
+**Respuesta incorrecta — piedra rugosa o lija** (y, en general, cualquier `rasposo` o `duro` de la actividad 1):
+- El objeto **se ilumina brevemente** (blanco cálido, no rojo).
+- El espejo produce una **pequeña vibración visual** (±4 px, 0,3 s) y su **luz se interrumpe** un instante (parpadeo suave a media intensidad).
+- Aparecen **pequeñas ondas** concéntricas en el azogue que no llegan a formar el anillo del acierto: la textura no coincide.
+- El hilo **se afloja** y se enrolla de vuelta hacia el marco; el objeto **vuelve suavemente** a su pedestal.
+- **Pista visual:** en el espejo se ve la **seda moviéndose suavemente** (reflejo de la manta que ondula), para recordar que se busca algo delicado. Nunca señala una opción.
+- Audio de Zeus: «¡Ese objeto raspa o es muy duro! Busca otra tela que se sienta suave.»
+
+**Respuesta incorrecta — corteza de árbol** (y, en general, cualquier `rasposo` rugoso: corteza, roca, coco, piña):
+- La corteza hace su **animación de textura rugosa**: tiembla en pasos cortos, sus **grietas se marcan** con líneas oscuras y suelta **pequeñas partículas** de corteza que caen.
+- El espejo se ilumina de **ámbar** durante un instante (≈0,5 s) y vuelve a su luz normal.
+- La corteza **vuelve** a su pedestal.
+- Audio de Zeus: «¡La corteza es rugosita! La seda es lisa y delicada. Busca una tela suave.»
+
+**Respuesta incorrecta — `duro`** (retos 2 a 4): el objeto da un **«toc»** seco y suave, no se dobla nada (gira entero como un bloque), suelta un destello duro y vuelve. Zeus: plantilla `duro` (§ 12.11).
+**Respuesta incorrecta — `blando`** (retos 3 y 4): el objeto **se aplasta** (escala vertical 0,6), suelta burbujitas, recupera su forma con rebote y vuelve. Zeus: plantilla `blando` (§ 12.11).
+
+En todos los errores: sonido suave de campanita que sube (`ups`, nunca un zumbido), Sedita se enrolla en su hoja, Zoe y Zeus ladean la cabeza. **Nuevo intento inmediato**, sin restar nada.
+
+**Transición entre retos:** el espejo absorbe la insignia con un remolino de hilos; el marco se oscurece y presenta el modelo nuevo con su halo y su ola; los pedestales bajan y suben con las opciones nuevas (4 → 3 en el reto 2: un pedestal se va por la derecha; 3 → 4 en el reto 3: entra uno nuevo).
+
+**Cierre de la actividad:** el espejo se abre del todo y teje en el aire las cuatro trenzas del recorrido, que se unen en un tapiz pequeño y brillante; lluvia de pétalos de luz; todas las telas del taller ondulan a la vez; Sedita da una voltereta. Zoe: «¡Qué bien! ¡Encontraste las parejas del Espejo Mágico!». Transición: el azogue se vuelve una cortina de seda, la brisa la abre y aparece el jardín.
+
+### 12.6 Actividad 2 — ¡El Jardín de las Telas Susurrantes!
+
+**Foco:** encontrar la textura semejante entre opciones que **se mueven**. **Mecánica:** detener una opción que flota con un toque (explorar) y elegirla con un segundo toque **o** arrastrándola hasta la tela modelo. Las dos formas valen; el niño usa la que le salga.
+
+**Escenario: el jardín mágico de las telas.**
+- **Fondo:** cielo de tarde rosado con nubes lentas; colinas suaves; **árboles grandes con cintas de tela colgando** de las ramas (de colores, que ondean con la brisa); un arco de flores a lo lejos.
+- **Medio:** **flores grandes** con pétalos suaves que se abren y cierran despacio; **pequeños puentes de hilo** entre dos árboles por los que cruza de vez en cuando una ardillita; **rocas y troncos con corteza** visibles en el suelo (contraste de texturas a propósito, como decorado); **hilos mágicos** dorados que recorren el escenario de árbol en árbol; **mariposas luminosas**; **pequeñas criaturas**: un conejito que asoma entre las flores y un pajarito en una rama que gira la cabeza hacia lo que el niño toca.
+- **Partículas** brillantes (polen y semillas de diente de león) que flotan con la brisa.
+- **Izquierda, en una rama baja:** la **tela modelo** colgada de un cordel de guirnalda que cruza la parte alta del escenario, con un pequeño halo. El cordel tiene **4 ganchitos vacíos** (uno por reto) donde irán los banderines.
+- **Zona de vuelo:** la mitad derecha y central del jardín. Las **opciones** (3 o 4) flotan en **trayectorias suaves en forma de ocho**, cada una a su ritmo, a velocidad lenta (≈40 px/s), entre las flores y los árboles, sin salir de un área segura y sin taparse entre sí (separación mínima de 160 px).
+- **Primer plano:** flores desenfocadas que se mecen con el puntero (paralaje). Sedita en una hoja de morera.
+
+**Presentación de la actividad:** la brisa sopla fuerte un instante: las cintas de los árboles ondean, las flores se abren y las opciones **entran volando** una a una desde detrás de los árboles. **Zoe 3D** aparece en el camino del jardín, **presenta la tela modelo** (la señala y la tela se mece) y se retira a su esquina.
+- Audio de Zoe (reto 1): «¡Bienvenido al jardín de las telas! Mira la seda y encuentra la tela que se siente parecida.»
+- Retos 2 a 4: «¡Escucha cómo susurran! ¿Cuál se siente como {el modelo}?».
+
+**Modelos:** reto 1 manta de seda; retos 2 y 3 de `delicado`; reto 4 de `delicado` con gemelo (§ 12.3).
+
+**Interacción:**
+1. **Detener y explorar:** tocar una opción que vuela. Se **detiene** en el aire con una sacudida suave, crece un poco y hace su **animación de textura** («susurra» lo que es): lo delicado ondula y suena `fsss` (susurro de tela); lo rasposo vibra y suelta polvillo con `rasc`; lo duro gira entero con `toc`; lo blando se aprieta con `squish`. **Las opciones cercanas se apartan** un poco, meciéndose como telas en el viento (reacción del pedido), y las flores bajo ella se abren.
+2. La opción detenida queda quieta **4 s** (con un anillo blanco que se va llenando, solo visual) y luego retoma su vuelo. Tocar otra opción detiene esa y suelta la anterior.
+3. **Elegir:** tocar **otra vez** la opción detenida, **o** arrastrarla (con el dedo o el mouse) hasta la tela modelo; a menos de 140 px del modelo, el imán la atrae. Soltarla lejos del modelo no es error: vuelve a volar.
+4. El primer toque sobre una opción en vuelo nunca elige.
 
 **Respuesta correcta:**
-- La insignia vuela al pedestal y se pega con un «¡clic!». El objeto queda con un halo de su color.
-- La máquina de materiales lanza un pulso y una de las pantallas pequeñas guarda la miniatura de la textura.
-- Rugoso: Zeus: «¡Lo encontré! ¡Esta superficie tiene muchos relieves!».
-- Liso: Zoe: «¡Mira qué superficie tan uniforme! No tiene bultos ni grietas».
+- La opción se ilumina con contorno dorado y **se desplaza volando hacia la tela modelo**, ondulando.
+- Las dos **flotan juntas** un instante, giran y **se entrelazan formando una pequeña guirnalda mágica**: un banderín de dos telas trenzadas que se cuelga en su ganchito del cordel.
+- **Las flores se abren** todas a la vez; **los hilos mágicos se iluminan** en cadena de árbol en árbol; **partículas suaves** (polen dorado) suben; las mariposas vuelan en círculo; el conejito salta.
+- Insignia al contador. Melodía `guirnalda` (arpa con campanitas).
+- Audio de Zoe: «¡Encontraste la tela delicada! ¡Las dos son suaves!»
 
 **Respuesta incorrecta:**
-- La insignia rebota y vuelve a su sitio; el objeto sigue elegido.
-- La pantalla repite la vista ampliada para que la mire otra vez.
-- Zoe: «¡Mira otra vez la pantalla! ¿Tiene bultos y grietas, o es uniforme?».
-- Puede volver a escanear o tocar la otra insignia.
+- La opción **se balancea** de lado a lado (como diciendo «no» con el cuerpo), hace la animación de error de su grupo y **regresa a su posición** en la trayectoria, retomando el vuelo.
+- Pista amable: la tela modelo ondula sola un instante (recuerda «suave y delicada»), sin señalar ninguna opción. El pajarito ladea la cabeza; Sedita se enrolla en su hoja.
+- Sonido `duda` (dos notas suaves).
+- Audio de Zeus: «¡Esa textura es diferente! Busca otra tela que sea suave y delicada.» seguido de la frase corta del grupo del objeto (§ 12.11).
 
-**Cierre automático** (los 4 marcados):
-- El detector genera una gran onda luminosa circular que recorre el laboratorio.
-- Las pantallas muestran juntas las 4 texturas descubiertas en mosaico (rugosas a la izquierda, lisas a la derecha).
-- Bip y Bop bailan, Zoe celebra el resultado.
-- Zoe: «¡Fantástico! ¡Descubriste todos los relieves y superficies lisas!».
-- Transición a la actividad 3: la pantalla grande se abre como una ventana y deja ver la montaña.
+**Transición entre retos:** las opciones que quedan salen volando hacia el cielo como cometas; el cordel corre un poco y presenta una tela modelo nueva colgada de la rama; las opciones nuevas entran desde detrás de los árboles (3 → 4 en el reto 3).
 
-### 9.6 Actividad 3 — La Montaña de las Texturas Irregulares
+**Cierre de la actividad:** la guirnalda completa (4 banderines) se ilumina y ondea; todas las flores del jardín se abren, las cintas de los árboles bailan, las mariposas forman un corazón y caen pétalos. Zoe: «¡Qué bonito! ¡La guirnalda del jardín tiene todas sus parejas!». Transición: una cinta larga de seda cruza la pantalla, la cámara la sigue y entra en el taller del cofre.
 
-**Foco:** distinguir superficies rugosas y lisas por cómo se comportan al recorrerlas. **Mecánica:** recorrido. El niño activa cada tramo para que Pipo lo pruebe y después lo nombra. No arrastra objetos ni usa el detector.
+### 12.7 Actividad 3 — ¡Los Ovillos Misteriosos!
 
-**Escenario:** montaña mágica en capas de paralaje.
-- Cielo con nubes animadas que pasan despacio.
-- Montañas lejanas en azul claro.
-- La montaña principal con un sendero curvo en zigzag, desde abajo a la izquierda hasta la cima a la derecha.
-- Rocas de varios tamaños, pinos y árboles que se mecen.
-- Dos cascadas pequeñas con partículas de agua.
-- Un puente de madera colgante decorativo entre dos rocas.
-- Cristales brillantes incrustados en la roca que titilan.
-- En la cima, un cofre con una **estrella** apagada.
-- Pipo espera al pie del sendero.
+**Foco:** reconocer texturas semejantes **descubriendo** lo escondido. **Mecánica (`ovillos`):** girar el dedo en círculos sobre un ovillo hasta desenrollarlo (`vueltas`: 1,5 vueltas) y deslizar el objeto que aparece hasta la cesta de la seda. Un toque sobre el objeto descubierto lo explora; no elige.
 
-**Tramos por partida:** 4 segmentos del sendero, sorteados del banco de superficies (§ 9.8). Mezcla: 2 rugosos + 2 lisos, en orden barajado, sin más de dos seguidos de la misma clase. Cada tramo es una franja gruesa en perspectiva con su textura dibujada y una plaquita con el ícono del objeto que la representa. Los tramos se recorren de abajo arriba: solo el siguiente está activo y late.
+**Escenario: «El cuarto de las hilanderas».**
+- **Fondo:** papel tapiz rosado con florecitas, ventana redonda con gasa, estante con ovillos de colores, suelo de tablones con alfombra trenzada e hilos sueltos.
+- **Arriba:** la **repisa de las parejas**, vacía al empezar (4 lugares, uno por reto).
+- **Izquierda:** la **cesta de mimbre** con la seda (o el modelo del reto) reposando dentro con un halo suave. Vibra diciendo «no» con los errores.
+- **Centro y derecha:** 3 o 4 **ovillos** grandes (radio 80 px) de colores sorteados que no delatan nada; cada uno tiene una punta de hilo que se mece.
+- **Vida:** una rueca que gira en el rincón, un **gatito** que pasea con un ovillito y salta con los aciertos, pelusitas que flotan y, cada ≈3 s, un ovillo cerrado al azar **tiembla** (algo se mueve dentro: invita, nunca delata). Sedita junto a la cesta.
 
-**Presentación:** la cámara sube por el sendero hasta la estrella y vuelve a Pipo.
-- Audio de Zeus: «¡Ayuda a nuestro explorador! Busca las superficies rugosas que tienen muchos relieves y pequeñas irregularidades».
+**Presentación:** los ovillos llegan rodando desde la derecha y la seda aparece en la cesta. **Zeus 3D** presenta.
+- Audio de Zeus (reto 1): «¡Mira la seda! Gira el dedo sobre los ovillos para desenrollarlos y encuentra el material que se siente parecido.»
+- Retos 2 a 4: «¡Más ovillos! ¿Cuál esconde algo como {el modelo}?».
+
+**Modelos:** reto 1 manta de seda; retos 2 y 3 de `delicado`; reto 4 de `delicado` con gemelo (§ 12.3).
 
 **Interacción:**
-1. **Explorar:** tocar el tramo que late. Pipo camina hasta él y lo prueba:
-   - **Rugoso:** Pipo da pasitos cortos y se detiene un momento. La cámara se acerca al tramo (zoom de 1,4 en 0,6 s). Las grietas y los relieves se iluminan y el suelo vibra un poco con polvo. Sonido «crunch-crunch».
-   - **Liso:** Pipo se desliza suave hasta la mitad del tramo con una estela luminosa. La superficie refleja la luz. Sonido «fiuuu».
-   - Pipo vuelve al inicio del tramo y la cámara regresa.
-2. **Nombrar:** junto al tramo aparecen dos señales del sendero: **Señal Escalón** (piedrita con bultos, naranja) para rugoso y **Señal Brillo** (gota, azul) para liso. El niño toca una. Puede tocar el tramo otra vez para que Pipo lo pruebe de nuevo.
+1. **Desenrollar:** girar el dedo sobre un ovillo. El ovillo gira con el dedo, suelta hilo al suelo y se achica; al completar las vueltas se desenrolla del todo con un `fiuuu`, el objeto aparece con estrellitas y hace su gesto de textura. Los movimientos bruscos (saltos de ángulo grandes) no cuentan. Los ovillos abiertos quedan abiertos.
+2. **Explorar:** tocar el objeto descubierto repite su gesto.
+3. **Elegir:** arrastrar el objeto hasta la cesta (imán de `imanPx`, 150 px, con aro dorado) **o** darle un **empujón** rápido en dirección a la cesta (más de 700 px/s y apuntando a ella). Soltarlo en otro lado lo devuelve a su lugar; no es error.
 
-**Respuesta correcta:**
-- **Rugoso:** el tramo se convierte en escalones con agarres. Pipo sube con pasos firmes («toc, toc»). Los cristales cercanos se encienden. Zeus: «¡Esta superficie tiene muchos baches y relieves!».
-- **Liso:** el tramo se convierte en un puente de cristal con barandas de luz. Pipo se desliza hacia arriba dejando estela. Zoe: «¡Qué superficie tan uniforme y suave!».
-- La estrella de la cima se enciende un cuarto. La cascada más cercana lanza destellos.
+**Respuesta correcta:** el objeto entra a la cesta, la seda y él suben juntos, **el hilo de su ovillo los envuelve** en vueltas de su color, chispas y `guirnalda`; insignia; la pareja vuela en arco a su lugar de la repisa. El gatito salta; Sedita teje su corazoncito. Audio de Zoe: «¡Qué bien! ¡Encontraste otro material delicado y suave!»
 
-**Respuesta incorrecta:**
-- La señal cae y rebota suave. Pipo se rasca la cabeza y aparece un signo de pregunta de luz.
-- El tramo vuelve a latir.
-- Zoe: «¡Mira cómo camina Pipo! ¿Tiene baches o es uniforme?».
-- Los tramos ya resueltos siguen transformados.
+**Respuesta incorrecta:** la cesta vibra («no»), el objeto hace la animación de error de su grupo y **vuelve sobre su hilo** a donde estaba (sigue disponible). Pista: la seda de la cesta ondula y suelta su brillo, sin señalar ninguna opción. El gatito ladea la cabeza. Sonido `ups`. Audio de Zeus: «¡Ese material es diferente! Busca algo que se sienta suave como {el modelo}.» más la frase corta del grupo (§ 12.11).
 
-**Cierre automático** (los 4 tramos nombrados):
-- Pipo llega a la cima, abre el cofre y la estrella sube y brilla entera.
-- La montaña se ilumina de abajo arriba, las cascadas sueltan partículas de colores y las nubes se tiñen de dorado.
-- Celebración: Pipo salta y los cristales titilan a la vez.
-- Zeus: «¡Excelente! ¡Reconociste todas las superficies de la montaña!».
-- Transición a la actividad 4: la estrella baja como un cometa y abre la puerta del taller.
+**Transición entre retos:** lo que no fue pareja se va rodando por la derecha; llegan ovillos nuevos (3 → 4 en el reto 3).
 
-### 9.7 Actividad 4 — El Taller de Reparación de Superficies Rugosas
+**Cierre de la actividad:** las parejas de la repisa bailan, la rueca gira rápido, lluvia de burbujas de colores, el gatito da saltos y los ovillos que quedaban se van rodando. Zeus: «¡Qué gran descubrimiento! ¡Desenrollaste todos los ovillos misteriosos!».
 
-**Foco:** identificar irregularidades y diferenciar superficies rugosas y lisas interviniendo en ellas. **Mecánica:** inspeccionar con un martillo explorador y reparar una máquina. No hay arrastre a recipientes.
+### 12.8 Actividad 4 — ¡El Telar Giratorio de los Hilos Gemelos!
 
-**Escenario:** taller mecánico mágico.
-- Pared del fondo con tablero de herramientas: martillos mágicos, rodillos, llaves de colores. Se balancean cuando el niño actúa.
-- Tubos luminosos con líquido que sube y baja, engranajes en la pared y paneles de textura de muestra.
-- En el centro, la **Rodadora**, máquina mágica apagada. Tiene **2 ruedas sin banda de agarre** (necesitan piezas rugosas para no resbalar) y **2 ventanas vacías** (necesitan piezas lisas para dejar pasar la luz).
-- En primer plano, el **banco de trabajo** de madera (vetas, sombras) con la prensa de inspección en el centro y las 4 piezas a los lados.
-- El **martillo explorador** flota junto a la prensa. A un lado, un vibrómetro con aguja.
-- Dos palancas grandes en la Rodadora: **Palanca Piedrita** (naranja) y **Palanca Gota** (azul).
-- Zoe y Zeus son los asistentes del taller en la presentación y el cierre.
+**Foco:** reconocer texturas semejantes **eligiendo con dos gestos separados**. **Mecánica (`telar`):** girar la rueda de bobinas hasta dejar una bajo la aguja y mantener pisado el pedal `pedalMs` (700 ms). Nada se arrastra.
 
-**Piezas por partida:** 4, siempre 2 rugosas + 2 lisas (una por hueco de la Rodadora). Cada pieza es una placa atornillada con la textura de su objeto y un estado de inspección: sin revisar (tornillos grises), en revisión (tornillos que giran) y revisada (tornillos dorados).
+**Escenario: «El taller del telar mágico».**
+- **Fondo:** muro de piedra azulada, viga con madejas de colores colgadas, suelo de tablones.
+- **Izquierda:** el **telar** de madera con la urdimbre blanca; arriba, la seda (modelo) colgada del travesaño, unida a la aguja por un hilo crema; abajo, la **tela tejida**, que crece una franja por cada pareja con las dos miniaturas bordadas; una lanzadera que va y viene. Debajo, el **pedal** con una huellita de pie que se ilumina cuando hay una bobina lista; una barra dorada se llena mientras se mantiene pisado.
+- **Centro-derecha:** la **rueda** grande (radio 205 px) con 3 o 4 **bobinas** (discos de color con el objeto encima, ≥110 px) y, arriba, la **aguja**.
+- Sedita abajo a la derecha.
 
-**Presentación:** la Rodadora intenta arrancar, tose humo y se apaga. Los huecos de ruedas y ventanas laten.
-- Audio de Zoe: «¡Bienvenido al taller! Vamos a revisar las superficies. Busca las que tienen bultos, grietas y relieves para comprobar cuáles son rugosas».
+**Presentación:** la seda baja rebotando al telar y la rueda entra girando mientras las bobinas aparecen una a una. **Zeus 3D** presenta.
+- Audio de Zeus (reto 1): «¡El telar mágico necesita tu ayuda! Gira la rueda hasta el material que se siente como la seda y pisa el pedal.»
+- Retos 2 a 4: «¡Otra vuelta al telar! Mira {el modelo}.»
+
+**Modelos:** reto 1 manta de seda; retos 2 y 3 de `delicado`; reto 4 de `delicado` con gemelo (§ 12.3).
 
 **Interacción:**
-1. **Elegir:** tocar una pieza del banco. Sube a la prensa de inspección y queda sujeta.
-2. **Inspeccionar:** tocar la pieza. Cada toque es un golpe del martillo explorador. Con tres golpes la inspección termina (un medidor de tres luces se llena).
-   - **Rugosa:** los relieves saltan y vibran, los granitos rebotan, la aguja del vibrómetro oscila mucho y un engranaje del banco da un brinco. Sonido «toc-trrr» grave.
-   - **Lisa:** el martillo resbala un poco, salen ondas de luz circulares, la superficie refleja la luz y la aguja se queda quieta. Sonido «ting» limpio.
-3. **Decidir:** las dos palancas se iluminan. Tocar una la baja.
+1. **Girar:** arrastrar el dedo alrededor del aro. La rueda sigue al dedo, conserva la inercia al soltar y **encaja suave** con la bobina más cercana bajo la aguja. Un toque (sin girar) sobre una bobina la trae hasta la aguja.
+2. **Explorar:** cada bobina que queda bajo la aguja suena su nota (`hiloTenso`) y hace su gesto de textura; un aro dorado la marca y el pedal se ilumina.
+3. **Elegir:** mantener pisado el pedal 0,7 s. Soltar antes no es error (la barra se vacía). Si la rueda se está moviendo, el pedal no hace nada.
+4. Al cumplirse el tiempo: la aguja baja, una **luz recorre el hilo** de la bobina a la seda (`escaneoMs`, 1 s) y se evalúa.
 
-**Respuesta correcta:**
-- **Rugosa:** la pieza viaja por un tubo hasta una rueda y se monta como banda de agarre. Tres bombillas indicadoras se encienden. Zeus: «¡Muy bien! ¡Esta pieza tiene relieves y pequeñas irregularidades!».
-- **Lisa:** la pieza viaja a una ventana. La luz la atraviesa con un reflejo. Zoe: «¡Esta pieza es lisa! No necesita una revisión de relieves».
-- Las herramientas del tablero se balancean y un tubo luminoso sube un nivel.
+**Respuesta correcta:** la bobina vuela en arco junto a la seda, se trenzan con chispas (`entrelazar`), la lanzadera cruza rápido y **teje una franja nueva** del color de la pareja con las dos miniaturas bordadas; insignia. Audio de Zeus: «¡Excelente! ¡El telar tejió dos texturas semejantes!»
 
-**Respuesta incorrecta:**
-- La palanca vuelve arriba con un resorte («boing»). La pieza se queda en la prensa.
-- El martillo late, invitando a golpear otra vez.
-- Zoe: «¡Escucha el martillo otra vez! ¿Hace toc-trrr o ting?».
+**Respuesta incorrecta:** la aguja rebota, el hilo **se afloja** y se ondula, la bobina hace la animación de error de su grupo y **la rueda se desliza** sola a otra posición (el niño no repite el mismo pedal sin mirar). Pista: la seda ondula y suelta su brillo. Sonido `desacuerdo`. Audio de Zoe: «¡Ese material no es tan delicado! Busca uno que sea suave como {el modelo}.» más la frase corta del grupo (§ 12.11).
 
-**Cierre automático** (4 piezas montadas):
-- La Rodadora se activa: los engranajes giran, las ruedas agarran el suelo y la máquina da una vuelta por el taller sin resbalar.
-- Los tubos se llenan, el taller se ilumina y hay una celebración con luces y partículas (tuercas doradas y chispas).
-- Zoe y Zeus entran a celebrar.
-- Zoe: «¡Lo lograste! ¡Nuestro taller ya reconoce todas las texturas!».
-- Después, el cierre global del juego: el confeti de texturas y el diploma «Ingeniero Junior de Discriminación Táctil» que ya están en `config.json` (`celebracion`, `premio`), con el mensaje «¡Excelente! Clasificaste los objetos según su textura.» y luego `#final`.
+**Transición entre retos:** las bobinas que quedan se recogen hacia el eje y la rueda trae las nuevas (3 → 4 en el reto 3).
 
-### 9.8 Catálogos de objetos, superficies y piezas
+**Cierre de la actividad:** la rueda gira veloz, la lanzadera baila, las miniaturas de la tela saltan y cae confeti. Zeus: «¡Lo lograste! ¡El telar tejió la gran tela de las parejas!». Después, el **cierre global** (§ 12.14).
 
-**Clases.** El juego es binario: `rugoso` o `liso`. Del inventario común se toma la cualidad. `rugoso` y `aspero` cuentan como `rugoso`; `liso` queda igual. Se excluyen `suave` y `esponjoso`, con estas excepciones y aclaraciones:
-- `seda` es `suave` en el inventario. Aquí lleva `clase: "liso"` en la ficha del juego, como en el § 8.7.
-- La **esponja áspera** es el `estropajo` del inventario, con nombre visible «Esponja áspera». La `esponja` del inventario es `esponjoso` y no entra.
-- El **cartón corrugado** es una ficha nueva (`cartonCorrugado`) con las ondas visibles en el canto. No es el `carton` liso de la Tolva, que no se usa aquí.
-- **Madera sin pulir** (`maderaSinPulir`, astillas y vetas en relieve) y **madera pulida** (`maderaPulida`, barnizada con reflejo) son dibujos propios en `graficos.js`. `vidrio` reutiliza el dibujo propio del Módulo Liso.
-- La pluma y el pompón quedan solo para la demo (§ 9.11).
+### 12.9 Catálogo de objetos y texturas
 
-**Actividad 1 — banco del Módulo Rugoso** (incluye toda la colección del pedido):
+**Grupos de textura** (solo este juego). Dos cosas son pareja si y solo si son del mismo grupo.
 
-| Clase | Objetos | Origen |
+| Grupo | Qué se siente | Color de acento (solo tras acertar) | Animación de reposo con brisa (retos 1-2) |
+|---|---|---|---|
+| `delicado` | suave, liso y fino; se dobla, se mueve con el aire, acaricia | rosa perla | ondula (tela) o se mece con pelusa (algodón, pluma, peluche) |
+| `rasposo` | áspero o rugoso: granitos, grietas, bultos, tramado grueso que raspa | ámbar | flota entero; las telas rasposas (yute, felpudo) se mecen tiesas |
+| `duro` | duro y rígido; puede ser liso y brillar, pero no se dobla | azul cristal | flota entero con un destello |
+| `blando` | blando y con huequitos: se aplasta y vuelve | amarillo | flota entero y «respira» un poco |
+
+**Lejanos y vecinos.** Para un modelo `delicado`, `rasposo` y `duro` son **lejanos** (retos 1 y 2). `blando` es **vecino** (la esponja y la espuma también son blanditas al tacto) y solo entra en los retos 3 y 4. El reto 1 de la actividad 1 usa solo `rasposo` porque es el original.
+
+**Objetos.** Dibujo del inventario común salvo los marcados «propio» (dibujo en `graficos.js`, portado del SVG de `img/` actual o copiado del motor de la lija, § 11):
+
+| Grupo | Objetos (id) | Origen |
 |---|---|---|
-| rugoso | corteza, lija, piedra rugosa, madera sin pulir, esponja áspera, cartón corrugado, cemento irregular | inventario (`corteza`, `lija`, `piedra`, `estropajo`, `cemento`) y propios (`maderaSinPulir`, `cartonCorrugado`) |
-| liso | vidrio, seda, piedra lisa, espejo, canica, taza | `vidrio` propio; `seda` con clase propia; inventario (`cantoBlanco` = piedra lisa, `espejo`, `canica`, `taza`) |
+| `delicado` | manta de seda (`mantaSeda`), tela suave (`telaSuave`), pañuelo delicado (`panuelo`), tela aterciopelada (`terciopelo`), copo de algodón (`algodon`), pluma de ave (`pluma`), osito de peluche (`peluche`), conejito de peluche (`conejo`), pollito de peluche (`pollito`), pompón (`pompon`), cobija (`cobija`), tela de algodón (`telaAlgodon`), ovejita (`oveja`) | inventario; `panuelo` = ficha `seda` del inventario («Pañuelo de seda») con nombre «Pañuelo delicado»; **propios:** `mantaSeda` (de `img/seda.svg`, ampliado: manta grande lavanda perla con ondas y reflejo animable por capas), `telaSuave` (ya en el motor de la lija), `terciopelo` (tela doblada color vino con brillo aterciopelado que cambia de tono según el ángulo) |
+| `rasposo` | hoja de lija (`lija`), corteza de árbol (`corteza`), piedra rugosa (`piedra`), roca irregular (`roca`), estropajo (`estropajo`), ladrillo (`ladrillo`), felpudo (`felpudo`), piedra pómez (`piedraPomez`), saco de yute (`sacoYute`), coco (`coco`), piña (`pina`) | inventario; `roca` propio (motor de la lija); `sacoYute` propio (de `img/saco_yute.svg`: tela doblada color paja con tramado grueso y fibras sueltas) |
+| `duro` | piedra lisa (`piedraLisa`), piedra de río (`cantoBlanco`), bloque de madera (`madera`), vidrio (`vidrio`), azulejo (`azulejo`), canica (`canica`), taza (`taza`), plato (`plato`), botón (`boton`), huevo (`huevo`) | inventario; **propios:** `piedraLisa` (de `img/piedra_lisa.svg`: canto ovalado gris lavanda **con reflejo brillante**, el gemelo de la seda), `madera` (de `img/madera.svg`, con vetas), `vidrio` y `azulejo` (motor de la lija) |
+| `blando` | esponja (`esponja`), bloque de espuma (`espuma`), esponja de baño (`esponjaBano`), malvavisco (`malvavisco`), tajada de pan (`pan`), ponqué (`ponque`) | inventario; `espuma` y `esponjaBano` propios (motor de la lija) |
 
-Espejo, canica y taza se suman a los tres lisos del pedido para que la parte lisa del sorteo cambie de una partida a otra.
+Cada grupo tiene al menos 6 objetos. Por actividad se gastan, como máximo, 8 `delicado` (4 modelos y 4 parejas), 5 `rasposo` (3 en el reto 1 de la actividad 1, uno por reto en las demás), 4 `duro` y 2 `blando`, así que dentro de una actividad nunca hace falta repetir un objeto. Entre actividades se reutilizan de forma controlada (§ 12.10).
 
-**Actividad 2 — banco del detector:**
+**Gemelos visuales** (distractor sutil de los retos 3 y 4; `ficha.gemelo`):
 
-| Clase | Objetos |
-|---|---|
-| rugoso | corteza, lija, piedra rugosa, cemento, ladrillo, piedra pómez, piña, nuez, coco, madera sin pulir, cartón corrugado |
-| liso | vidrio, piedra lisa, espejo, canica, plato, huevo, taza, cuchara, globo, botón |
-
-**Actividad 3 — banco de superficies de la montaña:**
-
-| Clase | Superficies | Ícono |
+| Modelo | Gemelo | Por qué confunde |
 |---|---|---|
-| rugoso | corteza rugosa, piedra irregular, lija, cemento áspero, empedrado, grava | `corteza`, `piedra`, `lija`, `cemento`, `piedra`, `ladrillo` |
-| liso | cristal liso, madera pulida, seda, piedra lisa, espejo, hielo | `vidrio`, `maderaPulida`, `seda`, `cantoBlanco`, `espejo`, `vidrio` |
+| `mantaSeda`, `panuelo` | `piedraLisa` (duro) | lisa, lavanda y con el mismo reflejo brillante |
+| `telaSuave`, `telaAlgodon` | `sacoYute` (rasposo) | misma tela doblada, mismo tamaño |
+| `terciopelo`, `cobija` | `felpudo` (rasposo) | rectángulo con pelito, color parecido |
+| `algodon`, `oveja` | `malvavisco` (blando) | blanco, redondeado, esponjado |
+| `pompon` | `esponjaBano` (blando) | bola de color con superficie irregular |
+`pluma`, `peluche`, `conejo` y `pollito` no tienen gemelo: ningún objeto no delicado se les parece lo bastante sin volverse ambiguo.
 
-Las texturas de tramo `cortezaTramo`, `lijaTramo`, `empedrado`, `grava`, `sedaTramo`, `losa`, `espejoTramo` y `hielo` se copian del Módulo Liso. Son nuevas `piedraIrregular`, `cementoTramo`, `cristalTramo` y `maderaPulidaTramo`.
+Si el modelo no tiene gemelo, los distractores del reto 3 se sortean normal. El reto 4 solo usa modelos con gemelo (sin contar `mantaSeda`, que ya es el reto 1): `panuelo`, `telaSuave`, `telaAlgodon`, `terciopelo`, `cobija`, `algodon`, `oveja`, `pompon`. Son 8, así que alcanzan para las cuatro actividades sin repetir modelo.
 
-**Actividad 4 — banco de piezas del taller** (placa atornillada con la textura del objeto):
+**Excepción del reto 1 de la actividad 1.** Es el único reto con tres distractores del mismo grupo (piedra rugosa, corteza, lija, todos `rasposo`). `validarReto` lo acepta porque la actividad lo declara con `fijas` (§ 12.15).
 
-| Clase | Piezas | Ícono |
-|---|---|---|
-| rugoso | placa de lija, bloque de cemento, ladrillo, placa de corteza, tapete de agarre, piedra pómez, tabla sin pulir | `lija`, `cemento`, `ladrillo`, `corteza`, `felpudo`, `piedraPomez`, `maderaSinPulir` |
-| liso | ventana de vidrio, espejo, esfera de canica, disco de plato, botón, placa de piedra lisa | `vidrio`, `espejo`, `canica`, `plato`, `boton`, `cantoBlanco` |
+**Quedan fuera** (para que nunca haya dos respuestas correctas ni combinaciones ambiguas):
+- `almohada`, `colchon`, `cojin`: son blandos, pero un niño de 3 años los siente delicados (misma decisión que la almohada del § 11).
+- `lana`, `gorro`, `guante`, `pantuflas`, `musgo`, `toalla`: suaves, pero con pelo largo o rizo que algunos niños sienten «picoso»; confunden con el saco de yute.
+- `papelBond`, `papel_periodico`: ¿liso o delicado? ambiguo.
+- `bola_nieve`, `hielo`: frío, no textura. `plastico_burbujas`, `malla_metalica`, `hoja_seca`, `esponja_alambre`: ambiguos para 3 años.
+- `manzana`, `banano`, `globo`, `cuchara`: lisos pero no aportan; `globo` y `cuchara` quedan para la demo.
+- `cepillo` (cerdas: ¿suave o áspero?), `rallador` y `lima` (filo).
+- `retazoSeda` (reservado para la demo, § 12.12).
 
-Cada banco tiene al menos 4 rugosos y 4 lisos. Quedan fuera el rallador (filo) y todo lo `suave` o `esponjoso` salvo la seda.
-
-**Ficha de cada elemento** (datos en `config.json`, separados de la lógica). Lleva nombre, clase, dibujo, comportamiento y sonido:
+**Ficha de cada objeto** (en `config.json`, mismo formato del § 11.9):
 
 ```json
-"corteza": {
-  "nombre": "Corteza de árbol",
-  "clase": "rugoso",
-  "dibujo": "corteza",
-  "sonido": "croc",
-  "comportamiento": { "relieve": 0.9, "grietas": 0.8, "brillo": 0.1, "friccion": 0.85 }
+"mantaSeda": {
+  "nombre": "Manta de seda",
+  "corto": "Seda",
+  "articulo": "la",
+  "demostrativo": "esa",
+  "genero": "a",
+  "grupo": "delicado",
+  "descripcion": "Tela fina color lavanda perla, lisa, con ondulaciones que viajan de un borde al otro y un reflejo de luz que la recorre; bordes curvos y un dobladillo levantado.",
+  "rasgos": ["suave", "lisa", "delicada", "se mueve con el aire"],
+  "dibujo": "mantaSeda",
+  "gemelo": "piedraLisa",
+  "pareja": "telaSuave",
+  "sonido": "fsss",
+  "animaciones": { "reposo": "ondular", "seleccion": "ola", "acierto": "entrelazar", "error": "ondular" }
 }
 ```
 
-- `clase` decide el acierto. El nombre visible nunca decide nada (§ 4).
-- `dibujo` apunta a `InventarioTexturas.dibujos()` o a un dibujo propio del juego (los propios mandan).
-- `comportamiento` (0 a 1) solo dibuja la respuesta: altura de los relieves en el escaneo, cuántas grietas se iluminan, fuerza del reflejo, cuánto frena o vibra. `sonido` elige el efecto de textura. Ninguno de los dos cambia la regla.
-- Para sumar un objeto nuevo basta su ficha y su id en el `banco` de la actividad. Las mecánicas no se tocan.
+- `id` (la clave), `nombre`, `corto`, `articulo`, `demostrativo`, `genero` (concordancia `{a|o}`), como en el § 11.
+- `grupo`: **única clave que decide** el acierto. El nombre nunca decide (§ 4).
+- `descripcion`: cómo se dibuja su textura (guía para `graficos.js` y para revisar el dibujo).
+- `rasgos`: alimentan las frases de error; no deciden.
+- `dibujo`: `InventarioTexturas.dibujos()` o dibujo propio (los propios mandan). Se rasteriza a textura de Phaser con volumen. Las telas `delicado` se dibujan en **3 franjas** (malla de 3 tiras) para poder ondularlas sin shaders.
+- `gemelo` (opcional): id de otro grupo; `validarConfig` comprueba que exista y que su grupo sea distinto.
+- `pareja` (opcional): respuesta preferida cuando el objeto es modelo. Solo la seda la usa, y solo en el reto 1 de la actividad 1.
+- `sonido` (opcional) y `animaciones` (opcionales: si falta alguna, la del grupo).
 
-### 9.9 Sistema de aleatoriedad
+**Animaciones por grupo** (las fichas pueden sobrescribirlas):
 
-Mismo sorteo del § 8.7, copiado de `ReglasLiso` a `ReglasRugoso` en `reglas.js` (puro, probable en Node). Las mezclas se escriben como allí, `[lisos, rugosos]`.
+| Grupo | Reposo | Selección | Acierto | Error |
+|---|---|---|---|---|
+| `delicado` | ondula con la brisa / se mece con pelusa | ola que la recorre, se eleva, `fsss` | se entrelaza con el modelo; pétalos de luz | ondula y vuelve despacio (solo en la demo: nunca es error en la partida) |
+| `rasposo` | flota entero; tela rasposa tiesa | vibra rápido (±3 px), polvillo, `rasc` / `croc` | — (nunca es pareja) | grietas o granitos marcados, partículas que caen, vuelve |
+| `duro` | flota entero con destello | gira entero como bloque, `toc` / `ting` | — | «toc», destello duro, gira sin doblarse, vuelve |
+| `blando` | flota y «respira» | se aprieta y recupera, `squish` | — | se aplasta (0,6), burbujitas, rebote, vuelve |
 
-| Actividad | `mezclas` | Meta | Tope de seguidos |
-|---|---|---|---|
-| 1 Módulo | `[[2,2],[1,3]]` | los rugosos sorteados | — |
-| 2 Detector | `[[2,2]]` | los 4 | — |
-| 3 Montaña | `[[2,2]]` | los 4, en orden de sendero | 2 |
-| 4 Taller | `[[2,2]]` | los 4 (2 ruedas + 2 ventanas) | — |
+**Sonido opcional por objeto:** `fsss` (telas), `fluff` (algodón, pluma, peluches), `rasc` (lija, estropajo, felpudo, yute), `croc` (corteza, roca, piedra, coco, piña), `toc` (piedras lisas, madera, botón), `ting` (vidrio, azulejo, canica, taza, plato), `squish` (blandos).
 
-1. Corre **al empezar cada actividad**, antes de su presentación. Nunca durante una interacción. El resultado no cambia hasta el cierre.
-2. Elige una mezcla de `actividad.mezclas` al azar.
-3. Toma rugosos y lisos sin reemplazo de `actividad.banco` y baraja las posiciones. Sin repetidos.
-4. Prefiere elementos que no salieron en la actividad anterior de la misma partida, si el banco alcanza. Así la combinación no es la misma en las cuatro.
-5. Guarda la firma (ids ordenados) en `sessionStorage` (`pednia-rugoso-<id>`). Si al volver a jugar sale la misma firma que la última vez, vuelve a sortear (hasta 5 intentos).
-6. Valida: 4 elementos, ninguno repetido, todos con ficha y dibujo, al menos un rugoso y un liso, la mezcla está permitida y, en la actividad 1, al menos un rugoso que llevar al módulo. En la actividad 3, no más de dos tramos seguidos de la misma clase. En la actividad 4, exactamente 2 y 2 para llenar los huecos.
-7. Si el banco no alcanza o algo no valida, usa `actividad.respaldo` (4 ids fijos válidos) y avisa con `console.warn`. Nunca entrega una partida imposible.
-8. El botón de reiniciar vuelve a sortear la actividad en curso.
+### 12.10 Selección aleatoria
 
-Funciones: `sortear(reto, fichas, rng, { previos, firmaAnterior })`, `validarSorteo(ids, reto, fichas)`, `nuevoEstado(reto, ids, fichas)`, `evaluar(estado, id, eleccion)` (devuelve `acierto`, `rechazo`, `repetido` o `ajeno`, con `completo`), `progreso` y `pendientes`. En la actividad 1 la `meta` son los rugosos y `eleccion` es soltar en el módulo. En las otras tres la meta son los 4 y `eleccion` es `"rugoso"` o `"liso"` (insignia, señal o palanca). En la actividad 3 `evaluar` además exige que el tramo sea el siguiente del sendero. `rng` se pasa como parámetro para probar con semilla.
+`reglas.js` (`ReglasPareja`, copiado del motor de la lija y ajustado) sortea **al comenzar cada reto**, antes de su presentación; el resultado no cambia hasta que el reto se resuelve.
 
-Ejemplos de partidas válidas: actividad 1 `cartonCorrugado, cemento, seda, canica` (2+2) o `corteza, lija, estropajo, espejo` (3+1); actividad 3 en el orden `lijaTramo, cristalTramo, empedrado, sedaTramo`.
+1. **Modelo.** Según `reto.modelo`: `"mantaSeda"` (fijo) en el reto 1; `"grupo:delicado"` en los retos 2 y 3 (prefiere objetos que no fueron modelo en la partida); `"grupo:delicado+gemelo"` en el reto 4 (solo modelos con `gemelo`, sin la seda).
+2. **Pareja.** `ficha.pareja` si existe y es el reto 1 de la actividad 1; si no, otro objeto `delicado` distinto del modelo, no usado en la actividad. Se prefiere una pareja que **no** sea el mismo tipo de objeto que el modelo cuando haya opción (algodón → pluma mejor que algodón → oveja), para que el niño asocie por textura y no por forma.
+3. **Distractores.**
+   - Actividad 1, reto 1: `piedra`, `corteza`, `lija` (fijos).
+   - Retos 1 y 2 (3 opciones): un `rasposo` y un `duro`.
+   - Retos 3 y 4 (4 opciones): uno de `rasposo`, uno de `duro` y uno de `blando`. Si el modelo tiene `gemelo`, el distractor de ese grupo es el gemelo (en el reto 4, siempre).
+   - Ningún distractor es `delicado`; fuera del reto fijo, nunca dos del mismo grupo; nunca dos correctas.
+4. **Sin repetidos.** Ningún objeto dos veces en un reto; nunca repite un objeto dentro de la misma actividad. Entre actividades se prefieren objetos no vistos; si se agotan, se reutilizan primero los vistos hace más tiempo (reutilización controlada).
+5. **No repetir el conjunto.** Si el conjunto de opciones es igual al del reto anterior (en cualquier actividad), se vuelve a sortear.
+6. **Posiciones.** Se barajan (en el jardín: la trayectoria; en el cofre: el compartimento; en la máquina: el lugar en la cinta). La correcta **no** repite la posición del reto anterior y no cae más de dos veces en la misma posición dentro de una actividad. En el reto 1 de la actividad 1 la tela suave **nunca** va en el tercer lugar en la primera partida (el paquete viejo la ponía siempre ahí). Así nadie resuelve por memoria de posición.
+7. **Firma** en `sessionStorage` (`pednia-pareja-seda-<actividad>`); si se repite la de la última partida, se vuelve a sortear (hasta 5 intentos).
+8. **Validación** y **respaldo** como en los § 10.10 y § 11.10: número de opciones (3/4, y 4 en el reto fijo), exactamente una correcta, distractores conformes a la regla del reto, todos con ficha y dibujo; si algo falla, `reto.respaldo` y `console.warn`. Nunca un reto imposible.
+9. Reiniciar vuelve a sortear el reto en curso. `rng` como parámetro para probar con semilla.
 
-### 9.10 Datos en `config.json`
+Funciones (las del § 11.10): `sortearReto`, `validarReto`, `evaluar`, `fraseError`, `progreso`, `validarConfig`. Cambia `sortearReto`: acepta `"grupo:delicado+gemelo"`, distractores lejanos `rasposo` + `duro` y sin contraste.
 
-Se mantiene el contrato del § 6 (`nombre`, `mostrarFeedBack`, `accesibilidad`, `audios`, `textos`, `niveles`). `niveles[0].edad` sigue en `"5-6 años"` (el catálogo lista el juego por esa edad; con 3-4 dejaba de salir en la lista de 5-6) y `niveles[0]` deja de traer `retos`, `grupos` y la lista fija de objetos. `materiales` y las rutas a `img/` se reemplazan por fichas. La mecánica añade:
+Ejemplos válidos:
+- Actividad 1, reto 1: modelo `mantaSeda`; opciones `lija`, `telaSuave`, `corteza`, `piedra` (orden al azar, tela no en el tercer lugar la primera vez).
+- Actividad 2, reto 2: modelo `algodon`; opciones `pluma` (correcta), `ladrillo`, `taza`.
+- Actividad 3, reto 3: modelo `peluche` (sin gemelo); opciones `terciopelo` (correcta; se prefiere a `conejo` por ser de otro tipo), `coco`, `madera`, `ponque`.
+- Actividad 4, reto 4: modelo `telaSuave`; opciones `panuelo` (correcta), `sacoYute` (gemelo, `rasposo`), `cantoBlanco`, `esponja`.
+
+### 12.11 Voces de Zoe y Zeus
+
+Todas en `config.json`, ninguna en el código; suenan con `texto_voz.js` (TTS).
+
+| Momento | Quién | Texto |
+|---|---|---|
+| Presentación act. 1 | Zoe | «¡Subimos de nivel! Mira qué lisa y delicada es la seda. Encuentra el objeto que tiene una textura parecida a la seda.» |
+| Acierto act. 1 | Zoe | «¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes.» (reto 1: «¡Muy bien! Seda y tela suave tienen texturas semejantes.») |
+| Error act. 1 — piedra rugosa, lija | Zeus | «¡Ese objeto raspa o es muy duro! Busca otra tela que se sienta suave.» |
+| Error act. 1 — corteza | Zeus | «¡La corteza es rugosita! La seda es lisa y delicada. Busca una tela suave.» |
+| Error act. 1 — otros | Zeus | plantilla completa del grupo del objeto elegido (abajo) |
+| Cierre act. 1 | Zoe | «¡Qué bien! ¡Encontraste las parejas del Espejo Mágico!» |
+| Presentación act. 2 | Zoe | «¡Bienvenido al jardín de las telas! Mira la seda y encuentra la tela que se siente parecida.» |
+| Acierto act. 2 | Zoe | «¡Encontraste la tela delicada! ¡Las dos son suaves!» |
+| Error act. 2 | Zeus | «¡Esa textura es diferente! Busca otra tela que sea suave y delicada.» |
+| Cierre act. 2 | Zoe | «¡Qué bonito! ¡La guirnalda del jardín tiene todas sus parejas!» |
+| Presentación act. 3 | Zeus | «¡Mira la seda! Abre los compartimentos del cofre y encuentra el material que se siente parecido.» |
+| Acierto act. 3 | Zoe | «¡Qué bien! ¡Encontraste otro material delicado y suave!» |
+| Error act. 3 | Zeus | «¡Ese material es diferente! Busca algo que se sienta suave como la seda.» |
+| Cierre act. 3 | Zeus | «¡Qué gran descubrimiento! ¡Encontraste todos los materiales delicados del cofre!» |
+| Presentación act. 4 | Zeus | «¡La máquina de los hilos necesita tu ayuda! Lleva a la plataforma el objeto que se siente como la seda.» |
+| Acierto act. 4 | Zeus | «¡Excelente! ¡La máquina encontró dos texturas semejantes!» |
+| Error act. 4 | Zoe | «¡Ese material no es tan delicado! Busca uno que sea suave como la seda.» |
+| Cierre act. 4 | Zeus | «¡Lo lograste! ¡La máquina de los hilos gemelos está reparada!» |
+
+En las actividades 2 a 4, cuando el modelo no es la seda, «la seda» de la presentación y del error se cambia por `{el modelo}` (plantilla `{el modelo}` del § 11). «Busca otra tela» solo se dice si el modelo es de tela (`ficha.tela: true`); si no, «busca algo».
+
+**Error adaptado al objeto.** En la actividad 1 la frase completa sale de la plantilla del grupo del objeto elegido (salvo la piedra rugosa, la lija y la corteza del reto 1, que dicen el texto exacto del pedido). En las actividades 2 a 4 se añade, tras la frase del pedido, una frase corta:
+
+| Grupo del objeto elegido | Frase completa (act. 1) | Frase añadida (act. 2 a 4) |
+|---|---|---|
+| `rasposo` | «¡{Demostrativo} {nombre} raspa! {El modelo} es suave y delicad{a\|o}. ¡Inténtalo otra vez!» | «{Demostrativo} {nombre} raspa.» |
+| `duro` | «¡{Demostrativo} {nombre} es muy dur{a\|o}! {El modelo} es suave y se mueve con el aire. Busca algo delicado.» | «{Demostrativo} {nombre} es dur{a\|o}.» |
+| `duro` + `liso` en `rasgos` (piedra lisa, vidrio) | «¡{Demostrativo} {nombre} es lisit{a\|o}, pero muy dur{a\|o}! {El modelo} es lis{a\|o} y delicad{a\|o}. Busca algo suave.» | «{Demostrativo} {nombre} es lisit{a\|o}, pero dur{a\|o}.» |
+| `blando` | «¡{Demostrativo} {nombre} es blandit{a\|o} y tiene huequitos! {El modelo} es fin{a\|o} y delicad{a\|o}. Busca algo suave.» | «{Demostrativo} {nombre} tiene huequitos.» |
+
+`intro3d` (`textos.conversacion`) se actualiza para anunciar los cuatro lugares: Zoe «¡Hola! Soy Zoe. ¡Hoy la seda busca a sus parejas delicadas!»; Zeus «¡Yo soy Zeus! Vamos al espejo, al jardín, a los ovillos y al telar giratorio.»; Zoe «Mira, toca y compara. ¡Tú puedes!».
+
+### 12.12 Demo automática
+
+Una demo al comienzo de cada actividad, si `accesibilidad.mostrarIntro`. Bloquea el input (`body.demo-lock`), no cuenta y se omite con el botón común (`PedniaOmitirDemo`).
+
+**Aviso: se aparta del pedido en un punto.** El enunciado pide que Zoe señale la tela suave y haga la asociación seda + tela suave. Esa es la respuesta del reto 1 y la regla del proyecto es que **la demo no revela la respuesta** (el niño solo la copiaría). La demo conserva todo lo demás del pedido, pero con **objetos de práctica que no salen en la partida**:
+
+1. Zoe 3D **presenta la manta de seda** en el marco (la señala; la tela ondula y el brillo la recorre).
+2. Zoe **explica**: «Mira, la seda es lisa y delicada. Se mueve con el aire.»
+3. Entran **cuatro opciones de práctica**: un **retazo de la misma seda** (`retazoSeda`, propio: trozo pequeño lavanda con borde deshilachado), un **cepillo**, una **cuchara** y un **globo**. Se iluminan una por una.
+4. Zoe mira las opciones y **señala el retazo**: «¡Este pedacito también es suave y delicado, igual que la seda!»
+5. La mano pone el dedo en la seda y **traza el hilo de luz** hasta el retazo; se hace **la asociación completa** con todos los efectos (contorno dorado, flotar al espejo, hilos luminosos, **entrelazado**, corriente por las fibras, onda del espejo, destellos, insignia de práctica que se desvanece).
+6. Zoe explica: «¡Así se juega! Busca el objeto que tiene una textura semejante a la seda.»
+7. Luego, el botón único **«¡Comenzar a jugar!»** (§ 4) y el reto 1 real con piedra rugosa, corteza, tela suave y lija.
+
+| Actividad | Qué muestra la demo (mismos objetos de práctica) |
+|---|---|
+| 1 | Lo de arriba. |
+| 2 | Tres de práctica vuelan por el jardín; la mano toca el cepillo (se detiene, vibra, las vecinas se apartan), toca el retazo (ondula con `fsss`) y lo toca otra vez; se forma un banderín de práctica que se desvanece. |
+| 3 | Dos ovillos de práctica: la mano gira sobre uno (sale el cepillo), luego sobre el otro (sale el retazo) y desliza el retazo hasta la cesta; el hilo los envuelve. |
+| 4 | La rueda trae cepillo, retazo y cuchara; la mano gira el aro hasta dejar el retazo bajo la aguja y mantiene pisado el pedal; la lanzadera teje una franja de práctica que no queda. |
+
+En las actividades 2 a 4 la partida sigue sola tras la demo. Apagar la demo no quita el botón de la actividad 1.
+
+### 12.13 Animación, sonido y reacción del escenario
+
+| Actividad | Movimiento en reposo | Reacción al explorar | Acierto | Error | Cierre |
+|---|---|---|---|---|---|
+| 1 Espejo | telas del techo que ondulan, telas flotantes, cintas de seda, hilos luminosos, rueca, arcoíris, pedestales que flotan | opción que se eleva y hace su gesto | contorno dorado, telas al espejo, hilos, entrelazado, corriente, onda de luz, danza, taller iluminado | vibración y luz interrumpida del espejo, ondas, ámbar con la corteza, seda reflejada como pista | tapiz de cuatro trenzas en el aire |
+| 2 Jardín | cintas en los árboles, flores que respiran, mariposas, ardillita en el puente, polen, opciones en vuelo | opción que se detiene; vecinas que se apartan; flores que se abren debajo | guirnalda nueva, flores abiertas, hilos encendidos en cadena, partículas | balanceo y regreso a su vuelo; tela modelo que ondula; pajarito que ladea la cabeza | guirnalda completa, flores y cintas bailando |
+| 3 Ovillos | rueca, gatito con su ovillito, pelusitas, ovillos que tiemblan por turno, puntas de hilo que se mecen | ovillo que gira y se desenrolla; objeto que aparece con estrellitas; aro dorado de la cesta | hilo que envuelve a la pareja, gatito que salta, pareja a la repisa | cesta que dice «no», objeto que vuelve sobre su hilo, seda que ondula | parejas que bailan en la repisa, lluvia de burbujas |
+| 4 Telar | lanzadera, madejas, urdimbre, rueda con inercia | bobina que suena al llegar a la aguja; pedal que se ilumina y se llena | luz por el hilo, trenzado, franja tejida con la pareja bordada | aguja que rebota, hilo flojo, rueda que se desliza | rueda veloz, tela que baila, confeti |
+
+**Volumen en los objetos (las cuatro):** sombra proyectada en su pedestal, cojín o cinta; luz arriba a la izquierda; borde inferior más oscuro; **reflejo suave que viaja** en las telas delicadas; brillo especular **duro y quieto** en los duros (es la diferencia visible entre la seda y la piedra lisa); pelusa de borde en algodón, pluma y peluches; tramado y fibras sueltas en el yute; granitos y grietas con sombreado de relieve en los rasposos; huequitos con sombra interior en los blandos. Fondo lento y de bajo contraste; reacciones fuertes solo a un gesto o a un cierre.
+
+**Transiciones entre actividades:** un barrido de luz cruza la pantalla bajo un velo blanco y cambia de escenario (≈1,1 s, sin voz).
+
+**Sonidos.** `sonidos.js` del motor de la lija (Web Audio, sin archivos nuevos): de textura `rasc`, `croc`, `fluff`, `squish`, `ting`, `toc`; de evento `armonia`, `estrellitas`, `polvillo`, `portal`, `fusion`, `baulAbre`, `baulCierra`, `duda`, `escaneo`, `engranajes`, `ensamble`, `desacuerdo`, `campanadas`, `ups`, `bip`. Se añaden: `fsss` (susurro de tela: ruido filtrado pasa-alto con envolvente suave), `entrelazar` (arpegio de arpa con brillo), `guirnalda` (arpa con campanitas), `melodiaCofre` (cajita de música), `cofreCierra` (madera suave), `hiloTenso` (pizzicato ascendente: un hilo reparado) y `vibraSuave` (zumbido grave y corto, sin aspereza). Nada agresivo: volumen de efectos bajo el bus de efectos común y el fondo `fondo_multisensorial.wav`.
+
+### 12.14 Cierre global
+
+Al terminar la actividad 4:
+- **El Gran Mural de las Parejas** (`cierreEscena` del `config.json` actual): pantalla en 4 cuadrantes (espejo, jardín, ovillos, telar). En cada uno, las 4 parejas encontradas hacen un baile coordinado; en el centro, la manta de seda ondeando como bandera y Sedita tejiendo un corazón grande.
+- Zoe y Zeus 3D entran a celebrar. Zoe: «¡Excelente! Relacionaste objetos con texturas semejantes.» (`niveles[0].cierre`, se conserva).
+- Medalla **«Maestro de las Semejanzas Sensoriales»** (`premio`, se conserva), entregada por Zoe y Zeus.
+- Luego `#final` (victoria compartida).
+
+### 12.15 Datos en `config.json`
+
+Contrato del § 6. `niveles[0]` conserva `id`, `edad: "3-4 años"`, `titulo`, `cierreEscena`, `cierre` y `premio`, y deja de traer `escenario`, `retos` e `iOrigen`. `materiales` se reemplaza por `objetos` (fichas del § 12.9). `demo` pasa a `{ "modelo": "mantaSeda", "pareja": "retazoSeda", "opciones": ["retazoSeda","cepillo","cuchara","globo"] }`. La mecánica añade:
 
 ```json
-"objetos":     { "…": "fichas de las actividades 1 y 2 (§ 9.8)" },
-"superficies": { "…": "fichas de tramos de la actividad 3" },
-"piezas":      { "…": "fichas de piezas de la actividad 4" },
-"retos": [
-  { "id": "modulo",   "mecanica": "modulo",   "nombre": "¡Prueba de Baches en el Módulo Rugoso!",
-    "mezclas": [[2,2],[1,3]], "imanPx": 120, "banco": ["…"], "respaldo": ["corteza","lija","vidrio","seda"],
-    "presentacion": { "voz": "zeus", "texto": "¡Desafío final de precisión! …" },
-    "acierto": { "sonido": "clackcrocding", "onomatopeya": "¡Clack-croc-ding!", "voz": "zeus", "texto": "¡Excelente! ¡Detecté muchos relieves y pequeñas irregularidades!" },
-    "rechazo": { "sonido": "boing", "voz": "zoe", "texto": "¡Esa superficie es uniforme y plana! Observa nuevamente. ¡Inténtalo otra vez!" },
-    "completo": { "voz": "zeus", "texto": "¡Muy bien! ¡Clasificaste los objetos rugosos!" } },
-  { "id": "detector", "mecanica": "detector", "nombre": "El Detector de Relieves y Grietas",
-    "mezclas": [[2,2]], "imanPx": 100, "escaneoMs": 1600, "respaldo": ["piedra","cemento","espejo","canica"], "…": "…" },
-  { "id": "montana",  "mecanica": "montana",  "nombre": "La Montaña de las Texturas Irregulares",
-    "mezclas": [[2,2]], "maxSeguidos": 2, "respaldo": ["lijaTramo","cristalTramo","empedrado","sedaTramo"], "…": "…" },
-  { "id": "taller",   "mecanica": "taller",   "nombre": "El Taller de Reparación de Superficies Rugosas",
-    "mezclas": [[2,2]], "golpes": 3, "respaldo": ["placaLija","bloqueCemento","ventanaVidrio","esferaCanica"], "…": "…" }
+"grupos": {
+  "delicado": { "nombre": "suave y delicado", "lejanos": ["rasposo","duro"], "vecinos": ["blando"], "acento": "#f8c8dc", "union": "trenza" },
+  "rasposo":  { "nombre": "rasposo", "acento": "#f59f00" },
+  "duro":     { "nombre": "duro", "acento": "#74c0fc" },
+  "blando":   { "nombre": "blandito con huequitos", "acento": "#ffe066" }
+},
+"brisa": { "retos": [1, 2], "amplitud": 0.12 },
+"objetos": { "mantaSeda": { "…": "ficha del § 12.9" } },
+"frasesError": {
+  "rasposo": { "completa": "¡{Demostrativo} {nombre} raspa! {El modelo} es suave y delicad{a|o}. ¡Inténtalo otra vez!", "extra": "{Demostrativo} {nombre} raspa." },
+  "duro":    { "completa": "…", "extra": "…", "liso": { "completa": "…", "extra": "…" } },
+  "blando":  { "completa": "…", "extra": "…" }
+},
+"actividades": [
+  { "id": "espejo", "mecanica": "hilo", "nombre": "¡Buscando la Pareja Delicada de la Seda!",
+    "escenario": "El Espejo de los Hilos de Luz", "trazoPx": 120,
+    "retos": [
+      { "opciones": 4, "modelo": "mantaSeda", "pareja": "telaSuave", "fijas": ["piedra","corteza","lija"],
+        "evitarPosicion": 2,
+        "erroresFijos": {
+          "piedra":  { "voz": "zeus", "texto": "¡Ese objeto raspa o es muy duro! Busca otra tela que se sienta suave.", "efecto": "vibraEspejo" },
+          "lija":    { "voz": "zeus", "texto": "¡Ese objeto raspa o es muy duro! Busca otra tela que se sienta suave.", "efecto": "vibraEspejo" },
+          "corteza": { "voz": "zeus", "texto": "¡La corteza es rugosita! La seda es lisa y delicada. Busca una tela suave.", "efecto": "ambar" } },
+        "presentacion": { "voz": "zoe", "texto": "¡Subimos de nivel! Mira qué lisa y delicada es la seda. Encuentra el objeto que tiene una textura parecida a la seda.", "zoeSenala": true },
+        "acierto": { "voz": "zoe", "texto": "¡Muy bien! Seda y tela suave tienen texturas semejantes." },
+        "respaldo": { "modelo": "mantaSeda", "opciones": ["telaSuave","piedra","corteza","lija"] } },
+      { "opciones": 3, "modelo": "grupo:delicado", "distractores": ["rasposo","duro"], "respaldo": { "modelo": "algodon", "opciones": ["pluma","ladrillo","taza"] } },
+      { "opciones": 4, "modelo": "grupo:delicado", "distractores": "otros+gemelo", "respaldo": { "modelo": "peluche", "opciones": ["terciopelo","coco","madera","ponque"] } },
+      { "opciones": 4, "modelo": "grupo:delicado+gemelo", "distractores": "otros+gemelo", "respaldo": { "modelo": "telaSuave", "opciones": ["panuelo","sacoYute","cantoBlanco","esponja"] } }
+    ],
+    "acierto":  { "voz": "zoe",  "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes.", "sonido": "armonia" },
+    "error":    { "voz": "zeus", "plantilla": "completa", "sonido": "ups" },
+    "completo": { "voz": "zoe",  "texto": "¡Qué bien! ¡Encontraste las parejas del Espejo Mágico!" } },
+  { "id": "jardin",  "mecanica": "vuelo",    "nombre": "¡El Jardín de las Telas Susurrantes!", "vueloPxS": 40, "pausaMs": 4000, "separacionPx": 160, "imanPx": 140, "retos": ["… 3, 3, 4, 4 …"], "…": "…" },
+  { "id": "ovillos", "mecanica": "ovillos", "nombre": "¡Los Ovillos Misteriosos!", "vueltas": 1.5, "imanPx": 150, "retos": ["…"], "…": "…" },
+  { "id": "telar",   "mecanica": "telar",   "nombre": "¡El Telar Giratorio de los Hilos Gemelos!", "pedalMs": 700, "escaneoMs": 1000, "retos": ["…"], "…": "…" }
 ]
 ```
 
-- La clave es `retos[]` con `mecanica`, igual que en el Módulo Liso, para reutilizar su `script.js`. Son actividades, no niveles: no tienen `edad`.
-- Todas las voces van en el reto: presentación, acierto por clase (`acierto.rugoso`, `acierto.liso` en las actividades 2 a 4), error, cierre. Ninguna en el código.
-- Los números de la mecánica (`imanPx`, `escaneoMs`, `maxSeguidos`, `golpes`) van en el reto, nunca dentro de `accesibilidad`.
-- `textos.conversacion` de la intro 3D se actualiza para anunciar las cuatro actividades: el módulo, el detector, la montaña y el taller.
+- `actividades[]` con 4 `retos` cada una (4, 3, 4, 4 en el espejo; 3, 3, 4, 4 en las demás), `modelo` del reto y `respaldo` válido.
+- `fijas` permite distractores del mismo grupo solo en ese reto; `validarReto` lo comprueba.
+- Las fichas de tela llevan `"tela": true` (para «busca otra tela» frente a «busca algo»).
+- Los números de la mecánica van en la actividad o en `juego`, nunca en `accesibilidad` (§ 6).
 
-### 9.11 Demo automática
+### 12.16 Integración con el paquete existente
 
-Una sola demo al comienzo de cada actividad, si `accesibilidad.mostrarIntro`. Bloquea el input (`body.demo-lock`), no cuenta y se puede omitir con el botón común. La mano del tutorial muestra el gesto **sin revelar respuestas**: usa un objeto ajeno a la partida (pluma o pompón, que no son rugosos ni lisos) o se queda antes de decidir.
+- **Rehacer en su sitio** copiando el motor de la lija (`BuscandoLaParejaRasposaDeLaLija/`: `escena.js`, `graficos.js`, `reglas.js`, `sonidos.js`, `personajes-3d.js`, `script.js`, `style.css`, `docs/reglas.test.js`), que ya tiene el espejo por toque, el baúl con pedestal, la fábrica con arrastre directo a la máquina, la demo con objetos de práctica, el Gran Mural, las gemas, las insignias y el omitir común. Copiar el motor por paquete es la convención del catálogo; no se crea un sistema nuevo ni se mueve código a una carpeta común.
+- Cambios sobre la copia:
+  - `reglas.js`: grupos del § 12.9; `"grupo:delicado+gemelo"`; lejanos `rasposo` + `duro`; sin contraste; `fijas` con distractores del mismo grupo; `evitarPosicion`; preferencia de pareja de otro tipo.
+  - `escena.js`: el espejo conserva `montarPortal`/`dibujarPortal` con el gesto nuevo `GESTOS.hilo` (`tensarHilo`, `recogerHilo`, `M.hilo`), el taller de telas y el entrelazado en el espejo; **`montarVuelo`** (trayectorias en ocho, detener con toque, vecinas que se apartan, segundo toque o arrastre con imán, guirnalda); **`montarOvillos`** (girar para desenrollar, deslizar o empujar a la cesta, repisa); **`montarTelar`** (rueda con inercia y encaje, pedal sostenido, franjas tejidas). Mapas `MONTAR`/`PONER`/`DIBUJAR`/`CELEBRAR`/`SALIDA` por mecánica. Sin baúl, huellas, cofre ni máquina. Rasqui se reemplaza por **Sedita**.
+  - `graficos.js`: telas en 3 franjas ondulables; dibujos propios nuevos `mantaSeda`, `terciopelo`, `sacoYute`, `piedraLisa`, `madera`, `retazoSeda`, Sedita, trenza, símbolo de pareja, banderín y carrete (los fondos del taller, el jardín, los ovillos y el telar se pintan en Canvas 2D dentro de `escena.js`); se conservan `telaSuave`, `roca`, `vidrio`, `azulejo`, `espuma`, `esponjaBano`.
+  - `sonidos.js`: los siete sonidos nuevos del § 12.13.
+  - `script.js`: encadenado de actividades igual que el § 11.16, con la mecánica `vuelo` en el lugar de `huellas`.
+- `index.html`: quitar los GIF de Zoe y Zeus, `logica.js` y `sfx.js`; cargar el motor con `?v=AAAAMMDDx` nuevo. Se mantienen cascarón, `texto_voz.js`, `edad-nivel.js`, intro 3D, `final.js`, accesibilidad y PIN.
+- Cuando el motor cargue sin errores, borrar `logica.js`, `sfx.js` e `img/` (los SVG útiles ya pasaron a `graficos.js`).
+- Animaciones del flujo con Promises y respaldo por tiempo. `scale.updateBounds()` antes de leer un toque. Contenedor con `touch-action: none`. Trazos, giros y arrastres con `pointerdown/move/up`, `pointerupoutside` y liberación en `blur`/`visibilitychange` (el hilo se recoge, el objeto vuelve a su vuelo o a su ovillo y el pedal se suelta).
+- **Base de datos:** la fila `buscando-la-pareja-delicada-de-la-seda` ya existe. Solo se actualiza su `descripcion` (hoy `NULL`) y su imagen (ícono nuevo, p. ej. `pareja-seda.svg`) con un `UPDATE` en la BD local y el mismo cambio en su línea de `database/ambientes.sql`. No se crea otro SQL, no se reimporta la base y no van personajes SVG al SQL.
+- No se tocan los paquetes hermanos (algodón, lija, vidrio) ni la versión 5-6 años (`IdentificacionDeLaTexturaSedosaSeda`). `docs/requerimientos.md` del paquete queda como está: este § 12 es la referencia de la ampliación.
 
-| Actividad | Qué muestra la demo |
-|---|---|
-| 1 | La mano arrastra la pluma hacia el módulo: los sensores se encienden y la luz la recorre. La suelta y la pluma flota de vuelta a la mesa. «¡Mira cómo se prueba!» |
-| 2 | La mano toca el pompón, arrastra el detector encima y la pantalla muestra el escaneo. Señala las dos insignias sin tocarlas. |
-| 3 | La mano toca un tramo de prueba gris; Pipo camina sobre él. Señala las dos señales sin elegir. |
-| 4 | La mano toca la pieza de prueba (pompón en una placa) tres veces con el martillo y señala las dos palancas sin bajarlas. |
+### 12.17 Requisitos técnicos y visuales
 
-Después, el botón único «¡Comenzar a jugar!» (§ 4). Apagar la demo no quita el botón.
+- HTML, CSS y JavaScript vanilla con Phaser 4 (el `phaser.min.js` del cascarón) y GSAP. Sin React, Vue ni frameworks nuevos.
+- Solo **PC** y **tableta horizontal**. Mundo 1280×720 con `Scale.FIT`. Opciones, compartimentos y objetos de la cinta de al menos 110 px en tableta; plataforma de unión 180 px; opciones del jardín con zona de toque de 140 px aunque el dibujo sea menor. Sin layout vertical de teléfono.
+- Gestos para 3-4 años: trazo libre con radio generoso (120 px) en la actividad 1; toque para detener y segundo toque o arrastre en la 2 (las opciones vuelan lento y se detienen); giro circular tolerante (1,5 vueltas) y deslizamiento con imán de 150 px en la 3; giro de rueda con encaje automático (o toque en la bobina) y pedal sostenido 0,7 s en la 4. Sin precisión fina ni tiempo límite. Clic y toque en todo; trazo, giro y arrastre con mouse y dedo.
+- Ayuda automática (`ayudaAutomatica`): tras `juego.ayudaMs` sin actividad, Sedita señala la **zona** del gesto (marco y pedestales, jardín, ovillos que tiemblan, rueda y pedal) y una mano repite el gesto sobre una opción cualquiera, **sin indicar la respuesta**.
+- Interfaz: botones comunes (inicio, reiniciar, accesibilidad, volumen) sin cambiar sus íconos; la cinta de instrucción y, si `mostrarProgreso`, las gemas y las ranuras de insignia.
+- Ninguna escena es un fondo plano con un objeto a la izquierda y cuatro a la derecha.
 
-### 9.12 Animación, sonido y reacción del escenario
+### 12.18 Comprobación
 
-| Actividad | Capas de fondo y movimiento en reposo | Reacción a un rugoso | Reacción a un liso | Cierre |
-|---|---|---|---|---|
-| 1 Módulo | estanterías con frascos, ventanal con nubes, vapor, engranajes lentos, burbujas | capas 3D, engranajes rápidos, aguja a la piedrita, tuercas y chispas, frascos que tintinean | luz uniforme, aguja quieta, rebote suave | módulo completo encendido, lluvia de piedritas de luz |
-| 2 Detector | robots rodando, líneas de escaneo, cúpula que late, focos | relieves iluminados, sombras en grietas, paneles en zigzag, robots que se asoman | reflejo diagonal, paneles planos | onda luminosa, mosaico de texturas, robots bailando |
-| 3 Montaña | nubes, árboles que se mecen, cascadas, cristales que titilan | zoom, vibración y polvo, escalones, cristales encendidos | estela luminosa, reflejo, puente de cristal | estrella entera, montaña iluminada, cascadas de color |
-| 4 Taller | herramientas que se balancean, tubos que suben y bajan, engranajes de pared | vibración de relieves, vibrómetro, banda de agarre en la rueda, bombillas | ondas de luz, reflejo, ventana iluminada | la Rodadora arranca y da una vuelta, taller iluminado |
+| Actividad | Gesto | Retos | Opciones | Modelos | Distinta porque… |
+|---|---|---|---|---|---|
+| 1 Espejo (original) | trazar un hilo de luz del modelo a la opción | 4 | 4, 3, 4, 4 | seda (pareja tela suave; piedra rugosa, corteza, lija), delicado, delicado, delicado con gemelo | todo a la vista y quieto; decide un trazo, no un toque; entrelazado en el espejo |
+| 2 Jardín | tocar para detener; tocar o arrastrar para elegir | 4 | 3, 3, 4, 4 en vuelo | seda, delicado, delicado, delicado con gemelo | opciones que vuelan; las vecinas reaccionan; guirnalda |
+| 3 Ovillos | girar para desenrollar; deslizar o empujar a la cesta | 4 | 3, 3, 4, 4 ovillos | seda, delicado, delicado, delicado con gemelo | opciones escondidas; gesto circular sostenido; elegir es lanzar |
+| 4 Telar | girar la rueda; mantener el pedal | 4 | 3, 3, 4, 4 bobinas | seda, delicado, delicado, delicado con gemelo | nada se arrastra; rueda con inercia y decisión separada de la opción |
 
-`sonidos.js` (Web Audio, sin archivos nuevos) añade: `clackcrocding`, `boing`, `sensor`, `descubrimiento` (bip-bup-tiii), `tingLiso`, `crunch`, `fiuuu`, `pasoFirme`, `martilloRugoso` (toc-trrr), `martilloLiso` (ting), `palanca`, `insignia`, `estrellaCuarto` y `motor`. Se reutilizan de los hermanos los de textura por objeto (`croc`, `rasc`, `ting`, `toc`).
+- Exactamente 4 actividades; la primera conserva marco, espejo, seda, tela suave, piedra rugosa, corteza, lija y las voces del pedido, con la correcta en posición al azar.
+- Cada reto tiene exactamente una opción `delicado`; retos 1 y 2 con distractores `rasposo` + `duro` (salvo el reto fijo); retos 3 y 4 con un distractor por grupo y el gemelo cuando existe (siempre en el reto 4).
+- La brisa solo es pista en los retos 1 y 2.
+- Sorteo al comenzar cada reto, sin repetidos en la actividad, sin conjunto igual al del reto anterior, posiciones barajadas; respaldo si falla.
+- Los errores nombran el objeto elegido, con animación de su grupo, y nunca restan nada; la piedra lisa recibe la frase «lisita, pero dura».
+- La demo no muestra la tela suave ni ninguna respuesta de la partida.
+- Cada escenario tiene capas, movimiento en reposo, reacción a cada gesto, transición entre retos y cierre; el juego termina con el Gran Mural y la medalla.
 
-Objetos con volumen en las cuatro: sombra proyectada, luz arriba a la izquierda, sombreado de relieve en los rugosos y brillo especular en los lisos. Cada actividad tiene entrada (elementos que aparecen con rebote) y salida (transición propia) animadas. Las animaciones de fondo son lentas y de bajo contraste; las fuertes solo aparecen como respuesta a un gesto o en el cierre.
+Prueba en Node: `node public/catalogo_juegos/Multisensorial/RelacionaIguales/BuscandoLaParejaDelicadaDeLaSeda/docs/reglas.test.js` (copia adaptada de la del § 11) sortea 1 000 veces cada reto de cada actividad y comprueba: opciones 4/3/4/4 y 3/3/4/4, una sola correcta, sin repetidos, distractores conformes (rasposo + duro en retos 1-2; uno de cada grupo en 3-4, con gemelo si existe y obligatorio en el 4), modelo seda en los retos 1, delicado en el resto y con gemelo en el 4, actividad 1 reto 1 = seda/tela suave/piedra rugosa/corteza/lija con la tela fuera del tercer lugar en la primera partida, la correcta fuera de la posición del reto anterior, conjuntos distintos entre retos seguidos y que `evaluar` acepte solo la correcta.
 
-### 9.13 Integración con el paquete existente
-
-- **Rehacer en su sitio**, como sus hermanos: copiar el motor del Módulo Liso (`escena.js`, `graficos.js`, `reglas.js`, `sonidos.js`, `personajes-3d.js`, `script.js`, `style.css`) y adaptar. Es el único motor con cuatro actividades encadenadas, sorteo por mezclas y firma. Cuando el motor nuevo cargue sin errores, borrar `logica.js`, `sfx.js` e `img/`. El ícono de catálogo nuevo (`modulo-rugoso.svg`) va en la raíz del paquete.
-- `escena.js` (Phaser 4, mundo 1280×720) tiene cuatro montajes, uno por `mecanica`: `montarModulo`, `montarDetector`, `montarMontana`, `montarTaller`. Comparten partículas, Pipo y el desmontaje entre actividades. Una sola instancia de juego para la partida (§ 5).
-- `graficos.js` suma los dibujos propios (`maderaSinPulir`, `maderaPulida`, `cartonCorrugado`, Pipo, Bip y Bop, el Módulo Rugoso, la Rodadora) y las texturas de tramo nuevas. El resto sale del inventario común.
-- `script.js` encadena las cuatro: sortear → presentación (Zoe o Zeus 3D) → demo → partida → cierre de la actividad → transición. Después de la cuarta, cierre global y `#final`.
-- Las animaciones que el flujo espera devuelven Promises con respaldo por tiempo. Antes de leer un toque, `scale.updateBounds()`. El contenedor lleva `touch-action: none`. Agarre con `pointerupoutside` y liberación en `blur`/`visibilitychange`, como en la Tolva.
-- **Base de datos:** la fila `prueba-de-baches-en-el-modulo-rugoso` ya existe. Solo se actualizan su `descripcion` y su imagen (el ícono nuevo) en `database/ambientes.sql` y en la BD local con un `UPDATE`. No se genera un SQL nuevo ni se reimporta la base. Pipo, Bip y Bop no van al SQL.
-- `docs/requerimientos.md` del paquete describe el tema entero (las dos edades). No se crea otra documentación: este § 9 es la referencia de la ampliación.
-- `?v=AAAAMMDDx` nuevo en cada script tocado.
-
-### 9.14 Requisitos técnicos y visuales
-
-- HTML, CSS y JavaScript vanilla con Phaser 4.2.1 y GSAP del cascarón. Sin React, Vue ni frameworks.
-- Solo PC y tableta horizontal. La escena escala con `Scale.FIT` sobre 1280×720. Objetos, insignias, señales y palancas de al menos 96 px en la tableta (120 px para insignias y palancas). Sin layout de teléfono vertical.
-- Gestos sencillos (pensados también para los más pequeños): objetivos grandes, imán en el módulo y en el detector, sin tiempo límite, sin precisión fina. En la actividad 3 Pipo camina solo. En la actividad 4 basta tocar.
-- Ayuda automática (`ayudaAutomatica`): tras `juego.ayudaMs` sin actividad, el elemento siguiente o la herramienta late y la mano señala el gesto, sin indicar la respuesta.
-- Interfaz mínima: botones comunes (inicio, reiniciar, accesibilidad, volumen) sin cambiar sus íconos y, si `mostrarProgreso`, las cuatro gemas del § 9.3.
-
-### 9.15 Comprobación
-
-| Actividad | Gesto | Elementos | Sorteo | Distinta de las otras porque… |
-|---|---|---|---|---|
-| 1 Módulo | arrastrar a un destino único | 4 objetos | 2+2 o 3+1 del banco del módulo | solo se mueven los rugosos; la máquina prueba el objeto al acercarse |
-| 2 Detector | elegir, arrastrar la herramienta, tocar insignia | 4 objetos | 2+2 del banco del detector | el objeto no se mueve; la textura se lee ampliada en otra pantalla |
-| 3 Montaña | tocar tramo, mirar, tocar señal | 4 tramos | 2+2 del banco de superficies, máx. 2 seguidos | el niño observa a un personaje recorrer la superficie y construye el sendero |
-| 4 Taller | tocar tres veces (martillo) y tocar palanca | 4 piezas | 2+2 del banco de piezas | la textura se oye además de verse; cada pieza repara una parte de la máquina |
-
-- Hay exactamente 4 actividades, la primera es la original con su voz, su sonido y su lógica de llevar los rugosos al módulo.
-- Cada actividad muestra exactamente 4 elementos sorteados de un banco mayor, sin repetidos, con al menos un rugoso y un liso, y siempre se puede completar (respaldo fijo si el sorteo falla).
-- Los gestos son distintos entre sí y distintos de los del Módulo Liso (§ 9.1).
-- Ninguna escena es un fondo liso con cuatro objetos: cada una tiene sus capas, su decorado en movimiento y su reacción a lo rugoso y a lo liso (§ 9.12).
-
-Prueba en Node: `node public/catalogo_juegos/Multisensorial/ClasificaPorTextura/PruebaDeBachesEnElModuloRugoso/docs/reglas.test.js` corre `sortear` 1 000 veces por actividad y comprueba: 4 elementos, sin repetidos, mezcla permitida, al menos uno de cada clase, al menos un rugoso en la actividad 1, el tope de tramos seguidos de la actividad 3, 2+2 en la actividad 4, firmas distintas entre sorteos seguidos y que cada partida se pueda completar con `evaluar`.
-
-**Estado (2026-12-03): implementado.** Motor copiado del Módulo Liso (§ 8): `escena.js` (`EscenaRugoso`), `reglas.js` (`ReglasRugoso`, la montaña exige el orden de los tramos), `graficos.js` (`GraficosRugoso`: Pipo, robots, lupa, martillo, insignias), `sonidos.js`. Se borraron `logica.js`, `sfx.js`, `img/` y `docs/requerimientos.md`. Pruebas en el navegador sin portada: `__rugoso.entrar(n)` (n = 0 a 3), `__rugoso.resolver()` resuelve la actividad en curso, `__rugoso.final()`; reglas en Node con `node docs/reglas.test.js`. Servidor estático `juegos-rugoso` (puerto 8075) en `.claude/launch.json`. Fila de `juegos` actualizada solo con `UPDATE` (descripción, `modulo-rugoso.svg`, color).
+**Estado (2026-12-03): implementado y probado** en el navegador (PC 1280×800 y tableta 1024×768): las 4 actividades con sus 16 retos, las 4 demos con objetos de práctica y el Gran Mural, sin errores de consola. `node docs/reglas.test.js` → 16 000 retos sorteados sin errores. Se borraron `logica.js`, `sfx.js` e `img/` del paquete.

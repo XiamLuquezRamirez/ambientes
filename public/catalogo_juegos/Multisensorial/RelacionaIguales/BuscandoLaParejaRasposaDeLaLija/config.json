@@ -1,267 +1,1547 @@
 {
-  "nombre": "¡Buscando La Pareja Rasposa De La Lija!",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: busca el objeto con la textura parecida y llévalo junto al modelo.",
-    "demostracionAcierto": "¡Así se relaciona! Las dos plumas tienen la misma textura.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a buscar objetos con texturas parecidas!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Mira el objeto modelo y encuentra su pareja."
-      },
-      {
-        "personaje": 1,
-        "texto": "Toca, compara y relaciona. ¡Tú puedes!"
-      }
-    ]
-  },
-  "accesibilidad": {
-    "letterSpacing": 2,
-    "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
-  },
-  "audios": {
-    "cierre": "../../../sounds/victory.mp3",
-    "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "modelo": "pluma",
-    "pareja": "pluma"
-  },
-  "materiales": {
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Copo de algodón",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "peluche": {
-      "img": "img/peluche.svg",
-      "nombre": "Peluche",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "piedra": {
-      "img": "img/piedra.svg",
-      "nombre": "Piedra",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza de árbol",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Manta de seda",
-      "tacto": "liso",
-      "sonido": "seda"
-    },
-    "piedra_rugosa": {
-      "img": "img/piedra_rugosa.svg",
-      "nombre": "Piedra rugosa",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "tela": {
-      "img": "img/tela_suave.svg",
-      "nombre": "Tela suave",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "tacto": "liso",
-      "sonido": "ting"
-    },
-    "piedra_lisa": {
-      "img": "img/piedra_lisa.svg",
-      "nombre": "Piedra lisa",
-      "tacto": "liso",
-      "sonido": "toc"
-    },
-    "bola_nieve": {
-      "img": "img/bola_nieve.svg",
-      "nombre": "Bola de nieve",
-      "tacto": "frio",
-      "sonido": "nieve"
-    },
-    "piedra_blanca": {
-      "img": "img/piedra_blanca.svg",
-      "nombre": "Piedra blanca",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "malla_metalica": {
-      "img": "img/malla_metalica.svg",
-      "nombre": "Malla metálica",
-      "tacto": "duro",
-      "sonido": "metal"
-    },
-    "papel_bond": {
-      "img": "img/papel_bond.svg",
-      "nombre": "Hoja de papel bond",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "almohadilla_seda": {
-      "img": "img/almohadilla_seda.svg",
-      "nombre": "Almohadilla de seda",
-      "tacto": "suave",
-      "sonido": "seda"
-    },
-    "plastico_burbujas": {
-      "img": "img/plastico_burbujas.svg",
-      "nombre": "Plástico de burbujas",
-      "tacto": "poroso",
-      "sonido": "pop"
-    },
-    "manzana": {
-      "img": "img/manzana.svg",
-      "nombre": "Manzana",
-      "tacto": "liso",
-      "sonido": "tap"
-    },
-    "saco_yute": {
-      "img": "img/saco_yute.svg",
-      "nombre": "Saco de yute",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "papel_periodico": {
-      "img": "img/papel_periodico.svg",
-      "nombre": "Papel de periódico",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "esponja_alambre": {
-      "img": "img/esponja_alambre.svg",
-      "nombre": "Esponja de alambre",
-      "tacto": "aspero",
-      "sonido": "metal"
-    },
-    "hielo": {
-      "img": "img/hielo.svg",
-      "nombre": "Cubito de hielo",
-      "tacto": "frio",
-      "sonido": "hielo"
-    },
-    "hoja_seca": {
-      "img": "img/hoja_seca.svg",
-      "nombre": "Hoja seca",
-      "tacto": "rugoso",
-      "sonido": "crujir"
-    },
-    "madera": {
-      "img": "img/madera.svg",
-      "nombre": "Bloque de madera",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "espuma": {
-      "img": "img/espuma.svg",
-      "nombre": "Bloque de espuma",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "piedra_pomez": {
-      "img": "img/piedra_pomez.svg",
-      "nombre": "Piedra pómez",
-      "tacto": "aspero",
-      "sonido": "croc"
-    }
-  },
-  "niveles": [
-    {
-      "id": "3",
-      "edad": "3-4 años",
-      "titulo": "El Espejo Mágico de Texturas Parecidas",
-      "escenario": "espejo",
-      "retos": [
-        {
-          "id": "lija",
-          "titulo": "¡Buscando la Pareja Rasposa de la Lija!",
-          "asociacion": "Áspera / Rascante",
-          "modelo": "lija",
-          "nombres": {
-            "lija": "Hoja de lija",
-            "pluma": "Pluma de ave"
-          },
-          "opciones": [
-            "pluma",
-            "corteza",
-            "esponja"
-          ],
-          "correcto": "corteza",
-          "presentacion": {
-            "voz": "zeus",
-            "texto": "¡Ojo con este material rasposo! Encuentra el objeto que tiene una textura parecida a la lija."
-          },
-          "unir": {
-            "efecto": "polvillo",
-            "sonido": "polvillo"
-          },
-          "acierto": {
-            "voz": "zeus",
-            "texto": "¡Muy bien! Lija y Corteza tienen texturas semejantes."
-          },
-          "errores": [
-            {
-              "objetos": [
-                "pluma"
-              ],
-              "voz": "zoe",
-              "texto": "¡Esa pluma es suavecita! La lija necesita algo que raspe. ¡Inténtalo otra vez!"
-            }
-          ],
-          "errorOtro": {
-            "voz": "zoe",
-            "texto": "¡Inténtalo otra vez!"
-          },
-          "iOrigen": 1
-        }
-      ],
-      "cierreEscena": {
-        "tipo": "mural",
-        "titulo": "El Gran Mural de las Parejas"
-      },
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Excelente! Relacionaste objetos con texturas semejantes."
-      },
-      "premio": {
-        "titulo": "Medalla",
-        "nombre": "Maestro de las Semejanzas Sensoriales",
-        "icono": "fa-medal",
-        "tipo": "medalla"
-      }
-    }
+ "nombre": "¡Buscando La Pareja Rasposa De La Lija!",
+ "mostrarFeedBack": true,
+ "accesibilidad": {
+  "altoContraste": false,
+  "mostrarIntro": true,
+  "ayudaAutomatica": true,
+  "mostrarProgreso": true,
+  "letterSpacing": 2,
+  "volumenFondo": 20,
+  "rate": 5
+ },
+ "audios": {
+  "tema": "multisensorial",
+  "cierre": "../../../sounds/victory.mp3",
+  "fondo": "../../../sounds/fondo_multisensorial.wav"
+ },
+ "niveles": [
+  {
+   "id": "3",
+   "edad": "3-4 años",
+   "titulo": "El Espejo Mágico de Texturas Parecidas",
+   "cierreEscena": {
+    "tipo": "mural",
+    "titulo": "El Gran Mural de las Parejas"
+   },
+   "cierre": {
+    "voz": "zoe",
+    "texto": "¡Excelente! Relacionaste objetos con texturas semejantes."
+   },
+   "premio": {
+    "titulo": "Medalla",
+    "nombre": "Maestro de las Semejanzas Sensoriales",
+    "icono": "fa-medal",
+    "tipo": "medalla"
+   }
+  }
+ ],
+ "textos": {
+  "tituloJuego": "RELACIONA IGUALES",
+  "eligeNivel": "Elige tu edad",
+  "conversacion": [
+   {
+    "personaje": 1,
+    "texto": "¡Hola! Soy Zoe. ¡Hoy la lija busca a sus parejas rasposas!"
+   },
+   {
+    "personaje": 0,
+    "texto": "¡Yo soy Zeus! Vamos al espejo, al baúl, al jardín de huellas y a la fábrica."
+   },
+   {
+    "personaje": 1,
+    "texto": "Mira, toca y compara. ¡Tú puedes!"
+   }
+  ],
+  "presentaSala": "¡Este es el Espejo Mágico de las Texturas! Mira la lija del marco dorado.",
+  "demoTexto": "¡Mira! Este pedacito también raspa, igual que la lija.",
+  "demoAcierto": "¡Así se juega! Mira el material del marco y toca el que se siente parecido.",
+  "demoFin": "¡Ahora te toca a ti!",
+  "pista": "Pista: mira si tiene granitos que raspan, pelitos suaves, huequitos o brillo.",
+  "ayuda": "Busca el objeto que se siente como el del marco.",
+  "medalla": "Maestro de las Semejanzas Sensoriales",
+  "finalZeus": "¡Te ganaste la medalla de Maestro de las Semejanzas Sensoriales!",
+  "victoria": "¡MAESTRO DE LAS\nSEMEJANZAS SENSORIALES!",
+  "otraVez": "¿Quieres jugar nuevamente?"
+ },
+ "juego": {
+  "ayudaMs": 11000,
+  "vozPausaMs": 2200,
+  "pistaTras": 2
+ },
+ "demo": {
+  "modelo": "lija",
+  "pareja": "retazoLija",
+  "opciones": [
+   "globo",
+   "retazoLija",
+   "plumero"
   ]
+ },
+ "contraste": [
+  "suave",
+  "poroso",
+  "liso"
+ ],
+ "grupos": {
+  "rasposo": {
+   "huella": "granos",
+   "nombre": "rasposo",
+   "lejanos": [
+    "suave",
+    "poroso"
+   ],
+   "vecinos": [
+    "liso"
+   ],
+   "acento": "#f59f00",
+   "fusion": "remolino",
+   "sonido": "lija",
+   "rasgo": "raspa"
+  },
+  "suave": {
+   "huella": "fibras",
+   "nombre": "suavecito",
+   "acento": "#ffb3d1",
+   "fusion": "nube",
+   "sonido": "peluche",
+   "rasgo": "es suavecit{a|o}"
+  },
+  "poroso": {
+   "huella": "huecos",
+   "nombre": "blandito con huequitos",
+   "acento": "#ffe066",
+   "fusion": "burbujas",
+   "sonido": "esponja",
+   "rasgo": "es blandit{a|o} y tiene huequitos"
+  },
+  "liso": {
+   "huella": "liso",
+   "nombre": "lisito",
+   "acento": "#74c0fc",
+   "fusion": "cristal",
+   "sonido": "ting",
+   "rasgo": "es lisit{a|o} y resbalos{a|o}"
+  }
+ },
+ "frasesError": {
+  "suave": {
+   "completa": "¡{Demostrativo} {corto} es suavecit{a|o}! {El modelo} necesita algo que raspe. ¡Inténtalo otra vez!",
+   "contraste": "¡{Demostrativo} {corto} es suavecit{a|o}! {El modelo} se siente distinto. ¡Inténtalo otra vez!",
+   "extra": "{Demostrativo} {corto} es suavecit{a|o}."
+  },
+  "poroso": {
+   "completa": "¡{Demostrativo} {corto} es blandit{a|o} y tiene huequitos! Busca algo más rasposo, como {el modelo}.",
+   "contraste": "¡{Demostrativo} {corto} es blandit{a|o} y tiene huequitos! {El modelo} se siente distinto. ¡Inténtalo otra vez!",
+   "extra": "{Demostrativo} {corto} es blandit{a|o} y tiene huequitos."
+  },
+  "liso": {
+   "completa": "¡{Demostrativo} {corto} es lisit{a|o} y resbalos{a|o}! Busca algo que raspe, como {el modelo}.",
+   "contraste": "¡{Demostrativo} {corto} es lisit{a|o} y resbalos{a|o}! {El modelo} se siente distinto. ¡Inténtalo otra vez!",
+   "extra": "{Demostrativo} {corto} es lisit{a|o}."
+  },
+  "rasposo": {
+   "completa": "¡{Demostrativo} {corto} raspa! {El modelo} se siente distinto. ¡Inténtalo otra vez!",
+   "contraste": "¡{Demostrativo} {corto} raspa! {El modelo} se siente distinto. ¡Inténtalo otra vez!",
+   "extra": "{Demostrativo} {corto} raspa."
+  }
+ },
+ "objetos": {
+  "lija": {
+   "nombre": "Hoja de lija",
+   "corto": "Lija",
+   "genero": "f",
+   "grupo": "rasposo",
+   "color": "#d9a066",
+   "descripcion": "Hoja color arena con granitos pequeños y apretados y una esquina doblada.",
+   "huella": {
+    "patron": "granos"
+   },
+   "rasgos": [
+    "raspa",
+    "con granitos"
+   ],
+   "sonido": "lija",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "polvillo",
+    "acierto": "granitos",
+    "error": "granitos"
+   },
+   "gemelo": "papelBond",
+   "pareja": "corteza"
+  },
+  "corteza": {
+   "nombre": "Corteza de árbol",
+   "corto": "Corteza",
+   "genero": "f",
+   "grupo": "rasposo",
+   "color": "#8d6340",
+   "descripcion": "Trozo de corteza marrón con grietas largas en franjas.",
+   "huella": {
+    "patron": "grietas"
+   },
+   "rasgos": [
+    "raspa",
+    "con grietas"
+   ],
+   "sonido": "corteza",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "polvillo",
+    "acierto": "granitos",
+    "error": "granitos"
+   },
+   "gemelo": "pan"
+  },
+  "piedra": {
+   "nombre": "Piedra rugosa",
+   "corto": "Piedra rugosa",
+   "genero": "f",
+   "grupo": "rasposo",
+   "color": "#868e96",
+   "descripcion": "Piedra gris con bultos y huequitos con sombra.",
+   "huella": {
+    "patron": "bultos"
+   },
+   "rasgos": [
+    "raspa",
+    "con bultos"
+   ],
+   "sonido": "piedra",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "polvillo",
+    "acierto": "granitos",
+    "error": "granitos"
+   },
+   "gemelo": "cantoBlanco"
+  },
+  "roca": {
+   "nombre": "Roca irregular",
+   "corto": "Roca",
+   "genero": "f",
+   "grupo": "rasposo",
+   "color": "#8f8172",
+   "descripcion": "Bloque de roca gris pardo de caras irregulares con vetas.",
+   "huella": {
+    "patron": "bultos"
+   },
+   "rasgos": [
+    "raspa",
+    "con aristas"
+   ],
+   "sonido": "piedra",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "polvillo",
+    "acierto": "granitos",
+    "error": "granitos"
+   },
+   "gemelo": "cantoBlanco"
+  },
+  "piedraPomez": {
+   "nombre": "Piedra pómez",
+   "corto": "Piedra pómez",
+   "genero": "f",
+   "grupo": "rasposo",
+   "color": "#ced4da",
+   "descripcion": "Piedra clara llena de poros duros que raspan.",
+   "huella": {
+    "patron": "granos"
+   },
+   "rasgos": [
+    "raspa",
+    "con huequitos duros"
+   ],
+   "sonido": "lija",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "polvillo",
+    "acierto": "granitos",
+    "error": "granitos"
+   },
+   "gemelo": "esponja"
+  },
+  "estropajo": {
+   "nombre": "Estropajo",
+   "corto": "Estropajo",
+   "genero": "m",
+   "grupo": "rasposo",
+   "color": "#69db7c",
+   "descripcion": "Fibra verde gruesa y enredada.",
+   "huella": {
+    "patron": "maraña"
+   },
+   "rasgos": [
+    "raspa",
+    "enredado"
+   ],
+   "sonido": "lija",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "polvillo",
+    "acierto": "granitos",
+    "error": "granitos"
+   },
+   "gemelo": "esponja"
+  },
+  "ladrillo": {
+   "nombre": "Ladrillo",
+   "corto": "Ladrillo",
+   "genero": "m",
+   "grupo": "rasposo",
+   "color": "#e8590c",
+   "descripcion": "Bloque naranja con superficie granulada.",
+   "huella": {
+    "patron": "granos"
+   },
+   "rasgos": [
+    "raspa",
+    "duro"
+   ],
+   "sonido": "lija",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "polvillo",
+    "acierto": "granitos",
+    "error": "granitos"
+   },
+   "gemelo": "azulejo"
+  },
+  "cemento": {
+   "nombre": "Bloque de cemento",
+   "corto": "Cemento",
+   "genero": "m",
+   "grupo": "rasposo",
+   "color": "#adb5bd",
+   "descripcion": "Bloque gris con poros y granitos.",
+   "huella": {
+    "patron": "granos"
+   },
+   "rasgos": [
+    "raspa",
+    "duro"
+   ],
+   "sonido": "lija",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "polvillo",
+    "acierto": "granitos",
+    "error": "granitos"
+   },
+   "gemelo": "azulejo"
+  },
+  "felpudo": {
+   "nombre": "Felpudo",
+   "corto": "Felpudo",
+   "genero": "m",
+   "grupo": "rasposo",
+   "color": "#c48a4a",
+   "descripcion": "Tapete de fibras duras que raspan los pies.",
+   "huella": {
+    "patron": "tejido"
+   },
+   "rasgos": [
+    "raspa",
+    "pica"
+   ],
+   "sonido": "lija",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "polvillo",
+    "acierto": "granitos",
+    "error": "granitos"
+   }
+  },
+  "ramita": {
+   "nombre": "Ramita seca",
+   "corto": "Ramita",
+   "genero": "f",
+   "grupo": "rasposo",
+   "color": "#a47148",
+   "descripcion": "Rama seca con corteza agrietada y nudos.",
+   "huella": {
+    "patron": "grietas"
+   },
+   "rasgos": [
+    "raspa",
+    "con grietas"
+   ],
+   "sonido": "corteza",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "polvillo",
+    "acierto": "granitos",
+    "error": "granitos"
+   },
+   "gemelo": "pan"
+  },
+  "coco": {
+   "nombre": "Coco",
+   "corto": "Coco",
+   "genero": "m",
+   "grupo": "rasposo",
+   "color": "#8a5a2b",
+   "descripcion": "Coco marrón con fibras duras.",
+   "huella": {
+    "patron": "grietas"
+   },
+   "rasgos": [
+    "raspa",
+    "con pelitos duros"
+   ],
+   "sonido": "corteza",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "polvillo",
+    "acierto": "granitos",
+    "error": "granitos"
+   }
+  },
+  "pina": {
+   "nombre": "Piña",
+   "corto": "Piña",
+   "genero": "f",
+   "grupo": "rasposo",
+   "color": "#fab005",
+   "descripcion": "Piña con escamas duras y puntas.",
+   "huella": {
+    "patron": "escamas"
+   },
+   "rasgos": [
+    "raspa",
+    "con escamas"
+   ],
+   "sonido": "corteza",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "polvillo",
+    "acierto": "granitos",
+    "error": "granitos"
+   }
+  },
+  "pluma": {
+   "nombre": "Pluma de ave",
+   "corto": "Pluma",
+   "genero": "f",
+   "grupo": "suave",
+   "color": "#b197fc",
+   "descripcion": "Pluma lila con barbas finas.",
+   "huella": {
+    "patron": "fibras"
+   },
+   "rasgos": [
+    "suavecita",
+    "liviana"
+   ],
+   "sonido": "pluma",
+   "animaciones": {
+    "entrada": "planea",
+    "seleccion": "mece",
+    "acierto": "plumitas",
+    "error": "planea"
+   }
+  },
+  "algodon": {
+   "nombre": "Copo de algodón",
+   "corto": "Algodón",
+   "genero": "m",
+   "grupo": "suave",
+   "color": "#f1f3f5",
+   "descripcion": "Copo blanco esponjado con fibritas.",
+   "huella": {
+    "patron": "nube"
+   },
+   "rasgos": [
+    "suave",
+    "blandito"
+   ],
+   "sonido": "algodon",
+   "animaciones": {
+    "entrada": "planea",
+    "seleccion": "mece",
+    "acierto": "plumitas",
+    "error": "planea"
+   },
+   "gemelo": "malvavisco"
+  },
+  "telaSuave": {
+   "nombre": "Tela suave",
+   "corto": "Tela suave",
+   "genero": "f",
+   "grupo": "suave",
+   "color": "#a5d8ff",
+   "descripcion": "Rollo de tela celeste con costura.",
+   "huella": {
+    "patron": "ondas"
+   },
+   "rasgos": [
+    "suave",
+    "delicada"
+   ],
+   "sonido": "tela",
+   "animaciones": {
+    "entrada": "planea",
+    "seleccion": "mece",
+    "acierto": "plumitas",
+    "error": "planea"
+   }
+  },
+  "peluche": {
+   "nombre": "Osito de peluche",
+   "corto": "Peluche",
+   "genero": "m",
+   "grupo": "suave",
+   "color": "#c98a4f",
+   "descripcion": "Osito marrón de pelo corto.",
+   "huella": {
+    "patron": "fibras"
+   },
+   "rasgos": [
+    "suave",
+    "peludito"
+   ],
+   "sonido": "peluche",
+   "animaciones": {
+    "entrada": "planea",
+    "seleccion": "mece",
+    "acierto": "plumitas",
+    "error": "planea"
+   }
+  },
+  "seda": {
+   "nombre": "Pañuelo de seda",
+   "corto": "Seda",
+   "genero": "f",
+   "grupo": "suave",
+   "color": "#e599f7",
+   "descripcion": "Pañuelo brillante con pliegues.",
+   "huella": {
+    "patron": "ondas"
+   },
+   "rasgos": [
+    "suave",
+    "resbalosa"
+   ],
+   "sonido": "seda",
+   "animaciones": {
+    "entrada": "planea",
+    "seleccion": "mece",
+    "acierto": "plumitas",
+    "error": "planea"
+   }
+  },
+  "pompon": {
+   "nombre": "Pompón",
+   "corto": "Pompón",
+   "genero": "m",
+   "grupo": "suave",
+   "color": "#ff8fab",
+   "descripcion": "Bola rosada de hilos suaves.",
+   "huella": {
+    "patron": "nube"
+   },
+   "rasgos": [
+    "suave",
+    "esponjadito"
+   ],
+   "sonido": "algodon",
+   "animaciones": {
+    "entrada": "planea",
+    "seleccion": "mece",
+    "acierto": "plumitas",
+    "error": "planea"
+   }
+  },
+  "lana": {
+   "nombre": "Ovillo de lana",
+   "corto": "Lana",
+   "genero": "f",
+   "grupo": "suave",
+   "color": "#ff922b",
+   "descripcion": "Ovillo naranja de lana.",
+   "huella": {
+    "patron": "rizos"
+   },
+   "rasgos": [
+    "suave",
+    "calientita"
+   ],
+   "sonido": "peluche",
+   "animaciones": {
+    "entrada": "planea",
+    "seleccion": "mece",
+    "acierto": "plumitas",
+    "error": "planea"
+   }
+  },
+  "cobija": {
+   "nombre": "Cobija",
+   "corto": "Cobija",
+   "genero": "f",
+   "grupo": "suave",
+   "color": "#faa2c1",
+   "descripcion": "Cobija doblada y peludita.",
+   "huella": {
+    "patron": "fibras"
+   },
+   "rasgos": [
+    "suave",
+    "calientita"
+   ],
+   "sonido": "tela",
+   "animaciones": {
+    "entrada": "planea",
+    "seleccion": "mece",
+    "acierto": "plumitas",
+    "error": "planea"
+   }
+  },
+  "oveja": {
+   "nombre": "Ovejita de lana",
+   "corto": "Ovejita",
+   "genero": "f",
+   "grupo": "suave",
+   "color": "#f8f9fa",
+   "descripcion": "Ovejita de lana rizada.",
+   "huella": {
+    "patron": "rizos"
+   },
+   "rasgos": [
+    "suave",
+    "rizadita"
+   ],
+   "sonido": "peluche",
+   "animaciones": {
+    "entrada": "planea",
+    "seleccion": "mece",
+    "acierto": "plumitas",
+    "error": "planea"
+   },
+   "gemelo": "malvavisco"
+  },
+  "conejo": {
+   "nombre": "Conejito de peluche",
+   "corto": "Conejito",
+   "genero": "m",
+   "grupo": "suave",
+   "color": "#dee2e6",
+   "descripcion": "Conejito gris de peluche.",
+   "huella": {
+    "patron": "fibras"
+   },
+   "rasgos": [
+    "suave",
+    "peludito"
+   ],
+   "sonido": "peluche",
+   "animaciones": {
+    "entrada": "planea",
+    "seleccion": "mece",
+    "acierto": "plumitas",
+    "error": "planea"
+   }
+  },
+  "pollito": {
+   "nombre": "Pollito de peluche",
+   "corto": "Pollito",
+   "genero": "m",
+   "grupo": "suave",
+   "color": "#ffd43b",
+   "descripcion": "Pollito amarillo de peluche.",
+   "huella": {
+    "patron": "fibras"
+   },
+   "rasgos": [
+    "suave",
+    "peludito"
+   ],
+   "sonido": "peluche",
+   "animaciones": {
+    "entrada": "planea",
+    "seleccion": "mece",
+    "acierto": "plumitas",
+    "error": "planea"
+   }
+  },
+  "gorro": {
+   "nombre": "Gorro de lana",
+   "corto": "Gorro",
+   "genero": "m",
+   "grupo": "suave",
+   "color": "#ff8787",
+   "descripcion": "Gorro tejido con pompón.",
+   "huella": {
+    "patron": "rizos"
+   },
+   "rasgos": [
+    "suave",
+    "calientito"
+   ],
+   "sonido": "peluche",
+   "animaciones": {
+    "entrada": "planea",
+    "seleccion": "mece",
+    "acierto": "plumitas",
+    "error": "planea"
+   }
+  },
+  "esponja": {
+   "nombre": "Esponja",
+   "corto": "Esponja",
+   "genero": "f",
+   "grupo": "poroso",
+   "color": "#ffe066",
+   "descripcion": "Esponja amarilla con muchos poros.",
+   "huella": {
+    "patron": "huecos"
+   },
+   "rasgos": [
+    "blandita",
+    "con huequitos"
+   ],
+   "sonido": "esponja",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "aprieta",
+    "acierto": "burbujas",
+    "error": "comprime"
+   },
+   "gemelo": "estropajo"
+  },
+  "espuma": {
+   "nombre": "Bloque de espuma",
+   "corto": "Espuma",
+   "genero": "f",
+   "grupo": "poroso",
+   "color": "#51cf66",
+   "descripcion": "Cubo verde de espuma.",
+   "huella": {
+    "patron": "huecos"
+   },
+   "rasgos": [
+    "blandita",
+    "con huequitos"
+   ],
+   "sonido": "esponja",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "aprieta",
+    "acierto": "burbujas",
+    "error": "comprime"
+   }
+  },
+  "esponjaBano": {
+   "nombre": "Esponja de baño",
+   "corto": "Esponja de baño",
+   "genero": "f",
+   "grupo": "poroso",
+   "color": "#f1d9a8",
+   "descripcion": "Esponja natural redondeada con huecos grandes.",
+   "huella": {
+    "patron": "huecos"
+   },
+   "rasgos": [
+    "blandita",
+    "con huecos grandes"
+   ],
+   "sonido": "esponja",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "aprieta",
+    "acierto": "burbujas",
+    "error": "comprime"
+   }
+  },
+  "pan": {
+   "nombre": "Tajada de pan",
+   "corto": "Pan",
+   "genero": "m",
+   "grupo": "poroso",
+   "color": "#ffe8a3",
+   "descripcion": "Tajada con miga llena de huequitos.",
+   "huella": {
+    "patron": "huecos"
+   },
+   "rasgos": [
+    "blandito",
+    "con huequitos"
+   ],
+   "sonido": "esponja",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "aprieta",
+    "acierto": "burbujas",
+    "error": "comprime"
+   }
+  },
+  "malvavisco": {
+   "nombre": "Malvavisco",
+   "corto": "Malvavisco",
+   "genero": "m",
+   "grupo": "poroso",
+   "color": "#ffdeeb",
+   "descripcion": "Malvavisco rosado y redondo.",
+   "huella": {
+    "patron": "huecos"
+   },
+   "rasgos": [
+    "blandito",
+    "se aplasta"
+   ],
+   "sonido": "esponja",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "aprieta",
+    "acierto": "burbujas",
+    "error": "comprime"
+   }
+  },
+  "pelotaEspuma": {
+   "nombre": "Pelota de espuma",
+   "corto": "Pelota de espuma",
+   "genero": "f",
+   "grupo": "poroso",
+   "color": "#fd7e14",
+   "descripcion": "Pelota naranja de espuma.",
+   "huella": {
+    "patron": "huecos"
+   },
+   "rasgos": [
+    "blandita",
+    "se aplasta"
+   ],
+   "sonido": "esponja",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "aprieta",
+    "acierto": "burbujas",
+    "error": "comprime"
+   }
+  },
+  "almohada": {
+   "nombre": "Almohada",
+   "corto": "Almohada",
+   "genero": "f",
+   "grupo": "poroso",
+   "color": "#bac8ff",
+   "descripcion": "Almohada que se hunde al apretarla.",
+   "noConModelo": [
+    "suave"
+   ],
+   "huella": {
+    "patron": "huecos"
+   },
+   "rasgos": [
+    "blandita",
+    "se hunde"
+   ],
+   "sonido": "esponja",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "aprieta",
+    "acierto": "burbujas",
+    "error": "comprime"
+   }
+  },
+  "ponque": {
+   "nombre": "Ponqué",
+   "corto": "Ponqué",
+   "genero": "m",
+   "grupo": "poroso",
+   "color": "#ffd8a8",
+   "descripcion": "Ponqué esponjoso.",
+   "huella": {
+    "patron": "huecos"
+   },
+   "rasgos": [
+    "blandito",
+    "con huequitos"
+   ],
+   "sonido": "esponja",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "aprieta",
+    "acierto": "burbujas",
+    "error": "comprime"
+   }
+  },
+  "vidrio": {
+   "nombre": "Vidrio",
+   "corto": "Vidrio",
+   "genero": "m",
+   "grupo": "liso",
+   "color": "#a5d8ff",
+   "descripcion": "Lámina transparente con reflejos.",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "duro",
+    "lisito"
+   ],
+   "sonido": "ting",
+   "animaciones": {
+    "entrada": "desliza",
+    "seleccion": "destello",
+    "acierto": "cristalitos",
+    "error": "resbala"
+   }
+  },
+  "cantoBlanco": {
+   "nombre": "Piedra pulida",
+   "corto": "Piedra pulida",
+   "genero": "f",
+   "grupo": "liso",
+   "color": "#e9ecef",
+   "descripcion": "Piedra blanca redondeada y brillante.",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "dura",
+    "lisita"
+   ],
+   "sonido": "piedra",
+   "animaciones": {
+    "entrada": "desliza",
+    "seleccion": "destello",
+    "acierto": "cristalitos",
+    "error": "resbala"
+   },
+   "gemelo": "piedra"
+  },
+  "papelBond": {
+   "nombre": "Hoja de papel",
+   "corto": "Papel",
+   "genero": "m",
+   "grupo": "liso",
+   "color": "#f8f9fa",
+   "descripcion": "Hoja blanca con una esquina doblada.",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "lisito",
+    "delgado"
+   ],
+   "sonido": "tela",
+   "animaciones": {
+    "entrada": "desliza",
+    "seleccion": "destello",
+    "acierto": "cristalitos",
+    "error": "resbala"
+   }
+  },
+  "azulejo": {
+   "nombre": "Azulejo",
+   "corto": "Azulejo",
+   "genero": "m",
+   "grupo": "liso",
+   "color": "#74c0fc",
+   "descripcion": "Baldosa cuadrada azul y brillante.",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "duro",
+    "brillante"
+   ],
+   "sonido": "ting",
+   "animaciones": {
+    "entrada": "desliza",
+    "seleccion": "destello",
+    "acierto": "cristalitos",
+    "error": "resbala"
+   }
+  },
+  "patito": {
+   "nombre": "Patito de hule",
+   "corto": "Patito",
+   "genero": "m",
+   "grupo": "liso",
+   "color": "#ffd43b",
+   "descripcion": "Patito amarillo de plástico brillante.",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "lisito",
+    "brillante"
+   ],
+   "sonido": "ting",
+   "animaciones": {
+    "entrada": "desliza",
+    "seleccion": "destello",
+    "acierto": "cristalitos",
+    "error": "resbala"
+   }
+  },
+  "canica": {
+   "nombre": "Canica",
+   "corto": "Canica",
+   "genero": "f",
+   "grupo": "liso",
+   "color": "#4dabf7",
+   "descripcion": "Bolita de vidrio brillante.",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "dura",
+    "lisita"
+   ],
+   "sonido": "ting",
+   "animaciones": {
+    "entrada": "desliza",
+    "seleccion": "destello",
+    "acierto": "cristalitos",
+    "error": "resbala"
+   }
+  },
+  "espejo": {
+   "nombre": "Espejo",
+   "corto": "Espejo",
+   "genero": "m",
+   "grupo": "liso",
+   "color": "#a5d8ff",
+   "descripcion": "Espejo redondo que brilla.",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "duro",
+    "brillante"
+   ],
+   "sonido": "ting",
+   "animaciones": {
+    "entrada": "desliza",
+    "seleccion": "destello",
+    "acierto": "cristalitos",
+    "error": "resbala"
+   }
+  },
+  "taza": {
+   "nombre": "Taza",
+   "corto": "Taza",
+   "genero": "f",
+   "grupo": "liso",
+   "color": "#ffd43b",
+   "descripcion": "Taza de cerámica lisa.",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "dura",
+    "lisa"
+   ],
+   "sonido": "ting",
+   "animaciones": {
+    "entrada": "desliza",
+    "seleccion": "destello",
+    "acierto": "cristalitos",
+    "error": "resbala"
+   }
+  },
+  "plato": {
+   "nombre": "Plato",
+   "corto": "Plato",
+   "genero": "m",
+   "grupo": "liso",
+   "color": "#4dabf7",
+   "descripcion": "Plato de cerámica liso.",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "duro",
+    "lisito"
+   ],
+   "sonido": "ting",
+   "animaciones": {
+    "entrada": "desliza",
+    "seleccion": "destello",
+    "acierto": "cristalitos",
+    "error": "resbala"
+   }
+  },
+  "boton": {
+   "nombre": "Botón",
+   "corto": "Botón",
+   "genero": "m",
+   "grupo": "liso",
+   "color": "#3bc9db",
+   "descripcion": "Botón redondo y brillante.",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "duro",
+    "lisito"
+   ],
+   "sonido": "ting",
+   "animaciones": {
+    "entrada": "desliza",
+    "seleccion": "destello",
+    "acierto": "cristalitos",
+    "error": "resbala"
+   }
+  },
+  "huevo": {
+   "nombre": "Huevo",
+   "corto": "Huevo",
+   "genero": "m",
+   "grupo": "liso",
+   "color": "#f1dcc0",
+   "descripcion": "Huevo de cáscara lisa.",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "duro",
+    "lisito"
+   ],
+   "sonido": "ting",
+   "animaciones": {
+    "entrada": "desliza",
+    "seleccion": "destello",
+    "acierto": "cristalitos",
+    "error": "resbala"
+   }
+  },
+  "retazoLija": {
+   "nombre": "Retazo de lija",
+   "corto": "Retazo de lija",
+   "genero": "m",
+   "grupo": "demo",
+   "color": "#d9a066",
+   "descripcion": "Pedacito de la misma lija.",
+   "huella": {
+    "patron": "granos"
+   },
+   "rasgos": [
+    "raspa"
+   ],
+   "sonido": "lija",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "polvillo",
+    "acierto": "granitos",
+    "error": "granitos"
+   }
+  },
+  "plumero": {
+   "nombre": "Plumero",
+   "corto": "Plumero",
+   "genero": "m",
+   "grupo": "demo",
+   "color": "#ffd43b",
+   "descripcion": "Plumero de colores.",
+   "huella": {
+    "patron": "fibras"
+   },
+   "rasgos": [
+    "suave"
+   ],
+   "sonido": "pluma",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "polvillo",
+    "acierto": "granitos",
+    "error": "granitos"
+   }
+  },
+  "globo": {
+   "nombre": "Globo",
+   "corto": "Globo",
+   "genero": "m",
+   "grupo": "demo",
+   "color": "#ff6b6b",
+   "descripcion": "Globo rojo brillante.",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "lisito"
+   ],
+   "sonido": "ting",
+   "animaciones": {
+    "entrada": "rebote",
+    "seleccion": "polvillo",
+    "acierto": "granitos",
+    "error": "granitos"
+   }
+  }
+ },
+ "actividades": [
+  {
+   "id": "espejo",
+   "mecanica": "portal",
+   "etiqueta": "ACTIVIDAD 1",
+   "nombre": "¡Buscando la Pareja Rasposa de la Lija!",
+   "escenario": "El Espejo Mágico de las Texturas",
+   "sub": "Toca el objeto que se siente como la lija",
+   "color": "#8b5cf6",
+   "imanPx": 140,
+   "retos": [
+    {
+     "opciones": 3,
+     "modelo": "lija",
+     "pareja": "corteza",
+     "fijas": [
+      "pluma",
+      "esponja"
+     ],
+     "errores": {
+      "pluma": {
+       "voz": "zoe",
+       "texto": "¡Esa pluma es suavecita! La lija necesita algo que raspe. ¡Inténtalo otra vez!"
+      },
+      "esponja": {
+       "voz": "zoe",
+       "texto": "¡La esponja es blandita y tiene muchos poros! Busca algo que sea más rasposo, como la lija."
+      }
+     },
+     "presentacion": {
+      "voz": "zeus",
+      "texto": "¡Ojo con este material rasposo! Encuentra el objeto que tiene una textura parecida a la lija."
+     },
+     "acierto": {
+      "voz": "zeus",
+      "texto": "¡Muy bien! Lija y corteza tienen texturas semejantes."
+     },
+     "respaldo": {
+      "modelo": "lija",
+      "opciones": [
+       "corteza",
+       "pluma",
+       "esponja"
+      ]
+     }
+    },
+    {
+     "opciones": 3,
+     "modelo": "grupo:rasposo",
+     "respaldo": {
+      "modelo": "piedra",
+      "opciones": [
+       "ladrillo",
+       "lana",
+       "pan"
+      ]
+     }
+    },
+    {
+     "opciones": 4,
+     "modelo": "grupo:rasposo",
+     "respaldo": {
+      "modelo": "estropajo",
+      "opciones": [
+       "roca",
+       "esponja",
+       "pompon",
+       "canica"
+      ]
+     }
+    },
+    {
+     "opciones": 4,
+     "modelo": "contraste",
+     "respaldo": {
+      "modelo": "algodon",
+      "opciones": [
+       "peluche",
+       "piedra",
+       "malvavisco",
+       "canica"
+      ]
+     }
+    }
+   ],
+   "presentacionGrupo": {
+    "rasposo": {
+     "voz": "zeus",
+     "texto": "¡Otro material rasposo! Mira {el modelo}. ¿Cuál raspa parecido?"
+    },
+    "suave": {
+     "voz": "zoe",
+     "texto": "¡Ahora algo suavecito! Mira {el modelo}. ¿Cuál se siente parecido?"
+    },
+    "poroso": {
+     "voz": "zoe",
+     "texto": "¡Mira {el modelo}! Es blandit{a|o} y tiene huequitos. ¿Cuál se siente parecido?"
+    },
+    "liso": {
+     "voz": "zeus",
+     "texto": "¡{El modelo} es lisit{a|o} y brilla! ¿Cuál se siente parecido?"
+    }
+   },
+   "acierto": {
+    "voz": "zeus",
+    "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes."
+   },
+   "error": {
+    "voz": "zoe",
+    "plantilla": "completa"
+   },
+   "completo": {
+    "voz": "zeus",
+    "texto": "¡Qué bien! ¡Encontraste las parejas del Espejo Mágico!"
+   },
+   "ayuda": "Toca el objeto que se siente como el del marco dorado."
+  },
+  {
+   "id": "baul",
+   "mecanica": "baul",
+   "etiqueta": "ACTIVIDAD 2",
+   "nombre": "¡El Baúl Mágico de las Texturas Gemelas!",
+   "escenario": "El desván del taller",
+   "sub": "Abre las cajitas y encuentra la textura gemela",
+   "color": "#e8590c",
+   "asomarMs": 3500,
+   "retos": [
+    {
+     "opciones": 3,
+     "modelo": "lija",
+     "respaldo": {
+      "modelo": "lija",
+      "opciones": [
+       "cemento",
+       "lana",
+       "pan"
+      ]
+     }
+    },
+    {
+     "opciones": 3,
+     "modelo": "grupo:rasposo",
+     "respaldo": {
+      "modelo": "corteza",
+      "opciones": [
+       "ramita",
+       "pompon",
+       "malvavisco"
+      ]
+     }
+    },
+    {
+     "opciones": 4,
+     "modelo": "grupo:rasposo",
+     "respaldo": {
+      "modelo": "piedra",
+      "opciones": [
+       "coco",
+       "cantoBlanco",
+       "peluche",
+       "esponjaBano"
+      ]
+     }
+    },
+    {
+     "opciones": 4,
+     "modelo": "contraste",
+     "respaldo": {
+      "modelo": "esponja",
+      "opciones": [
+       "pan",
+       "estropajo",
+       "gorro",
+       "taza"
+      ]
+     }
+    }
+   ],
+   "presentacion": {
+    "voz": "zeus",
+    "texto": "¡Mira este material! Abre las cajitas del baúl y encuentra el que se siente parecido."
+   },
+   "presentacionCorta": {
+    "voz": "zeus",
+    "texto": "¡Otro tesoro! ¿Cuál se siente como {el modelo}?"
+   },
+   "acierto": {
+    "voz": "zeus",
+    "texto": "¡Lo encontraste! ¡Estos dos materiales se sienten parecidos!"
+   },
+   "error": {
+    "voz": "zoe",
+    "texto": "¡Ese material es diferente! Busca otro que tenga una textura parecida."
+   },
+   "completo": {
+    "voz": "zeus",
+    "texto": "¡Qué gran descubrimiento! ¡Encontraste todas las parejas del baúl!"
+   },
+   "ayuda": "Toca una cajita para abrirla. Si el objeto se parece, tócalo otra vez."
+  },
+  {
+   "id": "huellas",
+   "mecanica": "huellas",
+   "etiqueta": "ACTIVIDAD 3",
+   "nombre": "¡La Huella Secreta de los Materiales!",
+   "escenario": "El jardín de las huellas mágicas",
+   "sub": "Toca las placas y elige la huella parecida",
+   "color": "#2f9e44",
+   "escaneoMs": 1100,
+   "retos": [
+    {
+     "opciones": 3,
+     "modelo": "lija",
+     "respaldo": {
+      "modelo": "lija",
+      "opciones": [
+       "piedraPomez",
+       "algodon",
+       "esponja"
+      ]
+     }
+    },
+    {
+     "opciones": 3,
+     "modelo": "grupo:rasposo",
+     "respaldo": {
+      "modelo": "corteza",
+      "opciones": [
+       "ramita",
+       "peluche",
+       "pan"
+      ]
+     }
+    },
+    {
+     "opciones": 4,
+     "modelo": "grupo:rasposo",
+     "respaldo": {
+      "modelo": "piedra",
+      "opciones": [
+       "roca",
+       "cantoBlanco",
+       "pompon",
+       "esponja"
+      ]
+     }
+    },
+    {
+     "opciones": 4,
+     "modelo": "contraste",
+     "respaldo": {
+      "modelo": "cantoBlanco",
+      "opciones": [
+       "canica",
+       "piedra",
+       "algodon",
+       "malvavisco"
+      ]
+     }
+    }
+   ],
+   "presentacion": {
+    "voz": "zeus",
+    "texto": "¡Cada material deja una huella secreta! Mira la lija y encuentra la huella que se parece a su textura."
+   },
+   "presentacionCorta": {
+    "voz": "zeus",
+    "texto": "¡Nueva huella! Mira {el modelo}."
+   },
+   "acierto": {
+    "voz": "zoe",
+    "texto": "¡Muy bien! ¡Encontraste la huella de su textura!"
+   },
+   "error": {
+    "voz": "zeus",
+    "texto": "¡Esa huella es diferente! Mira bien el objeto y prueba otra."
+   },
+   "completo": {
+    "voz": "zeus",
+    "texto": "¡Fantástico! ¡Reconociste todas las huellas de las texturas!"
+   },
+   "ayuda": "Toca una placa para sentir su huella. Si se parece, tócala otra vez."
+  },
+  {
+   "id": "fabrica",
+   "mecanica": "fabrica",
+   "etiqueta": "ACTIVIDAD 4",
+   "nombre": "¡La Fábrica de Parejas Texturizadas!",
+   "escenario": "La fábrica mágica",
+   "sub": "Arrastra a la máquina el objeto parecido",
+   "color": "#1971c2",
+   "cintaPxS": 50,
+   "reanudarMs": 1500,
+   "imanPx": 140,
+   "escaneoMs": 1200,
+   "retos": [
+    {
+     "opciones": 3,
+     "modelo": "lija",
+     "respaldo": {
+      "modelo": "lija",
+      "opciones": [
+       "ladrillo",
+       "cobija",
+       "ponque"
+      ]
+     }
+    },
+    {
+     "opciones": 3,
+     "modelo": "grupo:rasposo",
+     "respaldo": {
+      "modelo": "estropajo",
+      "opciones": [
+       "piedraPomez",
+       "pollito",
+       "almohada"
+      ]
+     }
+    },
+    {
+     "opciones": 4,
+     "modelo": "grupo:rasposo",
+     "respaldo": {
+      "modelo": "ladrillo",
+      "opciones": [
+       "cemento",
+       "azulejo",
+       "conejo",
+       "pelotaEspuma"
+      ]
+     }
+    },
+    {
+     "opciones": 4,
+     "modelo": "contraste",
+     "respaldo": {
+      "modelo": "algodon",
+      "opciones": [
+       "oveja",
+       "malvavisco",
+       "corteza",
+       "boton"
+      ]
+     }
+    }
+   ],
+   "presentacion": {
+    "voz": "zoe",
+    "texto": "¡La fábrica necesita tu ayuda! Mira la lija y lleva a la máquina el objeto que se siente parecido."
+   },
+   "presentacionCorta": {
+    "voz": "zoe",
+    "texto": "¡Otro material para la fábrica! Mira {el modelo}."
+   },
+   "acierto": {
+    "voz": "zeus",
+    "texto": "¡Pareja encontrada! ¡La fábrica reconoce estas texturas semejantes!"
+   },
+   "error": {
+    "voz": "zoe",
+    "texto": "¡Ese material no es igual! Busca otro que tenga una textura parecida."
+   },
+   "completo": {
+    "voz": "zeus",
+    "texto": "¡Lo lograste! ¡La fábrica tiene todas sus parejas de texturas!"
+   },
+   "ayuda": "Arrastra un objeto de la cinta hasta la boca de la máquina."
+  }
+ ]
 }

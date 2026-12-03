@@ -1,253 +1,25 @@
 {
   "nombre": "¡Buscando La Pareja Delicada De La Seda!",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: busca el objeto con la textura parecida y llévalo junto al modelo.",
-    "demostracionAcierto": "¡Así se relaciona! Las dos plumas tienen la misma textura.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a buscar objetos con texturas parecidas!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Mira el objeto modelo y encuentra su pareja."
-      },
-      {
-        "personaje": 1,
-        "texto": "Toca, compara y relaciona. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
+    "tema": "multisensorial",
     "cierre": "../../../sounds/victory.mp3",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "modelo": "pluma",
-    "pareja": "pluma"
-  },
-  "materiales": {
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Copo de algodón",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "peluche": {
-      "img": "img/peluche.svg",
-      "nombre": "Peluche",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "piedra": {
-      "img": "img/piedra.svg",
-      "nombre": "Piedra",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza de árbol",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Manta de seda",
-      "tacto": "liso",
-      "sonido": "seda"
-    },
-    "piedra_rugosa": {
-      "img": "img/piedra_rugosa.svg",
-      "nombre": "Piedra rugosa",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "tela": {
-      "img": "img/tela_suave.svg",
-      "nombre": "Tela suave",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "tacto": "liso",
-      "sonido": "ting"
-    },
-    "piedra_lisa": {
-      "img": "img/piedra_lisa.svg",
-      "nombre": "Piedra lisa",
-      "tacto": "liso",
-      "sonido": "toc"
-    },
-    "bola_nieve": {
-      "img": "img/bola_nieve.svg",
-      "nombre": "Bola de nieve",
-      "tacto": "frio",
-      "sonido": "nieve"
-    },
-    "piedra_blanca": {
-      "img": "img/piedra_blanca.svg",
-      "nombre": "Piedra blanca",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "malla_metalica": {
-      "img": "img/malla_metalica.svg",
-      "nombre": "Malla metálica",
-      "tacto": "duro",
-      "sonido": "metal"
-    },
-    "papel_bond": {
-      "img": "img/papel_bond.svg",
-      "nombre": "Hoja de papel bond",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "almohadilla_seda": {
-      "img": "img/almohadilla_seda.svg",
-      "nombre": "Almohadilla de seda",
-      "tacto": "suave",
-      "sonido": "seda"
-    },
-    "plastico_burbujas": {
-      "img": "img/plastico_burbujas.svg",
-      "nombre": "Plástico de burbujas",
-      "tacto": "poroso",
-      "sonido": "pop"
-    },
-    "manzana": {
-      "img": "img/manzana.svg",
-      "nombre": "Manzana",
-      "tacto": "liso",
-      "sonido": "tap"
-    },
-    "saco_yute": {
-      "img": "img/saco_yute.svg",
-      "nombre": "Saco de yute",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "papel_periodico": {
-      "img": "img/papel_periodico.svg",
-      "nombre": "Papel de periódico",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "esponja_alambre": {
-      "img": "img/esponja_alambre.svg",
-      "nombre": "Esponja de alambre",
-      "tacto": "aspero",
-      "sonido": "metal"
-    },
-    "hielo": {
-      "img": "img/hielo.svg",
-      "nombre": "Cubito de hielo",
-      "tacto": "frio",
-      "sonido": "hielo"
-    },
-    "hoja_seca": {
-      "img": "img/hoja_seca.svg",
-      "nombre": "Hoja seca",
-      "tacto": "rugoso",
-      "sonido": "crujir"
-    },
-    "madera": {
-      "img": "img/madera.svg",
-      "nombre": "Bloque de madera",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "espuma": {
-      "img": "img/espuma.svg",
-      "nombre": "Bloque de espuma",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "piedra_pomez": {
-      "img": "img/piedra_pomez.svg",
-      "nombre": "Piedra pómez",
-      "tacto": "aspero",
-      "sonido": "croc"
-    }
   },
   "niveles": [
     {
       "id": "3",
       "edad": "3-4 años",
       "titulo": "El Espejo Mágico de Texturas Parecidas",
-      "escenario": "espejo",
-      "retos": [
-        {
-          "id": "seda",
-          "titulo": "¡Buscando la Pareja Delicada de la Seda!",
-          "asociacion": "Suave / Delicada",
-          "modelo": "seda",
-          "opciones": [
-            "piedra_rugosa",
-            "corteza",
-            "tela",
-            "lija"
-          ],
-          "correcto": "tela",
-          "presentacion": {
-            "voz": "zoe",
-            "texto": "¡Subimos de nivel! Mira qué lisa y delicada es la seda. Encuentra el objeto que tiene una textura parecida a la seda."
-          },
-          "unir": {
-            "efecto": "entrelazar",
-            "sonido": "entrelazar"
-          },
-          "acierto": {
-            "voz": "zoe",
-            "texto": "¡Muy bien! Seda y Tela suave tienen texturas semejantes."
-          },
-          "errores": [
-            {
-              "objetos": [
-                "piedra_rugosa",
-                "lija"
-              ],
-              "voz": "zeus",
-              "texto": "¡Ese objeto raspa o es muy duro! Busca otra tela que se sienta suave.",
-              "efecto": "vibraDetiene",
-              "sonido": "vibra"
-            }
-          ],
-          "errorOtro": {
-            "voz": "zeus",
-            "texto": "¡Inténtalo otra vez!"
-          },
-          "iOrigen": 2
-        }
-      ],
       "cierreEscena": {
         "tipo": "mural",
         "titulo": "El Gran Mural de las Parejas"
@@ -262,6 +34,1106 @@
         "icono": "fa-medal",
         "tipo": "medalla"
       }
+    }
+  ],
+  "textos": {
+    "tituloJuego": "RELACIONA IGUALES",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      {
+        "personaje": 1,
+        "texto": "¡Hola! Soy Zoe. ¡Hoy la seda busca a sus parejas delicadas!"
+      },
+      {
+        "personaje": 0,
+        "texto": "¡Yo soy Zeus! Vamos al espejo, al jardín, a los ovillos y al telar giratorio."
+      },
+      {
+        "personaje": 1,
+        "texto": "Mira, toca y compara. ¡Tú puedes!"
+      }
+    ],
+    "presentaSala": "¡Este es el Espejo Mágico de las Texturas! Mira la seda: es lisa y delicada. Se mueve con el aire.",
+    "demoTexto": "¡Mira! Este pedacito también es suave y delicado, igual que la seda.",
+    "demoAcierto": "¡Así se juega! Busca el objeto que tiene una textura semejante a la seda.",
+    "demoFin": "¡Ahora te toca a ti!",
+    "pista": "Pista: busca algo suave que se mueva con el aire, sin granitos, sin huequitos y que no sea duro.",
+    "ayuda": "Busca el objeto que se siente como la seda.",
+    "medalla": "Maestro de las Semejanzas Sensoriales",
+    "finalZeus": "¡Te ganaste la medalla de Maestro de las Semejanzas Sensoriales!",
+    "victoria": "¡MAESTRO DE LAS\nSEMEJANZAS SENSORIALES!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "juego": {
+    "ayudaMs": 11000,
+    "vozPausaMs": 2200,
+    "pistaTras": 2
+  },
+  "demo": {
+    "modelo": "mantaSeda",
+    "pareja": "retazoSeda",
+    "opciones": [
+      "cepillo",
+      "retazoSeda",
+      "cuchara",
+      "globo"
+    ]
+  },
+  "grupos": {
+    "delicado": {
+      "nombre": "suave y delicado",
+      "lejanos": [
+        "rasposo",
+        "duro"
+      ],
+      "vecinos": [
+        "blando"
+      ],
+      "acento": "#f8c8dc",
+      "fusion": "trenza",
+      "anim": "suave",
+      "sonido": "seda",
+      "rasgo": "es suave y delicad{a|o}"
+    },
+    "rasposo": {
+      "nombre": "rasposo",
+      "acento": "#f59f00",
+      "fusion": "remolino",
+      "anim": "rasposo",
+      "sonido": "lija",
+      "rasgo": "raspa"
+    },
+    "duro": {
+      "nombre": "duro",
+      "acento": "#74c0fc",
+      "fusion": "cristal",
+      "anim": "liso",
+      "sonido": "piedra",
+      "rasgo": "es dur{a|o}"
+    },
+    "blando": {
+      "nombre": "blandito con huequitos",
+      "acento": "#ffe066",
+      "fusion": "burbujas",
+      "anim": "poroso",
+      "sonido": "esponja",
+      "rasgo": "tiene huequitos"
+    }
+  },
+  "frasesError": {
+    "rasposo": {
+      "completa": "¡{Demostrativo} {corto} raspa! {El modelo} es suave y delicad{m:a|o}. ¡Inténtalo otra vez!",
+      "extra": "{Demostrativo} {corto} raspa."
+    },
+    "duro": {
+      "completa": "¡{Demostrativo} {corto} es muy dur{a|o}! {El modelo} es suave y se mueve con el aire. Busca algo delicado.",
+      "extra": "{Demostrativo} {corto} es dur{a|o}.",
+      "liso": {
+        "completa": "¡{Demostrativo} {corto} es lisit{a|o}, pero muy dur{a|o}! {El modelo} es lis{m:a|o} y delicad{m:a|o}. Busca algo suave.",
+        "extra": "{Demostrativo} {corto} es lisit{a|o}, pero dur{a|o}."
+      }
+    },
+    "blando": {
+      "completa": "¡{Demostrativo} {corto} es blandit{a|o} y tiene huequitos! {El modelo} es fin{m:a|o} y delicad{m:a|o}. Busca algo suave.",
+      "extra": "{Demostrativo} {corto} tiene huequitos."
+    }
+  },
+  "objetos": {
+    "mantaSeda": {
+      "nombre": "Manta de seda",
+      "corto": "Seda",
+      "genero": "f",
+      "grupo": "delicado",
+      "tipo": "tela",
+      "descripcion": "Tela fina color lavanda perla, lisa, con ondulaciones que viajan de un borde al otro y un reflejo que la recorre.",
+      "rasgos": [
+        "suave",
+        "lisa",
+        "delicada"
+      ],
+      "sonido": "seda",
+      "tela": true,
+      "gemelo": "piedraLisa",
+      "pareja": "telaSuave",
+      "protagonista": true,
+      "animaciones": {
+        "reposo": "ondular",
+        "seleccion": "ola",
+        "acierto": "entrelazar",
+        "error": "ondular"
+      }
+    },
+    "telaSuave": {
+      "nombre": "Tela suave",
+      "corto": "Tela suave",
+      "genero": "f",
+      "grupo": "delicado",
+      "tipo": "tela",
+      "descripcion": "Rollo de tela celeste de tejido fino con un tramo desenrollado.",
+      "rasgos": [
+        "suave",
+        "delicada"
+      ],
+      "sonido": "tela",
+      "tela": true,
+      "gemelo": "sacoYute"
+    },
+    "panuelo": {
+      "nombre": "Pañuelo delicado",
+      "corto": "Pañuelo",
+      "genero": "m",
+      "grupo": "delicado",
+      "tipo": "tela",
+      "descripcion": "Pañuelo de seda lila que cuelga de una punta, brillante, con pliegues y flecos.",
+      "rasgos": [
+        "suave",
+        "liso",
+        "delicado"
+      ],
+      "sonido": "seda",
+      "tela": true,
+      "gemelo": "piedraLisa"
+    },
+    "terciopelo": {
+      "nombre": "Tela aterciopelada",
+      "corto": "Terciopelo",
+      "genero": "m",
+      "grupo": "delicado",
+      "tipo": "tela",
+      "descripcion": "Tela doblada color vino con un brillo aterciopelado que cambia de tono.",
+      "rasgos": [
+        "suave",
+        "aterciopelado"
+      ],
+      "sonido": "tela",
+      "tela": true,
+      "gemelo": "felpudo"
+    },
+    "telaAlgodon": {
+      "nombre": "Tela de algodón",
+      "corto": "Tela de algodón",
+      "genero": "f",
+      "grupo": "delicado",
+      "tipo": "tela",
+      "descripcion": "Retazo de tela blanda de algodón.",
+      "rasgos": [
+        "suave",
+        "delicada"
+      ],
+      "sonido": "tela",
+      "tela": true,
+      "gemelo": "sacoYute"
+    },
+    "cobija": {
+      "nombre": "Cobija",
+      "corto": "Cobija",
+      "genero": "f",
+      "grupo": "delicado",
+      "tipo": "tela",
+      "descripcion": "Cobija doblada, suave y esponjosa.",
+      "rasgos": [
+        "suave",
+        "calientita"
+      ],
+      "sonido": "tela",
+      "tela": true,
+      "gemelo": "felpudo"
+    },
+    "algodon": {
+      "nombre": "Copo de algodón",
+      "corto": "Algodón",
+      "genero": "m",
+      "grupo": "delicado",
+      "tipo": "pelusa",
+      "descripcion": "Copo blanco esponjado con fibritas.",
+      "rasgos": [
+        "suave",
+        "liviano"
+      ],
+      "sonido": "algodon",
+      "gemelo": "malvavisco"
+    },
+    "oveja": {
+      "nombre": "Ovejita de lana",
+      "corto": "Ovejita",
+      "genero": "f",
+      "grupo": "delicado",
+      "tipo": "pelusa",
+      "descripcion": "Ovejita de peluche con lana blanca en rizos.",
+      "rasgos": [
+        "suave",
+        "esponjada"
+      ],
+      "sonido": "algodon",
+      "gemelo": "malvavisco"
+    },
+    "pompon": {
+      "nombre": "Pompón",
+      "corto": "Pompón",
+      "genero": "m",
+      "grupo": "delicado",
+      "tipo": "pelusa",
+      "descripcion": "Bolita de hilos suaves de colores.",
+      "rasgos": [
+        "suave",
+        "liviano"
+      ],
+      "sonido": "peluche",
+      "gemelo": "esponjaBano"
+    },
+    "pluma": {
+      "nombre": "Pluma de ave",
+      "corto": "Pluma",
+      "genero": "f",
+      "grupo": "delicado",
+      "tipo": "pluma",
+      "descripcion": "Pluma larga con barbas finas que se mecen.",
+      "rasgos": [
+        "suave",
+        "liviana"
+      ],
+      "sonido": "pluma"
+    },
+    "peluche": {
+      "nombre": "Osito de peluche",
+      "corto": "Osito de peluche",
+      "genero": "m",
+      "grupo": "delicado",
+      "tipo": "peluche",
+      "descripcion": "Osito de peluche suave.",
+      "rasgos": [
+        "suave",
+        "peludito"
+      ],
+      "sonido": "peluche"
+    },
+    "conejo": {
+      "nombre": "Conejito de peluche",
+      "corto": "Conejito",
+      "genero": "m",
+      "grupo": "delicado",
+      "tipo": "peluche",
+      "descripcion": "Conejito de peluche de orejas largas.",
+      "rasgos": [
+        "suave",
+        "peludito"
+      ],
+      "sonido": "peluche"
+    },
+    "pollito": {
+      "nombre": "Pollito de peluche",
+      "corto": "Pollito",
+      "genero": "m",
+      "grupo": "delicado",
+      "tipo": "peluche",
+      "descripcion": "Pollito amarillo de peluche.",
+      "rasgos": [
+        "suave",
+        "peludito"
+      ],
+      "sonido": "peluche"
+    },
+    "lija": {
+      "nombre": "Hoja de lija",
+      "corto": "Lija",
+      "genero": "f",
+      "grupo": "rasposo",
+      "tipo": "hoja",
+      "descripcion": "Hoja color arena con granitos pequeños y apretados.",
+      "rasgos": [
+        "raspa",
+        "con granitos"
+      ],
+      "sonido": "lija"
+    },
+    "corteza": {
+      "nombre": "Corteza de árbol",
+      "corto": "Corteza",
+      "genero": "f",
+      "grupo": "rasposo",
+      "tipo": "madera",
+      "descripcion": "Trozo de corteza marrón con grietas largas.",
+      "rasgos": [
+        "rugosa",
+        "con grietas"
+      ],
+      "sonido": "corteza"
+    },
+    "piedra": {
+      "nombre": "Piedra rugosa",
+      "corto": "Piedra rugosa",
+      "genero": "f",
+      "grupo": "rasposo",
+      "tipo": "piedra",
+      "descripcion": "Piedra gris con bultos y huequitos.",
+      "rasgos": [
+        "raspa",
+        "dura"
+      ],
+      "sonido": "piedra"
+    },
+    "roca": {
+      "nombre": "Roca irregular",
+      "corto": "Roca",
+      "genero": "f",
+      "grupo": "rasposo",
+      "tipo": "piedra",
+      "descripcion": "Bloque de roca de caras irregulares con vetas.",
+      "rasgos": [
+        "raspa",
+        "dura"
+      ],
+      "sonido": "piedra"
+    },
+    "estropajo": {
+      "nombre": "Estropajo",
+      "corto": "Estropajo",
+      "genero": "m",
+      "grupo": "rasposo",
+      "tipo": "esponja",
+      "descripcion": "Estropajo verde de fibras ásperas.",
+      "rasgos": [
+        "raspa"
+      ],
+      "sonido": "lija"
+    },
+    "ladrillo": {
+      "nombre": "Ladrillo",
+      "corto": "Ladrillo",
+      "genero": "m",
+      "grupo": "rasposo",
+      "tipo": "bloque",
+      "descripcion": "Ladrillo rojo de superficie áspera.",
+      "rasgos": [
+        "raspa",
+        "duro"
+      ],
+      "sonido": "piedra"
+    },
+    "felpudo": {
+      "nombre": "Felpudo",
+      "corto": "Felpudo",
+      "genero": "m",
+      "grupo": "rasposo",
+      "tipo": "tela",
+      "descripcion": "Felpudo de fibras gruesas que raspan.",
+      "rasgos": [
+        "raspa",
+        "con cerdas"
+      ],
+      "sonido": "lija",
+      "tela": true
+    },
+    "piedraPomez": {
+      "nombre": "Piedra pómez",
+      "corto": "Piedra pómez",
+      "genero": "f",
+      "grupo": "rasposo",
+      "tipo": "piedra",
+      "descripcion": "Piedra clara llena de poros que raspa.",
+      "rasgos": [
+        "raspa",
+        "con huequitos"
+      ],
+      "sonido": "lija"
+    },
+    "sacoYute": {
+      "nombre": "Saco de yute",
+      "corto": "Saco de yute",
+      "genero": "m",
+      "grupo": "rasposo",
+      "tipo": "tela",
+      "descripcion": "Tela doblada color paja con tramado grueso y fibras sueltas.",
+      "rasgos": [
+        "raspa",
+        "tramado grueso"
+      ],
+      "sonido": "lija",
+      "tela": true
+    },
+    "coco": {
+      "nombre": "Coco",
+      "corto": "Coco",
+      "genero": "m",
+      "grupo": "rasposo",
+      "tipo": "fruta",
+      "descripcion": "Coco con fibras ásperas.",
+      "rasgos": [
+        "peludo y duro"
+      ],
+      "sonido": "corteza"
+    },
+    "pina": {
+      "nombre": "Piña",
+      "corto": "Piña",
+      "genero": "f",
+      "grupo": "rasposo",
+      "tipo": "fruta",
+      "descripcion": "Piña con escamas rugosas.",
+      "rasgos": [
+        "rugosa"
+      ],
+      "sonido": "corteza"
+    },
+    "piedraLisa": {
+      "nombre": "Piedra lisa",
+      "corto": "Piedra lisa",
+      "genero": "f",
+      "grupo": "duro",
+      "tipo": "piedra",
+      "descripcion": "Canto ovalado gris lavanda con un reflejo brillante y quieto.",
+      "rasgos": [
+        "dura",
+        "liso"
+      ],
+      "sonido": "piedra"
+    },
+    "cantoBlanco": {
+      "nombre": "Piedra de río",
+      "corto": "Piedra de río",
+      "genero": "f",
+      "grupo": "duro",
+      "tipo": "piedra",
+      "descripcion": "Piedra blanca y lisita de río.",
+      "rasgos": [
+        "dura",
+        "liso"
+      ],
+      "sonido": "piedra"
+    },
+    "madera": {
+      "nombre": "Bloque de madera",
+      "corto": "Bloque de madera",
+      "genero": "m",
+      "grupo": "duro",
+      "tipo": "bloque",
+      "descripcion": "Bloque de madera con vetas.",
+      "rasgos": [
+        "duro"
+      ],
+      "sonido": "piedra"
+    },
+    "vidrio": {
+      "nombre": "Vidrio",
+      "corto": "Vidrio",
+      "genero": "m",
+      "grupo": "duro",
+      "tipo": "lamina",
+      "descripcion": "Lámina de vidrio transparente con reflejos.",
+      "rasgos": [
+        "duro",
+        "liso"
+      ],
+      "sonido": "ting"
+    },
+    "azulejo": {
+      "nombre": "Azulejo",
+      "corto": "Azulejo",
+      "genero": "m",
+      "grupo": "duro",
+      "tipo": "bloque",
+      "descripcion": "Baldosa azul brillante.",
+      "rasgos": [
+        "duro",
+        "liso"
+      ],
+      "sonido": "ting"
+    },
+    "canica": {
+      "nombre": "Canica",
+      "corto": "Canica",
+      "genero": "f",
+      "grupo": "duro",
+      "tipo": "bola",
+      "descripcion": "Canica de vidrio de colores.",
+      "rasgos": [
+        "dura",
+        "liso"
+      ],
+      "sonido": "ting"
+    },
+    "taza": {
+      "nombre": "Taza",
+      "corto": "Taza",
+      "genero": "f",
+      "grupo": "duro",
+      "tipo": "loza",
+      "descripcion": "Taza de loza.",
+      "rasgos": [
+        "dura"
+      ],
+      "sonido": "ting"
+    },
+    "plato": {
+      "nombre": "Plato",
+      "corto": "Plato",
+      "genero": "m",
+      "grupo": "duro",
+      "tipo": "loza",
+      "descripcion": "Plato de loza.",
+      "rasgos": [
+        "duro"
+      ],
+      "sonido": "ting"
+    },
+    "boton": {
+      "nombre": "Botón",
+      "corto": "Botón",
+      "genero": "m",
+      "grupo": "duro",
+      "tipo": "boton",
+      "descripcion": "Botón grande de plástico duro.",
+      "rasgos": [
+        "duro"
+      ],
+      "sonido": "piedra"
+    },
+    "huevo": {
+      "nombre": "Huevo",
+      "corto": "Huevo",
+      "genero": "m",
+      "grupo": "duro",
+      "tipo": "bola",
+      "descripcion": "Huevo de cáscara dura.",
+      "rasgos": [
+        "duro"
+      ],
+      "sonido": "piedra"
+    },
+    "esponja": {
+      "nombre": "Esponja",
+      "corto": "Esponja",
+      "genero": "f",
+      "grupo": "blando",
+      "tipo": "esponja",
+      "descripcion": "Esponja amarilla de cocina con poros.",
+      "rasgos": [
+        "blandita",
+        "con huequitos"
+      ],
+      "sonido": "esponja"
+    },
+    "espuma": {
+      "nombre": "Bloque de espuma",
+      "corto": "Espuma",
+      "genero": "f",
+      "grupo": "blando",
+      "tipo": "bloque",
+      "descripcion": "Bloque verde de espuma con poros.",
+      "rasgos": [
+        "blandita",
+        "con huequitos"
+      ],
+      "sonido": "esponja"
+    },
+    "esponjaBano": {
+      "nombre": "Esponja de baño",
+      "corto": "Esponja de baño",
+      "genero": "f",
+      "grupo": "blando",
+      "tipo": "esponja",
+      "descripcion": "Esponja natural redondeada con huecos grandes.",
+      "rasgos": [
+        "blandita",
+        "con huequitos"
+      ],
+      "sonido": "esponja"
+    },
+    "malvavisco": {
+      "nombre": "Malvavisco",
+      "corto": "Malvavisco",
+      "genero": "m",
+      "grupo": "blando",
+      "tipo": "dulce",
+      "descripcion": "Malvavisco rosado y esponjoso.",
+      "rasgos": [
+        "blandito"
+      ],
+      "sonido": "esponja"
+    },
+    "pan": {
+      "nombre": "Tajada de pan",
+      "corto": "Pan",
+      "genero": "m",
+      "grupo": "blando",
+      "tipo": "dulce",
+      "descripcion": "Tajada de pan con miga llena de huequitos.",
+      "rasgos": [
+        "blandito",
+        "con huequitos"
+      ],
+      "sonido": "esponja"
+    },
+    "ponque": {
+      "nombre": "Ponqué",
+      "corto": "Ponqué",
+      "genero": "m",
+      "grupo": "blando",
+      "tipo": "dulce",
+      "descripcion": "Tajada de ponqué esponjoso.",
+      "rasgos": [
+        "blandito"
+      ],
+      "sonido": "esponja"
+    },
+    "retazoSeda": {
+      "nombre": "Retazo de seda",
+      "corto": "Retazo de seda",
+      "genero": "m",
+      "grupo": "demo",
+      "tipo": "tela",
+      "descripcion": "Pedacito de la misma seda con borde deshilachado.",
+      "rasgos": [
+        "suave",
+        "delicado"
+      ],
+      "sonido": "seda",
+      "tela": true,
+      "grupoVis": "delicado"
+    },
+    "cepillo": {
+      "nombre": "Cepillo",
+      "corto": "Cepillo",
+      "genero": "m",
+      "grupo": "demo",
+      "tipo": "cepillo",
+      "descripcion": "Cepillo de cerdas.",
+      "rasgos": [
+        "cerdas"
+      ],
+      "sonido": "lija",
+      "grupoVis": "rasposo"
+    },
+    "cuchara": {
+      "nombre": "Cuchara",
+      "corto": "Cuchara",
+      "genero": "f",
+      "grupo": "demo",
+      "tipo": "metal",
+      "descripcion": "Cuchara de metal brillante.",
+      "rasgos": [
+        "dura"
+      ],
+      "sonido": "ting",
+      "grupoVis": "duro"
+    },
+    "globo": {
+      "nombre": "Globo",
+      "corto": "Globo",
+      "genero": "m",
+      "grupo": "demo",
+      "tipo": "globo",
+      "descripcion": "Globo rojo brillante.",
+      "rasgos": [
+        "lisito"
+      ],
+      "sonido": "ting",
+      "grupoVis": "duro"
+    }
+  },
+  "actividades": [
+    {
+      "id": "espejo",
+      "mecanica": "hilo",
+      "etiqueta": "ACTIVIDAD 1",
+      "nombre": "¡Buscando la Pareja Delicada de la Seda!",
+      "escenario": "El Espejo de los Hilos de Luz",
+      "sub": "Traza un hilo de luz desde la seda hasta su pareja",
+      "color": "#a855f7",
+      "imanPx": 140,
+      "trazoPx": 120,
+      "retos": [
+        {
+          "opciones": 4,
+          "modelo": "mantaSeda",
+          "pareja": "telaSuave",
+          "fijas": [
+            "piedra",
+            "corteza",
+            "lija"
+          ],
+          "evitarPosicion": 2,
+          "errores": {
+            "piedra": {
+              "voz": "zeus",
+              "texto": "¡Ese objeto raspa o es muy duro! Busca otra tela que se sienta suave.",
+              "efecto": "vibra"
+            },
+            "lija": {
+              "voz": "zeus",
+              "texto": "¡Ese objeto raspa o es muy duro! Busca otra tela que se sienta suave.",
+              "efecto": "vibra"
+            },
+            "corteza": {
+              "voz": "zeus",
+              "texto": "¡La corteza es rugosita! La seda es lisa y delicada. Busca una tela suave.",
+              "efecto": "ambar"
+            }
+          },
+          "presentacion": {
+            "voz": "zoe",
+            "texto": "¡Subimos de nivel! Mira qué lisa y delicada es la seda. Encuentra el objeto que tiene una textura parecida a la seda."
+          },
+          "acierto": {
+            "voz": "zoe",
+            "texto": "¡Muy bien! Seda y tela suave tienen texturas semejantes."
+          },
+          "respaldo": {
+            "modelo": "mantaSeda",
+            "opciones": [
+              "telaSuave",
+              "piedra",
+              "corteza",
+              "lija"
+            ]
+          }
+        },
+        {
+          "opciones": 3,
+          "modelo": "grupo:delicado",
+          "distractores": [
+            "rasposo",
+            "duro"
+          ],
+          "respaldo": {
+            "modelo": "algodon",
+            "opciones": [
+              "pluma",
+              "ladrillo",
+              "taza"
+            ]
+          }
+        },
+        {
+          "opciones": 4,
+          "modelo": "grupo:delicado",
+          "distractores": "otros+gemelo",
+          "respaldo": {
+            "modelo": "peluche",
+            "opciones": [
+              "terciopelo",
+              "coco",
+              "madera",
+              "ponque"
+            ]
+          }
+        },
+        {
+          "opciones": 4,
+          "modelo": "grupo:delicado+gemelo",
+          "distractores": "otros+gemelo",
+          "respaldo": {
+            "modelo": "telaSuave",
+            "opciones": [
+              "panuelo",
+              "sacoYute",
+              "cantoBlanco",
+              "esponja"
+            ]
+          }
+        }
+      ],
+      "presentacionCorta": {
+        "voz": "zoe",
+        "texto": "¡Mira {el modelo}! Es suave y delicad{a|o}. ¿Cuál se siente parecido?"
+      },
+      "acierto": {
+        "voz": "zoe",
+        "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes."
+      },
+      "error": {
+        "voz": "zeus",
+        "plantilla": "completa"
+      },
+      "completo": {
+        "voz": "zoe",
+        "texto": "¡Qué bien! ¡Encontraste las parejas del Espejo Mágico!"
+      },
+      "ayuda": "Pon el dedo en la tela del marco dorado y llévalo hasta el objeto que se siente parecido."
+    },
+    {
+      "id": "jardin",
+      "mecanica": "vuelo",
+      "etiqueta": "ACTIVIDAD 2",
+      "nombre": "¡El Jardín de las Telas Susurrantes!",
+      "escenario": "El jardín mágico de las telas",
+      "sub": "Detén una tela que vuela y llévala junto a la seda",
+      "color": "#2f9e44",
+      "vueloRadS": 0.45,
+      "pausaMs": 4000,
+      "imanPx": 140,
+      "retos": [
+        {
+          "opciones": 3,
+          "modelo": "mantaSeda",
+          "distractores": [
+            "rasposo",
+            "duro"
+          ],
+          "respaldo": {
+            "modelo": "mantaSeda",
+            "opciones": [
+              "cobija",
+              "lija",
+              "vidrio"
+            ]
+          }
+        },
+        {
+          "opciones": 3,
+          "modelo": "grupo:delicado",
+          "distractores": [
+            "rasposo",
+            "duro"
+          ],
+          "respaldo": {
+            "modelo": "algodon",
+            "opciones": [
+              "pluma",
+              "ladrillo",
+              "taza"
+            ]
+          }
+        },
+        {
+          "opciones": 4,
+          "modelo": "grupo:delicado",
+          "distractores": "otros+gemelo",
+          "respaldo": {
+            "modelo": "peluche",
+            "opciones": [
+              "terciopelo",
+              "coco",
+              "madera",
+              "ponque"
+            ]
+          }
+        },
+        {
+          "opciones": 4,
+          "modelo": "grupo:delicado+gemelo",
+          "distractores": "otros+gemelo",
+          "respaldo": {
+            "modelo": "telaSuave",
+            "opciones": [
+              "panuelo",
+              "sacoYute",
+              "cantoBlanco",
+              "esponja"
+            ]
+          }
+        }
+      ],
+      "presentacion": {
+        "voz": "zoe",
+        "texto": "¡Bienvenido al jardín de las telas! Mira la seda y encuentra la tela que se siente parecida."
+      },
+      "presentacionCorta": {
+        "voz": "zoe",
+        "texto": "¡Escucha cómo susurran! ¿Cuál se siente como {el modelo}?"
+      },
+      "acierto": {
+        "voz": "zoe",
+        "texto": "¡Encontraste la tela delicada! ¡Las dos son suaves!"
+      },
+      "error": {
+        "voz": "zeus",
+        "texto": "¡Esa textura es diferente! Busca otra tela que sea suave y delicada.",
+        "textoNoTela": "¡Esa textura es diferente! Busca algo que sea suave y delicado."
+      },
+      "completo": {
+        "voz": "zoe",
+        "texto": "¡Qué bonito! ¡La guirnalda del jardín tiene todas sus parejas!"
+      },
+      "ayuda": "Toca una tela que vuela para detenerla. Si se parece a la seda, tócala otra vez o llévala hasta ella."
+    },
+    {
+      "id": "ovillos",
+      "mecanica": "ovillos",
+      "etiqueta": "ACTIVIDAD 3",
+      "nombre": "¡Los Ovillos Misteriosos!",
+      "escenario": "El cuarto de las hilanderas",
+      "sub": "Gira el dedo sobre un ovillo y empuja a la cesta el objeto parecido",
+      "color": "#c2255c",
+      "vueltas": 1.5,
+      "imanPx": 150,
+      "retos": [
+        {
+          "opciones": 3,
+          "modelo": "mantaSeda",
+          "distractores": [
+            "rasposo",
+            "duro"
+          ],
+          "respaldo": {
+            "modelo": "mantaSeda",
+            "opciones": [
+              "pompon",
+              "estropajo",
+              "plato"
+            ]
+          }
+        },
+        {
+          "opciones": 3,
+          "modelo": "grupo:delicado",
+          "distractores": [
+            "rasposo",
+            "duro"
+          ],
+          "respaldo": {
+            "modelo": "algodon",
+            "opciones": [
+              "pluma",
+              "ladrillo",
+              "taza"
+            ]
+          }
+        },
+        {
+          "opciones": 4,
+          "modelo": "grupo:delicado",
+          "distractores": "otros+gemelo",
+          "respaldo": {
+            "modelo": "peluche",
+            "opciones": [
+              "terciopelo",
+              "coco",
+              "madera",
+              "ponque"
+            ]
+          }
+        },
+        {
+          "opciones": 4,
+          "modelo": "grupo:delicado+gemelo",
+          "distractores": "otros+gemelo",
+          "respaldo": {
+            "modelo": "telaSuave",
+            "opciones": [
+              "panuelo",
+              "sacoYute",
+              "cantoBlanco",
+              "esponja"
+            ]
+          }
+        }
+      ],
+      "presentacion": {
+        "voz": "zeus",
+        "texto": "¡Mira la seda! Gira el dedo sobre los ovillos para desenrollarlos y encuentra el material que se siente parecido."
+      },
+      "presentacionCorta": {
+        "voz": "zeus",
+        "texto": "¡Más ovillos! ¿Cuál esconde algo como {el modelo}?"
+      },
+      "acierto": {
+        "voz": "zoe",
+        "texto": "¡Qué bien! ¡Encontraste otro material delicado y suave!"
+      },
+      "error": {
+        "voz": "zeus",
+        "texto": "¡Ese material es diferente! Busca algo que se sienta suave como {el modelo}."
+      },
+      "completo": {
+        "voz": "zeus",
+        "texto": "¡Qué gran descubrimiento! ¡Desenrollaste todos los ovillos misteriosos!"
+      },
+      "ayuda": "Gira el dedo en círculos sobre un ovillo para desenrollarlo. Si el material se parece a la seda, empújalo hasta la cesta."
+    },
+    {
+      "id": "telar",
+      "mecanica": "telar",
+      "etiqueta": "ACTIVIDAD 4",
+      "nombre": "¡El Telar Giratorio de los Hilos Gemelos!",
+      "escenario": "El taller del telar mágico",
+      "sub": "Gira la rueda y mantén pulsado el pedal",
+      "color": "#1971c2",
+      "pedalMs": 700,
+      "escaneoMs": 1000,
+      "retos": [
+        {
+          "opciones": 3,
+          "modelo": "mantaSeda",
+          "distractores": [
+            "rasposo",
+            "duro"
+          ],
+          "respaldo": {
+            "modelo": "mantaSeda",
+            "opciones": [
+              "oveja",
+              "felpudo",
+              "huevo"
+            ]
+          }
+        },
+        {
+          "opciones": 3,
+          "modelo": "grupo:delicado",
+          "distractores": [
+            "rasposo",
+            "duro"
+          ],
+          "respaldo": {
+            "modelo": "algodon",
+            "opciones": [
+              "pluma",
+              "ladrillo",
+              "taza"
+            ]
+          }
+        },
+        {
+          "opciones": 4,
+          "modelo": "grupo:delicado",
+          "distractores": "otros+gemelo",
+          "respaldo": {
+            "modelo": "peluche",
+            "opciones": [
+              "terciopelo",
+              "coco",
+              "madera",
+              "ponque"
+            ]
+          }
+        },
+        {
+          "opciones": 4,
+          "modelo": "grupo:delicado+gemelo",
+          "distractores": "otros+gemelo",
+          "respaldo": {
+            "modelo": "telaSuave",
+            "opciones": [
+              "panuelo",
+              "sacoYute",
+              "cantoBlanco",
+              "esponja"
+            ]
+          }
+        }
+      ],
+      "presentacion": {
+        "voz": "zeus",
+        "texto": "¡El telar mágico necesita tu ayuda! Gira la rueda hasta el material que se siente como la seda y pisa el pedal."
+      },
+      "presentacionCorta": {
+        "voz": "zeus",
+        "texto": "¡Otra vuelta al telar! Mira {el modelo}."
+      },
+      "acierto": {
+        "voz": "zeus",
+        "texto": "¡Excelente! ¡El telar tejió dos texturas semejantes!"
+      },
+      "error": {
+        "voz": "zoe",
+        "texto": "¡Ese material no es tan delicado! Busca uno que sea suave como {el modelo}."
+      },
+      "completo": {
+        "voz": "zeus",
+        "texto": "¡Lo lograste! ¡El telar tejió la gran tela de las parejas!"
+      },
+      "ayuda": "Gira la rueda con el dedo hasta dejar un material bajo la aguja y mantén pulsado el pedal."
     }
   ]
 }
