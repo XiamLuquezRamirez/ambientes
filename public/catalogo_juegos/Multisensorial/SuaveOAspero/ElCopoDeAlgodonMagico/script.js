@@ -66,7 +66,13 @@
 
     function textos() { return (gameConfig && gameConfig.textos) || {}; }
     function acc() { return (gameConfig && gameConfig.accesibilidad) || {}; }
-    function material(id) { return (gameConfig.materiales || {})[id] || {}; }
+    /** Material de un reto: el de config.json (materiales) o, si no está, el del inventario común de texturas. */
+    function material(id) {
+        var m = (gameConfig.materiales || {})[id];
+        if (m) return m;
+        var inv = window.InventarioTexturas, f = inv && inv.ficha(id);
+        return f ? { img: inv.dataUri(id), clase: f.clase2 } : {};
+    }
     function esLab() { return !!nivelElegido && nivelElegido.escenario === "laboratorio"; }
     function vivo(gen) { return gen === rondaGen && !juegoTerminado; }
 

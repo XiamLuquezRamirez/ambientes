@@ -1,137 +1,186 @@
 {
   "nombre": "¡La Corteza De Árbol!",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: pasa el dedo sobre el objeto para sentir su textura y llévalo a su lugar.",
-    "demostracionAcierto": "¡Así se clasifica! La pluma es suave.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Vamos a jugar! Pasa el dedo sobre cada objeto y descubre cómo se siente."
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Si se siente suave o áspero, ¡llévalo a su lugar!"
-      },
-      {
-        "personaje": 1,
-        "texto": "Siente, compara y clasifica. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
-    "cierre": "../../../sounds/victory.mp3",
+    "tema": "multisensorial",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "material": "pluma",
-    "nombre": "Pluma",
-    "exploracion": {
-      "tacto": "mecer",
-      "sonido": "fluff",
-      "particula": "nube",
-      "meta": 1
-    }
-  },
-  "materiales": {
-    "peluche": {
-      "img": "img/peluche.svg",
-      "clase": "suave"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "clase": "aspero"
-    },
-    "algodon": {
-      "img": "img/algodon.svg",
-      "clase": "suave"
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "clase": "aspero"
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "clase": "suave"
-    }
   },
   "niveles": [
     {
       "id": "5",
       "edad": "5-6 años",
-      "titulo": "Laboratorio de Análisis y Discriminación Táctil",
-      "escenario": "laboratorio",
-      "destinos": [
-        {
-          "id": "suave",
-          "nombre": "Suave"
-        },
-        {
-          "id": "aspero",
-          "nombre": "Áspero"
-        },
-        {
-          "id": "liso",
-          "nombre": "Liso"
-        },
-        {
-          "id": "rugoso",
-          "nombre": "Rugoso"
-        },
-        {
-          "id": "esponjoso",
-          "nombre": "Esponjoso"
-        }
-      ],
-      "retos": [
-        {
-          "id": "corteza",
-          "material": "corteza",
-          "nombre": "Corteza de árbol",
-          "correcta": "aspero",
-          "presentacion": {
-            "voz": "zeus",
-            "texto": "¡Examina la superficie del tronco! Toca sus bordes y grietas."
-          },
-          "exploracion": {
-            "tacto": "grietas",
-            "sonido": "crocrasch",
-            "particula": "migas",
-            "meta": 0.5
-          },
-          "respuesta": "encajar",
-          "acierto": {
-            "voz": "zeus",
-            "texto": "¡Correcto! La corteza de árbol tiene una textura áspera."
-          },
-          "rechazo": "calibrar",
-          "error": {
-            "voz": "zeus",
-            "texto": "Esta textura no parece ser rústica y leñosa, intenta con otra"
-          },
-          "iOrigen": 3
-        }
-      ],
-      "cierreEscena": {
-        "tipo": "matriz",
-        "titulo": "Matriz de Clasificación Completa"
-      },
-      "premio": {
-        "titulo": "Medalla",
-        "nombre": "Científico Máster en Análisis de Texturas",
-        "icono": "fa-medal"
-      },
-      "cierre": {
-        "voz": "zeus",
-        "texto": "¡Recibes la medalla de Científico Máster en Análisis de Texturas!"
-      }
+      "titulo": "Laboratorio natural de texturas"
     }
-  ]
+  ],
+  "textos": {
+    "tituloJuego": "SUAVE O ÁSPERO",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      {
+        "personaje": 1,
+        "texto": "¡Hola! Soy Zoe. ¡Bienvenidos al laboratorio natural de texturas!"
+      },
+      {
+        "personaje": 0,
+        "texto": "¡Yo soy Zeus! Aquí exploramos con el dedo la corteza de los árboles y otros materiales."
+      },
+      {
+        "personaje": 1,
+        "texto": "Recorremos sus grietas, calcamos, guiamos a la hormiguita y dejamos huellas. ¿Será suave o áspero?"
+      }
+    ],
+    "presentaLab": "¡El escáner de materiales está encendido! Mira la plataforma de madera y los dos módulos.",
+    "presentaZeus": "Primero se explora con el dedo siguiendo las líneas. Cuando el medidor se llena, se abren SUAVE y ÁSPERO.",
+    "demoTexto": "¡Mira! Con esta pluma recorro sus líneas con el dedo, una por una. Cuando el medidor se llena, elijo cómo se siente.",
+    "demoFin": "¡Ahora te toca a ti! Vamos a salir para que explores.",
+    "opcionesListas": "¡Exploración lista! ¿Cómo se siente: suave o áspero?",
+    "primero": {
+      "trazo": "¡Primero recorre las grietas con tu dedo!",
+      "calco": "¡Primero frota el papel con el crayón!",
+      "hormiga": "¡Primero lleva a la hormiguita por el caminito!",
+      "huella": "¡Primero aprieta la muestra contra el barro!"
+    },
+    "ayudaElige": "¿Cómo se sintió? Toca SUAVE o ÁSPERO.",
+    "canal": [
+      "¡Croc-rasch! Esa grieta ya brilla.",
+      "¡Otra grieta recorrida! Siente los bordes.",
+      "¡Muy bien! Sigue por los canales."
+    ],
+    "lejosGrieta": "Pon el dedo dentro de una grieta y síguela.",
+    "calco": {
+      "suave": "Mmm… sale una mancha lisita, sin dibujo.",
+      "aspero": "¡Mira! Aparecen puntitos y rayitas del relieve."
+    },
+    "hormiga": {
+      "suave": "¡La hormiguita se desliza muy suavecito!",
+      "aspero": "¡Uy! La hormiguita tropieza con bultitos."
+    },
+    "huella": {
+      "suave": "La huella quedó lisita y blandita.",
+      "aspero": "¡La huella quedó con grietas y granitos!"
+    },
+    "huellaOtra": "¡Muy bien! Ahora aprieta en otro lugar del barro.",
+    "huellaRepetida": "Prueba en otro lugar del barro.",
+    "hormigaLejos": "Pon el dedo sobre el caminito para guiar a la hormiga.",
+    "pistas": {
+      "suave": "Pista: es delicado, como una caricia, y no tiene grietas.",
+      "aspero": "Pista: tiene grietas y bultitos que raspan el dedo."
+    },
+    "aciertos": {
+      "suave": "¡Muy bien! Es suave, delicado como una caricia.",
+      "aspero": "¡Muy bien! Es áspero: raspa y tiene relieve."
+    },
+    "errorGenerico": "Mmm… no es esa. Vuelve a explorarla y prueba la otra.",
+    "finalTitulo": "¡Explorador de Cortezas!",
+    "finalCartel": "¡LA CORTEZA ES ÁSPERA!",
+    "cierre": "¡Lo lograste! Seguiste las grietas, calcaste, guiaste a la hormiguita y dejaste huellas.",
+    "finalZeus": "¡Reconociste la textura áspera de la corteza! ¡Eres un gran Explorador de Cortezas!",
+    "victoria": "¡EXPLORADOR DE CORTEZAS!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "juego": {
+    "metaTrazo": 0.6,
+    "toleranciaTrazo": 34,
+    "grietaCompleta": 0.85,
+    "metaCalco": 0.55,
+    "metaHuellas": 2,
+    "ayudaMs": 8000,
+    "vozPausaMs": 2400,
+    "errorPistaTras": 2
+  },
+  "demo": {
+    "objeto": "plumaDemo"
+  },
+  "retos": [
+    {
+      "id": "corteza",
+      "mecanica": "trazo",
+      "etiqueta": "RETO 1",
+      "nombre": "La Corteza de Árbol",
+      "sub": "Trazo de relieve: sigue con el dedo sus grietas y canales",
+      "cantidad": 1,
+      "primero": "corteza",
+      "banco": [],
+      "presentacion": "¡Examina la superficie del tronco! Toca sus bordes y grietas.",
+      "vozPresentacion": "zeus",
+      "acierto": "¡Correcto! La corteza de árbol tiene una textura áspera.",
+      "vozAcierto": "zeus",
+      "error": "Esta textura no parece ser rústica y leñosa, ¡intenta con otra!",
+      "vozError": "zeus",
+      "pistaError": "Pista: la corteza tiene grietas profundas y bordes que raspan el dedo. ¡Recórrela otra vez!",
+      "fin": "¡Reto de la corteza completado! Seguiste sus grietas y descubriste su textura.",
+      "siguiente": "¡Ahora vamos al Calco del Bosque!"
+    },
+    {
+      "id": "calco",
+      "mecanica": "calco",
+      "etiqueta": "RETO 2",
+      "nombre": "El Calco del Bosque",
+      "sub": "Frota el crayón sobre el papel y mira qué aparece",
+      "cantidad": 3,
+      "banco": ["pluma", "seda", "conejo", "musgo", "algodon", "lija", "estropajo", "pina", "nuez", "cepillo", "cobija", "oveja", "plumero", "felpudo", "ramita", "cemento", "aguacate", "colchon"],
+      "demo": "lana",
+      "presenta": "¡Llega una muestra nueva! La taparemos con papel.",
+      "explica": "¡Mira! Froto el crayón sobre el papel, de un lado a otro. Si la muestra tiene relieve, aparece su dibujo.",
+      "pregunta": "¡Otra muestra! Frota el papel con el crayón.",
+      "fin": "¡Reto del calco completado! Lo áspero deja su dibujo en el papel.",
+      "siguiente": "¡Ahora vamos con la Hormiguita Exploradora!"
+    },
+    {
+      "id": "hormiga",
+      "mecanica": "hormiga",
+      "etiqueta": "RETO 3",
+      "nombre": "La Hormiguita Exploradora",
+      "sub": "Guía a la hormiga por el caminito y siente cómo camina",
+      "cantidad": 3,
+      "banco": ["lana", "pompon", "seda", "conejo", "musgo", "lija", "estropajo", "piedraPomez", "pina", "cepillo", "guante", "pantuflas", "cojin", "felpudo", "ramita", "lima", "aguacate", "pelotaEspuma"],
+      "demo": "algodon",
+      "presenta": "¡Una hormiguita quiere cruzar esta muestra!",
+      "explica": "¡Mira! Pongo el dedo en la hormiguita y la llevo por el caminito hasta la hoja.",
+      "pregunta": "¡Otra muestra! Lleva a la hormiguita hasta la hoja.",
+      "fin": "¡Reto de la hormiguita completado! En lo áspero tropieza, en lo suave se desliza.",
+      "siguiente": "¡Ahora vamos a las Huellas en el Barro!"
+    },
+    {
+      "id": "huella",
+      "mecanica": "huella",
+      "etiqueta": "RETO 4",
+      "nombre": "Huellas en el Barro",
+      "sub": "Aprieta la muestra contra el barro y mira su huella",
+      "cantidad": 3,
+      "banco": ["pompon", "lana", "pluma", "conejo", "algodon", "nuez", "pina", "lija", "estropajo", "piedraPomez", "oveja", "muneca", "cobija", "cemento", "lima", "felpudo", "colchon", "pelotaEspuma", "aguacate"],
+      "demo": "seda",
+      "presenta": "¡Ahora tenemos barro blandito para dejar huellas!",
+      "explica": "¡Mira! Bajo la muestra hasta el barro, la aprieto un ratito y la suelto. Lo hago en dos lugares.",
+      "pregunta": "¡Otra muestra! Déjala marcada dos veces en el barro.",
+      "fin": "¡Reto de las huellas completado! Lo áspero deja huellas con grietas y granitos.",
+      "siguiente": "¡Muy bien!"
+    }
+  ],
+  "objetos": {
+    "corteza": { "nombre": "Corteza de árbol", "clase": "aspero", "especial": "corteza", "dibujo": "cortezaGrande" },
+    "plumaDemo": { "nombre": "Pluma", "clase": "suave", "dibujo": "plumaGrande", "soloDemo": true },
+    "pluma": { "nombre": "Pluma", "clase": "suave" },
+    "seda": { "nombre": "Pañuelo de seda", "clase": "suave" },
+    "pompon": { "nombre": "Pompón", "clase": "suave" },
+    "conejo": { "nombre": "Conejito de peluche", "clase": "suave" },
+    "lana": { "nombre": "Ovillo de lana", "clase": "suave" },
+    "musgo": { "nombre": "Musgo del bosque", "clase": "suave" },
+    "algodon": { "nombre": "Copo de algodón", "clase": "suave" },
+    "lija": { "nombre": "Lija", "clase": "aspero" },
+    "estropajo": { "nombre": "Estropajo", "clase": "aspero" },
+    "pina": { "nombre": "Piña", "clase": "aspero" },
+    "nuez": { "nombre": "Nuez", "clase": "aspero" },
+    "cepillo": { "nombre": "Cepillo", "clase": "aspero" },
+    "piedraPomez": { "nombre": "Piedra pómez", "clase": "aspero" }
+  }
 }

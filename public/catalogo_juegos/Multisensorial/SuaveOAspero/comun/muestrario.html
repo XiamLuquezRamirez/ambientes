@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventario de texturas</title>
+<style>
+    :root { --fondo: #f4f1fb; --tarjeta: #fff; --texto: #2b2540; --suave: #f06595; --aspero: #c47a2c; --liso: #1c9fb5; --rugoso: #5c940d; --esponjoso: #e0a800; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: "Segoe UI", system-ui, sans-serif; background: var(--fondo); color: var(--texto); }
+    h1 { margin: 4px 0 2px; font-size: 26px; }
+    .sub { margin: 0 0 18px; color: #6b6585; }
+    h2 { margin: 26px 0 10px; font-size: 20px; }
+    .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+    .rejilla.chica { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+    .t { background: var(--tarjeta); border-radius: 14px; padding: 10px; box-shadow: 0 2px 6px rgba(40, 20, 80, .08); border-top: 6px solid var(--c); }
+    .t img { width: 100%; aspect-ratio: 1; display: block; }
+    .n { font-weight: 700; font-size: 16px; margin-top: 4px; }
+    .chica .n { font-size: 12px; text-align: center; }
+    .chica .t.nuevo { outline: 3px solid #ffd43b; }
+    .ins { display: inline-block; margin: 4px 0; padding: 2px 8px; border-radius: 99px; color: #fff; background: var(--c); font-size: 12px; font-weight: 700; }
+    .f { font-style: italic; color: #4a4466; font-size: 14px; margin: 4px 0; }
+    .j { font-size: 12px; color: #6b6585; }
+    .j b { color: var(--texto); }
+</style>
+</head>
+<body>
+<h1>Inventario común de texturas</h1>
+<p class="sub">Multisensorial · Suave o áspero · <span id="cuenta"></span></p>
+
+<h2>Segunda tanda: más lisos, rugosos y esponjosos (13)</h2>
+<div id="tanda2" class="rejilla"></div>
+
+<h2>Primera tanda (17)</h2>
+<div id="nuevos" class="rejilla"></div>
+
+<h2>Todo el inventario, por textura <small>(en amarillo, los nuevos)</small></h2>
+<div id="todo"></div>
+
+<script src="inventario-texturas.js"></script>
+<script>
+    var I = window.InventarioTexturas;
+    var NUEVOS = ["cobija", "cojin", "oveja", "muneca", "pantuflas", "guante", "plumero", "felpudo", "cemento", "ramita", "lima", "boton", "canica", "taza", "tortuga", "mani", "pan"];
+    var TANDA2 = ["patito", "huevo", "plato", "espejo", "banano", "almendra", "aguacate", "brocoli", "sapo", "ponque", "colchon", "mantecada", "pelotaEspuma"];
+    var NOMBRE_C = { suave: "Suave", aspero: "Áspero", liso: "Liso", rugoso: "Rugoso", esponjoso: "Esponjoso" };
+    var JUEGOS = [
+        { carpeta: "ElCopoDeAlgodon", nombre: "El Copo de Algodón", op: { binario: false, edad: 5 } },
+        { carpeta: "ElOsoDePeluche", nombre: "El Oso de Peluche", op: { binario: false, edad: 5, todos: true } },
+        { carpeta: "LaHojaDeLija", nombre: "La Hoja de Lija", op: { binario: false, edad: 5, todos: true } },
+        { carpeta: "LaCortezaDeArbol", nombre: "La Corteza de Árbol", op: { binario: true, edad: 5 } },
+        { carpeta: "ElPelucheEsponjoso", nombre: "Clasificador (peluche)", op: { binario: true, edad: 3 } },
+        { carpeta: "LaHojaDeLijaRugosa", nombre: "Clasificador (lija)", op: { binario: true, edad: 3 } }
+    ];
+    var usos = {};
+
+    function tarjeta(id, grande) {
+        var f = I.ficha(id), d = document.createElement("div");
+        d.className = "t" + (NUEVOS.indexOf(id) >= 0 || TANDA2.indexOf(id) >= 0 ? " nuevo" : "");
+        d.style.setProperty("--c", "var(--" + f.cualidad + ")");
+        d.innerHTML = '<img alt="" src="' + I.dataUri(id) + '"><div class="n">' + f.nombre + "</div>" + (grande ?
+            '<span class="ins">' + NOMBRE_C[f.cualidad] + (f.clase2 && f.clase2 !== f.cualidad ? " → " + NOMBRE_C[f.clase2] + " en los de 2" : "") + (f.edad > 3 ? " · desde " + f.edad + " años" : "") + "</span>" +
+            '<div class="f">«' + f.frase + "»</div>" +
+            '<div class="j"><b>Sale en:</b> ' + ((usos[id] || []).join(", ") || "ninguno todavía") + "</div>" : "");
+        return d;
+    }
+
+    function pintar() {
+        var n = document.getElementById("nuevos"), t = document.getElementById("todo");
+        TANDA2.forEach(function (id) { document.getElementById("tanda2").appendChild(tarjeta(id, true)); });
+        NUEVOS.forEach(function (id) { n.appendChild(tarjeta(id, true)); });
+        I.CUALIDADES.forEach(function (c) {
+            var h = document.createElement("h2"); h.textContent = NOMBRE_C[c] + " (" + I.ids({ cualidad: c }).length + ")"; t.appendChild(h);
+            var g = document.createElement("div"); g.className = "rejilla chica";
+            I.ids({ cualidad: c }).forEach(function (id) { g.appendChild(tarjeta(id, false)); });
+            t.appendChild(g);
+        });
+        document.getElementById("cuenta").textContent = I.ids().length + " objetos";
+    }
+
+    Promise.all(JUEGOS.map(function (j) {
+        return fetch("../" + j.carpeta + "/config.json").then(function (r) { return r.json(); }).then(function (cfg) {
+            var objs = I.combinar(cfg, j.op);
+            var dados = {};
+            if (j.op.todos) Object.keys(objs).forEach(function (id) { dados[id] = 1; });
+            (cfg.retos || []).forEach(function (r) { [].concat(r.banco || [], r.suaves || [], r.asperos || []).forEach(function (id) { if (objs[id]) dados[id] = 1; }); });
+            Object.keys(dados).forEach(function (id) { (usos[id] = usos[id] || []).push(j.nombre); });
+        }).catch(function () { /* sin config: se omite */ });
+    })).then(pintar);
+</script>
+</body>
+</html>

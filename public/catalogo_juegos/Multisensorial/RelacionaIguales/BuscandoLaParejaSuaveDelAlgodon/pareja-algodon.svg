@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <radialGradient id="fo" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#6f5bd1"/><stop offset="1" stop-color="#1b0f3b"/></radialGradient>
+    <linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset=".45" stop-color="#ffd43b"/><stop offset="1" stop-color="#b07b00"/></linearGradient>
+    <radialGradient id="al" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e5dbff"/></radialGradient>
+    <radialGradient id="pe" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffdeeb"/><stop offset="1" stop-color="#f783ac"/></radialGradient>
+  </defs>
+  <circle cx="120" cy="120" r="114" fill="url(#fo)"/>
+  <circle cx="120" cy="120" r="106" fill="none" stroke="url(#or)" stroke-width="10"/>
+  <g fill="none" stroke="#b197fc" stroke-width="5" stroke-linecap="round" opacity=".8">
+    <path d="M120 60a60 60 0 0 1 58 44"/><path d="M120 180a60 60 0 0 1-58-44"/>
+  </g>
+  <!-- algodón -->
+  <g transform="translate(80 120)">
+    <ellipse cx="0" cy="34" rx="34" ry="7" fill="#000" opacity=".25"/>
+    <circle cx="-14" cy="6" r="20" fill="url(#al)"/><circle cx="14" cy="6" r="20" fill="url(#al)"/>
+    <circle cx="0" cy="-10" r="22" fill="url(#al)"/><circle cx="0" cy="14" r="18" fill="url(#al)"/>
+  </g>
+  <!-- osito de peluche -->
+  <g transform="translate(162 120)">
+    <ellipse cx="0" cy="34" rx="30" ry="7" fill="#000" opacity=".25"/>
+    <circle cx="-17" cy="-20" r="10" fill="url(#pe)"/><circle cx="17" cy="-20" r="10" fill="url(#pe)"/>
+    <circle cx="0" cy="2" r="28" fill="url(#pe)"/>
+    <ellipse cx="0" cy="10" rx="11" ry="8" fill="#fff0f6"/>
+    <circle cx="-9" cy="-4" r="3.5" fill="#2b1a5e"/><circle cx="9" cy="-4" r="3.5" fill="#2b1a5e"/>
+    <ellipse cx="0" cy="7" rx="4" ry="3" fill="#2b1a5e"/>
+  </g>
+  <!-- chispas de pareja -->
+  <g fill="#ffd43b">
+    <path d="M121 86l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+    <path d="M60 58l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".85"/>
+    <path d="M184 172l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".85"/>
+  </g>
+  <path d="M104 160q16 12 32 0" fill="none" stroke="#fff3bf" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdb6a6"/><stop offset="1" stop-color="#6f6a5e"/></linearGradient>
+    <radialGradient id="g" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#8ce99a" stop-opacity="0.9"/><stop offset="1" stop-color="#8ce99a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- resplandor verde -->
+  <circle cx="120" cy="128" r="112" fill="url(#g)"/>
+  <!-- lija, corteza y piedra asomando -->
+  <rect x="58" y="44" width="50" height="62" rx="6" fill="#c98548" stroke="#ffffff" stroke-width="6" transform="rotate(-14 83 75)"/>
+  <g fill="#7a4d24" transform="rotate(-14 83 75)"><circle cx="70" cy="58" r="2.5"/><circle cx="84" cy="66" r="2.5"/><circle cx="96" cy="56" r="2.5"/><circle cx="74" cy="80" r="2.5"/><circle cx="92" cy="86" r="2.5"/><circle cx="80" cy="94" r="2.5"/></g>
+  <rect x="104" y="36" width="34" height="76" rx="8" fill="#8d6340" stroke="#ffffff" stroke-width="6"/>
+  <path d="M112 44 L114 104 M122 42 L120 106 M131 46 L132 102" stroke="#4a2e19" stroke-width="4" stroke-linecap="round"/>
+  <path d="M148 64 L170 52 L192 64 L190 92 L164 100 L146 88 Z" fill="#868e96" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="#495057"><circle cx="162" cy="70" r="3"/><circle cx="178" cy="80" r="3"/><circle cx="160" cy="88" r="2.5"/></g>
+  <!-- cesta de roca -->
+  <path d="M26 104 L58 96 L92 102 L120 96 L150 102 L184 96 L214 104 L206 168 L186 204 L120 214 L54 204 L34 168 Z" fill="url(#r)" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M40 132 Q120 146 200 132 M46 170 Q120 184 194 170" stroke="#5c574b" stroke-width="4" fill="none" stroke-opacity="0.6"/>
+  <ellipse cx="62" cy="104" rx="22" ry="7" fill="#82c91e"/>
+  <ellipse cx="176" cy="104" rx="18" ry="6" fill="#82c91e"/>
+  <!-- gemas de progreso -->
+  <g stroke="#2f2e2a" stroke-width="3">
+    <polygon points="72,150 82,144 92,150 92,162 82,168 72,162" fill="#51cf66"/>
+    <polygon points="110,144 120,138 130,144 130,156 120,162 110,156" fill="#51cf66"/>
+    <polygon points="148,150 158,144 168,150 168,162 158,168 148,162" fill="#51cf66"/>
+  </g>
+  <!-- destellos -->
+  <path d="M210 40 L214 54 L228 58 L214 62 L210 76 L206 62 L192 58 L206 54 Z" fill="#ffffff"/>
+  <path d="M30 50 L33 59 L42 62 L33 65 L30 74 L27 65 L18 62 L27 59 Z" fill="#d3f9d8"/>
+</svg>

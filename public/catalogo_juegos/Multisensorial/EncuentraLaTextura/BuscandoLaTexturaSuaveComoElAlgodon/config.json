@@ -1,206 +1,903 @@
 {
-  "nombre": "¡Buscando La Textura Suave Como El Algodón!",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: pasa el dedo sobre la muestra para sentirla y tócala para elegirla.",
-    "demostracionAcierto": "¡Así se elige una textura!",
-    "demostracionFin": "¡Ahora te toca a ti! Encuentra la textura que te pidamos.",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Vamos a jugar! Pasa el dedo sobre cada muestra y descubre cómo se siente."
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Hay cosas suaves, ásperas, duras y lisas. ¡Toca la textura que te pidamos!"
-      },
-      {
-        "personaje": 1,
-        "texto": "Siente, compara y elige. ¡Tú puedes!"
-      }
-    ]
-  },
+  "nombre": "¡Buscando la textura suave como el algodón!",
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
-    "cierre": "../../../sounds/victory.mp3",
+    "tema": "polimotor",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
   },
-  "demo": {
-    "muestra": "pluma"
-  },
-  "gestos": {
-    "suave": {
-      "zoe": "acariciar",
-      "zeus": "acariciar"
-    },
-    "aspero": {
-      "zoe": "arrugar",
-      "zeus": "rascar"
-    },
-    "duro": {
-      "zoe": "golpear",
-      "zeus": "golpear"
-    }
+  "juego": {
+    "lugaresX": [
+      520,
+      800,
+      1080
+    ],
+    "toqueMaxMs": 450,
+    "toqueMaxPx": 26,
+    "froteMinPx": 34,
+    "ayudaMs": 11000,
+    "ayudaRepetirMs": 13000,
+    "erroresParaBrillo": 2,
+    "gestoGuiaMs": 1600,
+    "vozPausaMs": 2600,
+    "golpesCoco": 3,
+    "edadGolpesCoco": 4,
+    "ayudaCocoMs": 6000,
+    "clasificarX": [
+      470,
+      635,
+      800,
+      965,
+      1130
+    ],
+    "pulirPorPx": 0.0042
   },
   "materiales": {
     "algodon": {
       "nombre": "Algodón",
-      "img": "img/algodon.svg",
       "sensacion": "suave",
       "tacto": "hundir",
-      "sonido": "fluff",
-      "particula": "nube"
+      "sonidoFrote": "fluff",
+      "onomatopeya": "¡Swoosh-fluff!",
+      "colorOno": "#ffffff",
+      "gesto": "acariciar",
+      "comentario": "¡Qué suave y blandito! Se hunde como una nube.",
+      "grupos": [
+        "suave",
+        "blanda"
+      ],
+      "articulo": "el",
+      "suavidad": "muySuave"
     },
     "piedra": {
       "nombre": "Piedra",
-      "img": "img/piedra.svg",
-      "sensacion": "duro",
+      "sensacion": "dura",
       "tacto": "firme",
-      "sonido": "toctoc"
+      "sonidoFrote": "toc",
+      "onomatopeya": "¡Toc-toc!",
+      "colorOno": "#dee2e6",
+      "gesto": "golpear",
+      "comentario": "¡Uy, qué dura! La piedra no se mueve.",
+      "grupos": [
+        "dura",
+        "rugosa"
+      ],
+      "articulo": "la",
+      "suavidad": "duro"
     },
     "lija": {
       "nombre": "Lija",
-      "img": "img/lija.svg",
-      "sensacion": "aspero",
-      "tacto": "raspar",
-      "sonido": "rasch",
-      "particula": "polvo"
+      "sensacion": "áspera",
+      "tacto": "polvo",
+      "sonidoFrote": "rasp",
+      "onomatopeya": "¡Rrrrr-rasch!",
+      "colorOno": "#ffc078",
+      "gesto": "arrugar",
+      "comentario": "¡Raspa, raspa! La lija es áspera.",
+      "grupos": [
+        "aspera",
+        "rugosa"
+      ],
+      "articulo": "la",
+      "colores": [
+        "#c08552",
+        "#8d5a2b",
+        "#e0b07a"
+      ]
     },
     "peluche": {
       "nombre": "Peluche",
-      "img": "img/peluche.svg",
       "sensacion": "suave",
       "tacto": "peinar",
-      "sonido": "jeje"
+      "sonidoFrote": "roce",
+      "onomatopeya": "¡Je, je!",
+      "colorOno": "#ffd8a8",
+      "gesto": "risa",
+      "comentario": "¡Qué peludito! El osito se ríe.",
+      "grupos": [
+        "suave"
+      ],
+      "articulo": "el",
+      "suavidad": "muySuave"
     },
-    "piedra_lisa": {
+    "piedraLisa": {
       "nombre": "Piedra lisa",
-      "img": "img/piedra_lisa.svg",
-      "sensacion": "duro",
-      "tacto": "deslizar",
-      "sonido": "fiiiu",
-      "sonidoToque": "tactac",
-      "particula": "brillo"
+      "sensacion": "lisa",
+      "tacto": "resbalar",
+      "sonidoFrote": "fiu",
+      "onomatopeya": "¡Fiiiiu!",
+      "colorOno": "#d0ebff",
+      "gesto": "golpear",
+      "comentario": "¡Fiiiu! Se resbala, es lisita y dura.",
+      "grupos": [
+        "dura",
+        "lisa"
+      ],
+      "articulo": "la",
+      "suavidad": "duro"
     },
     "esponja": {
       "nombre": "Esponja",
-      "img": "img/esponja.svg",
-      "sensacion": "suave",
+      "sensacion": "blanda",
       "tacto": "comprimir",
-      "sonido": "squeak",
-      "particula": "burbuja"
+      "sonidoFrote": "squeak",
+      "onomatopeya": "¡Squeak!",
+      "colorOno": "#fff3bf",
+      "gesto": "acariciar",
+      "comentario": "¡Se aplasta y suelta burbujitas!",
+      "grupos": [
+        "blanda"
+      ],
+      "articulo": "la",
+      "suavidad": "blandito"
     },
-    "madera": {
-      "nombre": "Madera",
-      "img": "img/madera.svg",
-      "sensacion": "duro",
-      "tacto": "firme",
-      "sonido": "toc"
-    },
-    "madera_rugosa": {
-      "nombre": "Madera rugosa",
-      "img": "img/madera_rugosa.svg",
-      "sensacion": "aspero",
-      "tacto": "raspar",
-      "sonido": "rasch",
-      "particula": "astilla"
-    },
-    "seda": {
-      "nombre": "Seda",
-      "img": "img/seda.svg",
-      "sensacion": "suave",
-      "tacto": "ondular",
-      "sonido": "frufru"
-    },
-    "vidrio": {
-      "nombre": "Vidrio",
-      "img": "img/vidrio.svg",
-      "sensacion": "duro",
-      "tacto": "deslizar",
-      "sonido": "tin",
-      "particula": "brillo"
+    "canica": {
+      "nombre": "Canica",
+      "sensacion": "lisa",
+      "tacto": "resbalar",
+      "sonidoFrote": "fiu",
+      "onomatopeya": "¡Fiiiu!",
+      "colorOno": "#d0ebff",
+      "gesto": "golpear",
+      "comentario": "¡Qué lisita y fría es la canica!",
+      "grupos": [
+        "dura",
+        "lisa"
+      ],
+      "articulo": "la",
+      "suavidad": "duro"
     },
     "corteza": {
-      "nombre": "Corteza de árbol",
-      "img": "img/corteza.svg",
-      "sensacion": "aspero",
-      "tacto": "raspar",
-      "sonido": "crac",
-      "particula": "migas"
+      "nombre": "Corteza",
+      "articulo": "la",
+      "sensacion": "rugosa",
+      "tacto": "polvo",
+      "sonidoFrote": "rasp",
+      "onomatopeya": "¡Crac-crac!",
+      "colorOno": "#e9c9a0",
+      "gesto": "arrugar",
+      "comentario": "¡La corteza del árbol tiene grietas! Es rugosa.",
+      "colores": [
+        "#6b4a2e",
+        "#a9e34b",
+        "#8d6340"
+      ],
+      "grupos": [
+        "aspera",
+        "rugosa",
+        "dura"
+      ]
     },
-    "madera_lisa": {
-      "nombre": "Madera lisa",
-      "img": "img/madera_lisa.svg",
-      "sensacion": "duro",
-      "tacto": "deslizar",
-      "sonido": "toc"
+    "pina": {
+      "nombre": "Piña",
+      "articulo": "la",
+      "sensacion": "rugosa",
+      "tacto": "polvo",
+      "sonidoFrote": "rasp",
+      "onomatopeya": "¡Pica-pica!",
+      "colorOno": "#ffe066",
+      "gesto": "arrugar",
+      "comentario": "¡La piña tiene escamitas que pican!",
+      "colores": [
+        "#f59f00",
+        "#a64b00",
+        "#69db7c"
+      ],
+      "grupos": [
+        "aspera",
+        "rugosa"
+      ]
+    },
+    "estropajo": {
+      "nombre": "Estropajo",
+      "articulo": "el",
+      "sensacion": "áspera",
+      "tacto": "polvo",
+      "sonidoFrote": "rasp",
+      "onomatopeya": "¡Fric-fric!",
+      "colorOno": "#b2f2bb",
+      "gesto": "arrugar",
+      "comentario": "¡El estropajo raspa para lavar las ollas!",
+      "colores": [
+        "#2b8a3e",
+        "#51cf66",
+        "#ffe066"
+      ],
+      "grupos": [
+        "aspera",
+        "rugosa"
+      ]
+    },
+    "cepillo": {
+      "nombre": "Cepillo",
+      "articulo": "el",
+      "sensacion": "áspera",
+      "tacto": "polvo",
+      "sonidoFrote": "rasp",
+      "onomatopeya": "¡Shhh-rrr!",
+      "colorOno": "#ced4da",
+      "gesto": "arrugar",
+      "comentario": "¡Las cerdas del cepillo son duras y pican!",
+      "colores": [
+        "#495057",
+        "#868e96",
+        "#c48a52"
+      ],
+      "grupos": [
+        "aspera",
+        "rugosa"
+      ]
     },
     "pluma": {
       "nombre": "Pluma",
-      "img": "img/pluma.svg",
+      "articulo": "la",
       "sensacion": "suave",
-      "tacto": "mecer",
-      "sonido": "fluff"
+      "tacto": "ondear",
+      "sonidoFrote": "fluff",
+      "onomatopeya": "¡Cosquillitas!",
+      "colorOno": "#e5dbff",
+      "gesto": "risa",
+      "comentario": "¡La pluma hace cosquillas! Es suavecita.",
+      "colores": [
+        "#ff8fab",
+        "#b197fc",
+        "#ffffff"
+      ],
+      "grupos": [
+        "suave"
+      ],
+      "suavidad": "muySuave"
+    },
+    "seda": {
+      "nombre": "Pañuelo de seda",
+      "articulo": "el",
+      "sensacion": "suave",
+      "tacto": "ondear",
+      "sonidoFrote": "roce",
+      "onomatopeya": "¡Fiuuu!",
+      "colorOno": "#ffc9de",
+      "gesto": "acariciar",
+      "comentario": "¡El pañuelo de seda resbala suavecito!",
+      "colores": [
+        "#ffc9de",
+        "#ffffff",
+        "#f783ac"
+      ],
+      "grupos": [
+        "suave",
+        "lisa"
+      ],
+      "suavidad": "muySuave"
+    },
+    "ladrillo": {
+      "nombre": "Ladrillo",
+      "articulo": "el",
+      "sensacion": "rugosa",
+      "tacto": "polvo",
+      "sonidoFrote": "rasp",
+      "onomatopeya": "¡Rasc-rasc!",
+      "colorOno": "#ffc078",
+      "gesto": "arrugar",
+      "comentario": "¡El ladrillo es duro y rasposo!",
+      "colores": [
+        "#c2410c",
+        "#ff8a4c",
+        "#dee2e6"
+      ],
+      "grupos": [
+        "aspera",
+        "rugosa",
+        "dura"
+      ],
+      "suavidad": "duro"
+    },
+    "rallador": {
+      "nombre": "Rallador",
+      "articulo": "el",
+      "sensacion": "áspera",
+      "tacto": "polvo",
+      "sonidoFrote": "rasp",
+      "onomatopeya": "¡Raca-raca!",
+      "colorOno": "#dee2e6",
+      "gesto": "arrugar",
+      "comentario": "¡El rallador tiene huequitos que raspan!",
+      "colores": [
+        "#adb5bd",
+        "#ffffff",
+        "#868e96"
+      ],
+      "grupos": [
+        "aspera",
+        "rugosa",
+        "dura"
+      ]
+    },
+    "coco": {
+      "nombre": "Coco",
+      "articulo": "el",
+      "sensacion": "rugosa",
+      "tacto": "polvo",
+      "sonidoFrote": "rasp",
+      "onomatopeya": "¡Shrr-shrr!",
+      "colorOno": "#e9c9a0",
+      "gesto": "arrugar",
+      "comentario": "¡El coco tiene pelitos duros que raspan!",
+      "colores": [
+        "#7d5232",
+        "#a5714a",
+        "#5e3a1e"
+      ],
+      "grupos": [
+        "rugosa",
+        "dura"
+      ]
+    },
+    "piedraPomez": {
+      "nombre": "Piedra pómez",
+      "articulo": "la",
+      "sensacion": "áspera",
+      "tacto": "polvo",
+      "sonidoFrote": "rasp",
+      "onomatopeya": "¡Rasp-rasp!",
+      "colorOno": "#e9ecef",
+      "gesto": "arrugar",
+      "comentario": "¡La piedra pómez tiene huequitos y raspa!",
+      "colores": [
+        "#ced4da",
+        "#868e96",
+        "#ffffff"
+      ],
+      "grupos": [
+        "aspera",
+        "rugosa"
+      ]
+    },
+    "lana": {
+      "nombre": "Ovillo de lana",
+      "articulo": "el",
+      "sensacion": "suave",
+      "tacto": "hundir",
+      "sonidoFrote": "fluff",
+      "onomatopeya": "¡Fluff!",
+      "colorOno": "#ffc9de",
+      "gesto": "acariciar",
+      "comentario": "¡La lana es suavecita y calientita!",
+      "colores": [
+        "#ffc9de",
+        "#f783ac"
+      ],
+      "grupos": [
+        "suave"
+      ],
+      "suavidad": "muySuave"
+    },
+    "globo": {
+      "nombre": "Globo",
+      "articulo": "el",
+      "sensacion": "lisa",
+      "tacto": "resbalar",
+      "sonidoFrote": "squeak",
+      "onomatopeya": "¡Ñic-ñic!",
+      "colorOno": "#ffc9c9",
+      "gesto": "risa",
+      "comentario": "¡El globo es liso y rechina!",
+      "grupos": [
+        "lisa"
+      ],
+      "suavidad": "blandito"
+    },
+    "manzana": {
+      "nombre": "Manzana",
+      "articulo": "la",
+      "sensacion": "lisa",
+      "tacto": "resbalar",
+      "sonidoFrote": "fiu",
+      "onomatopeya": "¡Fiiiu!",
+      "colorOno": "#ffc9c9",
+      "gesto": "acariciar",
+      "comentario": "¡La manzana es lisita y brillante!",
+      "grupos": [
+        "lisa",
+        "dura"
+      ],
+      "suavidad": "duro"
+    },
+    "patito": {
+      "nombre": "Patito de hule",
+      "articulo": "el",
+      "sensacion": "lisa",
+      "tacto": "resbalar",
+      "sonidoFrote": "squeak",
+      "onomatopeya": "¡Cuac-cuac!",
+      "colorOno": "#fff3bf",
+      "gesto": "risa",
+      "comentario": "¡El patito de hule es lisito!",
+      "grupos": [
+        "lisa"
+      ],
+      "suavidad": "blandito"
+    },
+    "pompon": {
+      "nombre": "Pompón",
+      "articulo": "el",
+      "sensacion": "suave",
+      "tacto": "hundir",
+      "sonidoFrote": "fluff",
+      "onomatopeya": "¡Puff-puff!",
+      "colorOno": "#e5dbff",
+      "gesto": "acariciar",
+      "comentario": "¡El pompón es esponjosito!",
+      "colores": [
+        "#d0bfff",
+        "#9775fa"
+      ],
+      "grupos": [
+        "suave"
+      ],
+      "suavidad": "muySuave"
+    },
+    "toalla": {
+      "nombre": "Toalla",
+      "articulo": "la",
+      "sensacion": "suave",
+      "tacto": "hundir",
+      "sonidoFrote": "fluff",
+      "onomatopeya": "¡Fluff!",
+      "colorOno": "#c5f6fa",
+      "gesto": "acariciar",
+      "comentario": "¡La toalla es suavecita y calientita!",
+      "colores": [
+        "#99e9f2",
+        "#ffffff"
+      ],
+      "grupos": [
+        "suave"
+      ],
+      "suavidad": "muySuave"
+    },
+    "conejo": {
+      "nombre": "Conejito de peluche",
+      "articulo": "el",
+      "sensacion": "suave",
+      "tacto": "hundir",
+      "sonidoFrote": "fluff",
+      "onomatopeya": "¡Achuchón!",
+      "colorOno": "#ffdeeb",
+      "gesto": "risa",
+      "comentario": "¡El conejito es suave para abrazar!",
+      "colores": [
+        "#ffffff",
+        "#ffdeeb"
+      ],
+      "grupos": [
+        "suave"
+      ],
+      "suavidad": "muySuave"
+    },
+    "malvavisco": {
+      "nombre": "Malvavisco",
+      "articulo": "el",
+      "sensacion": "blandito",
+      "tacto": "comprimir",
+      "sonidoFrote": "squeak",
+      "onomatopeya": "¡Squish!",
+      "colorOno": "#ffdeeb",
+      "gesto": "acariciar",
+      "comentario": "¡El malvavisco se aplasta blandito!",
+      "grupos": [
+        "suave",
+        "blanda"
+      ],
+      "suavidad": "blandito"
+    },
+    "bloque": {
+      "nombre": "Bloque de madera",
+      "articulo": "el",
+      "sensacion": "duro",
+      "tacto": "firme",
+      "sonidoFrote": "toc",
+      "onomatopeya": "¡Toc-toc!",
+      "colorOno": "#ffd8a8",
+      "gesto": "golpear",
+      "comentario": "¡El bloque de madera es duro!",
+      "grupos": [
+        "dura"
+      ],
+      "suavidad": "duro"
+    },
+    "cantoBlanco": {
+      "nombre": "Canto blanco",
+      "articulo": "el",
+      "sensacion": "liso",
+      "tacto": "resbalar",
+      "sonidoFrote": "fiu",
+      "onomatopeya": "¡Fiiiu!",
+      "colorOno": "#ffffff",
+      "gesto": "golpear",
+      "comentario": "¡El canto blanco del río es lisito y frío!",
+      "grupos": [
+        "dura",
+        "lisa"
+      ],
+      "suavidad": "duro"
+    },
+    "piedraNegra": {
+      "nombre": "Piedra negra",
+      "articulo": "la",
+      "sensacion": "lisa",
+      "tacto": "resbalar",
+      "sonidoFrote": "fiu",
+      "onomatopeya": "¡Fiiiu!",
+      "colorOno": "#dee2e6",
+      "gesto": "golpear",
+      "comentario": "¡La piedra negra brilla como un espejo!",
+      "grupos": [
+        "dura",
+        "lisa"
+      ],
+      "suavidad": "duro"
+    },
+    "concha": {
+      "nombre": "Concha",
+      "articulo": "la",
+      "sensacion": "lisa",
+      "tacto": "resbalar",
+      "sonidoFrote": "fiu",
+      "onomatopeya": "¡Shhh!",
+      "colorOno": "#ffc9de",
+      "gesto": "acariciar",
+      "comentario": "¡La concha es lisita por dentro!",
+      "grupos": [
+        "dura",
+        "lisa"
+      ],
+      "suavidad": "duro"
+    },
+    "cuchara": {
+      "nombre": "Cuchara",
+      "articulo": "la",
+      "sensacion": "lisa",
+      "tacto": "resbalar",
+      "sonidoFrote": "tac",
+      "onomatopeya": "¡Tin-tin!",
+      "colorOno": "#e9ecef",
+      "gesto": "golpear",
+      "comentario": "¡La cuchara es lisa y fría!",
+      "grupos": [
+        "dura",
+        "lisa"
+      ],
+      "suavidad": "duro"
     }
   },
-  "niveles": [
+  "escenario": "habitacion",
+  "rondas": [
     {
-      "id": "3",
-      "edad": "3-4 años",
-      "titulo": "El Mundo Sensorial de las Texturas",
-      "escenario": "mesa",
-      "muestrasPorReto": 3,
-      "retos": [
+      "id": 1,
+      "tipo": "elegir",
+      "nombre": "EXPLORA Y ELIGE",
+      "voz": "zoe",
+      "vozError": "zoe",
+      "brillo": "¡Mira la que brilla! Frótala con tu dedo.",
+      "demoTexto": "¡Mira! Pasa tu dedo sobre cada muestra para sentirla. Cuando encuentres la que buscamos, dale un toquecito.",
+      "cartel": {
+        "etiqueta": "Nivel 1",
+        "titulo": "EXPLORA Y ELIGE",
+        "sub": "Frota y toca lo suave"
+      },
+      "logro": "¡Ahora a encontrar las parejas escondidas en los regalos!",
+      "variantes": [
         {
-          "id": "suave",
-          "nombre": "¡Buscando la Textura Suave como el Algodón!",
           "correcta": "algodon",
           "muestras": [
             "algodon",
             "piedra",
             "lija"
           ],
-          "respuesta": "almohada",
-          "presentacion": [
-            {
-              "voz": "zoe",
-              "texto": "¡Hola, explorador! Vamos a usar la vista y las manos mágicas. ¿Cuál de estos objetos es suave, esponjoso y blando como un copo de algodón?"
-            }
-          ],
-          "acierto": {
-            "voz": "zoe",
-            "texto": "¡Muy bien! Tocaste el algodón. ¡Es súper suave y esponjoso!"
+          "demo": {
+            "frotar": [
+              "piedra",
+              "lija"
+            ]
           },
+          "presentacion": "¡Hola, explorador! Vamos a usar la vista y las manos mágicas. ¿Cuál de estos objetos es suave, esponjoso y blando como un copo de algodón?",
+          "acierto": "¡Muy bien! Tocaste el algodón. ¡Es súper suave y esponjoso!",
           "errores": {
-            "piedra": {
-              "voz": "zoe",
-              "texto": "¡Uy! Esa piedra es muy dura y fría. ¡Busca el que es suave como una nube!"
-            },
-            "lija": {
-              "voz": "zoe",
-              "texto": "¡Uy! Esa lija es muy áspera. ¡Busca el que es suave como una nube!"
-            }
+            "piedra": "¡Uy! Esa piedra es muy dura y fría. ¡Busca el que es suave como una nube!",
+            "lija": "¡Uy! Esa lija es áspera y raspa. ¡Busca el que es suave como una nube!"
           },
-          "iOrigen": 0
+          "ayuda": "¡Pasa tu dedo sobre las muestras! ¿Cuál es suave como una nube?"
+        },
+        {
+          "correcta": "pompon",
+          "muestras": [
+            "pompon",
+            "bloque",
+            "rallador"
+          ],
+          "demo": {
+            "frotar": [
+              "bloque",
+              "rallador"
+            ]
+          },
+          "presentacion": "¡Hola, explorador! ¿Cuál de estos se siente suave y esponjoso como un pompón? ¡Pasa tu dedo!",
+          "acierto": "¡Muy bien! ¡El pompón es esponjosito y suave!",
+          "errores": {
+            "bloque": "¡El bloque de madera es duro! Busca el que es suave como un pompón.",
+            "rallador": "¡El rallador raspa! Busca el que es suave como un pompón."
+          },
+          "ayuda": "¡Frota las muestras! ¿Cuál es esponjosa?"
+        },
+        {
+          "correcta": "conejo",
+          "muestras": [
+            "conejo",
+            "piedraLisa",
+            "cepillo"
+          ],
+          "demo": {
+            "frotar": [
+              "piedraLisa",
+              "cepillo"
+            ]
+          },
+          "presentacion": "¡Mi conejito quiere un abrazo! ¿Cuál de estos se siente suavecito para abrazar? ¡Frótalos!",
+          "acierto": "¡Sí! ¡El conejito de peluche es suave para abrazar!",
+          "errores": {
+            "piedraLisa": "¡La piedra es dura y fría! Busca la que es suavecita.",
+            "cepillo": "¡El cepillo pica! Busca el que es suavecito."
+          },
+          "ayuda": "¡Frota las muestras! ¿Cuál es suave para abrazar?"
+        },
+        {
+          "correcta": "malvavisco",
+          "muestras": [
+            "malvavisco",
+            "ladrillo",
+            "pina"
+          ],
+          "demo": {
+            "frotar": [
+              "ladrillo",
+              "pina"
+            ]
+          },
+          "presentacion": "¡Hora de la merienda en el cuarto! ¿Cuál se siente blandito y suave como un malvavisco? ¡Pásales el dedo!",
+          "acierto": "¡Muy bien! ¡El malvavisco es blandito y suave!",
+          "errores": {
+            "ladrillo": "¡El ladrillo es duro y rasposo! Busca el blandito.",
+            "pina": "¡La piña pica! Busca el blandito."
+          },
+          "ayuda": "¡Frota las muestras! ¿Cuál se aplasta blandito?"
+        },
+        {
+          "correcta": "toalla",
+          "muestras": [
+            "toalla",
+            "corteza",
+            "canica"
+          ],
+          "demo": {
+            "frotar": [
+              "corteza",
+              "canica"
+            ]
+          },
+          "presentacion": "¡Después del baño nos secamos con algo suave! ¿Cuál se siente suavecito como una toalla? ¡Frótalos!",
+          "acierto": "¡Sí! ¡La toalla es suavecita y calientita!",
+          "errores": {
+            "corteza": "¡La corteza es rugosa! Busca la suavecita.",
+            "canica": "¡La canica es dura y fría! Busca la suavecita."
+          },
+          "ayuda": "¡Frota las muestras! ¿Cuál es suave como una toalla?"
         }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "parejas",
+      "nombre": "PAREJAS SUAVECITAS",
+      "voz": "zeus",
+      "cartel": {
+        "etiqueta": "Nivel 2",
+        "titulo": "PAREJAS SUAVECITAS",
+        "sub": "Encuentra las que se sienten igual"
+      },
+      "bien": [
+        "¡Pareja! Se sienten igualitos.",
+        "¡Muy bien, son iguales!",
+        "¡Otra pareja!"
       ],
-      "cierreEscena": {
-        "tipo": "caja",
-        "titulo": "La Caja de las Texturas"
+      "errorPar": "¡Esas no se sienten igual! Frótalas y busca otra.",
+      "ayuda": "Frota los regalos con tu dedo y abre dos que se sientan igual.",
+      "acierto": "¡Encontraste todas las parejas! Tus manos sienten muy bien.",
+      "demoTexto": "¡Mira! Froto el regalo para sentirlo. Luego abro dos que se sientan igual.",
+      "logro": "¡Ahora vamos a ordenar en los cojines!",
+      "variantes": [
+        {
+          "parejas": [
+            "algodon",
+            "piedra",
+            "lija"
+          ],
+          "presentacion": "¡Los regalos esconden parejas! Frótalos y ábrelos de dos en dos. ¿Cuáles se sienten igual?"
+        },
+        {
+          "parejas": [
+            "pompon",
+            "bloque",
+            "pluma"
+          ],
+          "presentacion": "¡Hay tres parejas escondidas en los regalos! Frota y abre dos que se sientan igual."
+        },
+        {
+          "parejas": [
+            "conejo",
+            "canica",
+            "toalla"
+          ],
+          "presentacion": "¡Juguemos a las parejas! Abre dos regalos. Si se sienten igual, ¡son pareja!"
+        },
+        {
+          "parejas": [
+            "lana",
+            "malvavisco",
+            "rallador"
+          ],
+          "presentacion": "¡Busca las parejas con tus manos mágicas! Frota los regalos y ábrelos de dos en dos."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ordenar",
+      "nombre": "LOS COJINES DE LAS TEXTURAS",
+      "voz": "zoe",
+      "cartel": {
+        "etiqueta": "Nivel 3",
+        "titulo": "LOS COJINES DE LAS TEXTURAS",
+        "sub": "Muy suave, blandito o duro"
       },
-      "premio": {
-        "titulo": "Medalla",
-        "nombre": "Maestro Explorador de Texturas"
+      "bien": [
+        "¡En su cojín!",
+        "¡Muy bien!",
+        "¡Eso es!"
+      ],
+      "errorItem": "¡Uy! Frota {art} {nombre} otra vez. ¿Es muy suave, blandito o duro?",
+      "ayuda": "Frota cada cosa y llévala a su cojín: muy suave, blandito o duro.",
+      "acierto": "¡Ordenaste todo, de lo más suave a lo más duro!",
+      "demoTexto": "¡Así! Lo froto, siento cómo es y lo llevo a su cojín.",
+      "logro": "¡Ahora a atrapar cosas suaves que caen!",
+      "variantes": [
+        {
+          "items": [
+            "algodon",
+            "esponja",
+            "piedra"
+          ],
+          "presentacion": "¡Cada cosa tiene su cojín! Frótalas y llévalas: muy suave, blandito o duro."
+        },
+        {
+          "items": [
+            "pluma",
+            "malvavisco",
+            "bloque"
+          ],
+          "presentacion": "¡Ordenemos de lo más suave a lo más duro! Lleva cada cosa a su cojín."
+        },
+        {
+          "items": [
+            "conejo",
+            "globo",
+            "canica"
+          ],
+          "presentacion": "¿Qué es muy suave, qué es blandito y qué es duro? ¡Llévalos a su cojín!"
+        },
+        {
+          "items": [
+            "pompon",
+            "patito",
+            "ladrillo"
+          ],
+          "presentacion": "¡Toca, siente y ordena! Muy suave, blandito o duro."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "almohada",
+      "nombre": "ATRAPA LO SUAVE",
+      "voz": "zoe",
+      "total": 6,
+      "probObjetivo": 0.65,
+      "cartel": {
+        "etiqueta": "Nivel 4",
+        "titulo": "ATRAPA LO SUAVE",
+        "sub": "Toca lo que cae"
       },
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Recibes la medalla del Maestro Explorador de Texturas!"
+      "bien": [
+        "¡Fluff! ¡Uno más!",
+        "¡Qué suavecito!",
+        "¡Ya casi!"
+      ],
+      "errorItem": "¡Uy, eso es {art} {nombre}! Atrapa solo lo suave.",
+      "ayuda": "¡Toca lo suave que cae del cielo!",
+      "demoTexto": "¡Mira! Toco lo que cae y vuela a su lugar.",
+      "variantes": [
+        {
+          "receptor": "almohada",
+          "objetivo": "algodon",
+          "distractores": [
+            "piedra",
+            "lija"
+          ],
+          "presentacion": "¡Del cielo caen copos de algodón! Tócalos para rellenar la almohada gigante. ¡Las piedras no, que son duras!",
+          "acierto": "¡La almohada quedó súper suave y esponjosa! ¡Vamos a abrazarla!"
+        },
+        {
+          "receptor": "nido",
+          "objetivo": "pluma",
+          "distractores": [
+            "piedra",
+            "bloque"
+          ],
+          "presentacion": "¡Un pajarito necesita un nido suave! Toca las plumitas que caen para llenarlo. ¡Las cosas duras no!",
+          "acierto": "¡El nido quedó suavecito! ¡El pajarito va a dormir feliz!"
+        },
+        {
+          "receptor": "cestaPompon",
+          "objetivo": "pompon",
+          "distractores": [
+            "ladrillo",
+            "canica"
+          ],
+          "presentacion": "¡Llueven pompones de colores! Tócalos para llenar la canasta. ¡Lo duro no!",
+          "acierto": "¡La canasta quedó llena de pompones suaves!"
+        }
+      ]
+    }
+  ],
+  "textos": {
+    "eligeNivel": "Elige tu edad",
+    "tituloJuego": "EL MUNDO SENSORIAL DE LAS TEXTURAS",
+    "botonComenzar": "¡Comenzar a jugar!",
+    "demoFin": "¡Ahora te toca a ti!",
+    "nivelBien": "¡MUY BIEN!",
+    "finalTitulo": "¡MUY BIEN, EXPLORADOR!",
+    "victoria": "¡EXPLORADOR DE TEXTURAS!",
+    "tituloIntro": "¡Buscando la textura suave como el algodón!",
+    "subtituloJuego": "Encuentra la textura suave",
+    "cierre": "¡Eres un gran explorador de texturas! Encontraste lo suave con tus manos mágicas.",
+    "finalSub": "¡ENCONTRASTE LA TEXTURA SUAVE!",
+    "finalZeus": "¡El algodón es suave como una nube!",
+    "conversacion": [
+      {
+        "personaje": 1,
+        "texto": "¡Hola! Bienvenidos a mi habitación de los sueños. Aquí todo es suavecito."
+      },
+      {
+        "personaje": 0,
+        "texto": "¡Con nuestras lupas de textura vamos a buscar lo suave como el algodón!"
       }
+    ]
+  },
+  "demo": {
+    "texto": "¡Mira! Pasa tu dedo sobre cada muestra para sentirla. Cuando encuentres la que buscamos, dale un toquecito."
+  },
+  "niveles": [
+    {
+      "id": "1",
+      "edad": "3-4 años",
+      "titulo": "Encuentra la textura suave"
     }
   ]
 }

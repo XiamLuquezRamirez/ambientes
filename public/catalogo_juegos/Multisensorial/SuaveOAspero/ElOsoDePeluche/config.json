@@ -1,137 +1,166 @@
 {
   "nombre": "¡El Oso De Peluche!",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: pasa el dedo sobre el objeto para sentir su textura y llévalo a su lugar.",
-    "demostracionAcierto": "¡Así se clasifica! La pluma es suave.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Vamos a jugar! Pasa el dedo sobre cada objeto y descubre cómo se siente."
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Si se siente suave o áspero, ¡llévalo a su lugar!"
-      },
-      {
-        "personaje": 1,
-        "texto": "Siente, compara y clasifica. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
-    "cierre": "../../../sounds/victory.mp3",
+    "tema": "multisensorial",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
   },
-  "demo": {
-    "material": "pluma",
-    "nombre": "Pluma",
-    "exploracion": {
-      "tacto": "mecer",
-      "sonido": "fluff",
-      "particula": "nube",
-      "meta": 1
-    }
+  "textos": {
+    "tituloJuego": "SUAVE O ÁSPERO",
+    "tituloIntro": "Laboratorio de Análisis y Discriminación Táctil",
+    "botonComenzar": "¡Comenzar a jugar!",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      { "personaje": 1, "texto": "¡Hola! Soy Zoe. ¡Bienvenido al Laboratorio de Análisis Táctil!" },
+      { "personaje": 0, "texto": "¡Yo soy Zeus! Aquí miramos con la lupa, frotamos y descubrimos cómo se siente cada cosa." },
+      { "personaje": 1, "texto": "Hay cinco módulos: suave, áspero, liso, rugoso y esponjoso. ¡Vamos a investigar!" }
+    ],
+    "presentaLab": "¡El laboratorio está encendido! Arriba está la cámara de análisis y abajo los cinco módulos.",
+    "presentaZeus": "Primero se explora: la lupa muestra el micro-relieve y el escáner siente la fricción.",
+    "demoTexto": "¡Mira! Acerco la lupa para ver la superficie y froto la muestra con el dedo. El escáner hace ondas. Después piensas cuál es su cualidad principal.",
+    "demoFin": "¡Ahora te toca a ti!",
+    "modulosListos": "¡Análisis listo! Los módulos se encendieron. ¿Cuál es su cualidad principal?",
+    "primeroExplora": "¡Primero explora la muestra! Frótala con el dedo.",
+    "primeroRodillo": "¡Primero pasa el rodillo sobre la muestra!",
+    "primeroPrensa": "¡Primero mantén presionado el botón rojo de la prensa!",
+    "primeroLimpia": "¡Primero frota el vidrio para sentir la muestra!",
+    "arrastraModulo": "¡Arrastra la muestra hasta su módulo!",
+    "encendido": "¡Llévala al módulo que está encendido!",
+    "ayudaElige": "¿Cuál es su cualidad principal? Toca uno de los cinco módulos.",
+    "lupaComenta": "¡Con la lupa se ve el micro-relieve!",
+    "comenta": {
+      "suave": "¡Se siente delicadito!",
+      "aspero": "¡Uy, raspa el dedo!",
+      "liso": "¡El dedo resbala, fiiiu!",
+      "rugoso": "¡Tiene bultos y arrugas!",
+      "esponjoso": "¡Se hunde y vuelve, squeak!"
+    },
+    "pistas": {
+      "suave": "Pista: se siente delicado, como una caricia.",
+      "aspero": "Pista: raspa el dedo, como la lija.",
+      "liso": "Pista: el dedo resbala sin tropezar con nada.",
+      "rugoso": "Pista: tiene bultos y arrugas grandes.",
+      "esponjoso": "Pista: se hunde al apretar y vuelve a su forma."
+    },
+    "aciertos": {
+      "suave": "¡Excelente análisis! Es suave.",
+      "aspero": "¡Excelente análisis! Es áspero: raspa como la lija.",
+      "liso": "¡Excelente análisis! Es liso: el dedo resbala.",
+      "rugoso": "¡Excelente análisis! Es rugoso: tiene bultos y arrugas.",
+      "esponjoso": "¡Excelente análisis! Es esponjoso: se hunde y vuelve."
+    },
+    "errorGenerico": "Mmm… el escáner necesita calibrarse. Explora otra vez y prueba otro módulo.",
+    "errorDetective": "Esa muestra no es la que pide el módulo. ¡Prueba con otra cápsula!",
+    "nombres": { "suave": "SUAVE", "aspero": "ÁSPERO", "liso": "LISO", "rugoso": "RUGOSO", "esponjoso": "ESPONJOSO" },
+    "animo": ["¡Muy bien!", "¡Genial!", "¡Lo lograste!", "¡Excelente!"],
+    "finalTitulo": "¡Analista Táctil!",
+    "cierre": "¡Lo lograste! Eres un gran analista táctil: sabes distinguir lo suave, lo áspero, lo liso, lo rugoso y lo esponjoso.",
+    "finalZeus": "¡El laboratorio te entrega tu diploma de analista!",
+    "otraVez": "¿Quieres jugar nuevamente?"
   },
-  "materiales": {
-    "peluche": {
-      "img": "img/peluche.svg",
-      "clase": "suave"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "clase": "aspero"
-    },
-    "algodon": {
-      "img": "img/algodon.svg",
-      "clase": "suave"
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "clase": "aspero"
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "clase": "suave"
-    }
+  "juego": {
+    "metaFrotado": 900,
+    "metaRodillo": 0.92,
+    "presionMs": 1500,
+    "metaVidrio": 520,
+    "ayudaMs": 8000,
+    "vozPausaMs": 2400,
+    "errorPistaTras": 2
   },
+  "demo": { "objeto": "piedraPomez" },
+  "objetos": {
+    "oso": { "nombre": "Oso de peluche", "clase": "suave", "dibujo": "oso" },
+    "pluma": { "nombre": "Pluma", "clase": "suave", "frase": "La pluma acaricia, ¡qué cosquillas!" },
+    "seda": { "nombre": "Pañuelo de seda", "clase": "suave", "frase": "La seda se siente delicada." },
+    "pompon": { "nombre": "Pompón", "clase": "suave", "frase": "¡Un pompón suavecito!" },
+    "conejo": { "nombre": "Conejito de peluche", "clase": "suave", "frase": "¡El conejito es suavecito!" },
+    "lija": { "nombre": "Hoja de lija", "clase": "aspero", "frase": "La lija raspa: ¡rrrasch!" },
+    "estropajo": { "nombre": "Estropajo", "clase": "aspero", "frase": "El estropajo raspa mucho." },
+    "rallador": { "nombre": "Rallador", "clase": "aspero", "frase": "El rallador raspa con sus agujeritos." },
+    "piedraPomez": { "nombre": "Piedra pómez", "clase": "aspero", "frase": "La piedra pómez raspa.", "soloDemo": true },
+    "cantoBlanco": { "nombre": "Piedra de río", "clase": "liso", "frase": "La piedra de río es lisita." },
+    "cuchara": { "nombre": "Cuchara", "clase": "liso", "frase": "La cuchara brilla y es lisa." },
+    "globo": { "nombre": "Globo", "clase": "liso", "frase": "El globo es liso, ¡fiiiu!" },
+    "manzana": { "nombre": "Manzana", "clase": "liso", "frase": "La manzana tiene la cáscara lisa." },
+    "corteza": { "nombre": "Corteza de árbol", "clase": "rugoso", "frase": "La corteza tiene arrugas grandes." },
+    "pina": { "nombre": "Piña", "clase": "rugoso", "frase": "La piña está llena de bultos." },
+    "nuez": { "nombre": "Nuez", "clase": "rugoso", "frase": "La nuez está toda arrugada." },
+    "coco": { "nombre": "Coco", "clase": "rugoso", "frase": "El coco tiene fibras y bultos." },
+    "esponja": { "nombre": "Esponja", "clase": "esponjoso", "frase": "La esponja se hunde y vuelve." },
+    "malvavisco": { "nombre": "Malvaviscos", "clase": "esponjoso", "frase": "¡Los malvaviscos se aplastan!" },
+    "almohada": { "nombre": "Almohada", "clase": "esponjoso", "frase": "La almohada se hunde, ¡qué cómoda!" }
+  },
+  "retos": [
+    {
+      "id": "friccion",
+      "etiqueta": "NIVEL 1",
+      "nombre": "El escáner de fricción",
+      "sub": "Lupa + frotar + elegir",
+      "mecanica": "frotar",
+      "primero": "oso",
+      "cantidad": 4,
+      "presentacion": "¡Iniciando escaneo! Pasa tu dedo sobre el peluche para sentir las fibras. ¿Cuál es su cualidad principal entre las 5 opciones?",
+      "acierto": "¡Excelente análisis! El peluche tiene una textura suave.",
+      "error": "No parece ser suave esta textura, intenta con otro elemento",
+      "pistaError": "Pista: acaricia otra vez el peluche. ¿Cómo se sienten sus fibras?",
+      "pregunta": "¡Nueva muestra! Frótala, mírala con la lupa y elige su cualidad principal.",
+      "fin": "¡Nivel 1 completo! El escáner de fricción analizó todas las muestras.",
+      "siguiente": "¡Ahora probemos el rodillo de huellas!"
+    },
+    {
+      "id": "rodillo",
+      "etiqueta": "NIVEL 2",
+      "nombre": "El rodillo de huellas",
+      "sub": "Rodar + arrastrar al módulo",
+      "mecanica": "rodillo",
+      "cantidad": 4,
+      "presenta": "¡Nivel 2! El rodillo de plastilina copia la superficie de cada muestra.",
+      "explica": "Arrastra el rodillo sobre la muestra, de un lado al otro. Mira la huella que queda en la plastilina y luego arrastra la muestra hasta su módulo.",
+      "pregunta": "¿Qué huella deja? Pasa el rodillo y lleva la muestra a su módulo.",
+      "fin": "¡Nivel 2 completo! ¡Qué huellas tan claras!",
+      "siguiente": "¡Ahora encendemos la prensa de consistencia!"
+    },
+    {
+      "id": "prensa",
+      "etiqueta": "NIVEL 3",
+      "nombre": "La prensa de consistencia",
+      "sub": "Mantener presionado + elegir",
+      "mecanica": "prensa",
+      "cantidad": 4,
+      "presenta": "¡Nivel 3! La prensa aprieta la muestra para ver cómo reacciona.",
+      "explica": "Mantén presionado el botón rojo. La prensa baja y aprieta: mira si se hunde, si resbala, si raspa o si tiene bultos. Después toca su módulo.",
+      "pregunta": "Mantén presionado el botón rojo y mira cómo reacciona la muestra.",
+      "fin": "¡Nivel 3 completo! La prensa lo probó todo.",
+      "siguiente": "¡Último nivel: el detective táctil!"
+    },
+    {
+      "id": "detective",
+      "etiqueta": "NIVEL 4",
+      "nombre": "El detective táctil",
+      "sub": "Limpiar el vidrio + encontrar",
+      "mecanica": "detective",
+      "cantidad": 4,
+      "presenta": "¡Nivel 4! Ahora es al revés: un módulo pide una muestra escondida en las cápsulas empañadas.",
+      "explica": "Frota el vidrio de cada cápsula para sentir lo que hay dentro, o mírala con la lupa. Luego arrastra la cápsula correcta al módulo que se encendió.",
+      "pedido": "¡El módulo pide algo {nombre}! ¿Cuál cápsula es?",
+      "fin": "¡Nivel 4 completo! ¡Eres un detective táctil!",
+      "siguiente": ""
+    }
+  ],
   "niveles": [
     {
       "id": "5",
       "edad": "5-6 años",
-      "titulo": "Laboratorio de Análisis y Discriminación Táctil",
-      "escenario": "laboratorio",
-      "destinos": [
-        {
-          "id": "suave",
-          "nombre": "Suave"
-        },
-        {
-          "id": "aspero",
-          "nombre": "Áspero"
-        },
-        {
-          "id": "liso",
-          "nombre": "Liso"
-        },
-        {
-          "id": "rugoso",
-          "nombre": "Rugoso"
-        },
-        {
-          "id": "esponjoso",
-          "nombre": "Esponjoso"
-        }
-      ],
-      "retos": [
-        {
-          "id": "peluche",
-          "material": "peluche",
-          "nombre": "Oso de peluche",
-          "correcta": "suave",
-          "presentacion": {
-            "voz": "zoe",
-            "texto": "¡Iniciando escaneo! Pasa tu dedo sobre el peluche para sentir las fibras. ¿Cuál es su cualidad principal entre las 5 opciones?"
-          },
-          "exploracion": {
-            "tacto": "peinar",
-            "sonido": "swooshsoft",
-            "particula": "dorada",
-            "meta": 1.2
-          },
-          "respuesta": "abrazaNube",
-          "acierto": {
-            "voz": "zoe",
-            "texto": "¡Excelente análisis! El peluche tiene una textura suave."
-          },
-          "rechazo": "calibrar",
-          "error": {
-            "voz": "zoe",
-            "texto": "No parece ser suave esta textura, intenta con otro elemento"
-          },
-          "iOrigen": 0
-        }
-      ],
-      "cierreEscena": {
-        "tipo": "matriz",
-        "titulo": "Matriz de Clasificación Completa"
-      },
-      "premio": {
-        "titulo": "Medalla",
-        "nombre": "Científico Máster en Análisis de Texturas",
-        "icono": "fa-medal"
-      },
-      "cierre": {
-        "voz": "zeus",
-        "texto": "¡Recibes la medalla de Científico Máster en Análisis de Texturas!"
-      }
+      "titulo": "Laboratorio de Análisis y Discriminación Táctil"
     }
   ]
 }

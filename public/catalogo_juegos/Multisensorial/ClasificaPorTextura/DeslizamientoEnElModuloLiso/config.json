@@ -1,249 +1,145 @@
 {
   "nombre": "¡Deslizamiento En El Módulo Liso!",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: toca el objeto para sentir su textura y llévalo a su grupo.",
-    "demostracionAcierto": "¡Así se clasifica! La pluma es suave.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a clasificar objetos según su textura!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Toca cada objeto para sentirlo y llévalo a su grupo."
-      },
-      {
-        "personaje": 1,
-        "texto": "Siente, compara y clasifica. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
-    "cierre": "../../../sounds/victory.mp3",
+    "tema": "multisensorial",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
   },
-  "demo": {
-    "material": "pluma"
-  },
-  "materiales": {
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Algodón",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.15
-    },
-    "peluche": {
-      "img": "img/peluche.svg",
-      "nombre": "Peluche",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.2
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Seda",
-      "texturas": [
-        "suave",
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "seda",
-      "friccion": 0.05
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "squish",
-      "friccion": 0.3
-    },
-    "tela": {
-      "img": "img/tela_algodon.svg",
-      "nombre": "Tela de algodón",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.2
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "aspero",
-      "sonido": "rasc",
-      "friccion": 1
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza de árbol",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "rugoso",
-      "sonido": "croc",
-      "friccion": 0.85
-    },
-    "piedra_rugosa": {
-      "img": "img/piedra_rugosa.svg",
-      "nombre": "Piedra rugosa",
-      "texturas": [
-        "aspero",
-        "rugoso"
-      ],
-      "tacto": "rugoso",
-      "sonido": "croc",
-      "friccion": 0.8
-    },
-    "carton": {
-      "img": "img/carton.svg",
-      "nombre": "Cartón",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "tap",
-      "friccion": 0.35
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "ting",
-      "friccion": 0
-    },
-    "piedra_lisa": {
-      "img": "img/piedra_lisa.svg",
-      "nombre": "Piedra lisa",
-      "texturas": [
-        "liso"
-      ],
-      "tacto": "liso",
-      "sonido": "toc",
-      "friccion": 0.1
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "texturas": [
-        "suave"
-      ],
-      "tacto": "suave",
-      "sonido": "fluff",
-      "friccion": 0.05
-    }
-  },
   "niveles": [
+    { "id": "5", "edad": "5-6 años", "titulo": "La Estación de Clasificación de Materiales" }
+  ],
+  "textos": {
+    "tituloJuego": "CLASIFICA POR TEXTURA",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      { "personaje": 1, "texto": "¡Hola! Soy Zoe. ¡Bienvenidos al Módulo Liso de la Estación de Materiales!" },
+      { "personaje": 0, "texto": "¡Yo soy Zeus! Aquí probamos qué superficies son lisas y cuáles son rugosas." },
+      { "personaje": 1, "texto": "Hay cuatro actividades: la rampa de cristal, el guante escáner, el parque y el viaje de Lumi." }
+    ],
+    "presentaSala": "¡Mira! Esta es la Rampa de Cristal. Lo liso baja deslizándose y lo rugoso se frena.",
+    "demoTexto": "Mira cómo se prueba: llevo un objeto hasta arriba de la rampa y lo suelto.",
+    "demoFin": "¡Ahora te toca a ti! Nosotros salimos para que trabajes.",
+    "ayuda": "Toca un objeto para sentirlo y llévalo a la rampa si es liso.",
+    "pista": "Pista: lo liso no tiene bultos ni granitos, y brilla.",
+    "cierre": "¡Excelente! Clasificaste los objetos según su textura.",
+    "finalZeus": "¡Eres un Ingeniero Junior de Discriminación Táctil!",
+    "medalla": "Ingeniero Junior de Discriminación Táctil",
+    "victoria": "¡INGENIERO JUNIOR\nDE DISCRIMINACIÓN TÁCTIL!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "juego": {
+    "ayudaMs": 10000,
+    "vozPausaMs": 2200,
+    "pistaTras": 2
+  },
+  "objetos": {
+    "vidrio": { "nombre": "Vidrio", "clase": "liso", "color": "#a5d8ff", "frase": "¡El vidrio es liso y brilla!" },
+    "seda": { "clase": "liso" },
+    "cantoBlanco": { "nombre": "Piedra lisa" },
+    "piedra": { "nombre": "Piedra rugosa" },
+    "estropajo": { "nombre": "Esponja de fregar" }
+  },
+  "superficies": {
+    "hielo": { "nombre": "Hielo de cristal", "clase": "liso", "icono": "vidrio", "colores": ["#e7f5ff", "#a5d8ff"] },
+    "sedaTramo": { "nombre": "Seda", "clase": "liso", "icono": "seda", "colores": ["#f3d9fa", "#da77f2"] },
+    "losa": { "nombre": "Losa de piedra pulida", "clase": "liso", "icono": "cantoBlanco", "colores": ["#e9ecef", "#adb5bd"] },
+    "madera": { "nombre": "Madera barnizada", "clase": "liso", "icono": "cuchara", "colores": ["#ffd8a8", "#e8590c"] },
+    "espejoTramo": { "nombre": "Espejo", "clase": "liso", "icono": "espejo", "colores": ["#dbe4ff", "#748ffc"] },
+    "plastico": { "nombre": "Tobogán de plástico", "clase": "liso", "icono": "globo", "colores": ["#d3f9d8", "#40c057"] },
+    "cortezaTramo": { "nombre": "Corteza", "clase": "rugoso", "icono": "corteza", "colores": ["#a0703c", "#5c3a1a"] },
+    "lijaTramo": { "nombre": "Lija", "clase": "rugoso", "icono": "lija", "colores": ["#e0b872", "#9c6b2f"] },
+    "empedrado": { "nombre": "Empedrado", "clase": "rugoso", "icono": "piedra", "colores": ["#adb5bd", "#495057"] },
+    "arena": { "nombre": "Arena áspera", "clase": "rugoso", "icono": "piedraPomez", "colores": ["#ffe8a1", "#c9a227"] },
+    "grava": { "nombre": "Grava", "clase": "rugoso", "icono": "ladrillo", "colores": ["#ced4da", "#6c757d"] },
+    "felpudoTramo": { "nombre": "Felpudo", "clase": "rugoso", "icono": "felpudo", "colores": ["#d9a066", "#7a4b1e"] }
+  },
+  "demo": { "objeto": "pluma" },
+  "guia": { "objeto": "pompon" },
+  "retos": [
     {
-      "id": "5",
-      "edad": "5-6 años",
-      "titulo": "La Estación de Clasificación de Materiales",
-      "escenario": "estacion",
-      "grupos": [
-        {
-          "id": "suave",
-          "nombre": "Módulo Suave",
-          "detalle": "Cojín de aire flotante",
-          "textura": "suave"
-        },
-        {
-          "id": "aspero",
-          "nombre": "Módulo Áspero",
-          "detalle": "Tolva abrasiva",
-          "textura": "aspero"
-        },
-        {
-          "id": "liso",
-          "nombre": "Módulo Liso",
-          "detalle": "Rampa de cristal",
-          "textura": "liso"
-        },
-        {
-          "id": "rugoso",
-          "nombre": "Módulo Rugoso",
-          "detalle": "Trituradora de relieves",
-          "textura": "rugoso"
-        }
-      ],
-      "retos": [
-        {
-          "id": "liso",
-          "titulo": "¡Deslizamiento en el Módulo Liso!",
-          "grupo": "liso",
-          "deslizamiento": true,
-          "objetos": [
-            "vidrio",
-            "piedra_lisa",
-            "seda",
-            "corteza",
-            "lija"
-          ],
-          "correctos": [
-            "vidrio",
-            "piedra_lisa",
-            "seda"
-          ],
-          "presentacion": {
-            "voz": "zoe",
-            "texto": "¡Atención! Buscamos objetos sin poros ni bultos. Selecciona y lleva al grupo de objetos lisos todos los objetos lisos."
-          },
-          "colocar": {
-            "efecto": "rampa",
-            "sonido": "fiuuding"
-          },
-          "completo": {
-            "voz": "zoe",
-            "texto": "¡Muy bien! Clasificaste los objetos lisos."
-          },
-          "rechazo": {
-            "efecto": "frenoSeco",
-            "sonido": "scratch"
-          },
-          "error": {
-            "voz": "zeus",
-            "texto": "¡Ese objeto tiene grumos o hendiduras! No se desliza de forma lisa. ¡Inténtalo otra vez!"
-          },
-          "iOrigen": 2
-        }
-      ],
-      "cierreEscena": null,
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Excelente! Clasificaste los objetos según su textura."
-      },
-      "premio": {
-        "titulo": "Diploma",
-        "nombre": "Ingeniero Junior de Discriminación Táctil",
-        "icono": "fa-scroll",
-        "tipo": "diploma"
-      },
-      "celebracion": "confetiTexturas"
+      "id": "rampa",
+      "mecanica": "rampa",
+      "etiqueta": "ACTIVIDAD 1",
+      "nombre": "¡Deslizamiento en el Módulo Liso!",
+      "sub": "Lleva a la Rampa de Cristal todos los objetos lisos",
+      "color": "#4dabf7",
+      "mezclas": [[3, 1], [2, 2]],
+      "banco": ["vidrio", "cantoBlanco", "seda", "espejo", "canica", "plato", "taza", "cuchara", "patito", "globo", "boton", "huevo",
+                "corteza", "lija", "piedra", "estropajo", "piedraPomez", "ladrillo", "felpudo", "pina", "coco", "nuez"],
+      "respaldo": ["vidrio", "cantoBlanco", "seda", "corteza"],
+      "presentacion": { "voz": "zoe", "texto": "¡Atención! Buscamos objetos sin poros ni bultos. Selecciona y lleva al grupo de objetos lisos todos los objetos lisos." },
+      "acierto": { "onomatopeya": "¡Fiiiiuuu-ding!" },
+      "rechazo": { "onomatopeya": "¡Scratch!", "voz": "zeus", "texto": "¡Ese objeto tiene grumos o hendiduras! No se desliza de forma lisa. ¡Inténtalo otra vez!" },
+      "completo": { "voz": "zoe", "texto": "¡Muy bien! Clasificaste los objetos lisos." },
+      "ayuda": "Arrastra un objeto liso hasta arriba de la Rampa de Cristal."
+    },
+    {
+      "id": "guante",
+      "mecanica": "guante",
+      "etiqueta": "ACTIVIDAD 2",
+      "nombre": "El Guante Escáner de Zoe",
+      "sub": "Toca un objeto, frótalo y elige su sello",
+      "color": "#b197fc",
+      "mezclas": [[2, 2]],
+      "frotarPx": 350,
+      "banco": ["vidrio", "cantoBlanco", "seda", "espejo", "canica", "plato", "taza", "patito", "globo", "huevo",
+                "corteza", "lija", "piedra", "estropajo", "piedraPomez", "ladrillo", "pina", "coco", "nuez"],
+      "respaldo": ["espejo", "canica", "lija", "pina"],
+      "presentacion": { "voz": "zoe", "texto": "¡Mi guante escáner siente las superficies! Toca un objeto, frótalo con tu dedo y después elige su sello: gota si es liso, piedrita si es rugoso." },
+      "aciertoLiso": { "voz": "zoe", "texto": "¡Qué superficie tan suave y lisa!" },
+      "aciertoRugoso": { "voz": "zeus", "texto": "¡Mira! Tiene pequeños relieves y asperezas." },
+      "rechazo": { "voz": "zoe", "texto": "¡Observa bien su superficie! ¿Es lisa o rugosa?" },
+      "frotaPrimero": "Primero frota el objeto con tu dedo para sentirlo.",
+      "completo": { "voz": "zoe", "texto": "¡Excelente! ¡Descubriste las texturas con tu escáner mágico!" },
+      "ayuda": "Toca un objeto de la mesa y frótalo con tu dedo."
+    },
+    {
+      "id": "parque",
+      "mecanica": "parque",
+      "etiqueta": "ACTIVIDAD 3",
+      "nombre": "El Parque del Tobogán y la Pared de Escalar",
+      "sub": "Lo liso al tobogán, lo rugoso a la pared",
+      "color": "#ffa94d",
+      "mezclas": [[2, 2]],
+      "imanPx": 95,
+      "banco": ["vidrio", "seda", "cantoBlanco", "patito", "globo", "taza", "plato", "espejo",
+                "estropajo", "corteza", "lija", "piedra", "felpudo", "pina", "ladrillo"],
+      "respaldo": ["vidrio", "patito", "corteza", "piedra"],
+      "presentacion": { "voz": "zeus", "texto": "¡Construyamos el parque! Las piezas lisas van en el tobogán para deslizarse. Las rugosas van en la pared para agarrarse." },
+      "aciertoLiso": { "voz": "zoe", "texto": "¡Sí! Por ahí se desliza." },
+      "aciertoRugoso": { "voz": "zeus", "texto": "¡Bien! Ese agarre no se resbala." },
+      "rechazo": { "voz": "zoe", "texto": "¡Observa bien su superficie! ¿Es lisa o rugosa?" },
+      "completo": { "voz": "zeus", "texto": "¡Magnífico! ¡Organizaste todas las superficies correctamente!" },
+      "ayuda": "Lleva cada pieza a un hueco del tobogán o de la pared."
+    },
+    {
+      "id": "viaje",
+      "mecanica": "viaje",
+      "etiqueta": "ACTIVIDAD 4",
+      "nombre": "El Viaje de Lumi hasta la Estrella",
+      "sub": "Patines para lo liso, botas para lo rugoso",
+      "color": "#ffd43b",
+      "mezclas": [[2, 2], [3, 1]],
+      "maxSeguidos": 2,
+      "banco": ["hielo", "sedaTramo", "losa", "madera", "espejoTramo", "plastico",
+                "cortezaTramo", "lijaTramo", "empedrado", "arena", "grava", "felpudoTramo"],
+      "respaldo": ["hielo", "cortezaTramo", "losa", "lijaTramo"],
+      "presentacion": { "voz": "zoe", "texto": "¡Lumi quiere llegar a la estrella! Mira el camino y elige: patines para lo liso, botas para lo rugoso." },
+      "aciertoLiso": { "voz": "zoe", "texto": "¡Qué fácil se desliza por aquí!" },
+      "aciertoRugoso": { "voz": "zeus", "texto": "¡Con botas de agarre no se resbala!" },
+      "rechazoPatines": { "voz": "zeus", "texto": "¡Esta superficie tiene muchos relieves! Con patines no se puede." },
+      "rechazoBotas": { "voz": "zoe", "texto": "¡Uy, es muy lisa! Con patines se desliza mejor." },
+      "completo": { "voz": "zoe", "texto": "¡Lo lograste! ¡Encontraste el camino hasta la estrella!" },
+      "ayuda": "Mira el tramo que brilla y elige patines o botas."
     }
   ]
 }

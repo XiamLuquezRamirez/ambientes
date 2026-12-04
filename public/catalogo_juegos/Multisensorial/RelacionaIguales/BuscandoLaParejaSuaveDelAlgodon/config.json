@@ -1,262 +1,1388 @@
 {
-  "nombre": "¡Buscando La Pareja Suave Del Algodón!",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: busca el objeto con la textura parecida y llévalo junto al modelo.",
-    "demostracionAcierto": "¡Así se relaciona! Las dos plumas tienen la misma textura.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a buscar objetos con texturas parecidas!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Mira el objeto modelo y encuentra su pareja."
-      },
-      {
-        "personaje": 1,
-        "texto": "Toca, compara y relaciona. ¡Tú puedes!"
-      }
-    ]
+ "nombre": "¡Buscando La Pareja Suave Del Algodón!",
+ "mostrarFeedBack": true,
+ "accesibilidad": {
+  "altoContraste": false,
+  "mostrarIntro": true,
+  "ayudaAutomatica": true,
+  "mostrarProgreso": true,
+  "letterSpacing": 2,
+  "volumenFondo": 20,
+  "rate": 5
+ },
+ "audios": {
+  "tema": "multisensorial",
+  "cierre": "../../../sounds/victory.mp3",
+  "fondo": "../../../sounds/fondo_multisensorial.wav"
+ },
+ "niveles": [
+  {
+   "id": "3",
+   "edad": "3-4 años",
+   "titulo": "El Espejo Mágico de Texturas Parecidas",
+   "cierreEscena": {
+    "tipo": "mural",
+    "titulo": "El Gran Mural de las Parejas"
+   },
+   "cierre": {
+    "voz": "zoe",
+    "texto": "¡Excelente! Relacionaste objetos con texturas semejantes."
+   },
+   "premio": {
+    "titulo": "Medalla",
+    "nombre": "Maestro de las Semejanzas Sensoriales",
+    "icono": "fa-medal",
+    "tipo": "medalla"
+   }
+  }
+ ],
+ "textos": {
+  "tituloJuego": "RELACIONA IGUALES",
+  "eligeNivel": "Elige tu edad",
+  "conversacion": [
+   {
+    "personaje": 1,
+    "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a buscar objetos con texturas parecidas!"
+   },
+   {
+    "personaje": 0,
+    "texto": "¡Yo soy Zeus! Visitaremos el Espejo Mágico, el Baúl, el Laboratorio de Huellas y la Fábrica."
+   },
+   {
+    "personaje": 1,
+    "texto": "Mira, toca, compara y relaciona. ¡Tú puedes!"
+   }
+  ],
+  "presentaSala": "¡Este es el Espejo Mágico de las Texturas Parecidas! Mira el marco dorado y el portal.",
+  "demoTexto": "¡Vamos con un ejemplo! Mira cómo se hace: busca el objeto con la textura parecida y llévalo junto al modelo.",
+  "demoAcierto": "¡Así se relaciona! Las dos plumas tienen la misma textura.",
+  "demoFin": "¡Ahora te toca a ti!",
+  "pista": "Pista: mira si tiene pelitos, huequitos, brillo o granitos que raspan.",
+  "ayuda": "Busca el objeto que se siente como el modelo.",
+  "medalla": "Maestro de las Semejanzas Sensoriales",
+  "finalZeus": "¡Te ganaste la medalla de Maestro de las Semejanzas Sensoriales!",
+  "victoria": "¡MAESTRO DE LAS\nSEMEJANZAS SENSORIALES!",
+  "otraVez": "¿Quieres jugar nuevamente?"
+ },
+ "juego": {
+  "ayudaMs": 11000,
+  "vozPausaMs": 2200,
+  "pistaTras": 2
+ },
+ "demo": {
+  "modelo": "pluma",
+  "pareja": "pluma"
+ },
+ "grupos": {
+  "mullido": {
+   "nombre": "suave y mullidito",
+   "vecinos": [
+    "esponjoso",
+    "sedoso"
+   ],
+   "lejanos": [
+    "liso",
+    "rugoso",
+    "aspero"
+   ],
+   "acento": "#ffb3d1",
+   "fusion": "nube",
+   "sonido": "peluche",
+   "rasgoError": "es suavecit{a|o} y tiene pelitos"
   },
-  "accesibilidad": {
-    "letterSpacing": 2,
-    "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+  "esponjoso": {
+   "nombre": "blandito con huequitos",
+   "vecinos": [
+    "mullido",
+    "aspero"
+   ],
+   "lejanos": [
+    "liso",
+    "rugoso",
+    "sedoso"
+   ],
+   "acento": "#ffe066",
+   "fusion": "burbujas",
+   "sonido": "esponja",
+   "rasgoError": "se aplasta y tiene huequitos"
   },
-  "audios": {
-    "cierre": "../../../sounds/victory.mp3",
-    "fondo": "../../../sounds/fondo_multisensorial.wav"
+  "sedoso": {
+   "nombre": "suave y resbaloso",
+   "vecinos": [
+    "mullido",
+    "liso"
+   ],
+   "lejanos": [
+    "rugoso",
+    "aspero",
+    "esponjoso"
+   ],
+   "acento": "#d0bfff",
+   "fusion": "cinta",
+   "sonido": "seda",
+   "rasgoError": "es resbalos{a|o} y no tiene pelitos"
   },
-  "demo": {
-    "modelo": "pluma",
-    "pareja": "pluma"
+  "liso": {
+   "nombre": "duro, lisito y brillante",
+   "vecinos": [
+    "sedoso",
+    "rugoso"
+   ],
+   "lejanos": [
+    "mullido",
+    "esponjoso",
+    "aspero"
+   ],
+   "acento": "#74c0fc",
+   "fusion": "cristal",
+   "sonido": "ting",
+   "rasgoError": "es dur{a|o} y lisit{a|o}"
   },
-  "materiales": {
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Copo de algodón",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "peluche": {
-      "img": "img/peluche.svg",
-      "nombre": "Peluche",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "piedra": {
-      "img": "img/piedra.svg",
-      "nombre": "Piedra",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza de árbol",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Manta de seda",
-      "tacto": "liso",
-      "sonido": "seda"
-    },
-    "piedra_rugosa": {
-      "img": "img/piedra_rugosa.svg",
-      "nombre": "Piedra rugosa",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "tela": {
-      "img": "img/tela_suave.svg",
-      "nombre": "Tela suave",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "tacto": "liso",
-      "sonido": "ting"
-    },
-    "piedra_lisa": {
-      "img": "img/piedra_lisa.svg",
-      "nombre": "Piedra lisa",
-      "tacto": "liso",
-      "sonido": "toc"
-    },
-    "bola_nieve": {
-      "img": "img/bola_nieve.svg",
-      "nombre": "Bola de nieve",
-      "tacto": "frio",
-      "sonido": "nieve"
-    },
-    "piedra_blanca": {
-      "img": "img/piedra_blanca.svg",
-      "nombre": "Piedra blanca",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "malla_metalica": {
-      "img": "img/malla_metalica.svg",
-      "nombre": "Malla metálica",
-      "tacto": "duro",
-      "sonido": "metal"
-    },
-    "papel_bond": {
-      "img": "img/papel_bond.svg",
-      "nombre": "Hoja de papel bond",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "almohadilla_seda": {
-      "img": "img/almohadilla_seda.svg",
-      "nombre": "Almohadilla de seda",
-      "tacto": "suave",
-      "sonido": "seda"
-    },
-    "plastico_burbujas": {
-      "img": "img/plastico_burbujas.svg",
-      "nombre": "Plástico de burbujas",
-      "tacto": "poroso",
-      "sonido": "pop"
-    },
-    "manzana": {
-      "img": "img/manzana.svg",
-      "nombre": "Manzana",
-      "tacto": "liso",
-      "sonido": "tap"
-    },
-    "saco_yute": {
-      "img": "img/saco_yute.svg",
-      "nombre": "Saco de yute",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "papel_periodico": {
-      "img": "img/papel_periodico.svg",
-      "nombre": "Papel de periódico",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "esponja_alambre": {
-      "img": "img/esponja_alambre.svg",
-      "nombre": "Esponja de alambre",
-      "tacto": "aspero",
-      "sonido": "metal"
-    },
-    "hielo": {
-      "img": "img/hielo.svg",
-      "nombre": "Cubito de hielo",
-      "tacto": "frio",
-      "sonido": "hielo"
-    },
-    "hoja_seca": {
-      "img": "img/hoja_seca.svg",
-      "nombre": "Hoja seca",
-      "tacto": "rugoso",
-      "sonido": "crujir"
-    },
-    "madera": {
-      "img": "img/madera.svg",
-      "nombre": "Bloque de madera",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "espuma": {
-      "img": "img/espuma.svg",
-      "nombre": "Bloque de espuma",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "piedra_pomez": {
-      "img": "img/piedra_pomez.svg",
-      "nombre": "Piedra pómez",
-      "tacto": "aspero",
-      "sonido": "croc"
-    }
+  "rugoso": {
+   "nombre": "duro con bultos y grietas",
+   "vecinos": [
+    "aspero",
+    "liso"
+   ],
+   "lejanos": [
+    "mullido",
+    "esponjoso",
+    "sedoso"
+   ],
+   "acento": "#c08552",
+   "fusion": "roca",
+   "sonido": "corteza",
+   "rasgoError": "es muy dur{a|o} y tiene bultos"
   },
-  "niveles": [
+  "aspero": {
+   "nombre": "con granitos que raspan",
+   "vecinos": [
+    "rugoso",
+    "esponjoso"
+   ],
+   "lejanos": [
+    "mullido",
+    "sedoso",
+    "liso"
+   ],
+   "acento": "#ff922b",
+   "fusion": "remolino",
+   "sonido": "lija",
+   "rasgoError": "raspa mucho"
+  }
+ },
+ "objetos": {
+  "algodon": {
+   "nombre": "Copo de algodón",
+   "corto": "Algodón",
+   "genero": "m",
+   "grupo": "mullido",
+   "color": "#f1f3f5",
+   "huella": {
+    "patron": "nube"
+   },
+   "rasgos": [
+    "suave",
+    "blandito",
+    "con fibritas"
+   ],
+   "sonido": "algodon",
+   "pareja": "peluche"
+  },
+  "peluche": {
+   "nombre": "Peluche",
+   "corto": "Peluche",
+   "genero": "m",
+   "grupo": "mullido",
+   "color": "#c98a4f",
+   "huella": {
+    "patron": "fibras"
+   },
+   "rasgos": [
+    "suave",
+    "peludito"
+   ],
+   "sonido": "peluche"
+  },
+  "pompon": {
+   "nombre": "Pompón",
+   "corto": "Pompón",
+   "genero": "m",
+   "grupo": "mullido",
+   "color": "#ff8fab",
+   "huella": {
+    "patron": "nube"
+   },
+   "rasgos": [
+    "suave",
+    "esponjadito"
+   ],
+   "sonido": "algodon"
+  },
+  "lana": {
+   "nombre": "Ovillo de lana",
+   "corto": "Lana",
+   "genero": "f",
+   "grupo": "mullido",
+   "color": "#ff922b",
+   "huella": {
+    "patron": "rizos"
+   },
+   "rasgos": [
+    "suave",
+    "calientito"
+   ],
+   "sonido": "peluche"
+  },
+  "oveja": {
+   "nombre": "Ovejita de lana",
+   "corto": "Ovejita",
+   "genero": "f",
+   "grupo": "mullido",
+   "color": "#f8f9fa",
+   "huella": {
+    "patron": "rizos"
+   },
+   "rasgos": [
+    "suave",
+    "rizadita"
+   ],
+   "sonido": "peluche"
+  },
+  "cobija": {
+   "nombre": "Cobija",
+   "corto": "Cobija",
+   "genero": "f",
+   "grupo": "mullido",
+   "color": "#faa2c1",
+   "huella": {
+    "patron": "fibras"
+   },
+   "rasgos": [
+    "suave",
+    "calientita"
+   ],
+   "sonido": "tela"
+  },
+  "toalla": {
+   "nombre": "Toalla",
+   "corto": "Toalla",
+   "genero": "f",
+   "grupo": "mullido",
+   "color": "#74c0fc",
+   "huella": {
+    "patron": "rizos"
+   },
+   "rasgos": [
+    "suave",
+    "peludita"
+   ],
+   "sonido": "tela"
+  },
+  "conejo": {
+   "nombre": "Conejito de peluche",
+   "corto": "Conejito",
+   "genero": "m",
+   "grupo": "mullido",
+   "color": "#dee2e6",
+   "huella": {
+    "patron": "fibras"
+   },
+   "rasgos": [
+    "suave",
+    "peludito"
+   ],
+   "sonido": "peluche"
+  },
+  "pollito": {
+   "nombre": "Pollito de peluche",
+   "corto": "Pollito",
+   "genero": "m",
+   "grupo": "mullido",
+   "color": "#ffd43b",
+   "huella": {
+    "patron": "fibras"
+   },
+   "rasgos": [
+    "suave",
+    "peludito"
+   ],
+   "sonido": "peluche"
+  },
+  "gorro": {
+   "nombre": "Gorro de lana",
+   "corto": "Gorro",
+   "genero": "m",
+   "grupo": "mullido",
+   "color": "#ff8787",
+   "huella": {
+    "patron": "rizos"
+   },
+   "rasgos": [
+    "suave",
+    "calientito"
+   ],
+   "sonido": "peluche"
+  },
+  "guante": {
+   "nombre": "Guante de lana",
+   "corto": "Guante",
+   "genero": "m",
+   "grupo": "mullido",
+   "color": "#8ce99a",
+   "huella": {
+    "patron": "rizos"
+   },
+   "rasgos": [
+    "suave",
+    "calientito"
+   ],
+   "sonido": "peluche"
+  },
+  "esponja": {
+   "nombre": "Esponja",
+   "corto": "Esponja",
+   "genero": "f",
+   "grupo": "esponjoso",
+   "color": "#ffe066",
+   "huella": {
+    "patron": "huecos"
+   },
+   "rasgos": [
+    "blandita",
+    "con huequitos"
+   ],
+   "sonido": "esponja"
+  },
+  "pan": {
+   "nombre": "Tajada de pan",
+   "corto": "Pan",
+   "genero": "m",
+   "grupo": "esponjoso",
+   "color": "#ffe8a3",
+   "huella": {
+    "patron": "huecos"
+   },
+   "rasgos": [
+    "blandito",
+    "con huequitos"
+   ],
+   "sonido": "esponja"
+  },
+  "malvavisco": {
+   "nombre": "Malvavisco",
+   "corto": "Malvavisco",
+   "genero": "m",
+   "grupo": "esponjoso",
+   "color": "#ffdeeb",
+   "huella": {
+    "patron": "huecos"
+   },
+   "rasgos": [
+    "blandito",
+    "se aplasta"
+   ],
+   "sonido": "esponja"
+  },
+  "almohada": {
+   "nombre": "Almohada",
+   "corto": "Almohada",
+   "genero": "f",
+   "grupo": "esponjoso",
+   "color": "#bac8ff",
+   "huella": {
+    "patron": "huecos"
+   },
+   "rasgos": [
+    "blandita",
+    "se hunde"
+   ],
+   "sonido": "esponja"
+  },
+  "pelotaEspuma": {
+   "nombre": "Pelota de espuma",
+   "corto": "Pelota de espuma",
+   "genero": "f",
+   "grupo": "esponjoso",
+   "color": "#fd7e14",
+   "huella": {
+    "patron": "huecos"
+   },
+   "rasgos": [
+    "blandita",
+    "se aplasta"
+   ],
+   "sonido": "esponja"
+  },
+  "ponque": {
+   "nombre": "Ponqué",
+   "corto": "Ponqué",
+   "genero": "m",
+   "grupo": "esponjoso",
+   "color": "#ffd8a8",
+   "huella": {
+    "patron": "huecos"
+   },
+   "rasgos": [
+    "blandito",
+    "con huequitos"
+   ],
+   "sonido": "esponja"
+  },
+  "colchon": {
+   "nombre": "Colchón",
+   "corto": "Colchón",
+   "genero": "m",
+   "grupo": "esponjoso",
+   "color": "#a5d8ff",
+   "huella": {
+    "patron": "huecos"
+   },
+   "rasgos": [
+    "blandito",
+    "se hunde"
+   ],
+   "sonido": "esponja"
+  },
+  "espuma": {
+   "nombre": "Bloque de espuma",
+   "corto": "Espuma",
+   "genero": "f",
+   "grupo": "esponjoso",
+   "color": "#51cf66",
+   "huella": {
+    "patron": "huecos"
+   },
+   "rasgos": [
+    "blandito",
+    "con huequitos"
+   ],
+   "sonido": "esponja"
+  },
+  "seda": {
+   "nombre": "Pañuelo de seda",
+   "corto": "Seda",
+   "genero": "f",
+   "grupo": "sedoso",
+   "color": "#e599f7",
+   "huella": {
+    "patron": "ondas"
+   },
+   "rasgos": [
+    "suave",
+    "resbaloso"
+   ],
+   "sonido": "seda"
+  },
+  "almohadillaSeda": {
+   "nombre": "Almohadilla de seda",
+   "corto": "Almohadilla de seda",
+   "genero": "f",
+   "grupo": "sedoso",
+   "color": "#da77f2",
+   "huella": {
+    "patron": "ondas"
+   },
+   "rasgos": [
+    "suave",
+    "resbalosa"
+   ],
+   "sonido": "seda"
+  },
+  "telaSuave": {
+   "nombre": "Tela suave",
+   "corto": "Tela suave",
+   "genero": "f",
+   "grupo": "sedoso",
+   "color": "#a5d8ff",
+   "huella": {
+    "patron": "ondas"
+   },
+   "rasgos": [
+    "suave",
+    "delicada"
+   ],
+   "sonido": "tela"
+  },
+  "cintaSatin": {
+   "nombre": "Cinta de satín",
+   "corto": "Cinta de satín",
+   "genero": "f",
+   "grupo": "sedoso",
+   "color": "#f783ac",
+   "huella": {
+    "patron": "ondas"
+   },
+   "rasgos": [
+    "suave",
+    "brillante"
+   ],
+   "sonido": "seda"
+  },
+  "vidrio": {
+   "nombre": "Vidrio",
+   "corto": "Vidrio",
+   "genero": "m",
+   "grupo": "liso",
+   "color": "#a5d8ff",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "duro",
+    "liso",
+    "frío"
+   ],
+   "sonido": "ting"
+  },
+  "cantoBlanco": {
+   "nombre": "Piedra lisa",
+   "corto": "Piedra lisa",
+   "genero": "f",
+   "grupo": "liso",
+   "color": "#e9ecef",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "dura",
+    "lisita"
+   ],
+   "sonido": "piedra"
+  },
+  "canica": {
+   "nombre": "Canica",
+   "corto": "Canica",
+   "genero": "f",
+   "grupo": "liso",
+   "color": "#4dabf7",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "dura",
+    "lisita"
+   ],
+   "sonido": "ting"
+  },
+  "espejo": {
+   "nombre": "Espejo",
+   "corto": "Espejo",
+   "genero": "m",
+   "grupo": "liso",
+   "color": "#a5d8ff",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "duro",
+    "liso",
+    "brilla"
+   ],
+   "sonido": "ting"
+  },
+  "taza": {
+   "nombre": "Taza",
+   "corto": "Taza",
+   "genero": "f",
+   "grupo": "liso",
+   "color": "#ffd43b",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "dura",
+    "lisa"
+   ],
+   "sonido": "ting"
+  },
+  "plato": {
+   "nombre": "Plato",
+   "corto": "Plato",
+   "genero": "m",
+   "grupo": "liso",
+   "color": "#4dabf7",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "duro",
+    "lisito"
+   ],
+   "sonido": "ting"
+  },
+  "boton": {
+   "nombre": "Botón",
+   "corto": "Botón",
+   "genero": "m",
+   "grupo": "liso",
+   "color": "#3bc9db",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "duro",
+    "lisito"
+   ],
+   "sonido": "ting"
+  },
+  "huevo": {
+   "nombre": "Huevo",
+   "corto": "Huevo",
+   "genero": "m",
+   "grupo": "liso",
+   "color": "#f1dcc0",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "duro",
+    "lisito"
+   ],
+   "sonido": "ting"
+  },
+  "cuchara": {
+   "nombre": "Cuchara",
+   "corto": "Cuchara",
+   "genero": "f",
+   "grupo": "liso",
+   "color": "#ced4da",
+   "huella": {
+    "patron": "liso"
+   },
+   "rasgos": [
+    "dura",
+    "lisa"
+   ],
+   "sonido": "ting"
+  },
+  "corteza": {
+   "nombre": "Corteza de árbol",
+   "corto": "Corteza",
+   "genero": "f",
+   "grupo": "rugoso",
+   "color": "#8d6340",
+   "huella": {
+    "patron": "grietas"
+   },
+   "rasgos": [
+    "dura",
+    "con grietas"
+   ],
+   "sonido": "corteza"
+  },
+  "piedra": {
+   "nombre": "Piedra rugosa",
+   "corto": "Piedra",
+   "genero": "f",
+   "grupo": "rugoso",
+   "color": "#868e96",
+   "huella": {
+    "patron": "bultos"
+   },
+   "rasgos": [
+    "dura",
+    "con bultos"
+   ],
+   "sonido": "piedra"
+  },
+  "nuez": {
+   "nombre": "Nuez",
+   "corto": "Nuez",
+   "genero": "f",
+   "grupo": "rugoso",
+   "color": "#c08552",
+   "huella": {
+    "patron": "bultos"
+   },
+   "rasgos": [
+    "dura",
+    "arrugadita"
+   ],
+   "sonido": "corteza"
+  },
+  "pina": {
+   "nombre": "Piña",
+   "corto": "Piña",
+   "genero": "f",
+   "grupo": "rugoso",
+   "color": "#fab005",
+   "huella": {
+    "patron": "escamas"
+   },
+   "rasgos": [
+    "dura",
+    "con escamas"
+   ],
+   "sonido": "corteza"
+  },
+  "coco": {
+   "nombre": "Coco",
+   "corto": "Coco",
+   "genero": "m",
+   "grupo": "rugoso",
+   "color": "#8a5a2b",
+   "huella": {
+    "patron": "grietas"
+   },
+   "rasgos": [
+    "duro",
+    "con pelitos duros"
+   ],
+   "sonido": "corteza"
+  },
+  "ramita": {
+   "nombre": "Ramita seca",
+   "corto": "Ramita",
+   "genero": "f",
+   "grupo": "rugoso",
+   "color": "#a47148",
+   "huella": {
+    "patron": "grietas"
+   },
+   "rasgos": [
+    "dura",
+    "con grietas"
+   ],
+   "sonido": "corteza"
+  },
+  "hojaSeca": {
+   "nombre": "Hoja seca",
+   "corto": "Hoja seca",
+   "genero": "f",
+   "grupo": "rugoso",
+   "color": "#e8590c",
+   "huella": {
+    "patron": "grietas"
+   },
+   "rasgos": [
+    "dura",
+    "con nervios"
+   ],
+   "sonido": "corteza"
+  },
+  "lija": {
+   "nombre": "Hoja de lija",
+   "corto": "Lija",
+   "genero": "f",
+   "grupo": "aspero",
+   "color": "#c98548",
+   "huella": {
+    "patron": "granos"
+   },
+   "rasgos": [
+    "raspa",
+    "con granitos"
+   ],
+   "sonido": "lija"
+  },
+  "estropajo": {
+   "nombre": "Estropajo",
+   "corto": "Estropajo",
+   "genero": "m",
+   "grupo": "aspero",
+   "color": "#69db7c",
+   "huella": {
+    "patron": "maraña"
+   },
+   "rasgos": [
+    "raspa",
+    "enredado"
+   ],
+   "sonido": "lija"
+  },
+  "piedraPomez": {
+   "nombre": "Piedra pómez",
+   "corto": "Piedra pómez",
+   "genero": "f",
+   "grupo": "aspero",
+   "color": "#ced4da",
+   "huella": {
+    "patron": "granos"
+   },
+   "rasgos": [
+    "raspa",
+    "con huequitos duros"
+   ],
+   "sonido": "lija"
+  },
+  "felpudo": {
+   "nombre": "Felpudo",
+   "corto": "Felpudo",
+   "genero": "m",
+   "grupo": "aspero",
+   "color": "#c48a4a",
+   "huella": {
+    "patron": "tejido"
+   },
+   "rasgos": [
+    "raspa",
+    "pica"
+   ],
+   "sonido": "lija"
+  },
+  "cemento": {
+   "nombre": "Bloque de cemento",
+   "corto": "Cemento",
+   "genero": "m",
+   "grupo": "aspero",
+   "color": "#adb5bd",
+   "huella": {
+    "patron": "granos"
+   },
+   "rasgos": [
+    "raspa",
+    "duro"
+   ],
+   "sonido": "lija"
+  },
+  "ladrillo": {
+   "nombre": "Ladrillo",
+   "corto": "Ladrillo",
+   "genero": "m",
+   "grupo": "aspero",
+   "color": "#e8590c",
+   "huella": {
+    "patron": "granos"
+   },
+   "rasgos": [
+    "raspa",
+    "duro"
+   ],
+   "sonido": "lija"
+  },
+  "sacoYute": {
+   "nombre": "Saco de yute",
+   "corto": "Saco de yute",
+   "genero": "m",
+   "grupo": "aspero",
+   "color": "#c99a5b",
+   "huella": {
+    "patron": "tejido"
+   },
+   "rasgos": [
+    "raspa",
+    "pica"
+   ],
+   "sonido": "lija"
+  },
+  "pluma": {
+   "nombre": "Pluma",
+   "corto": "Pluma",
+   "genero": "f",
+   "grupo": "demo",
+   "color": "#b197fc",
+   "huella": {
+    "patron": "fibras"
+   },
+   "rasgos": [
+    "suave"
+   ],
+   "sonido": "pluma"
+  }
+ },
+ "actividades": [
+  {
+   "id": "espejo",
+   "mecanica": "portal",
+   "etiqueta": "ACTIVIDAD 1",
+   "nombre": "¡Buscando la Pareja Suave del Algodón!",
+   "escenario": "El Espejo Mágico de las Texturas Parecidas",
+   "sub": "Lleva al portal el objeto que se siente parecido",
+   "color": "#7950f2",
+   "modelos": [
+    "algodon",
+    "peluche",
+    "pompon",
+    "lana",
+    "oveja",
+    "cobija",
+    "toalla",
+    "conejo",
+    "pollito",
+    "gorro",
+    "guante",
+    "esponja",
+    "pan",
+    "malvavisco",
+    "almohada",
+    "pelotaEspuma",
+    "ponque",
+    "colchon",
+    "espuma",
+    "seda",
+    "almohadillaSeda",
+    "telaSuave",
+    "cintaSatin",
+    "vidrio",
+    "cantoBlanco",
+    "canica",
+    "espejo",
+    "taza",
+    "plato",
+    "boton",
+    "huevo",
+    "cuchara",
+    "corteza",
+    "piedra",
+    "nuez",
+    "pina",
+    "coco",
+    "ramita",
+    "hojaSeca",
+    "lija",
+    "estropajo",
+    "piedraPomez",
+    "felpudo",
+    "cemento",
+    "ladrillo",
+    "sacoYute"
+   ],
+   "gruposPreferidos": [
+    "aspero",
+    "sedoso",
+    "liso"
+   ],
+   "imanPx": 150,
+   "retos": [
     {
-      "id": "3",
-      "edad": "3-4 años",
-      "titulo": "El Espejo Mágico de Texturas Parecidas",
-      "escenario": "espejo",
-      "retos": [
-        {
-          "id": "algodon",
-          "titulo": "¡Buscando la Pareja Suave del Algodón!",
-          "asociacion": "Suave / Esponjoso",
-          "modelo": "algodon",
-          "opciones": [
-            "peluche",
-            "piedra",
-            "lija"
-          ],
-          "correcto": "peluche",
-          "presentacion": {
-            "voz": "zoe",
-            "texto": "¡Bienvenido al Espejo Mágico! Mira el algodón... ¿Cuál de estos objetos se siente suave y mullidito como él?"
-          },
-          "unir": {
-            "efecto": "estrellitas",
-            "sonido": "estrellitas"
-          },
-          "acierto": {
-            "voz": "zoe",
-            "texto": "¡Muy bien! Algodón y Peluche tienen texturas semejantes."
-          },
-          "errores": [
-            {
-              "objetos": [
-                "piedra",
-                "lija"
-              ],
-              "voz": "zeus",
-              "texto": "¡Uy, esa piedra es muy dura! Escucha u observa nuevamente. ¡Inténtalo otra vez!",
-              "efecto": "timbreDesafinado",
-              "sonido": "boingclack"
-            }
-          ],
-          "iOrigen": 0
-        }
+     "opciones": 3,
+     "distractores": "lejanos",
+     "modelo": "algodon",
+     "pareja": "peluche",
+     "distractoresFijos": {
+      "duro": [
+       "piedra",
+       "cantoBlanco",
+       "canica"
       ],
-      "cierreEscena": {
-        "tipo": "mural",
-        "titulo": "El Gran Mural de las Parejas"
-      },
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Excelente! Relacionaste objetos con texturas semejantes."
-      },
-      "premio": {
-        "titulo": "Medalla",
-        "nombre": "Maestro de las Semejanzas Sensoriales",
-        "icono": "fa-medal",
-        "tipo": "medalla"
-      }
+      "abrasivo": [
+       "lija",
+       "estropajo",
+       "piedraPomez"
+      ]
+     },
+     "primeraVez": [
+      "piedra",
+      "lija"
+     ],
+     "presentacion": {
+      "voz": "zoe",
+      "texto": "¡Bienvenido al Espejo Mágico! Mira el algodón... ¿Cuál de estos objetos se siente suave y mullidito como él?"
+     },
+     "errores": {
+      "piedra": "¡Uy, esa piedra es muy dura! Escucha u observa nuevamente. ¡Inténtalo otra vez!"
+     },
+     "respaldo": {
+      "modelo": "algodon",
+      "opciones": [
+       "peluche",
+       "piedra",
+       "lija"
+      ]
+     }
+    },
+    {
+     "opciones": 3,
+     "distractores": "lejanos",
+     "respaldo": {
+      "modelo": "lija",
+      "opciones": [
+       "sacoYute",
+       "pompon",
+       "canica"
+      ]
+     }
+    },
+    {
+     "opciones": 4,
+     "distractores": "vecino+lejanos",
+     "respaldo": {
+      "modelo": "seda",
+      "opciones": [
+       "telaSuave",
+       "peluche",
+       "corteza",
+       "lija"
+      ]
+     }
+    },
+    {
+     "opciones": 4,
+     "distractores": "vecino+lejanos",
+     "respaldo": {
+      "modelo": "vidrio",
+      "opciones": [
+       "cantoBlanco",
+       "seda",
+       "algodon",
+       "lija"
+      ]
+     }
     }
-  ]
+   ],
+   "presentacionGrupo": {
+    "aspero": {
+     "voz": "zeus",
+     "texto": "¡Ojo con este material rasposo! Mira {el modelo}. ¿Cuál se siente parecido?"
+    },
+    "sedoso": {
+     "voz": "zoe",
+     "texto": "¡Mira qué suave y resbalos{a|o} es {el modelo}! ¿Cuál se siente parecido?"
+    },
+    "liso": {
+     "voz": "zeus",
+     "texto": "¡{El modelo} es dur{a|o} y muy lisit{a|o}! ¿Cuál se siente parecido?"
+    },
+    "rugoso": {
+     "voz": "zeus",
+     "texto": "¡{El modelo} tiene bultos y grietas! ¿Cuál se siente parecido?"
+    },
+    "esponjoso": {
+     "voz": "zoe",
+     "texto": "¡{El modelo} se aplasta y vuelve! ¿Cuál se siente parecido?"
+    },
+    "mullido": {
+     "voz": "zoe",
+     "texto": "¡{El modelo} es suave y mullidit{a|o}! ¿Cuál se siente parecido?"
+    }
+   },
+   "acierto": {
+    "voz": "zoe",
+    "texto": "¡Muy bien! {Modelo} y {Pareja} tienen texturas semejantes."
+   },
+   "error": {
+    "voz": "zeus",
+    "texto": "¡Uy, {demostrativo} {corto} {rasgo}! Escucha u observa nuevamente. ¡Inténtalo otra vez!"
+   },
+   "completo": {
+    "voz": "zoe",
+    "texto": "¡Qué bien! ¡Encontraste las parejas del Espejo Mágico!"
+   },
+   "ayuda": "Arrastra hasta el portal el objeto que se siente como el del marco."
+  },
+  {
+   "id": "baul",
+   "mecanica": "baul",
+   "etiqueta": "ACTIVIDAD 2",
+   "nombre": "¡El Baúl Mágico de las Texturas Gemelas!",
+   "escenario": "La habitación de los tesoros",
+   "sub": "Abre las cajitas y encuentra la textura gemela",
+   "color": "#e8590c",
+   "modelos": [
+    "algodon",
+    "peluche",
+    "seda",
+    "lija",
+    "cantoBlanco",
+    "piedra",
+    "esponja",
+    "corteza"
+   ],
+   "retos": [
+    {
+     "opciones": 3,
+     "distractores": "lejanos",
+     "respaldo": {
+      "modelo": "peluche",
+      "opciones": [
+       "conejo",
+       "piedra",
+       "lija"
+      ]
+     }
+    },
+    {
+     "opciones": 3,
+     "distractores": "lejanos",
+     "respaldo": {
+      "modelo": "lija",
+      "opciones": [
+       "cemento",
+       "seda",
+       "canica"
+      ]
+     }
+    },
+    {
+     "opciones": 4,
+     "distractores": "vecino+lejanos",
+     "respaldo": {
+      "modelo": "esponja",
+      "opciones": [
+       "pan",
+       "pompon",
+       "canica",
+       "corteza"
+      ]
+     }
+    },
+    {
+     "opciones": 4,
+     "distractores": "vecino+lejanos",
+     "respaldo": {
+      "modelo": "cantoBlanco",
+      "opciones": [
+       "canica",
+       "seda",
+       "peluche",
+       "lija"
+      ]
+     }
+    }
+   ],
+   "presentacion": {
+    "voz": "zoe",
+    "texto": "¡Vamos a descubrir un tesoro! Mira este objeto. Abre las cajitas y encuentra otro que se sienta parecido."
+   },
+   "presentacionCorta": {
+    "voz": "zoe",
+    "texto": "¡Otro tesoro! ¿Cuál se siente como {el modelo}?"
+   },
+   "acierto": {
+    "voz": "zoe",
+    "texto": "¡Muy bien! ¡Encontraste dos texturas parecidas!"
+   },
+   "error": {
+    "voz": "zeus",
+    "texto": "¡Observa su textura! ¿Se parece al objeto mágico?"
+   },
+   "completo": {
+    "voz": "zoe",
+    "texto": "¡Qué gran descubrimiento! ¡Encontraste todas las parejas de texturas!"
+   },
+   "ayuda": "Toca una cajita para abrirla. Si el objeto se parece, tócalo otra vez."
+  },
+  {
+   "id": "huellas",
+   "mecanica": "huellas",
+   "etiqueta": "ACTIVIDAD 3",
+   "nombre": "¡La Huella Secreta de los Materiales!",
+   "escenario": "El laboratorio de huellas mágicas",
+   "sub": "Mira cada huella y elige la que se parece",
+   "color": "#1098ad",
+   "modelos": [
+    "algodon",
+    "peluche",
+    "seda",
+    "lija",
+    "cantoBlanco",
+    "piedra",
+    "esponja",
+    "corteza"
+   ],
+   "escaneoMs": 1300,
+   "retos": [
+    {
+     "opciones": 3,
+     "distractores": "lejanos",
+     "respaldo": {
+      "modelo": "algodon",
+      "opciones": [
+       "algodon",
+       "lija",
+       "cantoBlanco"
+      ]
+     }
+    },
+    {
+     "opciones": 3,
+     "distractores": "lejanos",
+     "respaldo": {
+      "modelo": "corteza",
+      "opciones": [
+       "corteza",
+       "seda",
+       "peluche"
+      ]
+     }
+    },
+    {
+     "opciones": 4,
+     "distractores": "vecino+lejanos",
+     "respaldo": {
+      "modelo": "piedra",
+      "opciones": [
+       "piedra",
+       "lija",
+       "seda",
+       "algodon"
+      ]
+     }
+    },
+    {
+     "opciones": 4,
+     "distractores": "vecino+lejanos",
+     "respaldo": {
+      "modelo": "esponja",
+      "opciones": [
+       "esponja",
+       "peluche",
+       "corteza",
+       "canica"
+      ]
+     }
+    }
+   ],
+   "presentacion": {
+    "voz": "zeus",
+    "texto": "¡Mira con atención! Cada objeto deja una huella mágica. Encuentra la huella que se parece a su textura."
+   },
+   "presentacionCorta": {
+    "voz": "zeus",
+    "texto": "¡Nueva huella! Mira {el modelo}."
+   },
+   "acierto": {
+    "voz": "zeus",
+    "texto": "¡Excelente! ¡La huella tiene una textura muy parecida!"
+   },
+   "error": {
+    "voz": "zoe",
+    "texto": "¡Mira bien! Esta huella es diferente. ¡Busca otra parecida!"
+   },
+   "completo": {
+    "voz": "zeus",
+    "texto": "¡Fantástico! ¡Reconociste todas las huellas de las texturas!"
+   },
+   "ayuda": "Toca una huella para verla en grande. Si se parece, tócala otra vez.",
+   "parejaEsModelo": true
+  },
+  {
+   "id": "fabrica",
+   "mecanica": "fabrica",
+   "etiqueta": "ACTIVIDAD 4",
+   "nombre": "¡La Fábrica de Parejas Texturizadas!",
+   "escenario": "La fábrica mágica de materiales",
+   "sub": "Elige la pieza parecida y baja la palanca",
+   "color": "#2f9e44",
+   "modelos": [
+    "algodon",
+    "peluche",
+    "pompon",
+    "lana",
+    "oveja",
+    "cobija",
+    "toalla",
+    "conejo",
+    "pollito",
+    "gorro",
+    "guante",
+    "esponja",
+    "pan",
+    "malvavisco",
+    "almohada",
+    "pelotaEspuma",
+    "ponque",
+    "colchon",
+    "espuma",
+    "seda",
+    "almohadillaSeda",
+    "telaSuave",
+    "cintaSatin",
+    "vidrio",
+    "cantoBlanco",
+    "canica",
+    "espejo",
+    "taza",
+    "plato",
+    "boton",
+    "huevo",
+    "cuchara",
+    "corteza",
+    "piedra",
+    "nuez",
+    "pina",
+    "coco",
+    "ramita",
+    "hojaSeca",
+    "lija",
+    "estropajo",
+    "piedraPomez",
+    "felpudo",
+    "cemento",
+    "ladrillo",
+    "sacoYute"
+   ],
+   "cintaPxS": 60,
+   "figuras": [
+    "osito",
+    "estrella",
+    "cubo",
+    "corazon"
+   ],
+   "retos": [
+    {
+     "opciones": 3,
+     "distractores": "lejanos",
+     "respaldo": {
+      "modelo": "pompon",
+      "opciones": [
+       "lana",
+       "canica",
+       "corteza"
+      ]
+     }
+    },
+    {
+     "opciones": 3,
+     "distractores": "lejanos",
+     "respaldo": {
+      "modelo": "canica",
+      "opciones": [
+       "boton",
+       "peluche",
+       "lija"
+      ]
+     }
+    },
+    {
+     "opciones": 4,
+     "distractores": "vecino+lejanos",
+     "respaldo": {
+      "modelo": "lija",
+      "opciones": [
+       "ladrillo",
+       "piedra",
+       "seda",
+       "pompon"
+      ]
+     }
+    },
+    {
+     "opciones": 4,
+     "distractores": "vecino+lejanos",
+     "respaldo": {
+      "modelo": "seda",
+      "opciones": [
+       "cintaSatin",
+       "peluche",
+       "corteza",
+       "lija"
+      ]
+     }
+    }
+   ],
+   "presentacion": {
+    "voz": "zoe",
+    "texto": "¡La fábrica necesita parejas de texturas! Mira el objeto y encuentra una pieza que se sienta parecida para completar la máquina."
+   },
+   "presentacionCorta": {
+    "voz": "zoe",
+    "texto": "¡Otra pieza para la fábrica! Mira {el modelo}."
+   },
+   "acierto": {
+    "voz": "zoe",
+    "texto": "¡Muy bien! ¡Estas dos texturas se parecen!"
+   },
+   "error": {
+    "voz": "zeus",
+    "texto": "¡Estas texturas son diferentes! Busca una pieza que se parezca más."
+   },
+   "completo": {
+    "voz": "zoe",
+    "texto": "¡Lo lograste! ¡Fabricaste todas las parejas de texturas semejantes!"
+   },
+   "ayuda": "Toca una pieza de la cinta y luego baja la palanca roja."
+  }
+ ]
 }

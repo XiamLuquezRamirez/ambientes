@@ -1,138 +1,274 @@
 {
   "nombre": "¡La Hoja De Lija!",
+  "mostrarFeedBack": true,
+  "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
+    "letterSpacing": 2,
+    "volumenFondo": 20,
+    "rate": 5
+  },
+  "audios": {
+    "tema": "multisensorial",
+    "fondo": "../../../sounds/fondo_multisensorial.wav"
+  },
   "textos": {
+    "tituloJuego": "SUAVE O ÁSPERO",
+    "tituloIntro": "Laboratorio de Análisis y Discriminación Táctil",
+    "botonComenzar": "¡Comenzar a jugar!",
     "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: pasa el dedo sobre el objeto para sentir su textura y llévalo a su lugar.",
-    "demostracionAcierto": "¡Así se clasifica! La pluma es suave.",
-    "demostracionFin": "¡Ahora te toca a ti!",
     "conversacion": [
       {
         "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Vamos a jugar! Pasa el dedo sobre cada objeto y descubre cómo se siente."
+        "texto": "¡Hola! Soy Zoe. ¡Bienvenidos al taller de fricción del laboratorio!"
       },
       {
         "personaje": 0,
-        "texto": "¡Yo soy Zeus! Si se siente suave o áspero, ¡llévalo a su lugar!"
+        "texto": "¡Yo soy Zeus! Aquí probamos qué raspa, qué resbala y qué se frena."
       },
       {
         "personaje": 1,
-        "texto": "Siente, compara y clasifica. ¡Tú puedes!"
+        "texto": "Cada muestra va a su cajón: suave, áspero, liso, rugoso o esponjoso. ¡A investigar!"
       }
-    ]
+    ],
+    "presentaLab": "¡El taller de fricción está encendido! Mira el microscopio y el fricciómetro.",
+    "presentaZeus": "Primero se explora: la lupa muestra el micro-relieve y la aguja mide cuánto raspa.",
+    "demoTexto": "¡Mira! Acerco la lupa para ver la superficie y froto la muestra con el dedo. La aguja mide la fricción. Después tú eliges su cajón.",
+    "demoFin": "¡Ahora te toca a ti!",
+    "modulosListos": "¡Medición lista! Los cajones se abrieron. ¿Cuál es su cualidad principal?",
+    "primeroExplora": "¡Primero explora la muestra! Frótala con el dedo.",
+    "primeroRampa": "¡Primero baja la palanca para inclinar la rampa!",
+    "primeroRueda": "¡Primero gira la manivela de la rueda!",
+    "primeroCaja": "¡Primero mete la mano en la caja y muévela!",
+    "ayudaElige": "¿Cuál es su cualidad principal? Toca uno de los cinco cajones.",
+    "lupaComenta": "¡Con la lupa se ve el micro-relieve!",
+    "comenta": {
+      "suave": "¡Se siente delicadito!",
+      "aspero": "¡Uy, raspa y se frena!",
+      "liso": "¡Resbala, fiiiu!",
+      "rugoso": "¡Tiene bultos y arrugas!",
+      "esponjoso": "¡Se hunde y rebota!"
+    },
+    "pistas": {
+      "suave": "Pista: se siente delicado, como una caricia.",
+      "aspero": "Pista: raspa y frena el movimiento, como la lija.",
+      "liso": "Pista: resbala sin tropezar con nada.",
+      "rugoso": "Pista: tiene bultos y arrugas grandes que hacen saltar.",
+      "esponjoso": "Pista: se hunde al apretar y vuelve a su forma."
+    },
+    "aciertos": {
+      "suave": "¡Excelente análisis! Es suave.",
+      "aspero": "¡Excelente análisis! Es áspero: raspa y se frena.",
+      "liso": "¡Excelente análisis! Es liso: resbala.",
+      "rugoso": "¡Excelente análisis! Es rugoso: tiene bultos y arrugas.",
+      "esponjoso": "¡Excelente análisis! Es esponjoso: se hunde y rebota."
+    },
+    "errorGenerico": "Mmm… el fricciómetro necesita calibrarse. Explora otra vez y prueba otro cajón.",
+    "nombres": {
+      "suave": "SUAVE",
+      "aspero": "ÁSPERO",
+      "liso": "LISO",
+      "rugoso": "RUGOSO",
+      "esponjoso": "ESPONJOSO"
+    },
+    "animo": [
+      "¡Muy bien!",
+      "¡Genial!",
+      "¡Lo lograste!",
+      "¡Excelente!"
+    ],
+    "finalTitulo": "¡Científico de la Fricción!",
+    "cierre": "¡Lo lograste! Frotaste, inclinaste, giraste y tanteaste a ciegas. ¡Todo quedó en su cajón!",
+    "finalZeus": "¡El laboratorio pule tu medalla de Científico de la Fricción!",
+    "victoria": "¡CIENTÍFICO DE LA FRICCIÓN!",
+    "otraVez": "¿Quieres jugar nuevamente?"
   },
-  "accesibilidad": {
-    "letterSpacing": 2,
-    "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
-  },
-  "audios": {
-    "cierre": "../../../sounds/victory.mp3",
-    "fondo": "../../../sounds/fondo_multisensorial.wav"
+  "juego": {
+    "metaFrotado": 900,
+    "metaLija": 1300,
+    "metaRampa": 1800,
+    "metaRueda": 15,
+    "metaCaja": 1100,
+    "ayudaMs": 8000,
+    "vozPausaMs": 2400,
+    "errorPistaTras": 2
   },
   "demo": {
-    "material": "pluma",
-    "nombre": "Pluma",
-    "exploracion": {
-      "tacto": "mecer",
-      "sonido": "fluff",
-      "particula": "nube",
-      "meta": 1
-    }
+    "objeto": "piedraPomez"
   },
-  "materiales": {
-    "peluche": {
-      "img": "img/peluche.svg",
-      "clase": "suave"
-    },
+  "objetos": {
     "lija": {
-      "img": "img/lija.svg",
-      "clase": "aspero"
-    },
-    "algodon": {
-      "img": "img/algodon.svg",
-      "clase": "suave"
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "clase": "aspero"
+      "nombre": "Hoja de lija",
+      "clase": "aspero",
+      "dibujo": "lijaHoja",
+      "especial": "lija",
+      "frase": "La lija raspa: ¡rasc-rasc!"
     },
     "pluma": {
-      "img": "img/pluma.svg",
-      "clase": "suave"
+      "nombre": "Pluma",
+      "clase": "suave",
+      "frase": "La pluma acaricia, ¡qué cosquillas!"
+    },
+    "seda": {
+      "nombre": "Pañuelo de seda",
+      "clase": "suave",
+      "frase": "La seda se siente delicada."
+    },
+    "pompon": {
+      "nombre": "Pompón",
+      "clase": "suave",
+      "frase": "¡Un pompón suavecito!"
+    },
+    "conejo": {
+      "nombre": "Conejito de peluche",
+      "clase": "suave",
+      "frase": "¡El conejito es suavecito!"
+    },
+    "estropajo": {
+      "nombre": "Estropajo",
+      "clase": "aspero",
+      "frase": "El estropajo raspa mucho."
+    },
+    "rallador": {
+      "nombre": "Rallador",
+      "clase": "aspero",
+      "frase": "El rallador raspa con sus agujeritos."
+    },
+    "lijaGruesa": {
+      "nombre": "Lija gruesa",
+      "clase": "aspero",
+      "dibujo": "lija",
+      "frase": "Otra lija: ¡también raspa!"
+    },
+    "piedraPomez": {
+      "nombre": "Piedra pómez",
+      "clase": "aspero",
+      "frase": "La piedra pómez raspa.",
+      "soloDemo": true
+    },
+    "cantoBlanco": {
+      "nombre": "Piedra de río",
+      "clase": "liso",
+      "frase": "La piedra de río es lisita."
+    },
+    "cuchara": {
+      "nombre": "Cuchara",
+      "clase": "liso",
+      "frase": "La cuchara brilla y es lisa."
+    },
+    "globo": {
+      "nombre": "Globo",
+      "clase": "liso",
+      "frase": "El globo es liso, ¡fiiiu!"
+    },
+    "manzana": {
+      "nombre": "Manzana",
+      "clase": "liso",
+      "frase": "La manzana tiene la cáscara lisa."
+    },
+    "corteza": {
+      "nombre": "Corteza de árbol",
+      "clase": "rugoso",
+      "frase": "La corteza tiene arrugas grandes."
+    },
+    "pina": {
+      "nombre": "Piña",
+      "clase": "rugoso",
+      "frase": "La piña está llena de bultos."
+    },
+    "nuez": {
+      "nombre": "Nuez",
+      "clase": "rugoso",
+      "frase": "La nuez está toda arrugada."
+    },
+    "esponja": {
+      "nombre": "Esponja",
+      "clase": "esponjoso",
+      "frase": "La esponja se hunde y vuelve."
+    },
+    "malvavisco": {
+      "nombre": "Malvaviscos",
+      "clase": "esponjoso",
+      "frase": "¡Los malvaviscos se aplastan!"
+    },
+    "almohada": {
+      "nombre": "Almohada",
+      "clase": "esponjoso",
+      "frase": "La almohada se hunde, ¡qué cómoda!"
+    },
+    "lana": {
+      "nombre": "Ovillo de lana",
+      "clase": "suave",
+      "frase": "La lana es suavecita."
     }
   },
+  "retos": [
+    {
+      "id": "abrasion",
+      "etiqueta": "NIVEL 1",
+      "nombre": "La prueba de abrasión",
+      "sub": "Frotar + lupa + elegir",
+      "mecanica": "frotar",
+      "primero": "lija",
+      "cantidad": 4,
+      "presentacion": "¡Atención a la fricción de este material! Desliza tu dedo y analiza cómo reacciona la superficie. ¡Y elige dónde debe ir!",
+      "vozPresentacion": "zeus",
+      "acierto": "¡Ajá! ¡La lija tiene una textura áspera!",
+      "vozAcierto": "zeus",
+      "error": "Este material no parece ser áspero, intenta con otro",
+      "vozError": "zeus",
+      "pistaError": "Pista: frota otra vez la lija. ¿Sientes cómo raspa y frena tu dedo?",
+      "pregunta": "¡Nueva muestra! Frótala, mírala con la lupa y elige su cualidad principal.",
+      "fin": "¡Nivel 1 completo! La prueba de abrasión analizó todas las muestras.",
+      "siguiente": "¡Ahora probemos la rampa de fricción!"
+    },
+    {
+      "id": "rampa",
+      "etiqueta": "NIVEL 2",
+      "nombre": "La rampa de fricción",
+      "sub": "Bajar la palanca + elegir",
+      "mecanica": "rampa",
+      "cantidad": 4,
+      "presenta": "¡Nivel 2! La rampa de fricción se inclina para ver si la muestra resbala o se frena.",
+      "explica": "Arrastra la palanca hacia abajo. La rampa se inclina: mira si la muestra resbala, se frena raspando, da tumbos o rebota. Después toca su cajón.",
+      "pregunta": "Baja la palanca y mira cómo baja la muestra por la rampa.",
+      "fin": "¡Nivel 2 completo! ¡Qué carreras por la rampa!",
+      "siguiente": "¡Ahora encendemos la rueda de fricción!"
+    },
+    {
+      "id": "rueda",
+      "etiqueta": "NIVEL 3",
+      "nombre": "La rueda de fricción",
+      "sub": "Girar la manivela + elegir",
+      "mecanica": "rueda",
+      "cantidad": 4,
+      "presenta": "¡Nivel 3! La rueda de fricción roza la muestra mientras gira.",
+      "explica": "Toma la manivela amarilla y gírala en círculos. La rueda roza la muestra: mira si saca chispas y polvo, si resbala, si salta o si la aplasta. Después toca su cajón.",
+      "pregunta": "Gira la manivela y mira cómo reacciona la muestra.",
+      "fin": "¡Nivel 3 completo! La rueda probó todas las muestras.",
+      "siguiente": "¡Último nivel: la caja misteriosa!"
+    },
+    {
+      "id": "caja",
+      "etiqueta": "NIVEL 4",
+      "nombre": "La caja misteriosa",
+      "sub": "Tacto a ciegas + elegir",
+      "mecanica": "caja",
+      "cantidad": 4,
+      "presenta": "¡Nivel 4! La muestra está escondida en una caja. ¡Hay que sentirla sin verla!",
+      "explica": "Arrastra la mano hasta el agujero de la caja y muévela adentro. Escucha, mira lo que sale y la aguja del fricciómetro. También puedes mirar la ventanita con la lupa. Después toca su cajón.",
+      "pregunta": "Mete la mano en la caja y siente la muestra escondida.",
+      "fin": "¡Nivel 4 completo! ¡Sentiste todo sin mirar!",
+      "siguiente": ""
+    }
+  ],
   "niveles": [
     {
       "id": "5",
       "edad": "5-6 años",
-      "titulo": "Laboratorio de Análisis y Discriminación Táctil",
-      "escenario": "laboratorio",
-      "destinos": [
-        {
-          "id": "suave",
-          "nombre": "Suave"
-        },
-        {
-          "id": "aspero",
-          "nombre": "Áspero"
-        },
-        {
-          "id": "liso",
-          "nombre": "Liso"
-        },
-        {
-          "id": "rugoso",
-          "nombre": "Rugoso"
-        },
-        {
-          "id": "esponjoso",
-          "nombre": "Esponjoso"
-        }
-      ],
-      "retos": [
-        {
-          "id": "lija",
-          "material": "lija",
-          "nombre": "Lija",
-          "correcta": "aspero",
-          "presentacion": {
-            "voz": "zeus",
-            "texto": "¡Atención a la fricción de este material! Desliza tu dedo y analiza cómo reacciona la superficie."
-          },
-          "exploracion": {
-            "tacto": "raspar",
-            "sonido": "rascrasc",
-            "particula": "polvo",
-            "resistencia": true,
-            "meta": 1.2
-          },
-          "respuesta": "pulirBloque",
-          "acierto": {
-            "voz": "zeus",
-            "texto": "¡Ajá! La lija tiene una textura áspera."
-          },
-          "rechazo": "calibrar",
-          "error": {
-            "voz": "zeus",
-            "texto": "Este material no parece ser áspero, intenta con otro"
-          },
-          "iOrigen": 1
-        }
-      ],
-      "cierreEscena": {
-        "tipo": "matriz",
-        "titulo": "Matriz de Clasificación Completa"
-      },
-      "premio": {
-        "titulo": "Medalla",
-        "nombre": "Científico Máster en Análisis de Texturas",
-        "icono": "fa-medal"
-      },
-      "cierre": {
-        "voz": "zeus",
-        "texto": "¡Recibes la medalla de Científico Máster en Análisis de Texturas!"
-      }
+      "titulo": "Laboratorio de Análisis y Discriminación Táctil"
     }
   ]
 }

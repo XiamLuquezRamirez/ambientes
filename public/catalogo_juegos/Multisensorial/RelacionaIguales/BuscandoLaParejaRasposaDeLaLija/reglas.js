@@ -1,0 +1,261 @@
+/**
+ * ReglasPareja — decisión de «¡Buscando la Pareja Rasposa de la Lija!» (Relaciona iguales, § 11 de
+ * docs/juegos/polimotor/estructura.md). Puro: no toca el DOM, se prueba en Node (docs/reglas.test.js).
+ *
+ * Dos cosas son pareja si y solo si sus fichas tienen el mismo `grupo` (rasposo, suave, poroso, liso). Cada reto se
+ * sortea al comenzar según `reto.modelo`:
+ *   "lija"            modelo fijo (reto 1 de cada actividad; en la actividad 1 con pareja y distractores fijos)
+ *   "grupo:rasposo"   modelo de ese grupo (retos 2 y 3)
+ *   "contraste"       modelo del grupo de contraste que la partida le dio a la actividad (reto 4)
+ * Distractores: con 3 opciones, uno de cada grupo «lejano» del modelo rasposo (suave y poroso); con 4 opciones, uno de
+ * cada grupo distinto del modelo, y el `gemelo` visual del modelo cuando existe. Nunca dos correctas, nunca dos
+ * distractores del mismo grupo. Las posiciones se barajan; la correcta no repite la del reto anterior.
+ *
+ *   sortearReto(act, i, fichas, grupos, rng, ctx) → { modelo, pareja, opciones, grupo, pos, firma, respaldo, avisos }
+ *   validarReto(reto, act, i, fichas, grupos) → avisos[]
+ *   evaluar(reto, id, fichas) → { resultado: "acierto" | "error" | "ajeno", grupoModelo, grupoOpcion }
+ *   repartirContraste(cfg, rng) → ["poroso", "liso", "suave", "poroso"] (uno por actividad; salen los tres)
+ *   textoAcierto / textoError / textoPresentacion → frases con la concordancia de cada ficha
+ *   validarConfig(cfg) → avisos[]
+ */
+(function (global) {
+    "use strict";
+
+    function grupoDe(fichas, id) { var f = fichas && fichas[id]; return f ? f.grupo : null; }
+    function elegir(l, rng) { return l && l.length ? l[Math.floor(rng() * l.length) % l.length] : null; }
+    function barajar(l, rng) {
+        var a = l.slice();
+        for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)) % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
+        return a;
+    }
+    function jugables(fichas) { return Object.keys(fichas).filter(function (id) { return fichas[id] && fichas[id].grupo && fichas[id].grupo !== "demo"; }); }
+    function delGrupo(fichas, g) { return jugables(fichas).filter(function (id) { return fichas[id].grupo === g; }); }
+    /** Distractor que confunde con modelos de ciertos grupos (`noConModelo`), p. ej. la almohada frente a un modelo suave. */
+    function confunde(fichas, id, gModelo) { var l = (fichas[id] || {}).noConModelo; return !!(l && l.indexOf(gModelo) !== -1); }
+    /** Prefiere los que no están en `evitar`; si no queda ninguno, cualquiera de la lista. */
+    function preferir(lista, evitar, rng) {
+        var libres = lista.filter(function (id) { return evitar.indexOf(id) === -1; });
+        return elegir(libres.length ? libres : lista, rng);
+    }
+    function rcDe(act, i) { return (act.retos || [])[i] || {}; }
+    function nOpciones(act, i) { return Number(rcDe(act, i).opciones) || (i < 2 ? 3 : 4); }
+    function firmaDe(r) { return r.modelo + ">" + r.opciones.slice().sort().join(","); }
+    function conjunto(r) { return r.opciones.slice().sort().join(","); }
+
+    /** Grupo de contraste de cada actividad: los tres grupos que no son rasposo salen al menos una vez. */
+    function repartirContraste(cfg, rng) {
+        rng = rng || Math.random;
+        var base = (cfg.contraste || ["suave", "poroso", "liso"]).slice(), n = (cfg.actividades || []).length || 4;
+        var l = barajar(base, rng);
+        while (l.length < n) l.push(elegir(base, rng));
+        return barajar(l, rng).slice(0, n);
+    }
+
+    /** Grupo que el reto pide para el modelo. */
+    function grupoPedido(act, i, fichas, ctx) {
+        var m = String(rcDe(act, i).modelo || "grupo:rasposo");
+        if (m === "contraste") return ctx.contraste || "suave";
+        if (m.indexOf("grupo:") === 0) return m.slice(6);
+        return grupoDe(fichas, m);
+    }
+
+    // ------------------------------------------------------------------ sorteo
+
+    function armar(act, i, fichas, grupos, rng, ctx) {
+        var rc = rcDe(act, i), n = nOpciones(act, i);
+        var usados = ctx.objsUsados || [];
+        var g = grupoPedido(act, i, fichas, ctx), modelo;
+        var m = String(rc.modelo || "");
+        if (m && m !== "contraste" && m.indexOf("grupo:") !== 0) modelo = m;
+        else modelo = preferir(delGrupo(fichas, g).filter(function (id) { return id !== "lija"; }), usados.concat(ctx.modelosPartida || []), rng);
+        // pareja: la fija del reto o otra del grupo
+        var pareja;
+        if (rc.pareja && rc.pareja !== modelo && grupoDe(fichas, rc.pareja) === g) pareja = rc.pareja;
+        else pareja = preferir(delGrupo(fichas, g).filter(function (id) { return id !== modelo; }), usados, rng);
+        // distractores
+        var dis = [];
+        if (rc.fijas && rc.fijas.length) dis = rc.fijas.slice();
+        else {
+            var gs = n <= 3 ? ((grupos[g] || {}).lejanos || []).slice(0, n - 1) : Object.keys(grupos).filter(function (k) { return k !== g; });
+            var gem = (fichas[modelo] || {}).gemelo;
+            var tomados = [modelo, pareja];
+            dis = gs.map(function (gg) {
+                if (n > 3 && gem && grupoDe(fichas, gem) === gg && tomados.indexOf(gem) === -1) { tomados.push(gem); return gem; }
+                var id = preferir(delGrupo(fichas, gg).filter(function (x) { return tomados.indexOf(x) === -1 && !confunde(fichas, x, g); }), usados, rng);
+                tomados.push(id);
+                return id;
+            });
+        }
+        // posiciones: la correcta no repite la del reto anterior ni cae tres veces en el mismo lugar
+        var ops = [pareja].concat(dis), mejor = null;
+        for (var k = 0; k < 16; k++) {
+            var b = barajar(ops, rng), pos = b.indexOf(pareja);
+            var veces = (ctx.posCuentas || {})[pos] || 0;
+            mejor = b;
+            var central = ctx.primeraVez && rc.fijas && b.length === 3 && pos === 1;
+            if (pos !== ctx.posAnterior && veces < 2 && !central) break;
+        }
+        return { modelo: modelo, pareja: pareja, opciones: mejor, grupo: g, pos: mejor.indexOf(pareja) };
+    }
+
+    function sortearReto(act, i, fichas, grupos, rng, ctx) {
+        rng = rng || Math.random;
+        ctx = ctx || {};
+        var r = null, avisos = [], fijo = !!(rcDe(act, i).fijas);
+        for (var k = 0; k < 24; k++) {
+            r = armar(act, i, fichas, grupos, rng, ctx);
+            avisos = validarReto(r, act, i, fichas, grupos, ctx);
+            if (avisos.length) continue;
+            r.firma = firmaDe(r);
+            // el mismo conjunto que el reto anterior, o la misma combinación que la última partida: se vuelve a sortear
+            if (!fijo && ctx.conjuntoAnterior && conjunto(r) === ctx.conjuntoAnterior && k < 20) continue;
+            if (!fijo && ctx.firmaAnterior && r.firma === ctx.firmaAnterior && k < 5) continue;
+            r.respaldo = false;
+            r.avisos = [];
+            return r;
+        }
+        var rs = rcDe(act, i).respaldo || {};
+        var res = { modelo: rs.modelo, opciones: (rs.opciones || []).slice(), grupo: grupoDe(fichas, rs.modelo), respaldo: true, avisos: avisos };
+        res.pareja = res.opciones.filter(function (id) { return id !== rs.modelo && grupoDe(fichas, id) === res.grupo; })[0];
+        res.pos = res.opciones.indexOf(res.pareja);
+        res.firma = res.modelo ? firmaDe(res) : "";
+        return res;
+    }
+
+    function validarReto(r, act, i, fichas, grupos, ctx) {
+        var av = [];
+        if (!r || !r.modelo || !fichas[r.modelo]) { av.push("sin modelo"); return av; }
+        var n = nOpciones(act, i), g = grupoDe(fichas, r.modelo), rc = rcDe(act, i);
+        if (g === "demo") av.push("modelo de la demo");
+        var m = String(rc.modelo || "");
+        if (m.indexOf("grupo:") === 0 && g !== m.slice(6)) av.push("el modelo debe ser del grupo " + m.slice(6));
+        if (m === "contraste" && (g === "rasposo" || (ctx && ctx.contraste && g !== ctx.contraste))) av.push("el modelo del reto 4 debe ser de contraste");
+        if (m && m !== "contraste" && m.indexOf("grupo:") !== 0 && r.modelo !== m) av.push("el modelo debe ser " + m);
+        if (!r.opciones || r.opciones.length !== n) av.push("número de opciones " + (r.opciones || []).length + " ≠ " + n);
+        (r.opciones || []).forEach(function (id, k, l) {
+            if (!fichas[id]) av.push("sin ficha: " + id);
+            else if (fichas[id].grupo === "demo") av.push("objeto de la demo: " + id);
+            if (l.indexOf(id) !== k) av.push("repetido: " + id);
+        });
+        if ((r.opciones || []).indexOf(r.modelo) !== -1) av.push("el modelo está entre las opciones");
+        var iguales = (r.opciones || []).filter(function (id) { return grupoDe(fichas, id) === g; });
+        if (iguales.length !== 1) av.push("debe haber una sola opción del grupo " + g + " (hay " + iguales.length + ")");
+        if (r.pareja && iguales[0] !== r.pareja) av.push("la pareja no es la opción del grupo");
+        var gd = (r.opciones || []).filter(function (id) { return grupoDe(fichas, id) !== g; }).map(function (id) { return grupoDe(fichas, id); });
+        gd.forEach(function (x, k) { if (gd.indexOf(x) !== k) av.push("dos distractores del grupo " + x); });
+        (r.opciones || []).forEach(function (id) { if (id !== r.pareja && confunde(fichas, id, g)) av.push(id + " confunde con un modelo " + g); });
+        if (n <= 3 && !rc.fijas) {
+            var lej = (grupos[g] || {}).lejanos || [];
+            gd.forEach(function (x) { if (lej.indexOf(x) === -1) av.push("en este reto los distractores son lejanos (" + x + ")"); });
+        }
+        if (n > 3) {
+            var gem = (fichas[r.modelo] || {}).gemelo;
+            if (gem && fichas[gem] && (r.opciones || []).indexOf(gem) === -1) av.push("falta el gemelo " + gem);
+        }
+        return av;
+    }
+
+    function evaluar(r, id, fichas) {
+        if (!r || !r.opciones || r.opciones.indexOf(id) === -1) return { resultado: "ajeno" };
+        var gm = grupoDe(fichas, r.modelo), go = grupoDe(fichas, id);
+        return { resultado: id === r.pareja ? "acierto" : "error", grupoModelo: gm, grupoOpcion: go };
+    }
+
+    // ------------------------------------------------------------------ frases
+
+    function mayus(t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
+    function minus(t) { return t ? t.charAt(0).toLowerCase() + t.slice(1) : t; }
+    function concordar(t, f) { var fem = f && f.genero === "f"; return String(t || "").replace(/\{(\w*)\|(\w*)\}/g, function (_, a, o) { return fem ? a : o; }); }
+    function articulo(f) { return f && f.genero === "f" ? "la" : "el"; }
+    function demostrativo(f) { return f && f.genero === "f" ? "esa" : "ese"; }
+    /** `f` es la ficha que concuerda ({demostrativo}, {corto}, {a|o}); `fm` la del modelo ({el modelo}). */
+    function rellenar(t, f, extra, fm) {
+        fm = fm || f;
+        var c = minus((f && (f.corto || f.nombre)) || "");
+        var el = articulo(fm) + " " + minus((fm && (fm.corto || fm.nombre)) || "");
+        var s = concordar(t, f)
+            .replace(/\{el modelo\}/g, el).replace(/\{El modelo\}/g, mayus(el))
+            .replace(/\{demostrativo\}/g, demostrativo(f)).replace(/\{Demostrativo\}/g, mayus(demostrativo(f)))
+            .replace(/\{corto\}/g, c).replace(/\{nombre\}/g, minus((f && f.nombre) || ""));
+        Object.keys(extra || {}).forEach(function (k) { s = s.split("{" + k + "}").join(extra[k]); });
+        return s;
+    }
+
+    function textoAcierto(act, fm, fp, i) {
+        var rc = rcDe(act, i || 0), t = (rc.acierto && rc.acierto.texto) || (act.acierto || {}).texto || "";
+        return rellenar(t, fm, { Modelo: (fm && fm.corto) || "", pareja: minus((fp && fp.corto) || ""), Pareja: (fp && fp.corto) || "" });
+    }
+    function vozAcierto(act, i) { var rc = rcDe(act, i); return (rc.acierto && rc.acierto.voz) || (act.acierto || {}).voz || "zoe"; }
+
+    /**
+     * Frase de error que nombra lo que el niño eligió → { voz, texto }. En el Espejo se arma entera con la plantilla
+     * del grupo elegido; en las demás actividades se añade una frase corta a la del pedido.
+     */
+    function textoError(act, i, id, fichas, grupos, frases, modelo) {
+        var rc = rcDe(act, i), f = fichas[id] || {}, fm = fichas[modelo] || {};
+        var base = act.error || {}, quien = base.voz || "zoe";
+        if (rc.errores && rc.errores[id]) { var e = rc.errores[id]; return typeof e === "string" ? { voz: quien, texto: e } : { voz: e.voz || quien, texto: e.texto }; }
+        var fr = (frases || {})[f.grupo] || {};
+        var contraste = fm.grupo && fm.grupo !== "rasposo";
+        if (base.plantilla) {
+            var t = (contraste ? fr.contraste : fr[base.plantilla]) || fr.completa || "¡Inténtalo otra vez!";
+            return { voz: quien, texto: rellenar(t, f, null, fm) };
+        }
+        return { voz: quien, texto: (base.texto || "") + (fr.extra ? " " + rellenar(fr.extra, f, null, fm) : "") };
+    }
+    function textoPresentacion(act, i, modelo, fichas) {
+        var f = fichas[modelo] || {}, rc = rcDe(act, i);
+        if (rc.presentacion) return { voz: rc.presentacion.voz, texto: rellenar(rc.presentacion.texto, f) };
+        if (act.presentacionGrupo && act.presentacionGrupo[f.grupo]) { var p = act.presentacionGrupo[f.grupo]; return { voz: p.voz, texto: rellenar(p.texto, f) }; }
+        if (i === 0 && act.presentacion) return { voz: act.presentacion.voz, texto: rellenar(act.presentacion.texto, f) };
+        var c = act.presentacionCorta || act.presentacion || {};
+        return { voz: c.voz, texto: rellenar(c.texto || "", f) };
+    }
+
+    // ------------------------------------------------------------------ configuración
+
+    function validarConfig(cfg) {
+        var av = [], fichas = cfg.objetos || {}, grupos = cfg.grupos || {};
+        Object.keys(grupos).forEach(function (g) {
+            var n = delGrupo(fichas, g).length;
+            if (n < 8) av.push("el grupo " + g + " tiene " + n + " objetos (mínimo 8)");
+            (grupos[g].vecinos || []).concat(grupos[g].lejanos || []).forEach(function (x) { if (!grupos[x]) av.push(g + ": grupo inexistente " + x); });
+            if (!(cfg.frasesError || {})[g]) av.push(g + ": sin frases de error");
+        });
+        (cfg.contraste || []).forEach(function (g) { if (!grupos[g] || g === "rasposo") av.push("contraste no válido: " + g); });
+        Object.keys(fichas).forEach(function (id) {
+            var f = fichas[id];
+            if (!f.grupo || (f.grupo !== "demo" && !grupos[f.grupo])) av.push(id + ": grupo desconocido");
+            if (f.pareja && grupoDe(fichas, f.pareja) !== f.grupo) av.push(id + ": su pareja no es del mismo grupo");
+            if (f.gemelo && (!fichas[f.gemelo] || grupoDe(fichas, f.gemelo) === f.grupo || grupoDe(fichas, f.gemelo) === "demo")) av.push(id + ": gemelo no válido");
+            if (!f.corto || !f.genero) av.push(id + ": falta corto o genero");
+            (f.noConModelo || []).forEach(function (x) { if (!grupos[x] || x === f.grupo) av.push(id + ": noConModelo no válido (" + x + ")"); });
+        });
+        var d = cfg.demo || {};
+        [d.modelo].concat(d.opciones || []).forEach(function (id) { if (!fichas[id]) av.push("demo: sin ficha " + id); });
+        (d.opciones || []).forEach(function (id) { if (grupoDe(fichas, id) !== "demo") av.push("demo: " + id + " sale en la partida"); });
+        var acts = cfg.actividades || [];
+        if (acts.length !== 4) av.push("hay " + acts.length + " actividades (deben ser 4)");
+        acts.forEach(function (a) {
+            if ((a.retos || []).length !== 4) av.push(a.id + ": debe tener 4 retos");
+            (a.retos || []).forEach(function (rc, i) {
+                var n = nOpciones(a, i);
+                if (n !== (i < 2 ? 3 : 4)) av.push(a.id + " reto " + (i + 1) + ": " + n + " opciones");
+                var rs = rc.respaldo;
+                if (!rs) { av.push(a.id + " reto " + (i + 1) + ": sin respaldo"); return; }
+                var r = { modelo: rs.modelo, opciones: rs.opciones || [] };
+                r.pareja = r.opciones.filter(function (id) { return grupoDe(fichas, id) === grupoDe(fichas, rs.modelo); })[0];
+                validarReto(r, a, i, fichas, grupos, { contraste: grupoDe(fichas, rs.modelo) }).forEach(function (m) { av.push(a.id + " reto " + (i + 1) + " (respaldo): " + m); });
+            });
+        });
+        return av;
+    }
+
+    var api = {
+        grupoDe: grupoDe, barajar: barajar, sortearReto: sortearReto, validarReto: validarReto, evaluar: evaluar,
+        repartirContraste: repartirContraste, textoAcierto: textoAcierto, vozAcierto: vozAcierto, textoError: textoError,
+        textoPresentacion: textoPresentacion, rellenar: rellenar, validarConfig: validarConfig, nOpciones: nOpciones, conjunto: conjunto
+    };
+    global.ReglasPareja = api;
+    if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
