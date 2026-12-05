@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="fondo" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#e6fcf5"/><stop offset="1" stop-color="#63e6be"/></radialGradient>
+    <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#c3fae8" stop-opacity=".55"/></linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="94" fill="url(#fondo)" stroke="#0ca678" stroke-width="6"/>
+  <!-- frasco de muestras -->
+  <rect x="58" y="62" width="84" height="104" rx="22" fill="url(#vidrio)" stroke="#087f5b" stroke-width="5"/>
+  <rect x="52" y="48" width="96" height="20" rx="8" fill="#fcc419" stroke="#e67700" stroke-width="4"/>
+  <!-- algodón -->
+  <g fill="#ffffff" stroke="#dee2e6" stroke-width="2">
+    <circle cx="82" cy="128" r="20"/><circle cx="118" cy="128" r="20"/><circle cx="100" cy="112" r="22"/><circle cx="100" cy="138" r="18"/>
+  </g>
+  <path d="M78 104 q6 -10 14 -4 M110 98 q8 -8 14 2 M90 150 q8 6 16 0" fill="none" stroke="#ced4da" stroke-width="3" stroke-linecap="round"/>
+  <rect x="68" y="74" width="7" height="70" rx="3" fill="#ffffff" opacity=".8"/>
+  <!-- onda suave del escáner -->
+  <path d="M30 40 q12 -14 24 0 t24 0" fill="none" stroke="#1c7ed6" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="160" cy="44" r="8" fill="#40c057" stroke="#2b8a3e" stroke-width="3"/>
+</svg>

@@ -1,261 +1,203 @@
 {
   "nombre": "Identificación de la Textura Porosa y Flexible (esponja)",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: busca el objeto con la textura parecida y llévalo junto al modelo.",
-    "demostracionAcierto": "¡Así se relaciona! Las dos plumas tienen la misma textura.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a buscar objetos con texturas parecidas!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Mira el objeto modelo y encuentra su pareja."
-      },
-      {
-        "personaje": 1,
-        "texto": "Toca, compara y relaciona. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
+    "tema": "multisensorial",
     "cierre": "../../../sounds/victory.mp3",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "modelo": "pluma",
-    "pareja": "pluma"
-  },
-  "materiales": {
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Copo de algodón",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "peluche": {
-      "img": "img/peluche.svg",
-      "nombre": "Peluche",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "piedra": {
-      "img": "img/piedra.svg",
-      "nombre": "Piedra",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza de árbol",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Manta de seda",
-      "tacto": "liso",
-      "sonido": "seda"
-    },
-    "piedra_rugosa": {
-      "img": "img/piedra_rugosa.svg",
-      "nombre": "Piedra rugosa",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "tela": {
-      "img": "img/tela_suave.svg",
-      "nombre": "Tela suave",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "tacto": "liso",
-      "sonido": "ting"
-    },
-    "piedra_lisa": {
-      "img": "img/piedra_lisa.svg",
-      "nombre": "Piedra lisa",
-      "tacto": "liso",
-      "sonido": "toc"
-    },
-    "bola_nieve": {
-      "img": "img/bola_nieve.svg",
-      "nombre": "Bola de nieve",
-      "tacto": "frio",
-      "sonido": "nieve"
-    },
-    "piedra_blanca": {
-      "img": "img/piedra_blanca.svg",
-      "nombre": "Piedra blanca",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "malla_metalica": {
-      "img": "img/malla_metalica.svg",
-      "nombre": "Malla metálica",
-      "tacto": "duro",
-      "sonido": "metal"
-    },
-    "papel_bond": {
-      "img": "img/papel_bond.svg",
-      "nombre": "Hoja de papel bond",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "almohadilla_seda": {
-      "img": "img/almohadilla_seda.svg",
-      "nombre": "Almohadilla de seda",
-      "tacto": "suave",
-      "sonido": "seda"
-    },
-    "plastico_burbujas": {
-      "img": "img/plastico_burbujas.svg",
-      "nombre": "Plástico de burbujas",
-      "tacto": "poroso",
-      "sonido": "pop"
-    },
-    "manzana": {
-      "img": "img/manzana.svg",
-      "nombre": "Manzana",
-      "tacto": "liso",
-      "sonido": "tap"
-    },
-    "saco_yute": {
-      "img": "img/saco_yute.svg",
-      "nombre": "Saco de yute",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "papel_periodico": {
-      "img": "img/papel_periodico.svg",
-      "nombre": "Papel de periódico",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "esponja_alambre": {
-      "img": "img/esponja_alambre.svg",
-      "nombre": "Esponja de alambre",
-      "tacto": "aspero",
-      "sonido": "metal"
-    },
-    "hielo": {
-      "img": "img/hielo.svg",
-      "nombre": "Cubito de hielo",
-      "tacto": "frio",
-      "sonido": "hielo"
-    },
-    "hoja_seca": {
-      "img": "img/hoja_seca.svg",
-      "nombre": "Hoja seca",
-      "tacto": "rugoso",
-      "sonido": "crujir"
-    },
-    "madera": {
-      "img": "img/madera.svg",
-      "nombre": "Bloque de madera",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "espuma": {
-      "img": "img/espuma.svg",
-      "nombre": "Bloque de espuma",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "piedra_pomez": {
-      "img": "img/piedra_pomez.svg",
-      "nombre": "Piedra pómez",
-      "tacto": "aspero",
-      "sonido": "croc"
-    }
   },
   "niveles": [
     {
       "id": "5",
       "edad": "5-6 años",
-      "titulo": "El Laboratorio de Texturas",
-      "escenario": "laboratorio",
-      "retos": [
-        {
-          "id": "esponja",
-          "titulo": "Identificación de la Textura Porosa y Flexible (Esponja)",
-          "propiedad": "Porosidad",
-          "categoria": "Poroso/Flexible",
-          "modelo": "esponja",
-          "nombres": {
-            "esponja": "Esponja de baño"
-          },
-          "opciones": [
-            "madera",
-            "espuma",
-            "piedra_pomez",
-            "vidrio",
-            "pluma"
-          ],
-          "correcto": "espuma",
-          "presentacion": {
-            "voz": "zoe",
-            "texto": "Llegamos al último análisis. La esponja es blanda, llena de diminutos orificios y recupera su forma. Encuentra el objeto que tiene una textura parecida a esponja."
-          },
-          "unir": {
-            "efecto": "compresion",
-            "sonido": "squeezebounce"
-          },
-          "acierto": {
-            "voz": "zoe",
-            "texto": "¡Muy bien! Esponja y Espuma tienen texturas semejantes."
-          },
-          "errorOtro": {
-            "voz": "zeus",
-            "texto": "La esponja se puede apretar y es blanda. Observa nuevamente. ¡Inténtalo otra vez!"
-          },
-          "iOrigen": 4
-        }
-      ],
-      "cierreEscena": {
-        "tipo": "tabla",
-        "titulo": "La Tabla Periódica de Texturas"
-      },
+      "titulo": "El Taller de las Burbujas",
       "cierre": {
         "voz": "zoe",
-        "texto": "¡Excelente! Relacionaste objetos con texturas semejantes."
-      },
-      "premio": {
-        "titulo": "Diploma",
-        "nombre": "Especialista en Análisis de Materiales",
-        "icono": "fa-scroll",
-        "tipo": "diploma"
-      },
-      "microscopio": true
+        "texto": "¡Excelente! Encontraste todas las texturas porosas y flexibles, como la esponja."
+      }
+    }
+  ],
+  "textos": {
+    "tituloJuego": "RELACIONA IGUALES",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      { "personaje": 1, "texto": "¡Hola! Soy Zoe. ¡Bienvenido al Taller de las Burbujas!" },
+      { "personaje": 0, "texto": "¡Yo soy Zeus! Hoy buscamos la textura porosa: blanda, llena de huequitos y que vuelve a su forma." },
+      { "personaje": 1, "texto": "Ojo: algunos objetos tienen huequitos, pero son duros. ¡Tú puedes!" }
+    ],
+    "presentaSala": "¡Este es el Taller de las Burbujas! El escáner aprieta cada material y dibuja cómo rebota.",
+    "demoTexto": "Mira: revienta las tres pompas que tiene encima un objeto y el escáner compara su textura con la del modelo.",
+    "demoAcierto": "¡La almohada se aprieta y vuelve, como el cojín!",
+    "demoFin": "¡Así se juega! Busca lo que se aprieta y vuelve a su forma, no lo que solo tiene huequitos.",
+    "pista": "Pista: busca algo blando, con huequitos, que se pueda apretar y que vuelva a su forma.",
+    "ayuda": "Busca el objeto blando y poroso como la esponja.",
+    "finalZeus": "¡Eres un gran científico de las texturas!",
+    "victoria": "¡CIENTÍFICO DE\nLAS TEXTURAS!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "juego": {
+    "ayudaMs": 10000,
+    "vozPausaMs": 2200,
+    "pistaTras": 2,
+    "opciones": 5
+  },
+  "demo": {
+    "modelo": "cojin",
+    "pareja": "almohada",
+    "opciones": ["cuchara", "almohada", "ramita"]
+  },
+  "grupos": {
+    "poroso": { "nombre": "poroso y flexible", "anim": "poroso", "sonido": "squish", "onda": "rebote", "color": "#fff9db" },
+    "rigido": { "nombre": "rígido", "anim": "rigido", "sonido": "toc", "onda": "escalones", "color": "#f4e2c8" },
+    "aspero": { "nombre": "áspero", "anim": "rasposo", "sonido": "rasc", "onda": "crestas", "color": "#ffe8cc" },
+    "liso": { "nombre": "liso y duro", "anim": "pulido", "sonido": "tap", "onda": "pulida", "color": "#e7f5ff" },
+    "ligero": { "nombre": "ligero", "anim": "ligero", "sonido": "papel", "onda": "pluma", "color": "#f8f0fc" }
+  },
+  "frasesError": {
+    "rigido": { "extra": "{Demostrativo} {corto} es dur{a|o}: no se aprieta." },
+    "aspero": { "extra": "{Demostrativo} {corto} es ásper{a|o} y dur{a|o}: raspa." },
+    "liso": { "extra": "{Demostrativo} {corto} es lis{a|o} y dur{a|o}: no tiene huequitos." },
+    "ligero": { "extra": "{Demostrativo} {corto} es livian{a|o}, pero no se aprieta." },
+    "gemelo": "Se parece por fuera, pero es dur{a|o}: no se aprieta."
+  },
+  "objetos": {
+    "esponja": { "nombre": "Esponja de baño", "corto": "Esponja", "genero": "f", "grupo": "poroso", "tipo": "esponja", "sonido": "squish", "protagonista": true, "gemelos": ["bloqueMadera", "piedraPomez"] },
+    "espuma": { "nombre": "Bloque de espuma", "corto": "Espuma", "genero": "f", "grupo": "poroso", "tipo": "espuma", "sonido": "squish", "gemelos": ["cemento", "ladrillo"] },
+    "pelotaEspuma": { "nombre": "Pelota de espuma", "corto": "Pelota de espuma", "genero": "f", "grupo": "poroso", "tipo": "pelota", "sonido": "squish", "gemelos": ["canica", "coco"] },
+    "colchon": { "nombre": "Colchón de espuma", "corto": "Colchón", "genero": "m", "grupo": "poroso", "tipo": "espuma", "sonido": "fluff", "gemelos": ["bloqueMadera", "ladrillo"] },
+    "esponjaMar": { "nombre": "Esponja de mar", "corto": "Esponja de mar", "genero": "f", "grupo": "poroso", "tipo": "esponja", "sonido": "squish", "gemelos": ["piedraPomez", "coco"] },
+    "esponjaMaquillaje": { "nombre": "Esponja de maquillaje", "corto": "Esponjita", "genero": "f", "grupo": "poroso", "tipo": "esponjita", "sonido": "squish", "gemelos": ["ladrillo", "cemento"] },
+    "ponque": { "nombre": "Ponqué esponjoso", "corto": "Ponqué", "genero": "m", "grupo": "poroso", "tipo": "pastel", "sonido": "fluff", "noModelo": true },
+
+    "bloqueMadera": { "nombre": "Bloque de madera", "corto": "Madera", "genero": "f", "grupo": "rigido", "tipo": "madera", "sonido": "toc" },
+    "cemento": { "nombre": "Bloque de cemento", "corto": "Cemento", "genero": "m", "grupo": "rigido", "tipo": "piedra", "sonido": "toc" },
+    "coco": { "nombre": "Coco", "corto": "Coco", "genero": "m", "grupo": "rigido", "tipo": "fruto", "sonido": "toc" },
+    "nuez": { "nombre": "Nuez", "corto": "Nuez", "genero": "f", "grupo": "rigido", "tipo": "semilla", "sonido": "croc" },
+
+    "piedraPomez": { "nombre": "Piedra pómez", "corto": "Piedra pómez", "genero": "f", "grupo": "aspero", "tipo": "piedra", "sonido": "rasc" },
+    "lija": { "nombre": "Hoja de lija", "corto": "Lija", "genero": "f", "grupo": "aspero", "tipo": "hoja", "sonido": "rasc" },
+    "ladrillo": { "nombre": "Ladrillo", "corto": "Ladrillo", "genero": "m", "grupo": "aspero", "tipo": "piedra", "sonido": "rasc" },
+    "corteza": { "nombre": "Corteza de árbol", "corto": "Corteza", "genero": "f", "grupo": "aspero", "tipo": "madera", "sonido": "rasc" },
+    "piedra": { "nombre": "Piedra rugosa", "corto": "Piedra rugosa", "genero": "f", "grupo": "aspero", "tipo": "piedra", "sonido": "rasc" },
+
+    "panelVidrio": { "nombre": "Vidrio", "corto": "Vidrio", "genero": "m", "grupo": "liso", "tipo": "vidrio", "sonido": "tap" },
+    "canica": { "nombre": "Canica de cristal", "corto": "Canica", "genero": "f", "grupo": "liso", "tipo": "esfera", "sonido": "tap" },
+    "espejo": { "nombre": "Espejo", "corto": "Espejo", "genero": "m", "grupo": "liso", "tipo": "vidrio", "sonido": "tap" },
+    "plato": { "nombre": "Plato de porcelana", "corto": "Plato", "genero": "m", "grupo": "liso", "tipo": "loza", "sonido": "tap" },
+    "taza": { "nombre": "Taza de porcelana", "corto": "Taza", "genero": "f", "grupo": "liso", "tipo": "loza", "sonido": "tap" },
+    "piedraLisa": { "nombre": "Piedra lisa de río", "corto": "Piedra lisa", "genero": "f", "grupo": "liso", "tipo": "piedra", "sonido": "toc" },
+    "cantoBlanco": { "nombre": "Canto blanco de río", "corto": "Canto blanco", "genero": "m", "grupo": "liso", "tipo": "piedra", "sonido": "toc" },
+
+    "pluma": { "nombre": "Pluma", "corto": "Pluma", "genero": "f", "grupo": "ligero", "tipo": "pluma", "sonido": "papel" },
+    "hojaSeca": { "nombre": "Hoja seca", "corto": "Hoja seca", "genero": "f", "grupo": "ligero", "tipo": "hoja", "sonido": "crunch" },
+    "papelPeriodico": { "nombre": "Papel periódico", "corto": "Papel periódico", "genero": "m", "grupo": "ligero", "tipo": "papel", "sonido": "papel" },
+    "seda": { "nombre": "Pañuelo de seda", "corto": "Seda", "genero": "f", "grupo": "ligero", "tipo": "tela", "sonido": "papel" },
+
+    "cojin": { "nombre": "Cojín", "corto": "Cojín", "genero": "m", "grupo": "demo", "grupoVis": "poroso", "tipo": "cojin", "sonido": "fluff" },
+    "almohada": { "nombre": "Almohada", "corto": "Almohada", "genero": "f", "grupo": "demo", "grupoVis": "poroso", "tipo": "cojin", "sonido": "fluff" },
+    "cuchara": { "nombre": "Cuchara", "corto": "Cuchara", "genero": "f", "grupo": "demo", "grupoVis": "liso", "tipo": "metal", "sonido": "tap" },
+    "ramita": { "nombre": "Ramita seca", "corto": "Ramita", "genero": "f", "grupo": "demo", "grupoVis": "rigido", "tipo": "madera", "sonido": "crunch" }
+  },
+  "actividades": [
+    {
+      "id": "burbujas",
+      "mecanica": "burbujas",
+      "etiqueta": "NIVEL 1",
+      "nombre": "¡El Escáner de Esponjas!",
+      "escenario": "El laboratorio de burbujas",
+      "sub": "Revienta las 3 pompas que tiene encima un objeto",
+      "color": "#0ca678",
+      "retos": [
+        {
+          "modelo": "esponja",
+          "pareja": "espuma",
+          "fijas": ["bloqueMadera", "piedraPomez", "panelVidrio", "pluma"],
+          "presentacion": { "voz": "zoe", "texto": "Llegamos al último análisis. La esponja es blanda, llena de diminutos orificios y recupera su forma. Encuentra el objeto que tiene una textura parecida a esponja." },
+          "acierto": { "voz": "zoe", "texto": "¡Muy bien! Esponja y Espuma tienen texturas semejantes." },
+          "errorFijo": { "voz": "zeus", "texto": "La esponja se puede apretar y es blanda. Observa nuevamente. ¡Inténtalo otra vez!" },
+          "respaldo": { "modelo": "esponja", "opciones": ["espuma", "bloqueMadera", "piedraPomez", "panelVidrio", "pluma"] }
+        },
+        { "modelo": "grupo:poroso", "respaldo": { "modelo": "colchon", "opciones": ["pelotaEspuma", "bloqueMadera", "ladrillo", "plato", "hojaSeca"] } },
+        { "modelo": "grupo:poroso", "respaldo": { "modelo": "esponjaMar", "opciones": ["ponque", "coco", "piedraPomez", "espejo", "seda"] } },
+        { "modelo": "grupo:poroso", "respaldo": { "modelo": "espuma", "opciones": ["esponjaMaquillaje", "cemento", "lija", "canica", "papelPeriodico"] } }
+      ],
+      "presentacionCorta": { "voz": "zoe", "texto": "Escaneamos {el modelo}: es bland{a|o} y con huequitos. ¿Cuál de estos 5 objetos es poroso igual? Revienta sus 3 pompas." },
+      "acierto": { "voz": "zoe", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zeus", "texto": "{El modelo} se puede apretar y es bland{a|o}. Observa nuevamente. ¡Inténtalo otra vez!" },
+      "completo": { "voz": "zoe", "texto": "¡Escaneo completo! El escáner encontró todas las parejas porosas." },
+      "ayuda": "Toca una por una las 3 pompas que flotan encima de un objeto."
+    },
+    {
+      "id": "columpio",
+      "mecanica": "columpio",
+      "etiqueta": "NIVEL 2",
+      "nombre": "¡El Cubo Columpio!",
+      "escenario": "El parque acuático",
+      "sub": "Toca cuando el cubo pase encima del objeto poroso",
+      "color": "#1c7ed6",
+      "retos": [
+        { "modelo": "esponja", "respaldo": { "modelo": "esponja", "opciones": ["colchon", "bloqueMadera", "ladrillo", "canica", "seda"] } },
+        { "modelo": "grupo:poroso", "respaldo": { "modelo": "pelotaEspuma", "opciones": ["ponque", "coco", "piedra", "canica", "pluma"] } },
+        { "modelo": "grupo:poroso", "respaldo": { "modelo": "esponjaMaquillaje", "opciones": ["espuma", "cemento", "ladrillo", "taza", "hojaSeca"] } },
+        { "modelo": "grupo:poroso", "respaldo": { "modelo": "colchon", "opciones": ["esponjaMar", "bloqueMadera", "corteza", "plato", "papelPeriodico"] } }
+      ],
+      "presentacion": { "voz": "zoe", "texto": "¡En el parque acuático hay un cubo que se columpia! Toca cuando pase encima del objeto que sea blando y poroso como la esponja." },
+      "presentacionCorta": { "voz": "zoe", "texto": "Ahora el modelo es {el modelo}. Toca cuando el cubo pase encima del objeto poroso." },
+      "acierto": { "voz": "zoe", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zeus", "texto": "{El modelo} se puede apretar y es bland{a|o}. Observa nuevamente. ¡Inténtalo otra vez!" },
+      "completo": { "voz": "zoe", "texto": "¡Qué buena puntería! El cubo pescó todas las parejas porosas." },
+      "ayuda": "Mira el cubo que se columpia. Cuando esté justo encima de un objeto, toca la pantalla."
+    },
+    {
+      "id": "ducha",
+      "mecanica": "ducha",
+      "etiqueta": "NIVEL 3",
+      "nombre": "¡La Ducha de Burbujas!",
+      "escenario": "El baño gigante",
+      "sub": "Mueve la tina y atrapa el objeto poroso que cae",
+      "color": "#f08c00",
+      "retos": [
+        { "modelo": "esponja", "respaldo": { "modelo": "esponja", "opciones": ["esponjaMaquillaje", "piedraPomez", "coco", "espejo", "papelPeriodico"] } },
+        { "modelo": "grupo:poroso", "respaldo": { "modelo": "espuma", "opciones": ["colchon", "cemento", "lija", "plato", "pluma"] } },
+        { "modelo": "grupo:poroso", "respaldo": { "modelo": "esponjaMar", "opciones": ["pelotaEspuma", "coco", "piedraPomez", "taza", "seda"] } },
+        { "modelo": "grupo:poroso", "respaldo": { "modelo": "pelotaEspuma", "opciones": ["ponque", "nuez", "ladrillo", "canica", "hojaSeca"] } }
+      ],
+      "presentacion": { "voz": "zoe", "texto": "¡En el baño gigante caen objetos de la ducha! Mueve la tina y atrapa el que sea blando y poroso como la esponja." },
+      "presentacionCorta": { "voz": "zoe", "texto": "En la repisa está {el modelo}. Mueve la tina y atrapa el objeto poroso cuando caiga." },
+      "acierto": { "voz": "zoe", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zeus", "texto": "{El modelo} se puede apretar y es bland{a|o}. Observa nuevamente. ¡Inténtalo otra vez!" },
+      "completo": { "voz": "zoe", "texto": "¡Qué baño de burbujas! Atrapaste todas las parejas porosas." },
+      "ayuda": "Arrastra la tina de lado a lado y ponla debajo del objeto que cae."
+    },
+    {
+      "id": "estanque",
+      "mecanica": "estanque",
+      "etiqueta": "NIVEL 4",
+      "nombre": "¡El Estanque de los Nenúfares!",
+      "escenario": "El estanque del jardín",
+      "sub": "Toca los nenúfares para hacer un camino hasta el objeto poroso",
+      "color": "#7048e8",
+      "retos": [
+        { "modelo": "esponja", "respaldo": { "modelo": "esponja", "opciones": ["pelotaEspuma", "bloqueMadera", "corteza", "taza", "pluma"] } },
+        { "modelo": "grupo:poroso", "respaldo": { "modelo": "colchon", "opciones": ["esponjaMaquillaje", "bloqueMadera", "piedra", "espejo", "seda"] } },
+        { "modelo": "grupo:poroso", "respaldo": { "modelo": "espuma", "opciones": ["esponjaMar", "nuez", "ladrillo", "piedraLisa", "hojaSeca"] } },
+        { "modelo": "grupo:poroso", "respaldo": { "modelo": "esponjaMar", "opciones": ["ponque", "coco", "piedraPomez", "cantoBlanco", "papelPeriodico"] } }
+      ],
+      "presentacion": { "voz": "zoe", "texto": "¡Esponjín quiere cruzar el estanque! Toca los nenúfares, uno tras otro, para hacerle un camino hasta el objeto blando y poroso como la esponja." },
+      "presentacionCorta": { "voz": "zoe", "texto": "En el muelle está {el modelo}. Haz un camino de nenúfares hasta el objeto poroso." },
+      "acierto": { "voz": "zoe", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zeus", "texto": "{El modelo} se puede apretar y es bland{a|o}. Observa nuevamente. ¡Inténtalo otra vez!" },
+      "completo": { "voz": "zoe", "texto": "¡Esponjín cruzó el estanque! Encontraste todas las parejas porosas." },
+      "ayuda": "Toca el nenúfar que está delante de Esponjín. Sigue tocando hacia arriba hasta llegar a un objeto."
     }
   ]
 }

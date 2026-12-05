@@ -1,256 +1,25 @@
 {
   "nombre": "¡Buscando La Pareja Pulida Del Vidrio!",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: busca el objeto con la textura parecida y llévalo junto al modelo.",
-    "demostracionAcierto": "¡Así se relaciona! Las dos plumas tienen la misma textura.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a buscar objetos con texturas parecidas!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Mira el objeto modelo y encuentra su pareja."
-      },
-      {
-        "personaje": 1,
-        "texto": "Toca, compara y relaciona. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
+    "tema": "multisensorial",
     "cierre": "../../../sounds/victory.mp3",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "modelo": "pluma",
-    "pareja": "pluma"
-  },
-  "materiales": {
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Copo de algodón",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "peluche": {
-      "img": "img/peluche.svg",
-      "nombre": "Peluche",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "piedra": {
-      "img": "img/piedra.svg",
-      "nombre": "Piedra",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza de árbol",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Manta de seda",
-      "tacto": "liso",
-      "sonido": "seda"
-    },
-    "piedra_rugosa": {
-      "img": "img/piedra_rugosa.svg",
-      "nombre": "Piedra rugosa",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "tela": {
-      "img": "img/tela_suave.svg",
-      "nombre": "Tela suave",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "tacto": "liso",
-      "sonido": "ting"
-    },
-    "piedra_lisa": {
-      "img": "img/piedra_lisa.svg",
-      "nombre": "Piedra lisa",
-      "tacto": "liso",
-      "sonido": "toc"
-    },
-    "bola_nieve": {
-      "img": "img/bola_nieve.svg",
-      "nombre": "Bola de nieve",
-      "tacto": "frio",
-      "sonido": "nieve"
-    },
-    "piedra_blanca": {
-      "img": "img/piedra_blanca.svg",
-      "nombre": "Piedra blanca",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "malla_metalica": {
-      "img": "img/malla_metalica.svg",
-      "nombre": "Malla metálica",
-      "tacto": "duro",
-      "sonido": "metal"
-    },
-    "papel_bond": {
-      "img": "img/papel_bond.svg",
-      "nombre": "Hoja de papel bond",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "almohadilla_seda": {
-      "img": "img/almohadilla_seda.svg",
-      "nombre": "Almohadilla de seda",
-      "tacto": "suave",
-      "sonido": "seda"
-    },
-    "plastico_burbujas": {
-      "img": "img/plastico_burbujas.svg",
-      "nombre": "Plástico de burbujas",
-      "tacto": "poroso",
-      "sonido": "pop"
-    },
-    "manzana": {
-      "img": "img/manzana.svg",
-      "nombre": "Manzana",
-      "tacto": "liso",
-      "sonido": "tap"
-    },
-    "saco_yute": {
-      "img": "img/saco_yute.svg",
-      "nombre": "Saco de yute",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "papel_periodico": {
-      "img": "img/papel_periodico.svg",
-      "nombre": "Papel de periódico",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "esponja_alambre": {
-      "img": "img/esponja_alambre.svg",
-      "nombre": "Esponja de alambre",
-      "tacto": "aspero",
-      "sonido": "metal"
-    },
-    "hielo": {
-      "img": "img/hielo.svg",
-      "nombre": "Cubito de hielo",
-      "tacto": "frio",
-      "sonido": "hielo"
-    },
-    "hoja_seca": {
-      "img": "img/hoja_seca.svg",
-      "nombre": "Hoja seca",
-      "tacto": "rugoso",
-      "sonido": "crujir"
-    },
-    "madera": {
-      "img": "img/madera.svg",
-      "nombre": "Bloque de madera",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "espuma": {
-      "img": "img/espuma.svg",
-      "nombre": "Bloque de espuma",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "piedra_pomez": {
-      "img": "img/piedra_pomez.svg",
-      "nombre": "Piedra pómez",
-      "tacto": "aspero",
-      "sonido": "croc"
-    }
   },
   "niveles": [
     {
       "id": "3",
       "edad": "3-4 años",
       "titulo": "El Espejo Mágico de Texturas Parecidas",
-      "escenario": "espejo",
-      "retos": [
-        {
-          "id": "vidrio",
-          "titulo": "¡Buscando la Pareja Pulida del Vidrio!",
-          "asociacion": "Lisa / Deslizante",
-          "modelo": "vidrio",
-          "nombres": {
-            "vidrio": "Bloque de vidrio transparente"
-          },
-          "opciones": [
-            "peluche",
-            "piedra_lisa",
-            "algodon",
-            "lija"
-          ],
-          "correcto": "piedra_lisa",
-          "presentacion": {
-            "voz": "zeus",
-            "texto": "¡Último reto de las parejas! El vidrio es duro, frío y muy liso. Encuentra el objeto que tiene una textura parecida al vidrio."
-          },
-          "unir": {
-            "efecto": "brillan",
-            "sonido": "brillo"
-          },
-          "acierto": {
-            "voz": "zeus",
-            "texto": "¡Muy bien! Vidrio y Piedra lisa tienen texturas semejantes."
-          },
-          "errores": [
-            {
-              "objetos": [
-                "peluche",
-                "algodon"
-              ],
-              "voz": "zoe",
-              "texto": "¡Ese objeto se hunde! El vidrio es duro y súper liso. ¡Inténtalo otra vez!",
-              "efecto": "rebotaSinDeslizar",
-              "sonido": "boing"
-            }
-          ],
-          "errorOtro": {
-            "voz": "zoe",
-            "texto": "¡Inténtalo otra vez!"
-          },
-          "iOrigen": 3
-        }
-      ],
       "cierreEscena": {
         "tipo": "mural",
         "titulo": "El Gran Mural de las Parejas"
@@ -265,6 +34,1024 @@
         "icono": "fa-medal",
         "tipo": "medalla"
       }
+    }
+  ],
+  "textos": {
+    "tituloJuego": "RELACIONA IGUALES",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      {
+        "personaje": 1,
+        "texto": "¡Hola! Soy Zoe. ¡Hoy el vidrio busca a sus parejas pulidas!"
+      },
+      {
+        "personaje": 0,
+        "texto": "¡Yo soy Zeus! Vamos a la pista, a la sala de luz, al taller y a la galería."
+      },
+      {
+        "personaje": 1,
+        "texto": "Prueba, mira y compara. ¡Tú puedes!"
+      }
+    ],
+    "presentaSala": "¡Este es el Laboratorio Mágico de las Superficies! Mira el vidrio: es duro y muy liso.",
+    "demoTexto": "Mira, el vidrio es duro y muy liso. ¡Se desliza! Toca un objeto para subirlo y baja la palanca.",
+    "demoAcierto": "¡La cuchara también es lisa y dura, igual que el vidrio!",
+    "demoFin": "¡Así se juega! Toca un objeto, baja la palanca y busca el que se desliza como el vidrio.",
+    "pista": "Pista: busca algo duro y liso, que brille y se deslice, sin granitos y que no se hunda.",
+    "ayuda": "Busca el objeto que es liso y duro como el vidrio.",
+    "medalla": "Maestro de las Semejanzas Sensoriales",
+    "finalZeus": "¡Te ganaste la medalla de Maestro de las Semejanzas Sensoriales!",
+    "victoria": "¡MAESTRO DE LAS\nSEMEJANZAS SENSORIALES!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "juego": {
+    "ayudaMs": 9000,
+    "vozPausaMs": 2200,
+    "pistaTras": 2
+  },
+  "demo": {
+    "modelo": "bloqueVidrio",
+    "pareja": "cuchara",
+    "opciones": [
+      "cuchara",
+      "pluma",
+      "cemento"
+    ]
+  },
+  "grupos": {
+    "pulido": {
+      "nombre": "liso y duro",
+      "lejanos": [
+        "blando",
+        "aspero"
+      ],
+      "acento": "#fff3bf",
+      "fusion": "cristal",
+      "anim": "liso",
+      "sonido": "ting",
+      "rasgo": "es lis{a|o} y dur{a|o}"
+    },
+    "blando": {
+      "nombre": "blandito",
+      "acento": "#ffc9de",
+      "fusion": "nube",
+      "anim": "poroso",
+      "sonido": "squish",
+      "rasgo": "se hunde"
+    },
+    "aspero": {
+      "nombre": "rasposo",
+      "acento": "#f59f00",
+      "fusion": "roca",
+      "anim": "rasposo",
+      "sonido": "rasc",
+      "rasgo": "raspa"
+    }
+  },
+  "frasesError": {
+    "blando": {
+      "extra": "{Demostrativo} {nombre} es blandit{a|o} y se hunde.",
+      "transparente": "{Demostrativo} {nombre} brilla, pero tiembla y se hunde."
+    },
+    "aspero": {
+      "extra": "{Demostrativo} {nombre} raspa y frena.",
+      "canto": "{Demostrativo} {nombre} es dur{a|o}, pero tiene granitos."
+    }
+  },
+  "objetos": {
+    "bloqueVidrio": {
+      "nombre": "Bloque de vidrio transparente",
+      "corto": "Vidrio",
+      "genero": "m",
+      "grupo": "pulido",
+      "tipo": "cristal",
+      "descripcion": "Prisma macizo transparente de aristas redondeadas; bordes azul verdoso, reflejos fijos arriba, un brillo diagonal que lo recorre, chispas de arcoíris en dos aristas y el fondo visto a través con un leve corrimiento.",
+      "rasgos": [
+        "duro",
+        "liso",
+        "pulido",
+        "deslizante",
+        "transparente"
+      ],
+      "sonido": "ting",
+      "transparente": true,
+      "pareja": "piedraLisa",
+      "protagonista": true,
+      "deslizar": {
+        "tramos": 5,
+        "estilo": "resbala"
+      }
+    },
+    "piedraLisa": {
+      "nombre": "Piedra lisa",
+      "corto": "Piedra lisa",
+      "genero": "f",
+      "grupo": "pulido",
+      "tipo": "piedra",
+      "descripcion": "Canto gris claro, ovalado y brillante, con un reflejo largo arriba.",
+      "rasgos": [
+        "dura",
+        "lisa",
+        "pulida"
+      ],
+      "sonido": "toc",
+      "gemelo": "piedra",
+      "deslizar": {
+        "tramos": 5,
+        "estilo": "resbala"
+      }
+    },
+    "piedraPulida": {
+      "nombre": "Piedra pulida",
+      "corto": "Piedra pulida",
+      "genero": "f",
+      "grupo": "pulido",
+      "tipo": "piedra",
+      "descripcion": "Canto negro brillante con vetas blancas y un reflejo duro.",
+      "rasgos": [
+        "dura",
+        "lisa",
+        "pulida"
+      ],
+      "sonido": "toc",
+      "gemelo": "piedra"
+    },
+    "cristal": {
+      "nombre": "Lámina de cristal",
+      "corto": "Lámina de cristal",
+      "genero": "f",
+      "grupo": "pulido",
+      "tipo": "cristal",
+      "descripcion": "Lámina cuadrada transparente de bordes redondeados con marco de luz.",
+      "rasgos": [
+        "dura",
+        "lisa",
+        "transparente"
+      ],
+      "sonido": "ting",
+      "gemelo": "gelatina",
+      "transparente": true
+    },
+    "plasticoLiso": {
+      "nombre": "Cubo de plástico liso",
+      "corto": "Cubo de plástico",
+      "genero": "m",
+      "grupo": "pulido",
+      "tipo": "juguete",
+      "descripcion": "Cubo de juguete azul con esquinas redondas y brillo de plástico.",
+      "rasgos": [
+        "duro",
+        "liso"
+      ],
+      "sonido": "toc",
+      "gemelo": "esponja"
+    },
+    "canica": {
+      "nombre": "Canica de cristal",
+      "corto": "Canica",
+      "genero": "f",
+      "grupo": "pulido",
+      "tipo": "cristal",
+      "descripcion": "Bolita de cristal transparente con una espiral de color por dentro.",
+      "rasgos": [
+        "dura",
+        "lisa",
+        "transparente"
+      ],
+      "sonido": "ting",
+      "gemelo": "gelatina",
+      "transparente": true,
+      "deslizar": {
+        "tramos": 5,
+        "estilo": "rueda"
+      }
+    },
+    "cantoBlanco": {
+      "nombre": "Piedra de río",
+      "corto": "Piedra de río",
+      "genero": "f",
+      "grupo": "pulido",
+      "tipo": "piedra",
+      "descripcion": "Canto claro y redondeado por el agua, liso al tacto.",
+      "rasgos": [
+        "dura",
+        "lisa"
+      ],
+      "sonido": "toc",
+      "gemelo": "piedraPomez"
+    },
+    "azulejo": {
+      "nombre": "Azulejo",
+      "corto": "Azulejo",
+      "genero": "m",
+      "grupo": "pulido",
+      "tipo": "loza",
+      "descripcion": "Baldosa cuadrada azul brillante, del tamaño del ladrillo.",
+      "rasgos": [
+        "duro",
+        "liso",
+        "brillante"
+      ],
+      "sonido": "ting",
+      "gemelo": "ladrillo"
+    },
+    "espejo": {
+      "nombre": "Espejo de mano",
+      "corto": "Espejo",
+      "genero": "m",
+      "grupo": "pulido",
+      "tipo": "espejo",
+      "descripcion": "Espejo redondo de mano con marco y reflejo.",
+      "rasgos": [
+        "duro",
+        "liso",
+        "brillante"
+      ],
+      "sonido": "ting"
+    },
+    "plato": {
+      "nombre": "Plato",
+      "corto": "Plato",
+      "genero": "m",
+      "grupo": "pulido",
+      "tipo": "loza",
+      "descripcion": "Plato de loza blanco y brillante.",
+      "rasgos": [
+        "duro",
+        "liso"
+      ],
+      "sonido": "ting"
+    },
+    "taza": {
+      "nombre": "Taza",
+      "corto": "Taza",
+      "genero": "f",
+      "grupo": "pulido",
+      "tipo": "loza",
+      "descripcion": "Taza de loza brillante con asa.",
+      "rasgos": [
+        "dura",
+        "lisa"
+      ],
+      "sonido": "ting"
+    },
+    "peluche": {
+      "nombre": "Osito de peluche",
+      "corto": "Peluche",
+      "genero": "m",
+      "grupo": "blando",
+      "tipo": "peluche",
+      "descripcion": "Osito de pelaje suave y mullido.",
+      "rasgos": [
+        "suave",
+        "blando"
+      ],
+      "sonido": "fluff",
+      "anim": "suave",
+      "deslizar": {
+        "tramos": 2,
+        "estilo": "frena"
+      }
+    },
+    "algodon": {
+      "nombre": "Copo de algodón",
+      "corto": "Algodón",
+      "genero": "m",
+      "grupo": "blando",
+      "tipo": "copo",
+      "descripcion": "Copo blanco, esponjoso y ligero.",
+      "rasgos": [
+        "suave",
+        "blando"
+      ],
+      "sonido": "fluff",
+      "anim": "suave",
+      "deslizar": {
+        "tramos": 1,
+        "estilo": "aplasta"
+      }
+    },
+    "esponja": {
+      "nombre": "Esponja suave",
+      "corto": "Esponja",
+      "genero": "f",
+      "grupo": "blando",
+      "tipo": "esponja",
+      "descripcion": "Esponja amarilla con huequitos, blandita.",
+      "rasgos": [
+        "blanda",
+        "porosa"
+      ],
+      "sonido": "squish",
+      "deslizar": {
+        "tramos": 2,
+        "estilo": "aplasta"
+      }
+    },
+    "telaSuave": {
+      "nombre": "Tela suave",
+      "corto": "Tela suave",
+      "genero": "f",
+      "grupo": "blando",
+      "tipo": "tela",
+      "descripcion": "Rollo de tela celeste de tejido fino con un tramo desenrollado.",
+      "rasgos": [
+        "suave",
+        "blanda"
+      ],
+      "sonido": "fluff",
+      "anim": "suave",
+      "deslizar": {
+        "tramos": 2,
+        "estilo": "frena"
+      }
+    },
+    "pompon": {
+      "nombre": "Pompón",
+      "corto": "Pompón",
+      "genero": "m",
+      "grupo": "blando",
+      "tipo": "copo",
+      "descripcion": "Bolita de lana esponjosa.",
+      "rasgos": [
+        "suave",
+        "blando"
+      ],
+      "sonido": "fluff",
+      "anim": "suave",
+      "deslizar": {
+        "tramos": 1,
+        "estilo": "aplasta"
+      }
+    },
+    "malvavisco": {
+      "nombre": "Malvavisco",
+      "corto": "Malvavisco",
+      "genero": "m",
+      "grupo": "blando",
+      "tipo": "dulce",
+      "descripcion": "Malvavisco rosado y blandito.",
+      "rasgos": [
+        "blando",
+        "esponjoso"
+      ],
+      "sonido": "squish",
+      "deslizar": {
+        "tramos": 2,
+        "estilo": "aplasta"
+      }
+    },
+    "espuma": {
+      "nombre": "Bloque de espuma",
+      "corto": "Espuma",
+      "genero": "f",
+      "grupo": "blando",
+      "tipo": "bloque",
+      "descripcion": "Bloque verde de espuma con poros.",
+      "rasgos": [
+        "blanda",
+        "porosa"
+      ],
+      "sonido": "squish",
+      "deslizar": {
+        "tramos": 2,
+        "estilo": "frena"
+      }
+    },
+    "cobija": {
+      "nombre": "Cobija",
+      "corto": "Cobija",
+      "genero": "f",
+      "grupo": "blando",
+      "tipo": "tela",
+      "descripcion": "Cobija doblada, gruesa y mullida.",
+      "rasgos": [
+        "suave",
+        "blanda"
+      ],
+      "sonido": "fluff",
+      "anim": "suave",
+      "deslizar": {
+        "tramos": 2,
+        "estilo": "frena"
+      }
+    },
+    "gelatina": {
+      "nombre": "Gelatina",
+      "corto": "Gelatina",
+      "genero": "f",
+      "grupo": "blando",
+      "tipo": "cristal",
+      "descripcion": "Cubo transparente verde limón que tiembla: parece vidrio, pero se hunde.",
+      "rasgos": [
+        "blanda",
+        "transparente",
+        "temblorosa"
+      ],
+      "sonido": "squish",
+      "transparente": true,
+      "matiz": "transparente",
+      "deslizar": {
+        "tramos": 2,
+        "estilo": "aplasta"
+      }
+    },
+    "lija": {
+      "nombre": "Hoja de lija",
+      "corto": "Lija",
+      "genero": "f",
+      "grupo": "aspero",
+      "tipo": "hoja",
+      "descripcion": "Rectángulo color arena lleno de granitos.",
+      "rasgos": [
+        "áspera",
+        "rasposa"
+      ],
+      "sonido": "rasc",
+      "deslizar": {
+        "tramos": 2,
+        "estilo": "saltitos"
+      }
+    },
+    "corteza": {
+      "nombre": "Corteza de árbol",
+      "corto": "Corteza",
+      "genero": "f",
+      "grupo": "aspero",
+      "tipo": "madera",
+      "descripcion": "Trozo de corteza con grietas profundas.",
+      "rasgos": [
+        "áspera",
+        "rugosa"
+      ],
+      "sonido": "croc",
+      "deslizar": {
+        "tramos": 2,
+        "estilo": "traba"
+      }
+    },
+    "piedra": {
+      "nombre": "Piedra rugosa",
+      "corto": "Piedra rugosa",
+      "genero": "f",
+      "grupo": "aspero",
+      "tipo": "piedra",
+      "descripcion": "Canto gris con forma de piedra lisa, pero lleno de granitos.",
+      "rasgos": [
+        "áspera",
+        "rugosa"
+      ],
+      "sonido": "croc",
+      "matiz": "canto",
+      "deslizar": {
+        "tramos": 3,
+        "estilo": "traba"
+      }
+    },
+    "roca": {
+      "nombre": "Roca irregular",
+      "corto": "Roca",
+      "genero": "f",
+      "grupo": "aspero",
+      "tipo": "piedra",
+      "descripcion": "Bloque gris pardo de caras irregulares con vetas.",
+      "rasgos": [
+        "áspera",
+        "rugosa"
+      ],
+      "sonido": "croc",
+      "deslizar": {
+        "tramos": 2,
+        "estilo": "traba"
+      }
+    },
+    "ladrillo": {
+      "nombre": "Ladrillo",
+      "corto": "Ladrillo",
+      "genero": "m",
+      "grupo": "aspero",
+      "tipo": "bloque",
+      "descripcion": "Bloque rojizo, plano y rugoso.",
+      "rasgos": [
+        "áspero",
+        "rugoso"
+      ],
+      "sonido": "croc",
+      "deslizar": {
+        "tramos": 2,
+        "estilo": "saltitos"
+      }
+    },
+    "piedraPomez": {
+      "nombre": "Piedra pómez",
+      "corto": "Piedra pómez",
+      "genero": "f",
+      "grupo": "aspero",
+      "tipo": "piedra",
+      "descripcion": "Piedra clara llena de huequitos ásperos.",
+      "rasgos": [
+        "áspera",
+        "porosa"
+      ],
+      "sonido": "croc",
+      "matiz": "canto",
+      "deslizar": {
+        "tramos": 3,
+        "estilo": "traba"
+      }
+    },
+    "estropajo": {
+      "nombre": "Estropajo",
+      "corto": "Estropajo",
+      "genero": "m",
+      "grupo": "aspero",
+      "tipo": "esponja",
+      "descripcion": "Estropajo verde de fibras ásperas.",
+      "rasgos": [
+        "áspero",
+        "rasposo"
+      ],
+      "sonido": "rasc",
+      "deslizar": {
+        "tramos": 2,
+        "estilo": "saltitos"
+      }
+    },
+    "coco": {
+      "nombre": "Coco",
+      "corto": "Coco",
+      "genero": "m",
+      "grupo": "aspero",
+      "tipo": "fruta",
+      "descripcion": "Coco con su cáscara peluda y rugosa.",
+      "rasgos": [
+        "áspero",
+        "rugoso"
+      ],
+      "sonido": "croc",
+      "deslizar": {
+        "tramos": 3,
+        "estilo": "traba"
+      }
+    },
+    "felpudo": {
+      "nombre": "Felpudo",
+      "corto": "Felpudo",
+      "genero": "m",
+      "grupo": "aspero",
+      "tipo": "tela",
+      "descripcion": "Tapete de cerdas duras y ásperas.",
+      "rasgos": [
+        "áspero",
+        "rasposo"
+      ],
+      "sonido": "rasc",
+      "deslizar": {
+        "tramos": 2,
+        "estilo": "saltitos"
+      }
+    },
+    "cuchara": {
+      "nombre": "Cuchara",
+      "corto": "Cuchara",
+      "genero": "f",
+      "grupo": "demo",
+      "grupoVis": "pulido",
+      "tipo": "metal",
+      "descripcion": "Cuchara lisa y brillante (solo para la demo).",
+      "sonido": "ting",
+      "deslizar": {
+        "tramos": 5,
+        "estilo": "resbala"
+      }
+    },
+    "pluma": {
+      "nombre": "Pluma",
+      "corto": "Pluma",
+      "genero": "f",
+      "grupo": "demo",
+      "grupoVis": "blando",
+      "tipo": "pluma",
+      "descripcion": "Pluma suave (solo para la demo).",
+      "sonido": "pluma",
+      "anim": "suave",
+      "deslizar": {
+        "tramos": 1,
+        "estilo": "frena"
+      }
+    },
+    "cemento": {
+      "nombre": "Bloque de cemento",
+      "corto": "Cemento",
+      "genero": "m",
+      "grupo": "demo",
+      "grupoVis": "aspero",
+      "tipo": "bloque",
+      "descripcion": "Bloque de cemento áspero (solo para la demo).",
+      "sonido": "croc",
+      "deslizar": {
+        "tramos": 2,
+        "estilo": "saltitos"
+      }
+    }
+  },
+  "actividades": [
+    {
+      "id": "tobogan",
+      "mecanica": "tobogan",
+      "etiqueta": "ACTIVIDAD 1",
+      "nombre": "¡El Tobogán de las Superficies Pulidas!",
+      "escenario": "La pista de pruebas de superficies",
+      "sub": "Toca un objeto para subirlo y baja la palanca",
+      "color": "#1c7ed6",
+      "palancaPx": 90,
+      "carreraMs": 2200,
+      "tramos": 5,
+      "retos": [
+        {
+          "opciones": 4,
+          "modelo": "bloqueVidrio",
+          "pareja": "piedraLisa",
+          "fijas": [
+            "peluche",
+            "algodon",
+            "lija"
+          ],
+          "evitarPosicion": 1,
+          "errores": {
+            "peluche": {
+              "voz": "zoe",
+              "texto": "¡Ese objeto se hunde! El vidrio es duro y súper liso. ¡Inténtalo otra vez!",
+              "efecto": "rebotaSinDeslizar"
+            },
+            "algodon": {
+              "voz": "zoe",
+              "texto": "¡Ese objeto se hunde! El vidrio es duro y súper liso. ¡Inténtalo otra vez!",
+              "efecto": "rebotaSinDeslizar"
+            },
+            "lija": {
+              "voz": "zeus",
+              "texto": "¡La lija es rasposa! Busca algo duro y liso como el vidrio.",
+              "efecto": "particulasAsperas"
+            }
+          },
+          "presentacion": {
+            "voz": "zeus",
+            "texto": "¡Último reto de las parejas! El vidrio es duro, frío y muy liso. Encuentra el objeto que tiene una textura parecida al vidrio."
+          },
+          "acierto": {
+            "voz": "zeus",
+            "texto": "¡Lo descubriste! ¡La piedra lisa se desliza como el vidrio! ¡Muy bien! Vidrio y piedra lisa tienen texturas semejantes."
+          },
+          "respaldo": {
+            "modelo": "bloqueVidrio",
+            "opciones": [
+              "piedraLisa",
+              "peluche",
+              "algodon",
+              "lija"
+            ]
+          }
+        },
+        {
+          "opciones": 3,
+          "modelo": "grupo:pulido",
+          "distractores": [
+            "blando",
+            "aspero"
+          ],
+          "respaldo": {
+            "modelo": "canica",
+            "opciones": [
+              "azulejo",
+              "pompon",
+              "corteza"
+            ]
+          }
+        },
+        {
+          "opciones": 4,
+          "modelo": "grupo:pulido",
+          "distractores": "otros+gemelo",
+          "respaldo": {
+            "modelo": "taza",
+            "opciones": [
+              "piedraPulida",
+              "esponja",
+              "ladrillo",
+              "roca"
+            ]
+          }
+        },
+        {
+          "opciones": 4,
+          "modelo": "grupo:pulido+gemelo",
+          "distractores": "otros+gemelo",
+          "respaldo": {
+            "modelo": "cristal",
+            "opciones": [
+              "cantoBlanco",
+              "gelatina",
+              "lija",
+              "peluche"
+            ]
+          }
+        }
+      ],
+      "presentacion": {
+        "voz": "zeus",
+        "texto": "¡Último reto de las parejas! El vidrio es duro, frío y muy liso. Encuentra el objeto que tiene una textura parecida al vidrio."
+      },
+      "presentacionCorta": {
+        "voz": "zeus",
+        "texto": "¡Ahora baja {el modelo}! ¿Cuál se desliza igual?"
+      },
+      "acierto": {
+        "voz": "zeus",
+        "texto": "¡Muy bien! {Modelo} y {pareja} se deslizan igual."
+      },
+      "error": {
+        "voz": "zoe",
+        "texto": "¡Ese material se mueve diferente! Busca una superficie lisa y dura."
+      },
+      "completo": {
+        "voz": "zeus",
+        "texto": "¡Qué buena pista! ¡Todas las parejas pulidas se deslizaron!"
+      },
+      "ayuda": "Toca un objeto para subirlo y baja la palanca. ¿Cuál se desliza como el vidrio?"
+    },
+    {
+      "id": "rayo",
+      "mecanica": "rayo",
+      "etiqueta": "ACTIVIDAD 2",
+      "nombre": "¡El Rayo de Luz Revelador!",
+      "escenario": "La sala óptica",
+      "sub": "Mueve el prisma y toca el cristal para lanzar el rayo",
+      "color": "#7048e8",
+      "rielEncajePx": 80,
+      "retos": [
+        {
+          "opciones": 3,
+          "modelo": "bloqueVidrio",
+          "pareja": "piedraLisa",
+          "respaldo": {
+            "modelo": "bloqueVidrio",
+            "opciones": [
+              "piedraLisa",
+              "cobija",
+              "coco"
+            ]
+          }
+        },
+        {
+          "opciones": 3,
+          "modelo": "grupo:pulido",
+          "distractores": [
+            "blando",
+            "aspero"
+          ],
+          "respaldo": {
+            "modelo": "plato",
+            "opciones": [
+              "cristal",
+              "malvavisco",
+              "estropajo"
+            ]
+          }
+        },
+        {
+          "opciones": 4,
+          "modelo": "grupo:pulido",
+          "distractores": "otros+gemelo",
+          "respaldo": {
+            "modelo": "azulejo",
+            "opciones": [
+              "espejo",
+              "ladrillo",
+              "espuma",
+              "felpudo"
+            ]
+          }
+        },
+        {
+          "opciones": 4,
+          "modelo": "grupo:pulido+gemelo",
+          "distractores": "otros+gemelo",
+          "respaldo": {
+            "modelo": "piedraPulida",
+            "opciones": [
+              "plasticoLiso",
+              "piedra",
+              "telaSuave",
+              "corteza"
+            ]
+          }
+        }
+      ],
+      "presentacion": {
+        "voz": "zeus",
+        "texto": "¡Vamos a encender la luz! Toca el cristal y mueve el prisma para mirar cada objeto. ¿Cuál es liso como el vidrio?"
+      },
+      "presentacionCorta": {
+        "voz": "zeus",
+        "texto": "¡Mira {el modelo} con la luz! ¿Cuál brilla igual?"
+      },
+      "acierto": {
+        "voz": "zoe",
+        "texto": "¡Muy bien! ¡{La pareja} y {el modelo} tienen superficies parecidas!"
+      },
+      "error": {
+        "voz": "zeus",
+        "texto": "¡Mira cómo cambia la luz! Busca algo que sea duro y liso."
+      },
+      "completo": {
+        "voz": "zoe",
+        "texto": "¡Qué brillante! ¡La luz encontró todas las superficies pulidas!"
+      },
+      "ayuda": "Mueve el prisma para mirar cada objeto con la luz. Cuando quieras, toca el cristal."
+    },
+    {
+      "id": "taller",
+      "mecanica": "pulido",
+      "etiqueta": "ACTIVIDAD 3",
+      "nombre": "¡El Taller de Pulido Mágico!",
+      "escenario": "El taller de la gran máquina pulidora",
+      "sub": "Pule con golpecitos y lleva el objeto a la bandeja",
+      "color": "#e8590c",
+      "pasadas": 3,
+      "imanPx": 150,
+      "retos": [
+        {
+          "opciones": 3,
+          "modelo": "bloqueVidrio",
+          "pareja": "piedraLisa",
+          "respaldo": {
+            "modelo": "bloqueVidrio",
+            "opciones": [
+              "piedraLisa",
+              "pompon",
+              "roca"
+            ]
+          }
+        },
+        {
+          "opciones": 3,
+          "modelo": "grupo:pulido",
+          "distractores": [
+            "blando",
+            "aspero"
+          ],
+          "respaldo": {
+            "modelo": "espejo",
+            "opciones": [
+              "canica",
+              "algodon",
+              "lija"
+            ]
+          }
+        },
+        {
+          "opciones": 4,
+          "modelo": "grupo:pulido",
+          "distractores": "otros+gemelo",
+          "respaldo": {
+            "modelo": "cantoBlanco",
+            "opciones": [
+              "taza",
+              "piedraPomez",
+              "cobija",
+              "coco"
+            ]
+          }
+        },
+        {
+          "opciones": 4,
+          "modelo": "grupo:pulido+gemelo",
+          "distractores": "otros+gemelo",
+          "respaldo": {
+            "modelo": "plasticoLiso",
+            "opciones": [
+              "azulejo",
+              "esponja",
+              "felpudo",
+              "peluche"
+            ]
+          }
+        }
+      ],
+      "presentacion": {
+        "voz": "zeus",
+        "texto": "¡La máquina pulidora necesita tu ayuda! Pule los objetos con golpecitos y lleva junto al vidrio el que es liso como él."
+      },
+      "presentacionCorta": {
+        "voz": "zeus",
+        "texto": "¡Más objetos para pulir! ¿Cuál es liso como {el modelo}?"
+      },
+      "acierto": {
+        "voz": "zeus",
+        "texto": "¡Excelente! ¡{La pareja} tiene una superficie parecida {al modelo}!"
+      },
+      "error": {
+        "voz": "zoe",
+        "texto": "¡Esa superficie es diferente! Busca una que sea lisa y dura."
+      },
+      "completo": {
+        "voz": "zeus",
+        "texto": "¡Qué gran taller! ¡Pulimos todas las parejas lisas!"
+      },
+      "ayuda": "Dale golpecitos al disco para pulir y lleva a la bandeja el objeto liso como el vidrio."
+    },
+    {
+      "id": "galeria",
+      "mecanica": "galeria",
+      "etiqueta": "ACTIVIDAD 4",
+      "nombre": "¡La Galería de los Cristales Gemelos!",
+      "escenario": "La galería de cristal",
+      "sub": "Sube las persianas y lleva la llave de luz",
+      "color": "#0c8599",
+      "persianaPx": 60,
+      "toqueLargoMs": 500,
+      "imanPx": 140,
+      "retos": [
+        {
+          "opciones": 3,
+          "modelo": "bloqueVidrio",
+          "pareja": "piedraLisa",
+          "respaldo": {
+            "modelo": "bloqueVidrio",
+            "opciones": [
+              "piedraLisa",
+              "telaSuave",
+              "estropajo"
+            ]
+          }
+        },
+        {
+          "opciones": 3,
+          "modelo": "grupo:pulido",
+          "distractores": [
+            "blando",
+            "aspero"
+          ],
+          "respaldo": {
+            "modelo": "taza",
+            "opciones": [
+              "piedraPulida",
+              "espuma",
+              "corteza"
+            ]
+          }
+        },
+        {
+          "opciones": 4,
+          "modelo": "grupo:pulido",
+          "distractores": "otros+gemelo",
+          "respaldo": {
+            "modelo": "canica",
+            "opciones": [
+              "plato",
+              "gelatina",
+              "roca",
+              "algodon"
+            ]
+          }
+        },
+        {
+          "opciones": 4,
+          "modelo": "grupo:pulido+gemelo",
+          "distractores": "otros+gemelo",
+          "respaldo": {
+            "modelo": "cristal",
+            "opciones": [
+              "azulejo",
+              "gelatina",
+              "estropajo",
+              "malvavisco"
+            ]
+          }
+        }
+      ],
+      "presentacion": {
+        "voz": "zeus",
+        "texto": "¡Bienvenido a la galería! Sube las persianas, mira caer la gota y lleva la llave de luz al objeto liso como el vidrio."
+      },
+      "presentacionCorta": {
+        "voz": "zeus",
+        "texto": "¡Nuevas vitrinas! ¿Cuál es lis{a|o} como {el modelo}?"
+      },
+      "acierto": {
+        "voz": "zeus",
+        "texto": "¡Pareja encontrada! ¡{El modelo} y {la pareja} tienen superficies semejantes!"
+      },
+      "error": {
+        "voz": "zoe",
+        "texto": "¡Ese material es diferente! Busca algo duro y liso."
+      },
+      "completo": {
+        "voz": "zeus",
+        "texto": "¡Lo lograste! ¡La galería tiene todos sus cristales gemelos!"
+      },
+      "ayuda": "Sube la persiana con el dedo, mira la gota y lleva la llave de luz al objeto liso."
     }
   ]
 }

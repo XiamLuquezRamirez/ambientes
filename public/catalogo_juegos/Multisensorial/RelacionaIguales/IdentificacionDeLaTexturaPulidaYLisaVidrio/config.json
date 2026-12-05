@@ -1,262 +1,204 @@
 {
   "nombre": "Identificación de la Textura Pulida y Lisa (vidrio)",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: busca el objeto con la textura parecida y llévalo junto al modelo.",
-    "demostracionAcierto": "¡Así se relaciona! Las dos plumas tienen la misma textura.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a buscar objetos con texturas parecidas!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Mira el objeto modelo y encuentra su pareja."
-      },
-      {
-        "personaje": 1,
-        "texto": "Toca, compara y relaciona. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
+    "tema": "multisensorial",
     "cierre": "../../../sounds/victory.mp3",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "modelo": "pluma",
-    "pareja": "pluma"
-  },
-  "materiales": {
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Copo de algodón",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "peluche": {
-      "img": "img/peluche.svg",
-      "nombre": "Peluche",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "piedra": {
-      "img": "img/piedra.svg",
-      "nombre": "Piedra",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza de árbol",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Manta de seda",
-      "tacto": "liso",
-      "sonido": "seda"
-    },
-    "piedra_rugosa": {
-      "img": "img/piedra_rugosa.svg",
-      "nombre": "Piedra rugosa",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "tela": {
-      "img": "img/tela_suave.svg",
-      "nombre": "Tela suave",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "tacto": "liso",
-      "sonido": "ting"
-    },
-    "piedra_lisa": {
-      "img": "img/piedra_lisa.svg",
-      "nombre": "Piedra lisa",
-      "tacto": "liso",
-      "sonido": "toc"
-    },
-    "bola_nieve": {
-      "img": "img/bola_nieve.svg",
-      "nombre": "Bola de nieve",
-      "tacto": "frio",
-      "sonido": "nieve"
-    },
-    "piedra_blanca": {
-      "img": "img/piedra_blanca.svg",
-      "nombre": "Piedra blanca",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "malla_metalica": {
-      "img": "img/malla_metalica.svg",
-      "nombre": "Malla metálica",
-      "tacto": "duro",
-      "sonido": "metal"
-    },
-    "papel_bond": {
-      "img": "img/papel_bond.svg",
-      "nombre": "Hoja de papel bond",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "almohadilla_seda": {
-      "img": "img/almohadilla_seda.svg",
-      "nombre": "Almohadilla de seda",
-      "tacto": "suave",
-      "sonido": "seda"
-    },
-    "plastico_burbujas": {
-      "img": "img/plastico_burbujas.svg",
-      "nombre": "Plástico de burbujas",
-      "tacto": "poroso",
-      "sonido": "pop"
-    },
-    "manzana": {
-      "img": "img/manzana.svg",
-      "nombre": "Manzana",
-      "tacto": "liso",
-      "sonido": "tap"
-    },
-    "saco_yute": {
-      "img": "img/saco_yute.svg",
-      "nombre": "Saco de yute",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "papel_periodico": {
-      "img": "img/papel_periodico.svg",
-      "nombre": "Papel de periódico",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "esponja_alambre": {
-      "img": "img/esponja_alambre.svg",
-      "nombre": "Esponja de alambre",
-      "tacto": "aspero",
-      "sonido": "metal"
-    },
-    "hielo": {
-      "img": "img/hielo.svg",
-      "nombre": "Cubito de hielo",
-      "tacto": "frio",
-      "sonido": "hielo"
-    },
-    "hoja_seca": {
-      "img": "img/hoja_seca.svg",
-      "nombre": "Hoja seca",
-      "tacto": "rugoso",
-      "sonido": "crujir"
-    },
-    "madera": {
-      "img": "img/madera.svg",
-      "nombre": "Bloque de madera",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "espuma": {
-      "img": "img/espuma.svg",
-      "nombre": "Bloque de espuma",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "piedra_pomez": {
-      "img": "img/piedra_pomez.svg",
-      "nombre": "Piedra pómez",
-      "tacto": "aspero",
-      "sonido": "croc"
-    }
   },
   "niveles": [
     {
       "id": "5",
       "edad": "5-6 años",
-      "titulo": "El Laboratorio de Texturas",
-      "escenario": "laboratorio",
+      "titulo": "El Taller del Cristal",
+      "cierre": {
+        "voz": "zeus",
+        "texto": "¡Excelente! Encontraste todas las texturas pulidas, como el vidrio."
+      }
+    }
+  ],
+  "textos": {
+    "tituloJuego": "RELACIONA IGUALES",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      { "personaje": 0, "texto": "¡Hola! Soy Zeus. ¡Bienvenido al Taller del Cristal!" },
+      { "personaje": 1, "texto": "¡Yo soy Zoe! Hoy buscamos la textura pulida: lisa, plana y firme como el vidrio." },
+      { "personaje": 0, "texto": "Ojo: algunos objetos brillan como el vidrio, pero no son firmes. ¡Tú puedes!" }
+    ],
+    "presentaSala": "¡Este es el Taller del Cristal! El escáner de prisma dibuja el reflejo de cada material.",
+    "demoTexto": "Mira: dibuja un visto encima de un objeto de la bandeja y el escáner compara su textura con la del modelo.",
+    "demoAcierto": "¡El botón es liso y firme, como la cuchara!",
+    "demoFin": "¡Así se juega! Busca el objeto firme y pulido, no el que solo brilla.",
+    "pista": "Pista: busca algo liso, plano y firme, que no se derrita, no se hunda y no raspe.",
+    "ayuda": "Busca el objeto firme y pulido como el vidrio.",
+    "finalZeus": "¡Eres un gran científico de las texturas!",
+    "victoria": "¡CIENTÍFICO DE\nLAS TEXTURAS!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "juego": {
+    "ayudaMs": 10000,
+    "vozPausaMs": 2200,
+    "pistaTras": 2,
+    "opciones": 5
+  },
+  "demo": {
+    "modelo": "cuchara",
+    "pareja": "boton",
+    "opciones": ["esponja", "boton", "cepillo"]
+  },
+  "grupos": {
+    "pulido": { "nombre": "pulido y firme", "anim": "pulido", "sonido": "tap", "onda": "pulida", "color": "#e7f5ff" },
+    "frio": { "nombre": "frío y húmedo", "anim": "frio", "sonido": "escarcha", "onda": "goteo", "color": "#e3fafc" },
+    "blando": { "nombre": "blando", "anim": "blando", "sonido": "fluff", "onda": "hundida", "color": "#fff0f6" },
+    "crujiente": { "nombre": "crujiente", "anim": "crujiente", "sonido": "crunch", "onda": "quebrada", "color": "#fff4e6" },
+    "aspero": { "nombre": "áspero", "anim": "rasposo", "sonido": "rasc", "onda": "crestas", "color": "#ffe8cc" }
+  },
+  "frasesError": {
+    "frio": { "extra": "{Demostrativo} {corto} es frí{a|o} y húmed{a|o}: se derrite." },
+    "blando": { "extra": "{Demostrativo} {corto} es bland{a|o}: se hunde." },
+    "crujiente": { "extra": "{Demostrativo} {corto} es crujiente: se quiebra." },
+    "aspero": { "extra": "{Demostrativo} {corto} es ásper{a|o}: raspa." },
+    "gemelo": "Se parece por fuera, pero no es firme y pulid{m:a|o}."
+  },
+  "objetos": {
+    "panelVidrio": { "nombre": "Panel de vidrio", "corto": "Vidrio", "genero": "m", "grupo": "pulido", "tipo": "vidrio", "sonido": "tap", "protagonista": true, "gemelos": ["hielo", "gelatina"] },
+    "piedraLisa": { "nombre": "Piedra lisa de río", "corto": "Piedra lisa", "genero": "f", "grupo": "pulido", "tipo": "piedra", "sonido": "toc", "gemelos": ["piedra", "nuez"] },
+    "bloqueVidrio": { "nombre": "Bloque de vidrio", "corto": "Bloque de vidrio", "genero": "m", "grupo": "pulido", "tipo": "vidrio", "sonido": "tap", "gemelos": ["hielo", "gelatina"] },
+    "canica": { "nombre": "Canica de cristal", "corto": "Canica", "genero": "f", "grupo": "pulido", "tipo": "esfera", "sonido": "tap", "gemelos": ["bolaNieve", "pelotaEspuma"] },
+    "espejo": { "nombre": "Espejo", "corto": "Espejo", "genero": "m", "grupo": "pulido", "tipo": "vidrio", "sonido": "tap", "gemelos": ["paletaHielo", "gelatina"] },
+    "cantoBlanco": { "nombre": "Canto blanco de río", "corto": "Canto blanco", "genero": "m", "grupo": "pulido", "tipo": "piedra", "sonido": "toc", "gemelos": ["bolaNieve", "malvavisco"] },
+    "piedraPulida": { "nombre": "Piedra pulida", "corto": "Piedra pulida", "genero": "f", "grupo": "pulido", "tipo": "piedra", "sonido": "toc", "gemelos": ["piedraPomez", "nuez"] },
+    "taza": { "nombre": "Taza de porcelana", "corto": "Taza", "genero": "f", "grupo": "pulido", "tipo": "loza", "sonido": "tap", "noModelo": true },
+    "plato": { "nombre": "Plato de porcelana", "corto": "Plato", "genero": "m", "grupo": "pulido", "tipo": "loza", "sonido": "tap", "noModelo": true },
+
+    "hielo": { "nombre": "Cubito de hielo", "corto": "Cubito de hielo", "genero": "m", "grupo": "frio", "tipo": "hielo", "sonido": "escarcha" },
+    "paletaHielo": { "nombre": "Paleta de hielo", "corto": "Paleta de hielo", "genero": "f", "grupo": "frio", "tipo": "hielo", "sonido": "escarcha" },
+    "bolaNieve": { "nombre": "Bola de nieve", "corto": "Bola de nieve", "genero": "f", "grupo": "frio", "tipo": "nieve", "sonido": "escarcha" },
+    "munecoNieve": { "nombre": "Muñeco de nieve", "corto": "Muñeco de nieve", "genero": "m", "grupo": "frio", "tipo": "nieve", "sonido": "escarcha" },
+
+    "algodon": { "nombre": "Copo de algodón", "corto": "Algodón", "genero": "m", "grupo": "blando", "tipo": "fibra", "sonido": "fluff" },
+    "gelatina": { "nombre": "Gelatina", "corto": "Gelatina", "genero": "f", "grupo": "blando", "tipo": "dulce", "sonido": "squish" },
+    "malvavisco": { "nombre": "Malvavisco", "corto": "Malvavisco", "genero": "m", "grupo": "blando", "tipo": "dulce", "sonido": "squish" },
+    "pelotaEspuma": { "nombre": "Pelota de espuma", "corto": "Pelota de espuma", "genero": "f", "grupo": "blando", "tipo": "espuma", "sonido": "squish" },
+    "pan": { "nombre": "Pan", "corto": "Pan", "genero": "m", "grupo": "blando", "tipo": "pan", "sonido": "fluff" },
+
+    "hojaSeca": { "nombre": "Hoja seca", "corto": "Hoja seca", "genero": "f", "grupo": "crujiente", "tipo": "hoja", "sonido": "crunch" },
+    "ramita": { "nombre": "Ramita seca", "corto": "Ramita", "genero": "f", "grupo": "crujiente", "tipo": "madera", "sonido": "crunch" },
+    "nuez": { "nombre": "Nuez", "corto": "Nuez", "genero": "f", "grupo": "crujiente", "tipo": "semilla", "sonido": "croc" },
+    "papelPeriodico": { "nombre": "Papel periódico", "corto": "Papel periódico", "genero": "m", "grupo": "crujiente", "tipo": "papel", "sonido": "papel" },
+
+    "lija": { "nombre": "Hoja de lija", "corto": "Lija", "genero": "f", "grupo": "aspero", "tipo": "hoja", "sonido": "rasc" },
+    "corteza": { "nombre": "Corteza de árbol", "corto": "Corteza", "genero": "f", "grupo": "aspero", "tipo": "madera", "sonido": "rasc" },
+    "estropajo": { "nombre": "Estropajo", "corto": "Estropajo", "genero": "m", "grupo": "aspero", "tipo": "esponja", "sonido": "rasc" },
+    "piedraPomez": { "nombre": "Piedra pómez", "corto": "Piedra pómez", "genero": "f", "grupo": "aspero", "tipo": "piedra", "sonido": "rasc" },
+    "ladrillo": { "nombre": "Ladrillo", "corto": "Ladrillo", "genero": "m", "grupo": "aspero", "tipo": "piedra", "sonido": "rasc" },
+    "piedra": { "nombre": "Piedra rugosa", "corto": "Piedra rugosa", "genero": "f", "grupo": "aspero", "tipo": "piedra", "sonido": "rasc" },
+
+    "cuchara": { "nombre": "Cuchara", "corto": "Cuchara", "genero": "f", "grupo": "demo", "grupoVis": "pulido", "tipo": "metal", "sonido": "tap" },
+    "boton": { "nombre": "Botón", "corto": "Botón", "genero": "m", "grupo": "demo", "grupoVis": "pulido", "tipo": "boton", "sonido": "tap" },
+    "esponja": { "nombre": "Esponja", "corto": "Esponja", "genero": "f", "grupo": "demo", "grupoVis": "blando", "tipo": "esponja", "sonido": "squish" },
+    "cepillo": { "nombre": "Cepillo", "corto": "Cepillo", "genero": "m", "grupo": "demo", "grupoVis": "aspero", "tipo": "cepillo", "sonido": "rasc" }
+  },
+  "actividades": [
+    {
+      "id": "visto",
+      "mecanica": "visto",
+      "etiqueta": "NIVEL 1",
+      "nombre": "¡El Escáner de Prisma!",
+      "escenario": "El laboratorio de óptica",
+      "sub": "Dibuja un visto ✓ encima de un objeto de la bandeja",
+      "color": "#1c7ed6",
       "retos": [
         {
-          "id": "vidrio",
-          "titulo": "Identificación de la Textura Pulida y Lisa (Vidrio)",
-          "propiedad": "Pulidez / Rigidez",
-          "categoria": "Pulido/Liso",
-          "modelo": "vidrio",
-          "nombres": {
-            "vidrio": "Panel de vidrio",
-            "piedra_lisa": "Piedra lisa de río"
-          },
-          "opciones": [
-            "hielo",
-            "piedra_lisa",
-            "algodon",
-            "hoja_seca",
-            "lija"
-          ],
-          "correcto": "piedra_lisa",
-          "presentacion": {
-            "voz": "zeus",
-            "texto": "El vidrio es totalmente plano, firme y deslumbrante. Encuentra el objeto que tiene una textura parecida a vidrio."
-          },
-          "unir": {
-            "efecto": "prisma",
-            "sonido": "chimeglimmer"
-          },
-          "acierto": {
-            "voz": "zeus",
-            "texto": "¡Muy bien! Vidrio y Piedra lisa tienen texturas semejantes."
-          },
-          "errorOtro": {
-            "voz": "zoe",
-            "texto": "Buscamos algo firme y pulido como el vidrio. ¡Inténtalo otra vez!"
-          },
-          "iOrigen": 3
-        }
+          "modelo": "panelVidrio",
+          "pareja": "piedraLisa",
+          "fijas": ["hielo", "algodon", "hojaSeca", "lija"],
+          "presentacion": { "voz": "zeus", "texto": "El vidrio es totalmente plano, firme y deslumbrante. Encuentra el objeto que tiene una textura parecida a vidrio." },
+          "acierto": { "voz": "zeus", "texto": "¡Muy bien! Vidrio y Piedra lisa tienen texturas semejantes." },
+          "errorFijo": { "voz": "zoe", "texto": "Buscamos algo firme y pulido como el vidrio. ¡Inténtalo otra vez!" },
+          "respaldo": { "modelo": "panelVidrio", "opciones": ["piedraLisa", "hielo", "algodon", "hojaSeca", "lija"] }
+        },
+        { "modelo": "grupo:pulido", "respaldo": { "modelo": "canica", "opciones": ["cantoBlanco", "bolaNieve", "pan", "ramita", "corteza"] } },
+        { "modelo": "grupo:pulido", "respaldo": { "modelo": "espejo", "opciones": ["taza", "paletaHielo", "malvavisco", "nuez", "estropajo"] } },
+        { "modelo": "grupo:pulido", "respaldo": { "modelo": "piedraPulida", "opciones": ["bloqueVidrio", "munecoNieve", "pelotaEspuma", "papelPeriodico", "piedraPomez"] } }
       ],
-      "cierreEscena": {
-        "tipo": "tabla",
-        "titulo": "La Tabla Periódica de Texturas"
-      },
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Excelente! Relacionaste objetos con texturas semejantes."
-      },
-      "premio": {
-        "titulo": "Diploma",
-        "nombre": "Especialista en Análisis de Materiales",
-        "icono": "fa-scroll",
-        "tipo": "diploma"
-      },
-      "microscopio": true
+      "presentacionCorta": { "voz": "zeus", "texto": "Escaneamos {el modelo}: es lis{a|o} y firme. ¿Cuál de estos 5 objetos es pulido igual? Dibuja un visto encima." },
+      "acierto": { "voz": "zeus", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zoe", "texto": "Buscamos algo firme y pulido como {el modelo}. ¡Inténtalo otra vez!" },
+      "completo": { "voz": "zeus", "texto": "¡Escaneo completo! El prisma encontró todas las parejas pulidas." },
+      "ayuda": "Dibuja un visto encima de un objeto: baja un poquito y sube más alto hacia la derecha."
+    },
+    {
+      "id": "grua",
+      "mecanica": "grua",
+      "etiqueta": "NIVEL 2",
+      "nombre": "¡La Grúa de Cristal!",
+      "escenario": "El taller del vidriero",
+      "sub": "Mueve la grúa con las flechas y baja la ventosa",
+      "color": "#e8590c",
+      "retos": [
+        { "modelo": "panelVidrio", "respaldo": { "modelo": "panelVidrio", "opciones": ["canica", "hielo", "gelatina", "nuez", "ladrillo"] } },
+        { "modelo": "grupo:pulido", "respaldo": { "modelo": "cantoBlanco", "opciones": ["plato", "bolaNieve", "malvavisco", "hojaSeca", "lija"] } },
+        { "modelo": "grupo:pulido", "respaldo": { "modelo": "piedraLisa", "opciones": ["espejo", "paletaHielo", "pan", "nuez", "piedra"] } },
+        { "modelo": "grupo:pulido", "respaldo": { "modelo": "bloqueVidrio", "opciones": ["piedraPulida", "hielo", "algodon", "ramita", "estropajo"] } }
+      ],
+      "presentacion": { "voz": "zeus", "texto": "¡En el taller del vidriero hay una grúa de cristal! Muévela con las flechas y baja la ventosa sobre el objeto que sea firme y pulido como el vidrio." },
+      "presentacionCorta": { "voz": "zeus", "texto": "Ahora el modelo es {el modelo}. Lleva la grúa al objeto pulido y baja la ventosa." },
+      "acierto": { "voz": "zeus", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zoe", "texto": "Buscamos algo firme y pulido como {el modelo}. ¡Inténtalo otra vez!" },
+      "completo": { "voz": "zeus", "texto": "¡Qué buena grúa! Todas las parejas pulidas brillan en la caja de luz." },
+      "ayuda": "Mantén presionada una flecha para mover la grúa. Cuando esté encima de un objeto, toca el botón de bajar."
+    },
+    {
+      "id": "carrusel",
+      "mecanica": "carrusel",
+      "etiqueta": "NIVEL 3",
+      "nombre": "¡El Carrusel de Vitrinas!",
+      "escenario": "La galería de cristal",
+      "sub": "Gira el carrusel con el dedo y toca la campana",
+      "color": "#ae3ec9",
+      "retos": [
+        { "modelo": "panelVidrio", "respaldo": { "modelo": "panelVidrio", "opciones": ["cantoBlanco", "hielo", "pelotaEspuma", "papelPeriodico", "corteza"] } },
+        { "modelo": "grupo:pulido", "respaldo": { "modelo": "canica", "opciones": ["taza", "munecoNieve", "pelotaEspuma", "hojaSeca", "piedraPomez"] } },
+        { "modelo": "grupo:pulido", "respaldo": { "modelo": "piedraPulida", "opciones": ["espejo", "bolaNieve", "gelatina", "nuez", "lija"] } },
+        { "modelo": "grupo:pulido", "respaldo": { "modelo": "espejo", "opciones": ["piedraLisa", "paletaHielo", "malvavisco", "ramita", "ladrillo"] } }
+      ],
+      "presentacion": { "voz": "zeus", "texto": "¡Bienvenido a la galería de cristal! Gira el carrusel con el dedo. Cuando el objeto pulido quede al frente, toca la campana." },
+      "presentacionCorta": { "voz": "zeus", "texto": "En el pedestal está {el modelo}. Gira el carrusel y toca la campana cuando el objeto pulido quede al frente." },
+      "acierto": { "voz": "zeus", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zoe", "texto": "Buscamos algo firme y pulido como {el modelo}. ¡Inténtalo otra vez!" },
+      "completo": { "voz": "zeus", "texto": "¡La galería brilla! Encontraste todas las vitrinas pulidas." },
+      "ayuda": "Arrastra el carrusel hacia un lado para girarlo. Luego toca la campana de cristal."
+    },
+    {
+      "id": "hockey",
+      "mecanica": "hockey",
+      "etiqueta": "NIVEL 4",
+      "nombre": "¡El Hockey de Cristal!",
+      "escenario": "El palacio de cristal",
+      "sub": "Golpea con el mazo el disco del objeto pulido",
+      "color": "#0ca678",
+      "retos": [
+        { "modelo": "panelVidrio", "respaldo": { "modelo": "panelVidrio", "opciones": ["piedraPulida", "hielo", "gelatina", "hojaSeca", "estropajo"] } },
+        { "modelo": "grupo:pulido", "respaldo": { "modelo": "cantoBlanco", "opciones": ["canica", "bolaNieve", "pan", "papelPeriodico", "piedra"] } },
+        { "modelo": "grupo:pulido", "respaldo": { "modelo": "bloqueVidrio", "opciones": ["plato", "paletaHielo", "gelatina", "nuez", "corteza"] } },
+        { "modelo": "grupo:pulido", "respaldo": { "modelo": "piedraLisa", "opciones": ["taza", "munecoNieve", "algodon", "ramita", "piedra"] } }
+      ],
+      "presentacion": { "voz": "zeus", "texto": "¡En el palacio de cristal hay una mesa de hockey! Toma el mazo y golpea el disco del objeto que sea pulido como el vidrio." },
+      "presentacionCorta": { "voz": "zeus", "texto": "En la portería está {el modelo}. Golpea con el mazo el disco del objeto pulido." },
+      "acierto": { "voz": "zeus", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zoe", "texto": "Buscamos algo firme y pulido como {el modelo}. ¡Inténtalo otra vez!" },
+      "completo": { "voz": "zeus", "texto": "¡Golazo de cristal! Todos los discos pulidos llegaron a la portería." },
+      "ayuda": "Arrastra el mazo y choca con fuerza el disco de un objeto."
     }
   ]
 }

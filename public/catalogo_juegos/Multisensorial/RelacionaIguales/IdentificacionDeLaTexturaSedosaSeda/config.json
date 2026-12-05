@@ -1,258 +1,203 @@
 {
   "nombre": "Identificación de la Textura Sedosa (seda)",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: busca el objeto con la textura parecida y llévalo junto al modelo.",
-    "demostracionAcierto": "¡Así se relaciona! Las dos plumas tienen la misma textura.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a buscar objetos con texturas parecidas!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Mira el objeto modelo y encuentra su pareja."
-      },
-      {
-        "personaje": 1,
-        "texto": "Toca, compara y relaciona. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
+    "tema": "multisensorial",
     "cierre": "../../../sounds/victory.mp3",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "modelo": "pluma",
-    "pareja": "pluma"
-  },
-  "materiales": {
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Copo de algodón",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "peluche": {
-      "img": "img/peluche.svg",
-      "nombre": "Peluche",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "piedra": {
-      "img": "img/piedra.svg",
-      "nombre": "Piedra",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza de árbol",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Manta de seda",
-      "tacto": "liso",
-      "sonido": "seda"
-    },
-    "piedra_rugosa": {
-      "img": "img/piedra_rugosa.svg",
-      "nombre": "Piedra rugosa",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "tela": {
-      "img": "img/tela_suave.svg",
-      "nombre": "Tela suave",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "tacto": "liso",
-      "sonido": "ting"
-    },
-    "piedra_lisa": {
-      "img": "img/piedra_lisa.svg",
-      "nombre": "Piedra lisa",
-      "tacto": "liso",
-      "sonido": "toc"
-    },
-    "bola_nieve": {
-      "img": "img/bola_nieve.svg",
-      "nombre": "Bola de nieve",
-      "tacto": "frio",
-      "sonido": "nieve"
-    },
-    "piedra_blanca": {
-      "img": "img/piedra_blanca.svg",
-      "nombre": "Piedra blanca",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "malla_metalica": {
-      "img": "img/malla_metalica.svg",
-      "nombre": "Malla metálica",
-      "tacto": "duro",
-      "sonido": "metal"
-    },
-    "papel_bond": {
-      "img": "img/papel_bond.svg",
-      "nombre": "Hoja de papel bond",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "almohadilla_seda": {
-      "img": "img/almohadilla_seda.svg",
-      "nombre": "Almohadilla de seda",
-      "tacto": "suave",
-      "sonido": "seda"
-    },
-    "plastico_burbujas": {
-      "img": "img/plastico_burbujas.svg",
-      "nombre": "Plástico de burbujas",
-      "tacto": "poroso",
-      "sonido": "pop"
-    },
-    "manzana": {
-      "img": "img/manzana.svg",
-      "nombre": "Manzana",
-      "tacto": "liso",
-      "sonido": "tap"
-    },
-    "saco_yute": {
-      "img": "img/saco_yute.svg",
-      "nombre": "Saco de yute",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "papel_periodico": {
-      "img": "img/papel_periodico.svg",
-      "nombre": "Papel de periódico",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "esponja_alambre": {
-      "img": "img/esponja_alambre.svg",
-      "nombre": "Esponja de alambre",
-      "tacto": "aspero",
-      "sonido": "metal"
-    },
-    "hielo": {
-      "img": "img/hielo.svg",
-      "nombre": "Cubito de hielo",
-      "tacto": "frio",
-      "sonido": "hielo"
-    },
-    "hoja_seca": {
-      "img": "img/hoja_seca.svg",
-      "nombre": "Hoja seca",
-      "tacto": "rugoso",
-      "sonido": "crujir"
-    },
-    "madera": {
-      "img": "img/madera.svg",
-      "nombre": "Bloque de madera",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "espuma": {
-      "img": "img/espuma.svg",
-      "nombre": "Bloque de espuma",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "piedra_pomez": {
-      "img": "img/piedra_pomez.svg",
-      "nombre": "Piedra pómez",
-      "tacto": "aspero",
-      "sonido": "croc"
-    }
   },
   "niveles": [
     {
       "id": "5",
       "edad": "5-6 años",
-      "titulo": "El Laboratorio de Texturas",
-      "escenario": "laboratorio",
+      "titulo": "El Taller de la Seda",
+      "cierre": {
+        "voz": "zeus",
+        "texto": "¡Excelente! Encontraste todas las texturas sedosas."
+      }
+    }
+  ],
+  "textos": {
+    "tituloJuego": "RELACIONA IGUALES",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      { "personaje": 0, "texto": "¡Hola! Soy Zeus. ¡Bienvenido al Taller de la Seda!" },
+      { "personaje": 1, "texto": "¡Yo soy Zoe! Hoy buscamos la textura sedosa: delicada y fluida, se desliza sin raspar." },
+      { "personaje": 0, "texto": "Ojo: algunos objetos se parecen a una tela por fuera, pero no son sedosos. ¡Tú puedes!" }
+    ],
+    "presentaSala": "¡Este es el Taller de la Seda! El escáner dibuja la onda de cada material.",
+    "demoTexto": "Mira: toca dos veces seguidas un objeto de la bandeja y el escáner compara su textura con la del modelo.",
+    "demoAcierto": "¡El guante es suave y delicado, como la pluma!",
+    "demoFin": "¡Así se juega! Busca el objeto que se desliza como la seda, no el que solo se parece.",
+    "pista": "Pista: busca algo delicado y fluido, que se deslice sin raspar. No te guíes solo por la forma.",
+    "ayuda": "Busca el objeto sedoso que se desliza como la seda.",
+    "finalZeus": "¡Eres un gran científico de las texturas!",
+    "victoria": "¡CIENTÍFICO DE\nLAS TEXTURAS!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "juego": {
+    "ayudaMs": 10000,
+    "vozPausaMs": 2200,
+    "pistaTras": 2,
+    "opciones": 5
+  },
+  "demo": {
+    "modelo": "pluma",
+    "pareja": "guante",
+    "opciones": ["cepillo", "guante", "plato"]
+  },
+  "grupos": {
+    "sedoso": { "nombre": "sedoso y fluido", "anim": "sedoso", "sonido": "seda", "onda": "seda", "particula": "hilacha", "color": "#f3f0ff" },
+    "aspero": { "nombre": "áspero", "anim": "rasposo", "sonido": "rasc", "onda": "crestas", "particula": "grano", "color": "#ffe8cc" },
+    "papel": { "nombre": "de papel", "anim": "papel", "sonido": "papel", "onda": "quebrada", "particula": "confeti", "color": "#f8f9fa" },
+    "punzante": { "nombre": "punzante", "anim": "punzante", "sonido": "clin", "onda": "picos", "particula": "chispa", "color": "#e9ecef" },
+    "pulido": { "nombre": "pulido y duro", "anim": "pulido", "sonido": "tap", "onda": "pulida", "particula": "chispa", "color": "#fff5f5" }
+  },
+  "frasesError": {
+    "aspero": { "extra": "{Demostrativo} {corto} es ásper{a|o}: raspa." },
+    "papel": { "extra": "{Demostrativo} {corto} es de papel: cruje." },
+    "punzante": { "extra": "{Demostrativo} {corto} es punzante: pica." },
+    "pulido": { "extra": "{Demostrativo} {corto} es dur{a|o} y pulid{a|o}." },
+    "gemelo": "Se parece por fuera, pero no es sedoso."
+  },
+  "objetos": {
+    "mantaSeda": { "nombre": "Manta de seda", "corto": "Seda", "genero": "f", "grupo": "sedoso", "tipo": "manta", "sonido": "seda", "protagonista": true, "gemelos": ["sacoYute", "papelPeriodico"] },
+    "telaSuave": { "nombre": "Tela suave (raso)", "corto": "Tela suave", "genero": "f", "grupo": "sedoso", "tipo": "tela", "sonido": "seda", "gemelos": ["sacoYute", "papelBond"] },
+    "cintaRaso": { "nombre": "Cinta de raso", "corto": "Cinta de raso", "genero": "f", "grupo": "sedoso", "tipo": "cinta", "sonido": "seda", "gemelos": ["papelBond", "sacoYute"] },
+    "panueloSeda": { "nombre": "Pañuelo de seda", "corto": "Pañuelo de seda", "genero": "m", "grupo": "sedoso", "tipo": "panuelo", "sonido": "seda", "gemelos": ["papelPeriodico", "sacoYute"] },
+    "almohadillaSeda": { "nombre": "Almohadilla de seda", "corto": "Almohadilla de seda", "genero": "f", "grupo": "sedoso", "tipo": "cojin", "sonido": "seda", "gemelos": ["sacoYute", "papelKraft"] },
+    "seda": { "nombre": "Retazo de seda", "corto": "Retazo de seda", "genero": "m", "grupo": "sedoso", "tipo": "retazo", "sonido": "seda", "gemelos": ["papelKraft", "sacoYute"] },
+    "corbata": { "nombre": "Corbata de seda", "corto": "Corbata de seda", "genero": "f", "grupo": "sedoso", "tipo": "corbata", "sonido": "seda", "gemelos": ["papelKraft", "felpudo"] },
+
+    "sacoYute": { "nombre": "Saco de yute", "corto": "Saco de yute", "genero": "m", "grupo": "aspero", "tipo": "tela", "sonido": "rasc" },
+    "corteza": { "nombre": "Corteza de árbol", "corto": "Corteza", "genero": "f", "grupo": "aspero", "tipo": "madera", "sonido": "croc" },
+    "lija": { "nombre": "Hoja de lija", "corto": "Lija", "genero": "f", "grupo": "aspero", "tipo": "hoja", "sonido": "rasc" },
+    "estropajo": { "nombre": "Estropajo", "corto": "Estropajo", "genero": "m", "grupo": "aspero", "tipo": "esponja", "sonido": "rasc" },
+    "felpudo": { "nombre": "Felpudo", "corto": "Felpudo", "genero": "m", "grupo": "aspero", "tipo": "tela", "sonido": "rasc" },
+
+    "papelPeriodico": { "nombre": "Papel periódico", "corto": "Papel periódico", "genero": "m", "grupo": "papel", "tipo": "hoja", "sonido": "papel" },
+    "papelBond": { "nombre": "Hoja de papel bond", "corto": "Papel bond", "genero": "m", "grupo": "papel", "tipo": "hoja", "sonido": "papel" },
+    "papelKraft": { "nombre": "Sobre de papel café", "corto": "Sobre de papel", "genero": "m", "grupo": "papel", "tipo": "hoja", "sonido": "papel" },
+
+    "esponjaAlambre": { "nombre": "Esponja de alambre", "corto": "Esponja de alambre", "genero": "f", "grupo": "punzante", "tipo": "alambre", "sonido": "clin" },
+    "mallaMetalica": { "nombre": "Malla metálica", "corto": "Malla metálica", "genero": "f", "grupo": "punzante", "tipo": "alambre", "sonido": "clin" },
+    "rallador": { "nombre": "Rallador", "corto": "Rallador", "genero": "m", "grupo": "punzante", "tipo": "metal", "sonido": "clin" },
+    "colador": { "nombre": "Colador", "corto": "Colador", "genero": "m", "grupo": "punzante", "tipo": "metal", "sonido": "clin" },
+
+    "canica": { "nombre": "Canica", "corto": "Canica", "genero": "f", "grupo": "pulido", "tipo": "cristal", "sonido": "tap" },
+    "taza": { "nombre": "Taza", "corto": "Taza", "genero": "f", "grupo": "pulido", "tipo": "loza", "sonido": "tap" },
+    "manzana": { "nombre": "Manzana", "corto": "Manzana", "genero": "f", "grupo": "pulido", "tipo": "fruta", "sonido": "tap" },
+    "espejo": { "nombre": "Espejo", "corto": "Espejo", "genero": "m", "grupo": "pulido", "tipo": "cristal", "sonido": "tap" },
+    "cuchara": { "nombre": "Cuchara", "corto": "Cuchara", "genero": "f", "grupo": "pulido", "tipo": "metal", "sonido": "tap" },
+
+    "pluma": { "nombre": "Pluma", "corto": "Pluma", "genero": "f", "grupo": "demo", "grupoVis": "sedoso", "tipo": "pluma", "sonido": "seda" },
+    "guante": { "nombre": "Guante suave", "corto": "Guante", "genero": "m", "grupo": "demo", "grupoVis": "sedoso", "tipo": "guante", "sonido": "seda" },
+    "cepillo": { "nombre": "Cepillo", "corto": "Cepillo", "genero": "m", "grupo": "demo", "grupoVis": "aspero", "tipo": "cepillo", "sonido": "rasc" },
+    "plato": { "nombre": "Plato", "corto": "Plato", "genero": "m", "grupo": "demo", "grupoVis": "pulido", "tipo": "loza", "sonido": "tap" }
+  },
+  "actividades": [
+    {
+      "id": "dobletoque",
+      "mecanica": "dobletoque",
+      "etiqueta": "NIVEL 1",
+      "nombre": "¡El Escáner de Ondas!",
+      "escenario": "El laboratorio de telas",
+      "sub": "Toca dos veces seguidas un objeto de la bandeja",
+      "color": "#ae3ec9",
+      "dobleMs": 450,
       "retos": [
         {
-          "id": "seda",
-          "titulo": "Identificación de la Textura Sedosa (Seda)",
-          "propiedad": "Delicadeza / Fluidez",
-          "categoria": "Sedoso/Suave",
-          "modelo": "seda",
-          "opciones": [
-            "saco_yute",
-            "tela",
-            "papel_periodico",
-            "corteza",
-            "esponja_alambre"
-          ],
-          "correcto": "tela",
-          "presentacion": {
-            "voz": "zoe",
-            "texto": "La seda se desliza suavemente sin raspar. Encuentra el objeto que tiene una textura parecida a seda."
-          },
-          "unir": {
-            "efecto": "deslizarTelas",
-            "sonido": "deslizar"
-          },
-          "acierto": {
-            "voz": "zoe",
-            "texto": "¡Muy bien! Seda y Tela suave tienen texturas semejantes."
-          },
-          "errorOtro": {
-            "voz": "zeus",
-            "texto": "¡Inténtalo otra vez!"
-          },
-          "iOrigen": 2
-        }
+          "modelo": "mantaSeda",
+          "pareja": "telaSuave",
+          "fijas": ["sacoYute", "papelPeriodico", "corteza", "esponjaAlambre"],
+          "presentacion": { "voz": "zoe", "texto": "La seda se desliza suavemente sin raspar. Encuentra el objeto que tiene una textura parecida a seda." },
+          "acierto": { "voz": "zoe", "texto": "¡Muy bien! Seda y Tela suave tienen texturas semejantes." },
+          "errorFijo": { "voz": "zeus", "texto": "¡Inténtalo otra vez!" },
+          "respaldo": { "modelo": "mantaSeda", "opciones": ["telaSuave", "sacoYute", "papelPeriodico", "corteza", "esponjaAlambre"] }
+        },
+        { "modelo": "grupo:sedoso", "respaldo": { "modelo": "cintaRaso", "opciones": ["panueloSeda", "papelBond", "sacoYute", "colador", "taza"] } },
+        { "modelo": "grupo:sedoso", "respaldo": { "modelo": "corbata", "opciones": ["almohadillaSeda", "papelKraft", "felpudo", "rallador", "canica"] } },
+        { "modelo": "grupo:sedoso", "respaldo": { "modelo": "seda", "opciones": ["telaSuave", "papelKraft", "sacoYute", "mallaMetalica", "manzana"] } }
       ],
-      "cierreEscena": {
-        "tipo": "tabla",
-        "titulo": "La Tabla Periódica de Texturas"
-      },
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Excelente! Relacionaste objetos con texturas semejantes."
-      },
-      "premio": {
-        "titulo": "Diploma",
-        "nombre": "Especialista en Análisis de Materiales",
-        "icono": "fa-scroll",
-        "tipo": "diploma"
-      },
-      "microscopio": true
+      "presentacionCorta": { "voz": "zoe", "texto": "Escaneamos {el modelo}: es delicad{a|o} y se desliza. ¿Cuál de estos 5 objetos es sedoso igual?" },
+      "acierto": { "voz": "zoe", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zeus", "texto": "¡Inténtalo otra vez!" },
+      "completo": { "voz": "zoe", "texto": "¡Escaneo completo! Todas las telas encontraron su pareja sedosa." },
+      "ayuda": "Toca dos veces rápido un objeto de la bandeja para escanearlo."
+    },
+    {
+      "id": "izar",
+      "mecanica": "izar",
+      "etiqueta": "NIVEL 2",
+      "nombre": "¡Las Banderas del Viento!",
+      "escenario": "La terraza en el cielo",
+      "sub": "Jala la cuerda hacia abajo a tirones para izar un objeto",
+      "color": "#1c7ed6",
+      "tirones": 3,
+      "retos": [
+        { "modelo": "mantaSeda", "respaldo": { "modelo": "mantaSeda", "opciones": ["cintaRaso", "papelPeriodico", "sacoYute", "rallador", "taza"] } },
+        { "modelo": "grupo:sedoso", "respaldo": { "modelo": "panueloSeda", "opciones": ["corbata", "papelPeriodico", "estropajo", "esponjaAlambre", "espejo"] } },
+        { "modelo": "grupo:sedoso", "respaldo": { "modelo": "telaSuave", "opciones": ["seda", "papelBond", "sacoYute", "colador", "manzana"] } },
+        { "modelo": "grupo:sedoso", "respaldo": { "modelo": "almohadillaSeda", "opciones": ["cintaRaso", "papelKraft", "lija", "mallaMetalica", "cuchara"] } }
+      ],
+      "presentacion": { "voz": "zoe", "texto": "¡En la terraza, la bandera de seda ondea con el viento! Jala la cuerda a tirones para izar un objeto. ¿Cuál ondea igual de fluido?" },
+      "presentacionCorta": { "voz": "zoe", "texto": "Ahora ondea {el modelo}. ¿Qué objeto es sedoso igual? Jala su cuerda a tirones." },
+      "acierto": { "voz": "zoe", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zeus", "texto": "¡Inténtalo otra vez!" },
+      "completo": { "voz": "zoe", "texto": "¡Qué viento tan bonito! Todas las banderas sedosas ondean juntas." },
+      "ayuda": "Jala hacia abajo la cuerda de un mástil, una y otra vez, hasta que el objeto llegue arriba."
+    },
+    {
+      "id": "rio",
+      "mecanica": "rio",
+      "etiqueta": "NIVEL 3",
+      "nombre": "¡El Río de Seda!",
+      "escenario": "El jardín del río",
+      "sub": "Lleva un barquito por el río hasta el pabellón",
+      "color": "#0ca678",
+      "desvioPx": 70,
+      "retos": [
+        { "modelo": "mantaSeda", "respaldo": { "modelo": "mantaSeda", "opciones": ["panueloSeda", "papelBond", "sacoYute", "colador", "canica"] } },
+        { "modelo": "grupo:sedoso", "respaldo": { "modelo": "cintaRaso", "opciones": ["almohadillaSeda", "papelBond", "corteza", "rallador", "taza"] } },
+        { "modelo": "grupo:sedoso", "respaldo": { "modelo": "seda", "opciones": ["corbata", "papelKraft", "felpudo", "esponjaAlambre", "espejo"] } },
+        { "modelo": "grupo:sedoso", "respaldo": { "modelo": "telaSuave", "opciones": ["cintaRaso", "papelBond", "sacoYute", "mallaMetalica", "manzana"] } }
+      ],
+      "presentacion": { "voz": "zeus", "texto": "¡Mira: la seda se desliza por el río como el agua! Lleva un barquito con el dedo hasta el pabellón, sin salirte del río. ¿Cuál se desliza igual?" },
+      "presentacionCorta": { "voz": "zeus", "texto": "En el pabellón está {el modelo}. Lleva hasta allá el barquito del objeto sedoso." },
+      "acierto": { "voz": "zoe", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zeus", "texto": "¡Inténtalo otra vez!" },
+      "completo": { "voz": "zeus", "texto": "¡Todos los barquitos sedosos llegaron al pabellón!" },
+      "ayuda": "Pon el dedo en un barquito y llévalo por el agua hasta el pabellón."
+    },
+    {
+      "id": "lupa",
+      "mecanica": "lupa",
+      "etiqueta": "NIVEL 4",
+      "nombre": "¡La Lupa de Ondas!",
+      "escenario": "El taller de la modista",
+      "sub": "Lleva la lupa sobre un objeto y suéltala",
+      "color": "#e8590c",
+      "retos": [
+        { "modelo": "mantaSeda", "respaldo": { "modelo": "mantaSeda", "opciones": ["corbata", "papelPeriodico", "sacoYute", "esponjaAlambre", "cuchara"] } },
+        { "modelo": "grupo:sedoso", "respaldo": { "modelo": "almohadillaSeda", "opciones": ["telaSuave", "papelKraft", "sacoYute", "colador", "canica"] } },
+        { "modelo": "grupo:sedoso", "respaldo": { "modelo": "panueloSeda", "opciones": ["seda", "papelPeriodico", "lija", "rallador", "taza"] } },
+        { "modelo": "grupo:sedoso", "respaldo": { "modelo": "corbata", "opciones": ["cintaRaso", "papelKraft", "estropajo", "mallaMetalica", "espejo"] } }
+      ],
+      "presentacion": { "voz": "zoe", "texto": "¡La lupa mágica ve las ondas de cada tela! Llévala sobre un objeto y mira su onda. Suéltala en el que sea sedoso como la seda." },
+      "presentacionCorta": { "voz": "zoe", "texto": "Ahora el modelo es {el modelo}. Pasa la lupa y suéltala en el objeto sedoso." },
+      "acierto": { "voz": "zoe", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zeus", "texto": "¡Inténtalo otra vez!" },
+      "completo": { "voz": "zoe", "texto": "¡Ojo de modista! Encontraste todas las ondas sedosas." },
+      "ayuda": "Arrastra la lupa encima de un objeto, mira su onda y suéltala en el sedoso."
     }
   ]
 }

@@ -1,261 +1,213 @@
 {
   "nombre": "Identificación de la Textura Abrasiva (lija)",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: busca el objeto con la textura parecida y llévalo junto al modelo.",
-    "demostracionAcierto": "¡Así se relaciona! Las dos plumas tienen la misma textura.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a buscar objetos con texturas parecidas!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Mira el objeto modelo y encuentra su pareja."
-      },
-      {
-        "personaje": 1,
-        "texto": "Toca, compara y relaciona. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
+    "tema": "multisensorial",
     "cierre": "../../../sounds/victory.mp3",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "modelo": "pluma",
-    "pareja": "pluma"
-  },
-  "materiales": {
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Copo de algodón",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "peluche": {
-      "img": "img/peluche.svg",
-      "nombre": "Peluche",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "piedra": {
-      "img": "img/piedra.svg",
-      "nombre": "Piedra",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza de árbol",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Manta de seda",
-      "tacto": "liso",
-      "sonido": "seda"
-    },
-    "piedra_rugosa": {
-      "img": "img/piedra_rugosa.svg",
-      "nombre": "Piedra rugosa",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "tela": {
-      "img": "img/tela_suave.svg",
-      "nombre": "Tela suave",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "tacto": "liso",
-      "sonido": "ting"
-    },
-    "piedra_lisa": {
-      "img": "img/piedra_lisa.svg",
-      "nombre": "Piedra lisa",
-      "tacto": "liso",
-      "sonido": "toc"
-    },
-    "bola_nieve": {
-      "img": "img/bola_nieve.svg",
-      "nombre": "Bola de nieve",
-      "tacto": "frio",
-      "sonido": "nieve"
-    },
-    "piedra_blanca": {
-      "img": "img/piedra_blanca.svg",
-      "nombre": "Piedra blanca",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "malla_metalica": {
-      "img": "img/malla_metalica.svg",
-      "nombre": "Malla metálica",
-      "tacto": "duro",
-      "sonido": "metal"
-    },
-    "papel_bond": {
-      "img": "img/papel_bond.svg",
-      "nombre": "Hoja de papel bond",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "almohadilla_seda": {
-      "img": "img/almohadilla_seda.svg",
-      "nombre": "Almohadilla de seda",
-      "tacto": "suave",
-      "sonido": "seda"
-    },
-    "plastico_burbujas": {
-      "img": "img/plastico_burbujas.svg",
-      "nombre": "Plástico de burbujas",
-      "tacto": "poroso",
-      "sonido": "pop"
-    },
-    "manzana": {
-      "img": "img/manzana.svg",
-      "nombre": "Manzana",
-      "tacto": "liso",
-      "sonido": "tap"
-    },
-    "saco_yute": {
-      "img": "img/saco_yute.svg",
-      "nombre": "Saco de yute",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "papel_periodico": {
-      "img": "img/papel_periodico.svg",
-      "nombre": "Papel de periódico",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "esponja_alambre": {
-      "img": "img/esponja_alambre.svg",
-      "nombre": "Esponja de alambre",
-      "tacto": "aspero",
-      "sonido": "metal"
-    },
-    "hielo": {
-      "img": "img/hielo.svg",
-      "nombre": "Cubito de hielo",
-      "tacto": "frio",
-      "sonido": "hielo"
-    },
-    "hoja_seca": {
-      "img": "img/hoja_seca.svg",
-      "nombre": "Hoja seca",
-      "tacto": "rugoso",
-      "sonido": "crujir"
-    },
-    "madera": {
-      "img": "img/madera.svg",
-      "nombre": "Bloque de madera",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "espuma": {
-      "img": "img/espuma.svg",
-      "nombre": "Bloque de espuma",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "piedra_pomez": {
-      "img": "img/piedra_pomez.svg",
-      "nombre": "Piedra pómez",
-      "tacto": "aspero",
-      "sonido": "croc"
-    }
   },
   "niveles": [
     {
       "id": "5",
       "edad": "5-6 años",
       "titulo": "El Laboratorio de Texturas",
-      "escenario": "laboratorio",
+      "cierre": {
+        "voz": "zeus",
+        "texto": "¡Excelente! Encontraste todas las texturas ásperas, como la lija."
+      }
+    }
+  ],
+  "textos": {
+    "tituloJuego": "RELACIONA IGUALES",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      { "personaje": 0, "texto": "¡Hola! Soy Zeus. ¡Bienvenido al Laboratorio de Texturas!" },
+      { "personaje": 1, "texto": "¡Yo soy Zoe! Hoy analizamos la textura abrasiva: áspera y rasposa como la lija." },
+      { "personaje": 0, "texto": "Ojo: algunos objetos se parecen a la lija por fuera, pero no raspan. ¡Tú puedes!" }
+    ],
+    "presentaSala": "¡Este es el Laboratorio de Texturas! El escáner dibuja las crestas de cada material.",
+    "demoTexto": "Mira: frota un objeto de la bandeja y el escáner compara su textura con la del modelo.",
+    "demoAcierto": "¡La lima también raspa, como el cemento!",
+    "demoFin": "¡Así se juega! Busca el objeto que raspa como la lija, no el que solo se parece.",
+    "pista": "Pista: busca algo áspero y rugoso, con granitos o grietas que rascan. No te guíes solo por la forma.",
+    "ayuda": "Busca el objeto áspero y rugoso como la lija.",
+    "finalZeus": "¡Eres un gran científico de las texturas!",
+    "victoria": "¡CIENTÍFICO DE\nLAS TEXTURAS!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "juego": {
+    "ayudaMs": 10000,
+    "vozPausaMs": 2200,
+    "pistaTras": 2,
+    "opciones": 5
+  },
+  "demo": {
+    "modelo": "cemento",
+    "pareja": "lima",
+    "opciones": ["plumero", "lima", "cuchara"]
+  },
+  "grupos": {
+    "aspero": { "nombre": "áspero y rugoso", "anim": "rasposo", "sonido": "rasc", "onda": "crestas", "particula": "grano", "color": "#ffe8cc" },
+    "liso": { "nombre": "plano y liso", "anim": "papel", "sonido": "papel", "onda": "plana", "particula": "brillo", "color": "#f8f9fa" },
+    "suave": { "nombre": "suave", "anim": "suave", "sonido": "fluff", "onda": "suave", "particula": "pelusa", "color": "#f8f0fc" },
+    "blando": { "nombre": "blando e irregular", "anim": "blando", "sonido": "pop", "onda": "burbujas", "particula": "burbuja", "color": "#e7f5ff" },
+    "pulido": { "nombre": "pulido y brillante", "anim": "pulido", "sonido": "tap", "onda": "pulida", "particula": "chispa", "color": "#fff5f5" }
+  },
+  "frasesError": {
+    "liso": { "extra": "{Demostrativo} {corto} es lis{a|o}: no raspa." },
+    "suave": { "extra": "{Demostrativo} {corto} es suave." },
+    "blando": { "extra": "{Demostrativo} {corto} es bland{a|o}: se hunde." },
+    "pulido": { "extra": "{Demostrativo} {corto} es pulid{a|o} y brilla." },
+    "gemelo": "Se parece por fuera, pero no raspa."
+  },
+  "objetos": {
+    "lija": { "nombre": "Hoja de lija", "corto": "Lija", "genero": "f", "grupo": "aspero", "tipo": "hoja", "sonido": "rasc", "protagonista": true, "gemelos": ["papelKraft", "papelBond", "pan"] },
+    "corteza": { "nombre": "Corteza de árbol", "corto": "Corteza", "genero": "f", "grupo": "aspero", "tipo": "madera", "sonido": "croc", "gemelos": ["papelKraft", "ponque"] },
+    "piedraPomez": { "nombre": "Piedra pómez", "corto": "Piedra pómez", "genero": "f", "grupo": "aspero", "tipo": "piedra", "sonido": "croc", "gemelos": ["cantoBlanco", "esponja"] },
+    "estropajo": { "nombre": "Estropajo", "corto": "Estropajo", "genero": "m", "grupo": "aspero", "tipo": "esponja", "sonido": "rasc", "gemelos": ["esponja", "toalla"] },
+    "ladrillo": { "nombre": "Ladrillo", "corto": "Ladrillo", "genero": "m", "grupo": "aspero", "tipo": "piedra", "sonido": "croc", "gemelos": ["ponque", "papelKraft"] },
+    "coco": { "nombre": "Coco", "corto": "Coco", "genero": "m", "grupo": "aspero", "tipo": "fruta", "sonido": "croc", "gemelos": ["peluche", "huevo"] },
+    "felpudo": { "nombre": "Felpudo", "corto": "Felpudo", "genero": "m", "grupo": "aspero", "tipo": "tela", "sonido": "rasc", "gemelos": ["toalla", "papelKraft"] },
+    "rallador": { "nombre": "Rallador", "corto": "Rallador", "genero": "m", "grupo": "aspero", "tipo": "metal", "sonido": "rasc", "gemelos": ["espejo", "taza"] },
+    "pina": { "nombre": "Piña", "corto": "Piña", "genero": "f", "grupo": "aspero", "tipo": "fruta", "sonido": "croc", "gemelos": ["banano", "pollito"] },
+
+    "papelBond": { "nombre": "Hoja de papel bond", "corto": "Papel bond", "genero": "m", "grupo": "liso", "tipo": "hoja", "sonido": "papel" },
+    "papelKraft": { "nombre": "Sobre de papel café", "corto": "Sobre de papel", "genero": "m", "grupo": "liso", "tipo": "hoja", "sonido": "papel" },
+    "plato": { "nombre": "Plato", "corto": "Plato", "genero": "m", "grupo": "liso", "tipo": "loza", "sonido": "papel" },
+    "espejo": { "nombre": "Espejo", "corto": "Espejo", "genero": "m", "grupo": "liso", "tipo": "cristal", "sonido": "papel" },
+
+    "almohadillaSeda": { "nombre": "Almohadilla de seda", "corto": "Almohadilla de seda", "genero": "f", "grupo": "suave", "tipo": "tela", "sonido": "fluff" },
+    "seda": { "nombre": "Pañuelo de seda", "corto": "Pañuelo de seda", "genero": "m", "grupo": "suave", "tipo": "tela", "sonido": "fluff" },
+    "peluche": { "nombre": "Osito de peluche", "corto": "Peluche", "genero": "m", "grupo": "suave", "tipo": "peluche", "sonido": "fluff" },
+    "algodon": { "nombre": "Copo de algodón", "corto": "Algodón", "genero": "m", "grupo": "suave", "tipo": "copo", "sonido": "fluff" },
+    "toalla": { "nombre": "Toalla", "corto": "Toalla", "genero": "f", "grupo": "suave", "tipo": "tela", "sonido": "fluff" },
+    "pollito": { "nombre": "Pollito de peluche", "corto": "Pollito", "genero": "m", "grupo": "suave", "tipo": "peluche", "sonido": "fluff" },
+    "pompon": { "nombre": "Pompón", "corto": "Pompón", "genero": "m", "grupo": "suave", "tipo": "copo", "sonido": "fluff" },
+
+    "plasticoBurbujas": { "nombre": "Plástico de burbujas", "corto": "Plástico de burbujas", "genero": "m", "grupo": "blando", "tipo": "plastico", "sonido": "pop" },
+    "esponja": { "nombre": "Esponja", "corto": "Esponja", "genero": "f", "grupo": "blando", "tipo": "esponja", "sonido": "pop" },
+    "malvavisco": { "nombre": "Malvavisco", "corto": "Malvavisco", "genero": "m", "grupo": "blando", "tipo": "dulce", "sonido": "pop" },
+    "pan": { "nombre": "Tajada de pan", "corto": "Pan", "genero": "m", "grupo": "blando", "tipo": "pan", "sonido": "pop" },
+    "ponque": { "nombre": "Ponqué", "corto": "Ponqué", "genero": "m", "grupo": "blando", "tipo": "pan", "sonido": "pop" },
+    "pelotaEspuma": { "nombre": "Pelota de espuma", "corto": "Pelota de espuma", "genero": "f", "grupo": "blando", "tipo": "pelota", "sonido": "pop" },
+
+    "manzana": { "nombre": "Manzana", "corto": "Manzana", "genero": "f", "grupo": "pulido", "tipo": "fruta", "sonido": "tap" },
+    "canica": { "nombre": "Canica", "corto": "Canica", "genero": "f", "grupo": "pulido", "tipo": "cristal", "sonido": "tap" },
+    "huevo": { "nombre": "Huevo", "corto": "Huevo", "genero": "m", "grupo": "pulido", "tipo": "huevo", "sonido": "tap" },
+    "taza": { "nombre": "Taza", "corto": "Taza", "genero": "f", "grupo": "pulido", "tipo": "loza", "sonido": "tap" },
+    "banano": { "nombre": "Banano", "corto": "Banano", "genero": "m", "grupo": "pulido", "tipo": "fruta", "sonido": "tap" },
+    "cantoBlanco": { "nombre": "Piedra de río", "corto": "Piedra de río", "genero": "f", "grupo": "pulido", "tipo": "piedra", "sonido": "tap" },
+    "patito": { "nombre": "Patito de hule", "corto": "Patito de hule", "genero": "m", "grupo": "pulido", "tipo": "juguete", "sonido": "tap" },
+
+    "cemento": { "nombre": "Bloque de cemento", "corto": "Cemento", "genero": "m", "grupo": "demo", "grupoVis": "aspero", "tipo": "bloque", "sonido": "croc" },
+    "lima": { "nombre": "Lima de uñas", "corto": "Lima", "genero": "f", "grupo": "demo", "grupoVis": "aspero", "tipo": "lima", "sonido": "rasc" },
+    "plumero": { "nombre": "Plumero", "corto": "Plumero", "genero": "m", "grupo": "demo", "grupoVis": "suave", "tipo": "pluma", "sonido": "fluff" },
+    "cuchara": { "nombre": "Cuchara", "corto": "Cuchara", "genero": "f", "grupo": "demo", "grupoVis": "pulido", "tipo": "metal", "sonido": "tap" }
+  },
+  "actividades": [
+    {
+      "id": "frotar",
+      "mecanica": "frotar",
+      "etiqueta": "NIVEL 1",
+      "nombre": "¡El Escáner de Crestas!",
+      "escenario": "El Panel de Análisis",
+      "sub": "Frota un objeto de la bandeja para escanearlo",
+      "color": "#e8590c",
+      "vueltasFrote": 4,
       "retos": [
         {
-          "id": "lija",
-          "titulo": "Identificación de la Textura Abrasiva (Lija)",
-          "propiedad": "Abrasión / Aspereza",
-          "categoria": "Rugoso/Áspero",
           "modelo": "lija",
-          "nombres": {
-            "lija": "Hoja de lija"
-          },
-          "opciones": [
-            "papel_bond",
-            "corteza",
-            "almohadilla_seda",
-            "plastico_burbujas",
-            "manzana"
-          ],
-          "correcto": "corteza",
-          "presentacion": {
-            "voz": "zeus",
-            "texto": "La lija tiene una superficie llena de diminutos granos que rascan. Encuentra el objeto que tiene una textura rugosa parecida a lija."
-          },
-          "unir": {
-            "efecto": "crestas",
-            "sonido": "crackzizz"
-          },
-          "acierto": {
-            "voz": "zeus",
-            "texto": "¡Muy bien! Lija y Corteza tienen texturas semejantes."
-          },
-          "errorOtro": {
-            "voz": "zoe",
-            "texto": "¡Inténtalo otra vez!"
-          },
-          "iOrigen": 1
-        }
+          "pareja": "corteza",
+          "fijas": ["papelBond", "almohadillaSeda", "plasticoBurbujas", "manzana"],
+          "presentacion": { "voz": "zeus", "texto": "La lija tiene una superficie llena de diminutos granos que rascan. Encuentra el objeto que tiene una textura rugosa parecida a lija." },
+          "acierto": { "voz": "zeus", "texto": "¡Muy bien! Lija y Corteza tienen texturas semejantes." },
+          "errorFijo": { "voz": "zoe", "texto": "¡Inténtalo otra vez!" },
+          "respaldo": { "modelo": "lija", "opciones": ["corteza", "papelBond", "almohadillaSeda", "plasticoBurbujas", "manzana"] }
+        },
+        { "modelo": "grupo:aspero", "respaldo": { "modelo": "piedraPomez", "opciones": ["estropajo", "cantoBlanco", "esponja", "plato", "toalla"] } },
+        { "modelo": "grupo:aspero", "respaldo": { "modelo": "felpudo", "opciones": ["coco", "toalla", "papelKraft", "malvavisco", "canica"] } },
+        { "modelo": "grupo:aspero", "respaldo": { "modelo": "pina", "opciones": ["ladrillo", "banano", "pollito", "espejo", "pan"] } }
       ],
-      "cierreEscena": {
-        "tipo": "tabla",
-        "titulo": "La Tabla Periódica de Texturas"
-      },
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Excelente! Relacionaste objetos con texturas semejantes."
-      },
-      "premio": {
-        "titulo": "Diploma",
-        "nombre": "Especialista en Análisis de Materiales",
-        "icono": "fa-scroll",
-        "tipo": "diploma"
-      },
-      "microscopio": true
+      "presentacionCorta": { "voz": "zeus", "texto": "Escaneamos {el modelo}: es ásper{a|o} y rugos{a|o}. ¿Cuál de estos 5 objetos raspa igual?" },
+      "acierto": { "voz": "zeus", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zoe", "texto": "¡Inténtalo otra vez!" },
+      "completo": { "voz": "zeus", "texto": "¡Análisis completo! Los cuatro frascos tienen su pareja áspera." },
+      "ayuda": "Frota un objeto de la bandeja de un lado a otro hasta que se llene el anillo."
+    },
+    {
+      "id": "pinza",
+      "mecanica": "pinza",
+      "etiqueta": "NIVEL 2",
+      "nombre": "¡La Pinza de Muestras!",
+      "escenario": "El taller de la lijadora",
+      "sub": "Mantén presionado un objeto hasta que la pinza lo atrape",
+      "color": "#1c7ed6",
+      "sostenerMs": 1100,
+      "retos": [
+        { "modelo": "lija", "respaldo": { "modelo": "lija", "opciones": ["felpudo", "papelKraft", "pan", "seda", "huevo"] } },
+        { "modelo": "grupo:aspero", "respaldo": { "modelo": "estropajo", "opciones": ["piedraPomez", "esponja", "toalla", "papelBond", "taza"] } },
+        { "modelo": "grupo:aspero", "respaldo": { "modelo": "coco", "opciones": ["rallador", "peluche", "huevo", "plato", "ponque"] } },
+        { "modelo": "grupo:aspero", "respaldo": { "modelo": "ladrillo", "opciones": ["corteza", "ponque", "papelKraft", "algodon", "manzana"] } }
+      ],
+      "presentacion": { "voz": "zoe", "texto": "¡La lijadora pasa por la lija y saltan granitos! Mantén presionado un objeto: la pinza lo pondrá junto a la lija. ¿Cuál raspa igual?" },
+      "presentacionCorta": { "voz": "zoe", "texto": "Ahora en la mesa está {el modelo}. ¿Qué objeto raspa igual? Mantenlo presionado." },
+      "acierto": { "voz": "zeus", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zoe", "texto": "¡Inténtalo otra vez!" },
+      "completo": { "voz": "zoe", "texto": "¡Qué buena pinza! Encontraste todas las parejas ásperas." },
+      "ayuda": "Mantén el dedo sobre un objeto hasta que la pinza baje y lo atrape."
+    },
+    {
+      "id": "cortar",
+      "mecanica": "cortar",
+      "etiqueta": "NIVEL 3",
+      "nombre": "¡Las Muestras Colgantes!",
+      "escenario": "La rampa de lija",
+      "sub": "Corta el hilo de un objeto con un trazo rápido",
+      "color": "#7048e8",
+      "corteMinPx": 70,
+      "retos": [
+        { "modelo": "lija", "respaldo": { "modelo": "lija", "opciones": ["piedraPomez", "papelBond", "pan", "pompon", "canica"] } },
+        { "modelo": "grupo:aspero", "respaldo": { "modelo": "corteza", "opciones": ["felpudo", "papelKraft", "ponque", "seda", "banano"] } },
+        { "modelo": "grupo:aspero", "respaldo": { "modelo": "rallador", "opciones": ["coco", "espejo", "taza", "malvavisco", "toalla"] } },
+        { "modelo": "grupo:aspero", "respaldo": { "modelo": "estropajo", "opciones": ["ladrillo", "esponja", "toalla", "plato", "huevo"] } }
+      ],
+      "presentacion": { "voz": "zeus", "texto": "¡Mira: la lija se queda frenada en la rampa! Corta el hilo de un objeto con un trazo rápido. ¿Cuál se frena igual que la lija?" },
+      "presentacionCorta": { "voz": "zeus", "texto": "Ahora {el modelo} se frena en la rampa. Corta el hilo del objeto que raspa igual." },
+      "acierto": { "voz": "zeus", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zoe", "texto": "¡Inténtalo otra vez!" },
+      "completo": { "voz": "zeus", "texto": "¡Todas las muestras ásperas se quedaron en la rampa!" },
+      "ayuda": "Pasa el dedo rápido de un lado a otro sobre un hilo para cortarlo."
+    },
+    {
+      "id": "lanzador",
+      "mecanica": "lanzador",
+      "etiqueta": "NIVEL 4",
+      "nombre": "¡El Lanzador de Granos!",
+      "escenario": "La galería de puntería",
+      "sub": "Jala el lanzador hacia atrás, apunta y suelta",
+      "color": "#2b8a3e",
+      "tironPx": 70,
+      "retos": [
+        { "modelo": "lija", "respaldo": { "modelo": "lija", "opciones": ["estropajo", "papelBond", "pelotaEspuma", "toalla", "patito"] } },
+        { "modelo": "grupo:aspero", "respaldo": { "modelo": "pina", "opciones": ["piedraPomez", "banano", "pollito", "plato", "malvavisco"] } },
+        { "modelo": "grupo:aspero", "respaldo": { "modelo": "felpudo", "opciones": ["rallador", "toalla", "papelKraft", "pan", "canica"] } },
+        { "modelo": "grupo:aspero", "respaldo": { "modelo": "corteza", "opciones": ["coco", "papelKraft", "ponque", "almohadillaSeda", "huevo"] } }
+      ],
+      "presentacion": { "voz": "zoe", "texto": "¡Los granitos de arena se pegan a la lija! Jala el lanzador hacia atrás, apunta a un objeto y suelta. ¿En cuál se pegan igual?" },
+      "presentacionCorta": { "voz": "zoe", "texto": "Los granitos se pegan {al modelo}. ¿En qué otro objeto se pegan igual? ¡Apunta y suelta!" },
+      "acierto": { "voz": "zeus", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zoe", "texto": "¡Inténtalo otra vez!" },
+      "completo": { "voz": "zoe", "texto": "¡Puntería de científico! Todos los granitos encontraron su textura áspera." },
+      "ayuda": "Jala el lanzador hacia atrás, apunta a un objeto y suelta."
     }
   ]
 }

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="fondo" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#e6fcf5"/><stop offset="1" stop-color="#20c997"/></radialGradient>
+    <linearGradient id="esponja" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#fab005"/></linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="94" fill="url(#fondo)" stroke="#0ca678" stroke-width="6"/>
+  <!-- esponja apretada que rebota -->
+  <path d="M42 96 Q100 84 158 96 L162 150 Q100 160 38 150 Z" fill="url(#esponja)" stroke="#e67700" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#e8a400">
+    <ellipse cx="62" cy="112" rx="7" ry="5"/><ellipse cx="88" cy="128" rx="5" ry="4"/><ellipse cx="112" cy="108" rx="8" ry="5"/>
+    <ellipse cx="138" cy="126" rx="6" ry="5"/><ellipse cx="72" cy="140" rx="4" ry="3"/><ellipse cx="124" cy="144" rx="5" ry="3"/>
+    <ellipse cx="148" cy="106" rx="4" ry="3"/><ellipse cx="96" cy="104" rx="3" ry="2"/>
+  </g>
+  <!-- marcas de rebote -->
+  <path d="M30 80 Q24 92 30 104 M170 80 Q176 92 170 104" stroke="#087f5b" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- pompas -->
+  <g fill="#ffffff" fill-opacity="0.35" stroke="#ffffff" stroke-width="4">
+    <circle cx="70" cy="56" r="16"/><circle cx="112" cy="40" r="11"/><circle cx="140" cy="64" r="13"/>
+  </g>
+  <path d="M62 50 a9 9 0 0 1 8 -6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

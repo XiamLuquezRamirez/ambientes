@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="fondo" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#f8f0fc"/><stop offset="1" stop-color="#da77f2"/></radialGradient>
+    <linearGradient id="seda" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5dbff"/><stop offset="0.4" stop-color="#9775fa"/><stop offset="0.55" stop-color="#f3f0ff"/><stop offset="1" stop-color="#7950f2"/></linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="94" fill="url(#fondo)" stroke="#ae3ec9" stroke-width="6"/>
+  <!-- pantalla del escáner con la onda fluida -->
+  <rect x="34" y="34" width="132" height="54" rx="10" fill="#1b1033" stroke="#343a40" stroke-width="5"/>
+  <path d="M42 62 C 56 42 70 42 84 62 S 112 82 126 62 S 150 42 158 56" fill="none" stroke="#40c057" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- tela de seda que ondea -->
+  <path d="M40 118 C 70 98 96 132 126 112 C 140 104 152 104 162 110 L 162 160 C 150 152 138 152 124 160 C 94 178 68 146 40 166 Z" fill="url(#seda)" stroke="#7048e8" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M54 130 C 80 116 100 144 128 128" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.75"/>
+  <path d="M60 152 C 82 140 100 160 122 148" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.5"/>
+  <path d="M150 92 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 z" fill="#fff"/>
+</svg>

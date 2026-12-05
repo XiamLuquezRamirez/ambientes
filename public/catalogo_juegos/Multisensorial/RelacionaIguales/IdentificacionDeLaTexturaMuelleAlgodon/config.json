@@ -1,255 +1,25 @@
 {
   "nombre": "Identificación de la Textura Muelle (algodón)",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: busca el objeto con la textura parecida y llévalo junto al modelo.",
-    "demostracionAcierto": "¡Así se relaciona! Las dos plumas tienen la misma textura.",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a buscar objetos con texturas parecidas!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Mira el objeto modelo y encuentra su pareja."
-      },
-      {
-        "personaje": 1,
-        "texto": "Toca, compara y relaciona. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
+    "tema": "multisensorial",
     "cierre": "../../../sounds/victory.mp3",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "modelo": "pluma",
-    "pareja": "pluma"
-  },
-  "materiales": {
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Copo de algodón",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "peluche": {
-      "img": "img/peluche.svg",
-      "nombre": "Peluche",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "piedra": {
-      "img": "img/piedra.svg",
-      "nombre": "Piedra",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza de árbol",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Manta de seda",
-      "tacto": "liso",
-      "sonido": "seda"
-    },
-    "piedra_rugosa": {
-      "img": "img/piedra_rugosa.svg",
-      "nombre": "Piedra rugosa",
-      "tacto": "rugoso",
-      "sonido": "croc"
-    },
-    "tela": {
-      "img": "img/tela_suave.svg",
-      "nombre": "Tela suave",
-      "tacto": "suave",
-      "sonido": "fluff"
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "tacto": "liso",
-      "sonido": "ting"
-    },
-    "piedra_lisa": {
-      "img": "img/piedra_lisa.svg",
-      "nombre": "Piedra lisa",
-      "tacto": "liso",
-      "sonido": "toc"
-    },
-    "bola_nieve": {
-      "img": "img/bola_nieve.svg",
-      "nombre": "Bola de nieve",
-      "tacto": "frio",
-      "sonido": "nieve"
-    },
-    "piedra_blanca": {
-      "img": "img/piedra_blanca.svg",
-      "nombre": "Piedra blanca",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "malla_metalica": {
-      "img": "img/malla_metalica.svg",
-      "nombre": "Malla metálica",
-      "tacto": "duro",
-      "sonido": "metal"
-    },
-    "papel_bond": {
-      "img": "img/papel_bond.svg",
-      "nombre": "Hoja de papel bond",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "almohadilla_seda": {
-      "img": "img/almohadilla_seda.svg",
-      "nombre": "Almohadilla de seda",
-      "tacto": "suave",
-      "sonido": "seda"
-    },
-    "plastico_burbujas": {
-      "img": "img/plastico_burbujas.svg",
-      "nombre": "Plástico de burbujas",
-      "tacto": "poroso",
-      "sonido": "pop"
-    },
-    "manzana": {
-      "img": "img/manzana.svg",
-      "nombre": "Manzana",
-      "tacto": "liso",
-      "sonido": "tap"
-    },
-    "saco_yute": {
-      "img": "img/saco_yute.svg",
-      "nombre": "Saco de yute",
-      "tacto": "aspero",
-      "sonido": "rasc"
-    },
-    "papel_periodico": {
-      "img": "img/papel_periodico.svg",
-      "nombre": "Papel de periódico",
-      "tacto": "liso",
-      "sonido": "papel"
-    },
-    "esponja_alambre": {
-      "img": "img/esponja_alambre.svg",
-      "nombre": "Esponja de alambre",
-      "tacto": "aspero",
-      "sonido": "metal"
-    },
-    "hielo": {
-      "img": "img/hielo.svg",
-      "nombre": "Cubito de hielo",
-      "tacto": "frio",
-      "sonido": "hielo"
-    },
-    "hoja_seca": {
-      "img": "img/hoja_seca.svg",
-      "nombre": "Hoja seca",
-      "tacto": "rugoso",
-      "sonido": "crujir"
-    },
-    "madera": {
-      "img": "img/madera.svg",
-      "nombre": "Bloque de madera",
-      "tacto": "duro",
-      "sonido": "toc"
-    },
-    "espuma": {
-      "img": "img/espuma.svg",
-      "nombre": "Bloque de espuma",
-      "tacto": "poroso",
-      "sonido": "squish"
-    },
-    "piedra_pomez": {
-      "img": "img/piedra_pomez.svg",
-      "nombre": "Piedra pómez",
-      "tacto": "aspero",
-      "sonido": "croc"
-    }
   },
   "niveles": [
     {
       "id": "5",
       "edad": "5-6 años",
       "titulo": "El Laboratorio de Texturas",
-      "escenario": "laboratorio",
-      "retos": [
-        {
-          "id": "algodon",
-          "titulo": "Identificación de la Textura Muelle (Algodón)",
-          "propiedad": "Suavidad / Esponjosidad",
-          "categoria": "Muelle/Esponjoso",
-          "modelo": "algodon",
-          "opciones": [
-            "peluche",
-            "bola_nieve",
-            "piedra_blanca",
-            "lija",
-            "malla_metalica"
-          ],
-          "correcto": "peluche",
-          "presentacion": {
-            "voz": "zoe",
-            "texto": "¡Hola, Científico Sensorial! Escaneamos el algodón: es suave y esponjoso. ¿Cuál de estos 5 objetos se siente con una textura semejante?"
-          },
-          "unir": {
-            "efecto": "ondasSuaves",
-            "sonido": "ondas"
-          },
-          "acierto": {
-            "voz": "zoe",
-            "texto": "¡Muy bien! Algodón y Peluche tienen texturas semejantes."
-          },
-          "errores": [
-            {
-              "objetos": [
-                "bola_nieve",
-                "piedra_blanca"
-              ],
-              "voz": "zeus",
-              "texto": "¡Atención! Se parecen en el color, pero su textura táctil es distinta. Observa nuevamente. ¡Inténtalo otra vez!",
-              "efecto": "luzAmarilla",
-              "sonido": "alerta"
-            }
-          ],
-          "errorOtro": {
-            "voz": "zeus",
-            "texto": "¡Inténtalo otra vez!"
-          },
-          "iOrigen": 0
-        }
-      ],
       "cierreEscena": {
         "tipo": "tabla",
         "titulo": "La Tabla Periódica de Texturas"
@@ -263,8 +33,198 @@
         "nombre": "Especialista en Análisis de Materiales",
         "icono": "fa-scroll",
         "tipo": "diploma"
-      },
-      "microscopio": true
+      }
+    }
+  ],
+  "textos": {
+    "tituloJuego": "RELACIONA IGUALES",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      { "personaje": 1, "texto": "¡Hola! Soy Zoe. ¡Bienvenido al Laboratorio de Texturas!" },
+      { "personaje": 0, "texto": "¡Yo soy Zeus! Hoy analizamos la textura muelle: suave y esponjosa como el algodón." },
+      { "personaje": 1, "texto": "Ojo: algunos objetos se parecen en el color, pero se sienten distinto. ¡Tú puedes!" }
+    ],
+    "presentaSala": "¡Este es el Laboratorio de Texturas! Aquí el escáner analiza cada material.",
+    "demoTexto": "Mira: arrastra un objeto a la placa vacía y el escáner compara las texturas.",
+    "demoAcierto": "¡El plumero también es suave y esponjoso, como la pluma!",
+    "demoFin": "¡Así se juega! Busca el objeto que se siente suave y esponjoso, no el que solo se parece.",
+    "pista": "Pista: busca algo suave y esponjoso, que se hunda y vuelva. No te guíes solo por el color.",
+    "ayuda": "Busca el objeto suave y esponjoso como el modelo.",
+    "medalla": "Especialista en Análisis de Materiales",
+    "finalZeus": "¡Te ganaste el diploma de Especialista en Análisis de Materiales!",
+    "victoria": "¡ESPECIALISTA EN\nANÁLISIS DE MATERIALES!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "juego": {
+    "ayudaMs": 10000,
+    "vozPausaMs": 2200,
+    "pistaTras": 2,
+    "opciones": 5
+  },
+  "demo": {
+    "modelo": "pluma",
+    "pareja": "plumero",
+    "opciones": ["cuchara", "plumero", "cemento"]
+  },
+  "grupos": {
+    "muelle": { "nombre": "suave y esponjoso", "acento": "#ffffff", "anim": "suave", "sonido": "fluff", "onda": "suave", "particula": "pelusa", "color": "#f8f0ff" },
+    "frio": { "nombre": "frío y húmedo", "acento": "#a5d8ff", "anim": "frio", "sonido": "escarcha", "onda": "cristal", "particula": "copo", "color": "#d0ebff" },
+    "duro": { "nombre": "duro", "acento": "#ced4da", "anim": "liso", "sonido": "toc", "onda": "picos", "particula": "chispa", "color": "#e9ecef" },
+    "aspero": { "nombre": "áspero", "acento": "#f59f00", "anim": "rasposo", "sonido": "rasc", "onda": "sierra", "particula": "grano", "color": "#ffe8cc" },
+    "alambre": { "nombre": "de alambre", "acento": "#868e96", "anim": "metal", "sonido": "clin", "onda": "cuadrada", "particula": "chispa", "color": "#dee2e6" },
+    "masa": { "nombre": "denso y maleable", "acento": "#fab005", "anim": "masa", "sonido": "plof", "onda": "pesada", "particula": "gota", "color": "#fff3bf" }
+  },
+  "frasesError": {
+    "frio": { "extra": "{Demostrativo} {nombre} es fri{a|o} y húmed{a|o}." },
+    "duro": { "extra": "{Demostrativo} {nombre} es dur{a|o}: no se hunde." },
+    "aspero": { "extra": "{Demostrativo} {nombre} raspa: es ásper{a|o}." },
+    "alambre": { "extra": "{Demostrativo} {nombre} tiene alambres duros." },
+    "masa": { "extra": "{Demostrativo} {nombre} es dens{a|o}: se aplasta y no vuelve." },
+    "gemelo": "¡Atención! Se parecen en el color, pero su textura táctil es distinta. Observa nuevamente. ¡Inténtalo otra vez!"
+  },
+  "objetos": {
+    "algodon": { "nombre": "Copo de algodón", "corto": "Algodón", "genero": "m", "grupo": "muelle", "tipo": "copo", "sonido": "fluff", "protagonista": true, "gemelos": ["bolaNieve", "piedraBlanca", "masaBlanca"] },
+    "peluche": { "nombre": "Osito de peluche", "corto": "Peluche", "genero": "m", "grupo": "muelle", "tipo": "peluche", "sonido": "fluff", "gemelos": ["coco", "felpudo"] },
+    "pompon": { "nombre": "Pompón", "corto": "Pompón", "genero": "m", "grupo": "muelle", "tipo": "copo", "sonido": "fluff", "gemelos": ["plastilina", "canica"] },
+    "oveja": { "nombre": "Ovejita de lana", "corto": "Ovejita", "genero": "f", "grupo": "muelle", "tipo": "peluche", "sonido": "fluff", "gemelos": ["bolaNieve", "esponjaAlambre"] },
+    "conejo": { "nombre": "Conejito de peluche", "corto": "Conejito", "genero": "m", "grupo": "muelle", "tipo": "peluche", "sonido": "fluff", "gemelos": ["coco", "felpudo"] },
+    "pollito": { "nombre": "Pollito de peluche", "corto": "Pollito", "genero": "m", "grupo": "muelle", "tipo": "peluche", "sonido": "fluff", "gemelos": ["huevo", "plastilina"] },
+    "almohada": { "nombre": "Almohada", "corto": "Almohada", "genero": "f", "grupo": "muelle", "tipo": "cama", "sonido": "fluff", "gemelos": ["piedraBlanca", "madera"] },
+    "cojin": { "nombre": "Cojín", "corto": "Cojín", "genero": "m", "grupo": "muelle", "tipo": "cama", "sonido": "fluff", "gemelos": ["madera", "piedraBlanca"] },
+    "lana": { "nombre": "Ovillo de lana", "corto": "Ovillo de lana", "genero": "m", "grupo": "muelle", "tipo": "lana", "sonido": "fluff", "gemelos": ["esponjaAlambre", "estropajo"] },
+    "gorro": { "nombre": "Gorro de lana", "corto": "Gorro de lana", "genero": "m", "grupo": "muelle", "tipo": "lana", "sonido": "fluff", "gemelos": ["estropajo", "esponjaAlambre"] },
+    "toalla": { "nombre": "Toalla", "corto": "Toalla", "genero": "f", "grupo": "muelle", "tipo": "tela", "sonido": "fluff", "gemelos": ["felpudo", "arcilla"] },
+    "pantuflas": { "nombre": "Pantuflas peludas", "corto": "Pantuflas", "genero": "f", "noModelo": true, "grupo": "muelle", "tipo": "tela", "sonido": "fluff", "gemelos": ["felpudo", "arcilla"] },
+
+    "bolaNieve": { "nombre": "Bola de nieve", "corto": "Bola de nieve", "genero": "f", "grupo": "frio", "tipo": "nieve", "sonido": "escarcha" },
+    "hielo": { "nombre": "Cubito de hielo", "corto": "Hielo", "genero": "m", "grupo": "frio", "tipo": "hielo", "sonido": "escarcha" },
+    "paletaHielo": { "nombre": "Paleta de hielo", "corto": "Paleta de hielo", "genero": "f", "grupo": "frio", "tipo": "hielo", "sonido": "escarcha" },
+    "munecoNieve": { "nombre": "Muñeco de nieve", "corto": "Muñeco de nieve", "genero": "m", "grupo": "frio", "tipo": "nieve", "sonido": "escarcha" },
+
+    "piedraBlanca": { "nombre": "Piedra blanca", "corto": "Piedra blanca", "genero": "f", "grupo": "duro", "tipo": "piedra", "sonido": "toc" },
+    "madera": { "nombre": "Bloque de madera", "corto": "Bloque de madera", "genero": "m", "grupo": "duro", "tipo": "madera", "sonido": "toc" },
+    "canica": { "nombre": "Canica", "corto": "Canica", "genero": "f", "grupo": "duro", "tipo": "cristal", "sonido": "ting" },
+    "taza": { "nombre": "Taza", "corto": "Taza", "genero": "f", "grupo": "duro", "tipo": "loza", "sonido": "ting" },
+    "huevo": { "nombre": "Huevo", "corto": "Huevo", "genero": "m", "grupo": "duro", "tipo": "huevo", "sonido": "toc" },
+    "boton": { "nombre": "Botón", "corto": "Botón", "genero": "m", "grupo": "duro", "tipo": "boton", "sonido": "toc" },
+
+    "lija": { "nombre": "Hoja de lija", "corto": "Lija", "genero": "f", "grupo": "aspero", "tipo": "hoja", "sonido": "rasc" },
+    "corteza": { "nombre": "Corteza de árbol", "corto": "Corteza", "genero": "f", "grupo": "aspero", "tipo": "madera", "sonido": "croc" },
+    "estropajo": { "nombre": "Estropajo", "corto": "Estropajo", "genero": "m", "grupo": "aspero", "tipo": "esponja", "sonido": "rasc" },
+    "piedraPomez": { "nombre": "Piedra pómez", "corto": "Piedra pómez", "genero": "f", "grupo": "aspero", "tipo": "piedra", "sonido": "croc" },
+    "coco": { "nombre": "Coco", "corto": "Coco", "genero": "m", "grupo": "aspero", "tipo": "fruta", "sonido": "croc" },
+    "felpudo": { "nombre": "Felpudo", "corto": "Felpudo", "genero": "m", "grupo": "aspero", "tipo": "tela", "sonido": "rasc" },
+
+    "mallaMetalica": { "nombre": "Malla metálica", "corto": "Malla metálica", "genero": "f", "grupo": "alambre", "tipo": "metal", "sonido": "clin" },
+    "esponjaAlambre": { "nombre": "Esponja de alambre", "corto": "Esponja de alambre", "genero": "f", "grupo": "alambre", "tipo": "metal", "sonido": "clin" },
+    "colador": { "nombre": "Colador", "corto": "Colador", "genero": "m", "grupo": "alambre", "tipo": "metal", "sonido": "clin" },
+    "resorte": { "nombre": "Resorte de metal", "corto": "Resorte", "genero": "m", "grupo": "alambre", "tipo": "metal", "sonido": "clin" },
+
+    "masaBlanca": { "nombre": "Bola de masa blanca", "corto": "Masa blanca", "genero": "f", "grupo": "masa", "tipo": "masa", "sonido": "plof" },
+    "plastilina": { "nombre": "Plastilina", "corto": "Plastilina", "genero": "f", "grupo": "masa", "tipo": "masa", "sonido": "plof" },
+    "arcilla": { "nombre": "Bola de arcilla", "corto": "Arcilla", "genero": "f", "grupo": "masa", "tipo": "masa", "sonido": "plof" },
+
+    "pluma": { "nombre": "Pluma", "corto": "Pluma", "genero": "f", "grupo": "demo", "grupoVis": "muelle", "tipo": "pluma", "sonido": "fluff" },
+    "plumero": { "nombre": "Plumero", "corto": "Plumero", "genero": "m", "grupo": "demo", "grupoVis": "muelle", "tipo": "pluma", "sonido": "fluff" },
+    "cuchara": { "nombre": "Cuchara", "corto": "Cuchara", "genero": "f", "grupo": "demo", "grupoVis": "duro", "tipo": "metal", "sonido": "ting" },
+    "cemento": { "nombre": "Bloque de cemento", "corto": "Cemento", "genero": "m", "grupo": "demo", "grupoVis": "aspero", "tipo": "bloque", "sonido": "croc" }
+  },
+  "actividades": [
+    {
+      "id": "escaner",
+      "mecanica": "escaner",
+      "etiqueta": "NIVEL 1",
+      "nombre": "¡El Escáner Táctil!",
+      "escenario": "El Panel de Análisis",
+      "sub": "Arrastra un objeto a la placa vacía del escáner",
+      "color": "#0ca678",
+      "imanPx": 140,
+      "retos": [
+        {
+          "modelo": "algodon",
+          "pareja": "peluche",
+          "fijas": ["bolaNieve", "piedraBlanca", "lija", "mallaMetalica"],
+          "presentacion": { "voz": "zoe", "texto": "¡Hola, Científico Sensorial! Escaneamos el algodón: es suave y esponjoso. ¿Cuál de estos 5 objetos se siente con una textura semejante?" },
+          "acierto": { "voz": "zoe", "texto": "¡Muy bien! Algodón y Peluche tienen texturas semejantes." },
+          "respaldo": { "modelo": "algodon", "opciones": ["peluche", "bolaNieve", "piedraBlanca", "lija", "mallaMetalica"] }
+        },
+        { "modelo": "grupo:muelle", "respaldo": { "modelo": "oveja", "opciones": ["almohada", "bolaNieve", "esponjaAlambre", "corteza", "plastilina"] } },
+        { "modelo": "grupo:muelle", "respaldo": { "modelo": "pompon", "opciones": ["toalla", "plastilina", "canica", "hielo", "estropajo"] } },
+        { "modelo": "grupo:muelle", "respaldo": { "modelo": "pollito", "opciones": ["lana", "huevo", "arcilla", "paletaHielo", "colador"] } }
+      ],
+      "presentacion": { "voz": "zoe", "texto": "¡Hola, Científico Sensorial! Escaneamos el algodón: es suave y esponjoso. ¿Cuál de estos 5 objetos se siente con una textura semejante?" },
+      "presentacionCorta": { "voz": "zoe", "texto": "Escaneamos {el modelo}: es suave y esponjos{a|o}. ¿Cuál de estos 5 objetos se siente parecido?" },
+      "acierto": { "voz": "zoe", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zeus", "texto": "¡El escáner dice que no! Busca algo suave y esponjoso." },
+      "completo": { "voz": "zoe", "texto": "¡Análisis completo! Los cuatro frascos tienen su pareja muelle." },
+      "ayuda": "Arrastra un objeto a la placa vacía y mira las ondas del escáner."
+    },
+    {
+      "id": "resortes",
+      "mecanica": "resortes",
+      "etiqueta": "NIVEL 2",
+      "nombre": "¡Los Resortes Saltarines!",
+      "escenario": "El patio de la nube-colchón",
+      "sub": "Jala el objeto hacia abajo y suéltalo",
+      "color": "#1c7ed6",
+      "tironPx": 60,
+      "retos": [
+        { "modelo": "algodon", "respaldo": { "modelo": "algodon", "opciones": ["conejo", "bolaNieve", "piedraBlanca", "estropajo", "resorte"] } },
+        { "modelo": "grupo:muelle", "respaldo": { "modelo": "cojin", "opciones": ["peluche", "madera", "hielo", "piedraPomez", "arcilla"] } },
+        { "modelo": "grupo:muelle", "respaldo": { "modelo": "gorro", "opciones": ["pompon", "estropajo", "esponjaAlambre", "taza", "munecoNieve"] } },
+        { "modelo": "grupo:muelle", "respaldo": { "modelo": "toalla", "opciones": ["oveja", "felpudo", "arcilla", "boton", "paletaHielo"] } }
+      ],
+      "presentacion": { "voz": "zeus", "texto": "¡Mira cómo rebota el algodón en la nube: suave, suave! Jala un objeto hacia abajo y suéltalo. ¿Cuál rebota igual?" },
+      "presentacionCorta": { "voz": "zeus", "texto": "¡Ahora rebota {el modelo}! ¿Cuál de los 5 se siente igual de suave?" },
+      "acierto": { "voz": "zoe", "texto": "¡Muy bien! {Modelo} y {pareja} rebotan suave: tienen texturas semejantes." },
+      "error": { "voz": "zeus", "texto": "¡Ese no rebota como el algodón! Busca algo suave y esponjoso." },
+      "completo": { "voz": "zeus", "texto": "¡Qué saltos! Encontraste todas las parejas esponjosas." },
+      "ayuda": "Jala un objeto hacia abajo y suéltalo para que salte a la nube."
+    },
+    {
+      "id": "lazo",
+      "mecanica": "lazo",
+      "etiqueta": "NIVEL 3",
+      "nombre": "¡El Lazo del Microscopio!",
+      "escenario": "La lente del microscopio",
+      "sub": "Dibuja un círculo alrededor de un objeto",
+      "color": "#7048e8",
+      "cierrePx": 90,
+      "trazoMinPx": 260,
+      "retos": [
+        { "modelo": "algodon", "respaldo": { "modelo": "algodon", "opciones": ["oveja", "masaBlanca", "bolaNieve", "corteza", "colador"] } },
+        { "modelo": "grupo:muelle", "respaldo": { "modelo": "peluche", "opciones": ["almohada", "coco", "mallaMetalica", "hielo", "plastilina"] } },
+        { "modelo": "grupo:muelle", "respaldo": { "modelo": "lana", "opciones": ["pollito", "esponjaAlambre", "estropajo", "canica", "paletaHielo"] } },
+        { "modelo": "grupo:muelle", "respaldo": { "modelo": "almohada", "opciones": ["pantuflas", "piedraBlanca", "colador", "arcilla", "munecoNieve"] } }
+      ],
+      "presentacion": { "voz": "zoe", "texto": "¡Mira el algodón en el microscopio: tiene fibras finitas y esponjosas! Dibuja un círculo alrededor del objeto que se siente igual." },
+      "presentacionCorta": { "voz": "zoe", "texto": "Mira las fibras {del modelo}. ¿Cuál tiene una textura parecida? Rodéalo con el dedo." },
+      "acierto": { "voz": "zoe", "texto": "¡Muy bien! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zeus", "texto": "¡El microscopio ve otra textura! Busca fibras suaves y esponjosas." },
+      "completo": { "voz": "zoe", "texto": "¡Qué ojo de científico! Atrapaste todas las texturas muelle." },
+      "ayuda": "Dibuja un círculo con el dedo alrededor de un objeto."
+    },
+    {
+      "id": "tubo",
+      "mecanica": "tubo",
+      "etiqueta": "NIVEL 4",
+      "nombre": "¡El Tubo de Envíos!",
+      "escenario": "La estación de tubos",
+      "sub": "Desliza la cápsula hacia arriba para enviarla",
+      "color": "#e8590c",
+      "flickPx": 80,
+      "retos": [
+        { "modelo": "algodon", "respaldo": { "modelo": "algodon", "opciones": ["pompon", "piedraBlanca", "masaBlanca", "felpudo", "hielo"] } },
+        { "modelo": "grupo:muelle", "respaldo": { "modelo": "conejo", "opciones": ["cojin", "coco", "resorte", "taza", "paletaHielo"] } },
+        { "modelo": "grupo:muelle", "respaldo": { "modelo": "toalla", "opciones": ["gorro", "felpudo", "arcilla", "canica", "resorte"] } },
+        { "modelo": "grupo:muelle", "respaldo": { "modelo": "pompon", "opciones": ["peluche", "plastilina", "canica", "munecoNieve", "lija"] } }
+      ],
+      "presentacion": { "voz": "zeus", "texto": "¡La bóveda del algodón espera su pareja! Desliza la cápsula hacia arriba para enviarla, o hacia un lado para ver la siguiente." },
+      "presentacionCorta": { "voz": "zeus", "texto": "La bóveda guarda {al modelo}. ¿Cuál cápsula lleva algo suave y esponjoso?" },
+      "acierto": { "voz": "zoe", "texto": "¡Envío correcto! {Modelo} y {pareja} tienen texturas semejantes." },
+      "error": { "voz": "zeus", "texto": "¡La bóveda lo devuelve! Busca algo suave y esponjoso." },
+      "completo": { "voz": "zeus", "texto": "¡Todos los envíos llegaron! La bóveda está llena de parejas muelle." },
+      "ayuda": "Desliza la cápsula hacia arriba para enviarla, o hacia un lado para ver la siguiente."
     }
   ]
 }
