@@ -30,7 +30,7 @@
     var escena = {
         create: function () {
             var scene = this, Q = {};
-            try { var qs = new URLSearchParams(global.location.search); ['pastel', 'lado', 'v1', 'clientes', 'slot', 'pal'].forEach(function (k) { if (qs.get(k) !== null) Q[k] = qs.get(k); }); } catch (e) { /* sin parámetros */ }
+            try { var qs = new URLSearchParams(global.location.search); ['pastel', 'lado', 'v1', 'v2', 'v3', 'v4', 'clientes', 'slot', 'pal'].forEach(function (k) { if (qs.get(k) !== null) Q[k] = qs.get(k); }); } catch (e) { /* sin parámetros */ }
             this.Q = Q;
             var tipos = Object.keys(Arte.PASTELES);
             var cli = Q.clientes ? Q.clientes.split(',') : barajar(Arte.ANIMALES.map(function (a) { return a.id; })).slice(0, 3);
@@ -40,7 +40,10 @@
                 lado: Q.lado === 'der' || Q.lado === 'izq' ? Q.lado : azar(['izq', 'der']),
                 pastel: Arte.PASTELES[Q.pastel] ? Q.pastel : azar(tipos),
                 ing: barajar(Arte.INGREDIENTES).slice(0, 3),
-                v1: Q.v1 === 'batir' ? 'batir' : (Q.v1 === 'frotar' ? 'frotar' : azar(['frotar', 'batir'])),
+                v1: ['frotar', 'batir', 'pisar'].indexOf(Q.v1) >= 0 ? Q.v1 : azar(['frotar', 'batir', 'pisar']),
+                v2: ['perillas', 'fosforo', 'soplar'].indexOf(Q.v2) >= 0 ? Q.v2 : azar(['perillas', 'fosforo', 'soplar']),
+                v3: ['rastro', 'burbujas', 'campanas'].indexOf(Q.v3) >= 0 ? Q.v3 : azar(['rastro', 'burbujas', 'campanas']),
+                v4: ['rebanadas', 'velas'].indexOf(Q.v4) >= 0 ? Q.v4 : azar(['rebanadas', 'velas']),
                 clientes: cli, noDulces: nod.slice(0, 2),
                 adornos: barajar(['crema', 'fresa', 'chispas', 'cereza', 'estrellas', 'merengue']).slice(0, 3),
                 slot: Q.slot !== undefined ? lim(+Q.slot, 0, 2) : Math.floor(Math.random() * 3),
@@ -332,26 +335,87 @@
                 return U.tween(scene, { targets: o, x: destino.x, y: destino.y, scale: m.ei * 0.3, alpha: 0, duration: 260, ease: 'Quad.easeIn' }).then(function () { o.destroy(); });
             });
             if (!this.ctx.vivo()) return;
-            // Amasar frotando sobre el bol.
-            var batir = v.v1 === 'batir';
-            this.decirSuelto({ voz: 'zeus', texto: batir ? '¡Ahora bate la masa con la cuchara!' : '¡Ahora amasa con el rodillo!' });
+            await this.faseMasa(bol);
+            bol.setScale(bol.e); S.mmm(); this.corazones(bol.x, bol.y - 40 * u, 5);
+            await U.esperar(this, 500);
+        },
+
+        /** Segunda parte de la masa: se sortea el gesto (rodillo | cuchara en círculos | aplastar con los dedos). */
+        faseMasa: async function (bol) {
+            var scene = this, u = this.m().u, modo = this.v.v1;
+            function crece(k) { bol.k = 0.9 + k * 0.7; bol.masaG.clear(); Arte.masa(bol.masaG, bol.k, bol.masaCol); }
+            if (modo === 'pisar') {
+                this.decirSuelto({ voz: 'zeus', texto: '¡Ahora aplasta la masa con tus dedos!' });
+                var obj = [{ x: bol.x, y: bol.y - 20 * u, r: 130 * u }];
+                this.fijarPaso('amasar', function () { return { desde: obj[0], hasta: obj[0] }; });
+                await this.tocar(obj, 8, function (o, n, p) {
+                    S.amasar(); scene.polvo(p.x, p.y, 2, 0xffffff); crece(n / 8); scene.brillo(p.x, p.y, 36 * u);
+                    scene.tweens.add({ targets: bol, scaleY: bol.e * 0.86, scaleX: bol.e * 1.06, duration: 90, yoyo: true });
+                }, 500);
+                return;
+            }
+            var cuchara = modo === 'batir';
+            if (cuchara) this.decirSuelto({ voz: 'zeus', texto: '¡Ahora bate la masa en círculos con la cuchara!' });
+            else this.decirSuelto({ voz: 'zeus', texto: '¡Ahora amasa con el rodillo!' });
             var herr = Arte.pieza(this, function (g) {
-                if (batir) { g.fillStyle(0xc98a4a, 1); g.fillRoundedRect(-6, -10, 12, 90, 5); g.fillEllipse(0, -22, 40, 52); g.fillStyle(0xe0a965, 1); g.fillEllipse(-4, -26, 18, 30); }
+                if (cuchara) { g.fillStyle(0xc98a4a, 1); g.fillRoundedRect(-6, -10, 12, 90, 5); g.fillEllipse(0, -22, 40, 52); g.fillStyle(0xe0a965, 1); g.fillEllipse(-4, -26, 18, 30); }
                 else { g.fillStyle(0xc98a4a, 1); g.fillRoundedRect(-62, -14, 124, 28, 12); g.fillStyle(0xe0a965, 1); g.fillRoundedRect(-60, -12, 120, 9, 6); g.fillStyle(0x8a5326, 1); g.fillRoundedRect(-78, -7, 26, 14, 6); g.fillRoundedRect(52, -7, 26, 14, 6); }
             }, 41);
             herr.setPosition(bol.x, bol.y - 70 * u).setScale(u * 1.1).setAlpha(0);
             this.tweens.add({ targets: herr, alpha: 1, y: bol.y - 40 * u, duration: 350 });
-            var zona = { x: bol.x - 110 * bol.e, y: bol.y - 60 * bol.e, w: 220 * bol.e, h: 90 * bol.e };
-            this.fijarPaso('amasar', function () { return { desde: { x: zona.x + zona.w * 0.25, y: zona.y + zona.h / 2 }, hasta: { x: zona.x + zona.w * 0.75, y: zona.y + zona.h / 2 } }; });
-            await this.frotar(zona, 760 * u, function (k, p, tramo) {
-                herr.setPosition(p.x, p.y - 14 * u).setAngle(batir ? Math.sin(p.x * 0.05) * 14 : 0);
-                bol.k = 0.9 + k * 0.7; bol.masaG.clear(); Arte.masa(bol.masaG, bol.k, bol.masaCol);
-                if (tramo) { S.amasar(); scene.polvo(p.x, p.y, 1, 0xffffff); bol.setScale(bol.e * (1 + 0.02 * Math.sin(k * 40)), bol.e * (1 - 0.03 * Math.abs(Math.sin(k * 40)))); }
-            });
-            if (!this.ctx.vivo()) return;
+            if (cuchara) {
+                var c = { x: bol.x, y: bol.y - 22 * bol.e }, radio = 75 * bol.e;
+                this.fijarPaso('amasar', function () { return { desde: { x: c.x - radio, y: c.y }, hasta: { x: c.x + radio, y: c.y } }; });
+                await this.girar(c, radio, 5 * Math.PI * 2 * 0.7, function (k, p, tramo) {
+                    herr.setPosition(p.x, p.y - 14 * u).setAngle(Math.sin(k * 30) * 14); crece(k);
+                    if (tramo) { S.amasar(); scene.polvo(p.x, p.y, 1, 0xffffff); }
+                });
+            } else {
+                var zona = { x: bol.x - 110 * bol.e, y: bol.y - 60 * bol.e, w: 220 * bol.e, h: 90 * bol.e };
+                this.fijarPaso('amasar', function () { return { desde: { x: zona.x + zona.w * 0.25, y: zona.y + zona.h / 2 }, hasta: { x: zona.x + zona.w * 0.75, y: zona.y + zona.h / 2 } }; });
+                await this.frotar(zona, 760 * u, function (k, p, tramo) {
+                    herr.setPosition(p.x, p.y - 14 * u); crece(k);
+                    if (tramo) { S.amasar(); scene.polvo(p.x, p.y, 1, 0xffffff); bol.setScale(bol.e * (1 + 0.02 * Math.sin(k * 40)), bol.e * (1 - 0.03 * Math.abs(Math.sin(k * 40)))); }
+                });
+            }
             this.tweens.add({ targets: herr, alpha: 0, duration: 250, onComplete: function () { herr.destroy(); } });
-            bol.setScale(bol.e); S.mmm(); this.corazones(bol.x, bol.y - 40 * u, 5);
-            await U.esperar(this, 500);
+        },
+
+        /** Girar alrededor de `centro` (a distancia ≈ radio) hasta acumular `total` radianes. `alPaso(k, p, tramo)`. */
+        girar: function (centro, radio, total, alPaso) {
+            var scene = this, acum = 0, sub = 0, ult = 0;
+            return new Promise(function (resolver) {
+                var activo = false, listo = false;
+                var pista = scene.pista(6000, function (cancelado) {
+                    return scene.ctx.mano({ punto: { x: centro.x - radio * 0.9, y: centro.y }, holdMs: 200, cancelado: cancelado, arrastre: { dx: radio * 1.8, dy: 0, durMs: 900 } });
+                });
+                pista.reiniciar(2500);
+                function ang(p) { return Math.atan2(p.y - centro.y, p.x - centro.x); }
+                function abajo(p) {
+                    if (listo) return;
+                    if (dist(p, centro) > radio * 1.7) { scene.toqueLibre(p); return; }
+                    activo = true; ult = ang(p); pista.reiniciar(); scene.ctx.quitarMano(); alPaso(lim(acum / total, 0, 1), p, true);
+                }
+                function mueve(p) {
+                    if (!activo || listo) return;
+                    var d0 = dist(p, centro);
+                    if (d0 < radio * 0.12 || d0 > radio * 1.8) { ult = ang(p); return; }
+                    var a = ang(p), d = a - ult;
+                    while (d > Math.PI) d -= 2 * Math.PI;
+                    while (d < -Math.PI) d += 2 * Math.PI;
+                    ult = a; var q = Math.min(Math.abs(d), 0.9); acum += q; sub += q;
+                    var tramo = sub > 0.6; if (tramo) { sub = 0; pista.reiniciar(); }
+                    alPaso(lim(acum / total, 0, 1), p, tramo);
+                    if (acum >= total) fin();
+                }
+                function arriba() { activo = false; }
+                function fin() {
+                    listo = true;
+                    scene.input.off('pointerdown', abajo); scene.input.off('pointermove', mueve); scene.input.off('pointerup', arriba); scene.input.off('pointerupoutside', arriba);
+                    pista.parar(); scene.ctx.quitarMano(); global.setTimeout(resolver, 250);
+                }
+                scene.input.on('pointerdown', abajo); scene.input.on('pointermove', mueve); scene.input.on('pointerup', arriba); scene.input.on('pointerupoutside', arriba);
+            });
         },
 
         /* ── 2 · HORNEAR ────────────────────────────────────────── */
@@ -380,7 +444,53 @@
                 return U.tween(scene, { targets: e, ab: 0, duration: 450, ease: 'Sine.easeIn' }).then(function () { S.perilla(); });
             });
             if (!this.ctx.vivo()) return;
-            // Tres perillas para encender el horno.
+            await this.encender();
+            if (!this.ctx.vivo()) return;
+            // El horno trabaja: vapor, campanita y sale el aroma.
+            this.decirSuelto({ voz: 'zeus', texto: '¡Mmm! ¿Qué rico huele?' });
+            var chim = { x: m.ox - 19 * m.eh, y: m.oy - 128 * m.eh };
+            for (var i = 0; i < 10; i++) { (function (i) { scene.time.delayedCall(i * 220, function () { scene.puff(chim.x, chim.y, i % 2 ? 0xffffff : Arte.PASTELES[v.pastel].aroma, { tam: 40, vida: 2.4, vy: 70, depth: 20 }); }); })(i); }
+            S.campanita(); this.presentador('Celebrar', 1800);
+            await U.esperar(this, 1500);
+            await U.tween(this, { targets: e, ab: 1, brillo: 0.4, duration: 500 });
+            this.corazones(m.ox, m.oy - 40 * m.eh, 6);
+        },
+
+        /** Encender el horno: se sortea el gesto (3 perillas | arrastrar el fósforo | soplar las brasas con toques). */
+        encender: async function () {
+            var scene = this, m = this.m(), u = m.u, e = this.estPuerta, modo = this.v.v2;
+            var puerta = { x: m.ox, y: m.oy + HORNO.puertaY * m.eh };
+            if (modo === 'fosforo') {
+                this.decirSuelto({ voz: 'zoe', texto: '¡Enciende el horno! Lleva el fósforo a la puerta.' });
+                var fo = this.pieza(function (g) {
+                    g.fillStyle(0xc98a4a, 1); g.fillRoundedRect(-4, -10, 8, 70, 3); g.fillStyle(0xe03131, 1); g.fillCircle(0, -14, 10); g.fillStyle(0xffffff, 0.5); g.fillCircle(-3, -17, 3);
+                }, m.ixs[0], m.iy, 0.01, 12);
+                fo.rad = 70 * u; fo.prof = 12; fo.casa = { x: m.ixs[0], y: m.iy };
+                this.tweens.add({ targets: fo, scale: m.ei * 1.1, duration: 400, ease: 'Back.easeOut' });
+                this.fijarPaso('fosforo', function () { return fo.hecho ? null : { desde: { x: fo.x, y: fo.y }, hasta: puerta }; });
+                await U.esperar(this, 450);
+                await this.soltarEn([fo], puerta, 110 * u, function (o) {
+                    S.perilla(); scene.brillo(puerta.x, puerta.y, 70 * u);
+                    for (var q = 0; q < 4; q++) scene.puff(puerta.x, puerta.y, 0xffb347, { tam: 30, vida: 1.2, vy: 60, depth: 44 });
+                    scene.tweens.add({ targets: o, alpha: 0, scale: 0.01, duration: 300, onComplete: function () { o.destroy(); } });
+                    return U.tween(scene, { targets: e, brillo: 1, duration: 700 });
+                });
+                return;
+            }
+            if (modo === 'soplar') {
+                this.decirSuelto({ voz: 'zoe', texto: '¡Aviva el fuego! Toca el horno para abanicar.' });
+                var blanco = [{ x: puerta.x, y: puerta.y, r: 100 * u }];
+                this.fijarPaso('abanicar', function () { return { desde: blanco[0], hasta: blanco[0] }; });
+                e.brillo = 0.15;
+                await this.tocar(blanco, 5, function (o, n, p) {
+                    S.polvo(); scene.brillo(p.x, p.y, 44 * u);
+                    for (var q = 0; q < 2; q++) scene.puff(p.x + (Math.random() - 0.5) * 40, p.y, 0xffffff, { tam: 26, vida: 1, vy: -10, depth: 44 });
+                    scene.tweens.add({ targets: scene.horno, angle: 1.6, duration: 70, yoyo: true });
+                    scene.tweens.add({ targets: e, brillo: 0.15 + 0.85 * n / 5, duration: 300 });
+                }, 600);
+                return;
+            }
+            // Perillas.
             this.decirSuelto({ voz: 'zoe', texto: '¡Toca las perillas para encender el horno!' });
             var obj = HORNO.sx.map(function (x, i) { return { x: m.ox + x * m.eh, y: m.oy + HORNO.sy * m.eh, r: Math.max(36, 30 * u), uno: true, i: i }; });
             this.fijarPaso('perillas', function () { var o = obj.filter(function (q) { return !q.hecho; })[0]; return o ? { desde: { x: o.x, y: o.y }, hasta: { x: o.x, y: o.y } } : null; });
@@ -390,16 +500,6 @@
                 scene.tweens.add({ targets: e, brillo: n / 3, duration: 400 });
                 scene.brillo(o.x, o.y, 40 * u);
             }, 600);
-            if (!this.ctx.vivo()) return;
-            this.perillas.forEach(function (pr) { pr.setFillStyle(0xffe066, 0); });
-            // El horno trabaja: vapor, campanita y sale el aroma.
-            this.decirSuelto({ voz: 'zeus', texto: '¡Mmm! ¿Qué rico huele?' });
-            var chim = { x: m.ox - 19 * m.eh, y: m.oy - 128 * m.eh };
-            for (var i = 0; i < 10; i++) { (function (i) { scene.time.delayedCall(i * 220, function () { scene.puff(chim.x, chim.y, i % 2 ? 0xffffff : Arte.PASTELES[v.pastel].aroma, { tam: 40, vida: 2.4, vy: 70, depth: 20 }); }); })(i); }
-            S.campanita(); this.presentador('Celebrar', 1800);
-            await U.esperar(this, 1500);
-            await U.tween(this, { targets: e, ab: 1, brillo: 0.4, duration: 500 });
-            this.corazones(m.ox, m.oy - 40 * m.eh, 6);
         },
 
         /* ── 3 · SEGUIR EL AROMA ────────────────────────────────── */
@@ -421,7 +521,7 @@
                 return c;
             });
             this.cloches = cl;
-            // El pastel horneado sale del horno y se esconde bajo su campana (al otro lado se ve a la nariz).
+            // El pastel horneado sale del horno y se esconde bajo su campana.
             var dulce = cl[v.slot];
             dulce.item.setAlpha(0);
             var salida = Arte.pieza(this, function (g) { Arte.pastel(g, v.pastel); }, 16); salida.setPosition(m.ox, m.oy + 30 * m.eh).setScale(0.3);
@@ -432,7 +532,30 @@
             salida.destroy(); dulce.item.setAlpha(1); S.plop();
             await U.tween(this, { targets: e, ab: 0, brillo: 0, duration: 400 });
             if (!this.ctx.vivo()) return;
-            // La nariz grande.
+            var modo = v.v3;
+            if (modo === 'burbujas') await this.olerBurbujas(cl, dulce, col);
+            else if (modo === 'campanas') await this.olerCampanas(cl, dulce, col);
+            else await this.olerRastro(cl, dulce, col);
+            if (!this.ctx.vivo()) return;
+            // ¡Encontrado! La campana sube y se ve el pastel.
+            var nar = this.nariz;
+            S.mmm(); S.campanita();
+            this.tweens.add({ targets: dulce, y: dulce.py - 70 * u, alpha: 0, angle: 12, duration: 700, ease: 'Back.easeIn' });
+            this.tweens.add({ targets: dulce.item, scale: dulce.item.scale * 1.35, y: dulce.item.y + 8, duration: 500, ease: 'Back.easeOut' });
+            for (var j = 0; j < 8; j++) this.puff(dulce.px + (Math.random() - 0.5) * 60 * u, m.cy - 10 * u, col, { tam: 46, vida: 1.8, vy: 90, depth: 44 });
+            this.corazones(dulce.px, m.cy - 30 * u, 8);
+            if (nar && nar.cont && nar.cont.active) {
+                nar.visible = false;
+                var cn = nar.cont;
+                this.tweens.add({ targets: cn, x: dulce.px, y: m.cy - 90 * u, scale: u * 0.4, alpha: 0, duration: 600, ease: 'Quad.easeIn', onComplete: function () { cn.destroy(); } });
+            }
+            cl.forEach(function (c) { if (!c.dulce) scene.tweens.add({ targets: c, alpha: 0, y: c.py + 20 * u, duration: 500, delay: 300 }); });
+            await U.esperar(this, 1100);
+        },
+
+        /** Nariz grande que se arrastra siguiendo el aroma (variante «rastro»). */
+        olerRastro: async function (cl, dulce, col) {
+            var scene = this, m = this.m(), u = m.u;
             this.decirSuelto({ voz: 'zoe', texto: '¡Mira! Hay un aroma dulce. ¡Sigue el aroma con la nariz!' });
             var cn = Arte.pieza(this, function (g) { Arte.nariz(g); }, 45).setPosition(m.w * 0.5, m.h * 0.3).setScale(0.01);
             var halo = this.add.image(0, 0, Arte.glow(this, 'pn_glow_nariz', 'rgba(255,150,190,A)')).setDisplaySize(240, 240).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.2);
@@ -485,17 +608,109 @@
             await fin;
             this.input.off('pointerdown', abajo); this.input.off('pointermove', mueve); this.input.off('pointerup', arriba); this.input.off('pointerupoutside', arriba);
             pista.parar(); this.ctx.quitarMano(); this.tick = null; libre = true;
-            if (!this.ctx.vivo()) return;
-            // ¡Encontrado! La campana sube y se ve el pastel.
-            nar.visible = false;
-            S.mmm(); S.campanita();
-            this.tweens.add({ targets: dulce, y: dulce.py - 70 * u, alpha: 0, angle: 12, duration: 700, ease: 'Back.easeIn' });
-            this.tweens.add({ targets: dulce.item, scale: dulce.item.scale * 1.35, y: dulce.item.y + 8, duration: 500, ease: 'Back.easeOut' });
-            for (var j = 0; j < 8; j++) this.puff(dulce.px + (Math.random() - 0.5) * 60 * u, m.cy - 10 * u, col, { tam: 46, vida: 1.8, vy: 90, depth: 44 });
-            this.corazones(dulce.px, m.cy - 30 * u, 8);
-            this.tweens.add({ targets: cn, x: dulce.px, y: m.cy - 90 * u, scale: u * 0.4, alpha: 0, duration: 600, ease: 'Quad.easeIn', onComplete: function () { cn.destroy(); } });
-            cl.forEach(function (c) { if (!c.dulce) scene.tweens.add({ targets: c, alpha: 0, y: c.py + 20 * u, duration: 500, delay: 300 }); });
-            await U.esperar(this, 1100);
+        },
+
+        /** Nariz pequeña que asoma sobre una campana al olerla. */
+        nasito: function (x, y, k) {
+            var u = this.m().u, c = Arte.pieza(this, function (g) { Arte.nariz(g); }, 46).setPosition(x, y).setScale(0.01);
+            S.olfato(k);
+            this.tweens.add({ targets: c, scale: u * 0.42, y: y - 14 * u, duration: 220, ease: 'Back.easeOut', yoyo: true, hold: 450, onComplete: function () { c.destroy(); } });
+        },
+
+        /** Variante «campanas»: tocar cada campana para olerla hasta dar con la dulce. */
+        olerCampanas: async function (cl, dulce, col) {
+            var scene = this, m = this.m(), u = m.u, ultVoz = -9;
+            this.decirSuelto({ voz: 'zoe', texto: '¡Mira! Hay un aroma dulce. ¡Toca cada campana para olerla!' });
+            var objs = cl.map(function (c) { return { x: c.px, y: c.py - 10 * u, r: 85 * u, c: c }; });
+            this.fijarPaso('campanas', function () { return { desde: { x: dulce.px, y: dulce.py - 10 * u }, hasta: { x: dulce.px, y: dulce.py - 10 * u } }; });
+            await new Promise(function (resolver) {
+                var hecho = false;
+                var pista = scene.pista(6000, function (cancelado) {
+                    var o = objs[(objs.indexOf(objs.filter(function (q) { return q.c === dulce; })[0]) + 1) % objs.length];
+                    return scene.ctx.mano({ punto: { x: o.x, y: o.y }, holdMs: 500, cancelado: cancelado });
+                });
+                pista.reiniciar(2500);
+                var timer = scene.time.addEvent({ delay: 320, loop: true, callback: function () { scene.puff(dulce.px + (Math.random() - 0.5) * 30 * u, m.cy - 30 * u, col, { tam: 30, vida: 2.2, vy: 44, depth: 30 }); } });
+                function toca(p) {
+                    if (hecho) return;
+                    var o = null; objs.forEach(function (q) { if (dist(p, q) < q.r) o = q; });
+                    if (!o) { scene.toqueLibre(p); return; }
+                    pista.reiniciar(); scene.ctx.quitarMano();
+                    var c = o.c;
+                    scene.nasito(c.px, c.py - 70 * u, c.dulce ? 0.95 : 0.2);
+                    if (c.dulce) {
+                        hecho = true; scene.input.off('pointerdown', toca); timer.remove(); pista.parar();
+                        scene.time.delayedCall(700, resolver);
+                    } else {
+                        S.neutro();
+                        scene.tweens.add({ targets: c, y: c.py - 34 * u, angle: 8, duration: 220, yoyo: true, hold: 600, ease: 'Back.easeOut', onComplete: function () { c.angle = 0; } });
+                        scene.puff(c.px, c.py - 20 * u, 0xced4da, { tam: 30, vida: 1.4, vy: 40, depth: 31 });
+                        if (scene.time.now - ultVoz > 3500) { ultVoz = scene.time.now; scene.decirSuelto({ voz: 'zoe', texto: '¡Eso huele a otra cosa! Sigue buscando lo dulce.' }); }
+                    }
+                }
+                scene.input.on('pointerdown', toca);
+            });
+        },
+
+        /** Variante «burbujas»: burbujas de aroma suben; las rosadas (dulces) se tocan y vuelan a la nariz. */
+        olerBurbujas: async function (cl, dulce, col) {
+            var scene = this, m = this.m(), u = m.u;
+            this.decirSuelto({ voz: 'zoe', texto: '¡Hay aromas en el aire! Toca las burbujas rosadas.' });
+            var nx = m.cx, ny = m.h * 0.27;
+            var cn = Arte.pieza(this, function (g) { Arte.nariz(g); }, 45).setPosition(nx, ny).setScale(0.01);
+            var halo = this.add.image(0, 0, Arte.glow(this, 'pn_glow_nariz', 'rgba(255,150,190,A)')).setDisplaySize(220, 220).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.25);
+            cn.addAt(halo, 0);
+            this.nariz = { cont: cn, halo: halo, visible: true, k: 0 };
+            this.tweens.add({ targets: cn, scale: u * 0.6, duration: 450, ease: 'Back.easeOut' });
+            var burb = [], need = 5, got = 0, spawn = 0, otros = [0x8ce99a, 0xadb5bd, 0xffd8a8];
+            function nueva() {
+                var dulceB = Math.random() < 0.6, c = dulceB ? dulce : cl[Math.floor(Math.random() * cl.length)];
+                if (!dulceB && c === dulce) c = cl[(cl.indexOf(dulce) + 1) % cl.length];
+                var r = (34 + Math.random() * 14) * u, color = dulceB ? col : otros[Math.floor(Math.random() * otros.length)];
+                var s = scene.add.circle(c.px + (Math.random() - 0.5) * 40 * u, m.cy - 20 * u, r, color, 0.6).setStrokeStyle(3, 0xffffff, 0.9).setDepth(32);
+                s.dulce = dulceB; s.r = r; s.vy = (50 + Math.random() * 30) * u; s.fx = Math.random() * 6; s.x0 = s.x; s.t = 0;
+                burb.push(s);
+            }
+            this.fijarPaso('burbujas', function () { var b = burb.filter(function (q) { return q.dulce && q.active; })[0]; return b ? { desde: { x: b.x, y: b.y }, hasta: { x: nx, y: ny } } : null; });
+            var terminar, fin = new Promise(function (r) { terminar = r; }), listo = false;
+            var pista = this.pista(6000, function (cancelado) {
+                var b = burb.filter(function (q) { return q.dulce && q.active; })[0]; if (!b) return Promise.resolve();
+                return scene.ctx.mano({ punto: { x: b.x, y: b.y }, holdMs: 500, cancelado: cancelado });
+            });
+            pista.reiniciar(3500);
+            function toca(p) {
+                if (listo) return;
+                var b = null, d0 = 1e9;
+                burb.forEach(function (q) { if (!q.active || q.cogida) return; var d = dist(p, q); if (d < q.r * 1.5 && d < d0) { d0 = d; b = q; } });
+                if (!b) { scene.toqueLibre(p); return; }
+                pista.reiniciar(); scene.ctx.quitarMano(); b.cogida = true;
+                if (b.dulce) {
+                    got += 1; S.olfato(0.6 + 0.4 * got / need);
+                    scene.tweens.add({ targets: b, x: nx, y: ny, scale: 0.3, alpha: 0, duration: 520, ease: 'Quad.easeIn', onComplete: function () { b.destroy(); } });
+                    scene.tweens.add({ targets: cn, scale: u * 0.6 * 1.15, duration: 140, yoyo: true, delay: 480 });
+                    halo.setAlpha(0.25 + 0.6 * got / need);
+                    if (got >= need) { listo = true; scene.input.off('pointerdown', toca); pista.parar(); scene.time.delayedCall(700, terminar); }
+                } else {
+                    S.neutro(); scene.puff(b.x, b.y, b.fillColor, { tam: 24, vida: 0.9, vy: 20, depth: 44 });
+                    scene.tweens.add({ targets: b, scale: 1.5, alpha: 0, duration: 220, onComplete: function () { b.destroy(); } });
+                }
+            }
+            this.input.on('pointerdown', toca);
+            this.tick = function (dt, s) {
+                if (!scene.ctx.vivo()) { listo = true; terminar(); return; }
+                spawn -= dt;
+                if (spawn <= 0 && !listo) { spawn = 0.55; if (burb.filter(function (q) { return q.active; }).length < 9) nueva(); }
+                burb = burb.filter(function (q) {
+                    if (!q.active) return false;
+                    q.t += dt; q.y -= q.vy * dt; q.x = q.x0 + Math.sin(q.t * 1.8 + q.fx) * 26 * u;
+                    if (q.y < -30) { q.destroy(); return false; }
+                    return true;
+                });
+                cn.angle = Math.sin(s * 3) * 4;
+            };
+            await fin;
+            this.input.off('pointerdown', toca); pista.parar(); this.ctx.quitarMano(); this.tick = null;
+            burb.forEach(function (q) { if (q.active) scene.tweens.add({ targets: q, alpha: 0, duration: 300, onComplete: function () { q.destroy(); } }); });
         },
 
         /* ── 4 · DECORAR Y REPARTIR ─────────────────────────────── */
@@ -509,7 +724,7 @@
             pastel.setPosition(dulce.px, m.cy + 10).setScale(m.ec * 0.8);
             dulce.item.setAlpha(0);
             await U.tween(this, { targets: pastel, x: m.cx, y: py, scale: ep, duration: 700, ease: 'Back.easeOut' });
-            dulce.destroy(); this.cloches.forEach(function (c) { c.destroy(); });
+            this.cloches.forEach(function (c) { c.destroy(); });
             this.decirSuelto({ voz: 'zoe', texto: '¡Qué lindo pastel! Vamos a decorarlo.' });
             var plato = v.adornos.map(function (id, i) {
                 var c = scene.pieza(function (g) { Arte.platoAdorno(g, id); }, m.ixs[i], m.iy, m.ei * 0.01, 12);
@@ -532,8 +747,15 @@
             }, { volver: true });
             plato.forEach(function (p) { scene.tweens.add({ targets: p, alpha: 0, scale: 0.01, duration: 350, onComplete: function () { p.destroy(); } }); });
             if (!this.ctx.vivo()) return;
-            // Reparto: tres animalitos esperan su rebanada.
-            this.decirSuelto({ voz: 'zeus', texto: '¡Llegaron los clientes! Dales un pedacito de pastel.' });
+            if (this.v.v4 === 'velas') await this.velas(pastel, ep, py);
+            else await this.reparto(pastel, ep);
+            if (!this.ctx.vivo()) return;
+            this.pastelFinal = pastel;
+        },
+
+        /** Tres animalitos clientes que asoman delante del mostrador. */
+        crearClientes: async function () {
+            var scene = this, m = this.m(), u = m.u, v = this.v;
             var G = m.G, ya = G.suelo - 12 * u, ec = u * 1.35, xs = [0.3, 0.5, 0.7].map(function (f) { return f * m.w; });
             var cli = v.clientes.map(function (id, i) {
                 var c = scene.add.container(xs[i], ya + 120 * u).setDepth(20).setScale(ec);
@@ -545,6 +767,14 @@
                 return c;
             });
             await U.esperar(this, 900);
+            return { cli: cli, ec: ec };
+        },
+
+        /** Variante «rebanadas»: tocar a cada cliente para darle su pedazo. */
+        reparto: async function (pastel, ep) {
+            var scene = this, m = this.m(), u = m.u, v = this.v;
+            this.decirSuelto({ voz: 'zeus', texto: '¡Llegaron los clientes! Dales un pedacito de pastel.' });
+            var gr = await this.crearClientes(), cli = gr.cli, ec = gr.ec;
             var objetivos = cli.map(function (c) { return { x: c.x0, y: c.y0, r: c.r, uno: true, c: c }; });
             this.fijarPaso('reparto', function () { var o = objetivos.filter(function (q) { return !q.hecho; })[0]; return o ? { desde: { x: o.x, y: o.y }, hasta: { x: o.x, y: o.y } } : null; });
             await this.tocar(objetivos, 3, function (o, n) {
@@ -560,8 +790,69 @@
                 scene.tweens.add({ targets: pastel, scale: ep * (1 - 0.06 * n), duration: 200 });
             }, 1400);
             this.clientesGrupo = cli;
+        },
+        /** Variante «velas»: poner tres velas, encenderlas y soplarlas; los clientes celebran. */
+        velas: async function (pastel, ep, py) {
+            var scene = this, m = this.m(), u = m.u;
+            this.decirSuelto({ voz: 'zoe', texto: '¡Es una fiesta! Pon las velas en el pastel.' });
+            var cols = barajar([0xff6b6b, 0xffd43b, 0x4dabf7, 0x69db7c, 0xcc5de8]).slice(0, 3);
+            function dibujaVela(g, col) {
+                g.fillStyle(col, 1); g.fillRoundedRect(-6, -34, 12, 68, 4); g.fillStyle(0xffffff, 0.7);
+                [-18, -4, 10].forEach(function (y) { g.fillRect(-6, y, 12, 5); });
+                g.fillStyle(0x3a2412, 1); g.fillRect(-1, -42, 2, 10);
+            }
+            var velas = cols.map(function (col, i) {
+                var c = scene.pieza(function (g) { dibujaVela(g, col); }, m.ixs[i], m.iy, 0.01, 12);
+                c.rad = 50 * u; c.prof = 12; c.casa = { x: m.ixs[i], y: m.iy }; c.col = col;
+                scene.tweens.add({ targets: c, scale: m.ei, duration: 450, delay: 120 * i, ease: 'Back.easeOut' });
+                return c;
+            });
+            var destino = { x: m.cx, y: py - 20 * ep }, lugar = [[-24, -50], [0, -56], [24, -50]], puestas = [];
+            this.fijarPaso('velas', function () { var o = velas.filter(function (q) { return !q.hecho; })[0]; return o ? { desde: { x: o.x, y: o.y }, hasta: destino } : null; });
+            await U.esperar(this, 500);
+            await this.soltarEn(velas, destino, 130 * u, function (o, n) {
+                var vg = Arte.pieza(scene, function (g) { dibujaVela(g, o.col); }, 13);
+                vg.setPosition(0, -70).setScale(0.01).setAlpha(0); pastel.add(vg);
+                S.plop(); scene.corazones(destino.x, destino.y, 3);
+                scene.tweens.add({ targets: vg, x: lugar[n - 1][0], y: lugar[n - 1][1], scale: 0.5, alpha: 1, duration: 450, ease: 'Back.easeOut' });
+                scene.tweens.add({ targets: o, alpha: 0, scale: 0.01, duration: 250, onComplete: function () { o.destroy(); } });
+                puestas.push({ lx: lugar[n - 1][0], ly: lugar[n - 1][1] - 34 * 0.5 - 8 });
+                return U.esperar(scene, 350);
+            });
             if (!this.ctx.vivo()) return;
-            this.pastelFinal = pastel;
+            // Encender: tocar cada vela.
+            this.decirSuelto({ voz: 'zoe', texto: '¡Ahora enciende las velas! Tócalas.' });
+            var llamas = puestas.map(function (q) {
+                var f = scene.add.ellipse(q.lx, q.ly, 12, 20, 0xffa94d, 1).setScale(0.01).setVisible(false); pastel.add(f);
+                return { f: f, x: pastel.x + q.lx * pastel.scaleX, y: pastel.y + q.ly * pastel.scaleY, r: 55 * u, uno: true };
+            });
+            this.fijarPaso('encender', function () { var o = llamas.filter(function (q) { return !q.hecho; })[0]; return o ? { desde: { x: o.x, y: o.y }, hasta: { x: o.x, y: o.y } } : null; });
+            await this.tocar(llamas, 3, function (o) {
+                S.perilla(); o.f.setVisible(true);
+                scene.tweens.add({ targets: o.f, scale: 1, duration: 250, ease: 'Back.easeOut' });
+                scene.tweens.add({ targets: o.f, scaleY: 1.25, duration: 160, yoyo: true, repeat: -1 });
+                scene.brillo(o.x, o.y, 40 * u);
+            }, 700);
+            if (!this.ctx.vivo()) return;
+            // Soplar: tocar el pastel.
+            this.decirSuelto({ voz: 'zeus', texto: '¡Pide un deseo y sopla! Toca el pastel.' });
+            var soplo = [{ x: pastel.x, y: pastel.y - 20 * ep, r: 150 * u }];
+            this.fijarPaso('soplar', function () { return { desde: soplo[0], hasta: soplo[0] }; });
+            await this.tocar(soplo, 1, function () {
+                S.polvo();
+                llamas.forEach(function (o) { scene.tweens.killTweensOf(o.f); scene.tweens.add({ targets: o.f, scale: 0.01, duration: 250 }); scene.puff(o.x, o.y, 0xced4da, { tam: 26, vida: 1.4, vy: 50, depth: 44 }); });
+            }, 600);
+            if (!this.ctx.vivo()) return;
+            // Los clientes celebran.
+            var gr = await this.crearClientes(), cli = gr.cli;
+            this.decirSuelto({ voz: 'zoe', texto: '¡Feliz fiesta! Todos huelen el pastel.' });
+            S.campanita();
+            cli.forEach(function (c, i) {
+                scene.tweens.add({ targets: c, y: c.y0 - 40 * u, duration: 220, yoyo: true, repeat: 3, delay: i * 120, ease: 'Quad.easeOut' });
+                scene.corazones(c.x, c.y - 60 * u, 6);
+            });
+            this.clientesGrupo = cli;
+            await U.esperar(this, 1800);
         },
 
         /* ── Álbum de descubrimientos ─────────────────────────────── */
@@ -693,7 +984,7 @@
         estado: function () {
             var obj = null;
             try { obj = this.objetivoFn ? this.objetivoFn() : null; } catch (e) { obj = null; }
-            return { modo: this.modo, paso: this.paso || '', objetivo: obj, entrada: this.diagEntrada, pastel: this.v.pastel, lado: this.v.lado, v1: this.v.v1, ing: this.v.ing, slot: this.v.slot, aciertos: this.aciertos, nariz: this.nariz && this.nariz.cont && this.nariz.cont.active ? { x: this.nariz.cont.x, y: this.nariz.cont.y, k: this.nariz.k } : null };
+            return { modo: this.modo, paso: this.paso || '', objetivo: obj, entrada: this.diagEntrada, pastel: this.v.pastel, lado: this.v.lado, v1: this.v.v1, v2: this.v.v2, v3: this.v.v3, v4: this.v.v4, ing: this.v.ing, slot: this.v.slot, aciertos: this.aciertos, nariz: this.nariz && this.nariz.cont && this.nariz.cont.active ? { x: this.nariz.cont.x, y: this.nariz.cont.y, k: this.nariz.k } : null };
         }
     };
 

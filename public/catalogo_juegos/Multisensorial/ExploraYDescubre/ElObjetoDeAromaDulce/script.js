@@ -182,7 +182,7 @@
     }
 
     function urlsImagenesCriticas() {
-        const urls = [IMG_OJO_GAFAS];
+        const urls = [];
         Object.keys(gameConfig.elementos || {}).forEach(function (id) {
             const e = gameConfig.elementos[id];
             urls.push(e.img);
