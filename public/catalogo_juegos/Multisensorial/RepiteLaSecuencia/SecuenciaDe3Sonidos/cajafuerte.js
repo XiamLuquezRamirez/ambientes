@@ -36,7 +36,7 @@
     var escena = {
         precargar: function () {
             if (!this.textures.exists('cf_fondo')) this.load.svg('cf_fondo', 'img/diseno/fondo.svg', { width: 1280, height: 720 });
-            if (!this.textures.exists('cf_arte')) this.load.svg('cf_arte', 'img/diseno/arte.svg', { width: 1400, height: 821 });
+            if (!this.textures.exists('cf_arte')) this.load.svg('cf_arte', 'img/diseno/arte.svg?v=20261204a', { width: 1400, height: 821 });
         },
 
         prepararArte: function () {
@@ -71,7 +71,7 @@
             var kb = R / 214.5;
             var base = this.pieza('puerta', R, 0, 500 * kb);
             var rueda = this.add.container(R, 0);
-            rueda.add(this.pieza('rueda', 0, 0, 98 * kb));
+            rueda.add(this.pieza('rueda', 0, 0, 126 * kb));
             puerta.add([base, rueda]);
             this.puerta = puerta; this.rueda = rueda;
             puerta.setScale(this.abierta ? 0.15 : 1, 1);
@@ -601,14 +601,8 @@
             bg.fillTriangle(bx, by - 2, bx + rx * 140, by - 34 - 60, bx + rx * 140, by + 54);
             bg.fillTriangle(bx, by - 2, bx - rx * 140, by - 94, bx - rx * 140, by + 54);
             // Cerrojos de la caja (se retiran al girar la rueda).
-            var cg = this.cerrojosG; cg.clear();
-            var q = this.cerrojos;
-            [[0, -0.66], [0, 0], [0, 0.66]].forEach(function (b) {
-                var x0 = L.cx + R * (1.2 - 0.34 * q), y0 = L.cy + b[1] * R;
-                cg.fillStyle(0x2f3a45, 1); cg.fillRoundedRect(L.cx + R * 1.0, y0 - R * 0.1, R * 0.24, R * 0.2, 4);
-                cg.fillStyle(0x9aa5b1, 1); cg.fillRoundedRect(x0 - R * 0.34 + R * 0.34 * (1 - q) * 0 + (q > 0.02 ? 0 : 0), y0 - R * 0.075, R * 0.34 + R * 0.02, R * 0.15, 4);
-                cg.fillStyle(0xdee2e6, 0.7); cg.fillRect(x0 - R * 0.3, y0 - R * 0.06, R * 0.3, R * 0.03);
-            });
+            // (Sin barrotes dibujados: la puerta del diseño ya trae sus bisagras.)
+            this.cerrojosG.clear();
             // Rueda lista para girar: aro que pulsa y flecha circular.
             if (this.giro && this.giro.on) {
                 var pul = 1 + 0.06 * Math.sin(s * 5);

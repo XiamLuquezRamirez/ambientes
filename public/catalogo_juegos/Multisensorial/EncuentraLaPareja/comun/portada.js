@@ -16,7 +16,9 @@
         ConectandoLaCampanaAudicion: ['campana', 'oreja', 'pandereta', 'tambor'],
         ConectandoLaFlorOlfato: ['flor_morada', 'nariz', 'maceta', 'flor'],
         ConectandoElHeladoGusto: ['helado', 'boca', 'fresa', 'bola_choco'],
-        ConectandoElSolVista: ['sol_completo', 'ojo_completo', 'estrella', 'farol']
+        ConectandoElSolVista: ['sol_completo', 'ojo_completo', 'estrella', 'farol'],
+        ElObjetoMusicalRuidoso: ['tambor', 'maraca', 'pandereta', 'campana'],
+        ElObjetoDeColoresEnElCielo: ['sol_completo', 'nube', 'flor_amarilla', 'estrella']
     };
 
     // Hasta cambiar la imagen la casilla queda oculta (si no, se ve un instante la ilustración vieja del HTML).

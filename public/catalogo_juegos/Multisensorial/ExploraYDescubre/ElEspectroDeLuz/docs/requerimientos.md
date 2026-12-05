@@ -113,3 +113,7 @@ Cierre del Juego y Central de Inteligencia Sensorial.
 2.	Mensaje Final del Sistema:
 "¡Excelente! Usaste tus sentidos para explorar y descubrir."
 3.	Premio Interactivo: Zoe y Zeus otorgan el título de "Analista Senior de Pistas Sensoriales".
+
+
+---
+REDISEÑO (2026-12-05): «El laboratorio de la luz» (espectro.js). 4 pasos con gesto sorteado: Luz (nubes|perilla|espejo), Gotas (gotero|nube|grifo), Colores (arrastrar|intercambiar|tocar), Hipótesis (escáner|tocar). Parámetros: ?pal=&lado=&v1=&v2=&v3=&v4=

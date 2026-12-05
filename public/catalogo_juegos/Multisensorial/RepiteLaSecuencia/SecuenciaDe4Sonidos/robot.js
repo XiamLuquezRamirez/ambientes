@@ -295,10 +295,11 @@
         crearRobot: function (cs) {
             if (this.textures.exists('r4_robot')) {
                 var c0 = this.add.container(0, 0);
-                var sombra = this.add.ellipse(0, cs * 0.47, cs * 0.62, cs * 0.12, 0x000000, 0.3);
-                var glow = this.add.ellipse(0, cs * 0.44, cs * 0.5, cs * 0.14, 0x4dd4ff, 0.5);
+                // Sin sombra oscura: solo el brillo azul bajo el robot (la sombra queda invisible para la animación).
+                var sombra = this.add.ellipse(0, cs * 0.4, cs * 0.5, cs * 0.1, 0x000000, 0).setVisible(false);
+                var glow = this.add.ellipse(0, cs * 0.38, cs * 0.4, cs * 0.11, 0x4dd4ff, 0.5);
                 var flota = this.add.container(0, 0);
-                var cuerpo = this.add.image(0, 0, 'r4_robot').setDisplaySize(cs * 1.1, cs * 1.1);
+                var cuerpo = this.add.image(0, 0, 'r4_robot').setDisplaySize(cs * 0.85, cs * 0.85);
                 flota.add(cuerpo);
                 c0.add([sombra, glow, flota]);
                 return { cont: c0, flota: flota, cuerpo: cuerpo, glow: glow, sombra: sombra, cs: cs, s: cs * 0.95, pos: null };

@@ -37,16 +37,14 @@ Perfume | Campana | Carro | Algodón
 •	Audio de Zoe: "¡Excelente! Descubriste perfume."
 •	Al seleccionar Campana, Carro o Algodón: Audio de Zeus: ¿cuál sirve para oler rico? Escucha u observa nuevamente. ¡Inténtalo otra vez!"
 
-Reto 4: El Objeto Dulce y Frío: Deducción por Pista Gustativa/Térmica | 4 Opciones.
-1. Presentación e Instrucción:
-•	La caja misteriosa se congela por fuera mostrando copitos de nieve y chispas dulces.
-•	Audio de Zeus: "¡Un reto sabroso! Pista del gusto: Lo pruebas y puede ser dulce y frío. ¿Qué elemento es?"
-2. Opciones en Pantalla (4 Tarjetas):
- Helado | Lija | Tambor | Libro
-3. Mecánica e Interacción:
-•	Al seleccionar el Helado: El helado aparece con tres bolas de colores, se le agrega un sirope de fresa (¡Miam-slurp!) y suelta estrellitas.
-•	Audio de Zeus: "¡Excelente! Descubriste helado."
-•	Al seleccionar Lija, Tambor o Libro: Audio de Zoe: "¡Cuidado! Esos objetos no se comen. ¿Cuál es un postre sabroso, dulce y frío? ¡Inténtalo otra vez!"
+Reto 4: El Objeto Dulce y Frío (REDISEÑADO) → «La heladería»: el niño arma un helado y lo descubre con el gusto y el frío.
+Cuatro pasos, cada uno con el gesto sorteado en cada partida (heladeria.js):
+1. Armar: 3 bolas de sabores sorteados al cono (arrastrar la bola | tocar la tina | girar la manivela).
+2. Enfriar: el helado se derrite (tibio) y se enfría (tocar copos | llevarlo al congelador | frotar un cubo de hielo).
+3. Probar: un animalito con hambre; helado vs lija, tambor, libro. Lo que no se come se sacude con una frase amable (arrastrar al animal | cuchara | tocar).
+4. Repartir: decorar (sirope frotando | chispas tocando | arrastrar ambos) + cereza; tres amigos con calor reciben su helado (arrastrar | tocar).
+Medallas: helado, frío, sabor, fiesta; álbum final «¡Mi heladería!» y medalla «Explorador de Misterios Sensoriales».
+Parámetros de prueba: ?pal=&lado=&v1=&v2=&v3=&v4=&v5=&slot=&sab=&animal=&clientes=
 
 Cierre del Juego y Colección de Descubrimientos
 1.	La Mesa de los Descubrimientos: La caja misteriosa se transforma en un baúl transparente donde se ubican juntos el Arcoíris, el Tambor, el Perfume y el Helado.

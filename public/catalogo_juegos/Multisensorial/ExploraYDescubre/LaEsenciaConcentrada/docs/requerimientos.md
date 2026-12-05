@@ -113,3 +113,7 @@ Cierre del Juego y Central de Inteligencia Sensorial.
 2.	Mensaje Final del Sistema:
 "¡Excelente! Usaste tus sentidos para explorar y descubrir."
 3.	Premio Interactivo: Zoe y Zeus otorgan el título de "Analista Senior de Pistas Sensoriales".
+
+
+---
+REDISEÑO (2026-12-06): «El taller del perfumista» (taller.js). 4 pasos con gesto sorteado: Pétalos (arrastrar|tocar flores|frotar), Esencia (prensa girando|mortero tocando|alambique frotando), Frasco (arrastrar|tocar|tocar+rociador), Hipótesis (escáner|tocar). Parámetros: ?pal=&lado=&v1=&v2=&v3=&v4=

@@ -113,3 +113,7 @@ Cierre del Juego y Central de Inteligencia Sensorial.
 2.	Mensaje Final del Sistema:
 "¡Excelente! Usaste tus sentidos para explorar y descubrir."
 3.	Premio Interactivo: Zoe y Zeus otorgan el título de "Analista Senior de Pistas Sensoriales".
+
+
+---
+REDISEÑO (2026-12-06): «La banda de la selva» (selva.js). 4 pasos con gesto sorteado: Parche (piel+aro+tornillos | llave | tornillos), Golpear (baquetas | mano | eco con animal), Banda (arrastrar a la caja | tocar y elegir caja | tocar solo los que se golpean), Hipótesis (escáner | tocar). Parámetros: ?pal=&lado=&v1=&v2=&v3=&v4=

@@ -113,3 +113,7 @@ Cierre del Juego y Central de Inteligencia Sensorial.
 2.	Mensaje Final del Sistema:
 "¡Excelente! Usaste tus sentidos para explorar y descubrir."
 3.	Premio Interactivo: Zoe y Zeus otorgan el título de "Analista Senior de Pistas Sensoriales".
+
+
+---
+REDISEÑO (2026-12-07): «La fábrica polar de helados» (fabrica.js). 4 pasos con gesto sorteado: Mezcla (arrastrar|tocar|girar la mezcladora), Congelar (botón|rueda|ventilador), Calor (arrastrar|tocar la lámpara|girar el dial), Hipótesis (escáner|tocar). Frutas, paleta y lado sorteados. Parámetros: ?pal=&lado=&v1=&v2=&v3=&v4=
