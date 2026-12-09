@@ -642,6 +642,19 @@
       ],
       "port": 8076,
       "autoPort": false
+    },
+    {
+      "name": "juegos-limpieza",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8078",
+        "--directory",
+        "public"
+      ],
+      "port": 8078,
+      "autoPort": false
     }
   ]
 }

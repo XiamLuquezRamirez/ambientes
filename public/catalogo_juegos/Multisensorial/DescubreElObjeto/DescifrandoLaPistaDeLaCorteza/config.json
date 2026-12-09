@@ -1,203 +1,226 @@
 {
   "nombre": "Descifrando La Pista De La Corteza",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: escucha la pista, toca el objeto y llévalo hasta la cerradura del cofre.",
-    "demostracionAcierto": "¡Así se descubre el objeto escondido!",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a descubrir objetos escondidos usando pistas de textura!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Escucha cada pista con atención y elige el objeto correcto."
-      },
-      {
-        "personaje": 1,
-        "texto": "Escucha, observa y descubre. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
+    "tema": "multisensorial",
     "cierre": "../../../sounds/victory.mp3",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "objeto": "pluma"
-  },
-  "objetos": {
-    "oso": {
-      "img": "img/oso_peluche.svg",
-      "nombre": "Oso de peluche",
-      "sonido": "fluff"
-    },
-    "peluche": {
-      "img": "img/oso_peluche.svg",
-      "nombre": "Peluche",
-      "sonido": "fluff"
-    },
-    "gato": {
-      "img": "img/gato.svg",
-      "nombre": "Gato",
-      "sonido": "fluff"
-    },
-    "piedra": {
-      "img": "img/piedra.svg",
-      "nombre": "Piedra",
-      "sonido": "toc"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "sonido": "rasc"
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza",
-      "sonido": "croc"
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Seda",
-      "sonido": "seda"
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "sonido": "ting"
-    },
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Algodón",
-      "sonido": "fluff"
-    },
-    "copo_algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Copo de algodón",
-      "sonido": "fluff"
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "sonido": "squish"
-    },
-    "madera_lisa": {
-      "img": "img/madera_lisa.svg",
-      "nombre": "Madera lisa",
-      "sonido": "tap"
-    },
-    "madera": {
-      "img": "img/madera.svg",
-      "nombre": "Madera",
-      "sonido": "tap"
-    },
-    "carton": {
-      "img": "img/carton.svg",
-      "nombre": "Cartón",
-      "sonido": "tap"
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "sonido": "fluff"
-    }
   },
   "niveles": [
     {
       "id": "5",
       "edad": "5-6 años",
-      "titulo": "El Radar del Detective Sensorial",
-      "escenario": "radar",
-      "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: escucha la pista, toca el objeto y llévalo hasta el radar.",
-      "luces": [
-        {
-          "id": "textura",
-          "nombre": "Textura",
-          "icono": "fa-hand-pointer"
-        },
-        {
-          "id": "propiedad",
-          "nombre": "Propiedad/origen",
-          "icono": "fa-seedling"
-        },
-        {
-          "id": "uso",
-          "nombre": "Uso/función",
-          "icono": "fa-gear"
-        }
-      ],
-      "retos": [
-        {
-          "id": "corteza",
-          "tipo": "radar",
-          "titulo": "Descifrando la pista de la corteza",
-          "opciones": [
-            "corteza",
-            "madera_lisa",
-            "carton",
-            "seda",
-            "vidrio"
-          ],
-          "correcto": "corteza",
-          "pista": {
-            "voz": "zeus",
-            "partes": [
-              {
-                "texto": "Segunda pista del radar: es áspera,",
-                "luz": "textura",
-                "valor": "Áspera"
-              },
-              {
-                "texto": "natural",
-                "luz": "propiedad",
-                "valor": "Natural"
-              },
-              {
-                "texto": "y cubre el tronco del árbol.",
-                "luz": "uso",
-                "valor": "Cubre el tronco"
-              },
-              {
-                "texto": "¿Qué objeto es?"
-              }
-            ]
-          },
-          "acierto": {
-            "efecto": "hojasMagicas",
-            "sonido": "crocleaf",
-            "voz": "zeus",
-            "texto": "¡Excelente! Descubriste la corteza."
-          },
-          "errores": [
-            {
-              "objetos": [
-                "madera_lisa",
-                "carton"
-              ],
-              "voz": "zoe",
-              "texto": "Tienen relación con los árboles, pero busca la capa áspera que está por FUERA del tronco. ¡Inténtalo otra vez!"
-            },
-            {
-              "otros": true,
-              "voz": "zoe",
-              "texto": "Sigue intentando, este no parece que sea el objeto que estamos buscando."
-            }
-          ],
-          "iOrigen": 1
-        }
-      ],
+      "titulo": "El Radar del Bosque",
       "cierre": {
-        "voz": "zoe",
-        "texto": "¡Excelente! Usaste las pistas de textura para descubrir los objetos."
+        "voz": "zeus",
+        "texto": "¡Excelente! El radar descubrió todos los objetos del bosque. ¡Eres un gran explorador!"
       }
+    }
+  ],
+  "textos": {
+    "tituloJuego": "El Radar del Bosque",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      { "personaje": 0, "texto": "¡Explorador! El radar mágico está buscando un objeto del bosque. Escucha las pistas, observa los materiales y descubre cuál es." },
+      { "personaje": 1, "texto": "¡Yo soy Zoe! El radar enciende una luz con cada pista. ¡Presta mucha atención!" },
+      { "personaje": 0, "texto": "Si te equivocas, no pasa nada. Puedes intentarlo otra vez. ¡Vamos al bosque!" }
+    ],
+    "demoTexto": "Mira cómo funciona el radar. Escucha las tres pistas y revisa los objetos.",
+    "demoFin": "¡Así se juega! Escucha las tres pistas y busca el objeto que cumple todas.",
+    "pistaOrdinal": ["Primera pista del radar:", "Segunda pista:", "Y la última:"],
+    "pregunta": "¿Qué objeto es?",
+    "acierto": "¡Excelente! Descubriste {nombre}.",
+    "otro": "¡Sigue intentando! Este no parece ser el objeto que estamos buscando.",
+    "casiGeneral": "¡Casi! Ese objeto se parece, pero no cumple todas las pistas. ¡Inténtalo otra vez!",
+    "finalZeus": "¡Eres un gran explorador del bosque!",
+    "victoria": "¡EXPLORADOR\nDEL BOSQUE!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "juego": {
+    "ayudaMs": 12000,
+    "vozPausaMs": 350,
+    "barridoCobertura": 0.6,
+    "raizInicioPx": 90,
+    "opciones": 5
+  },
+  "etiquetas": {
+    "aspera": { "tipo": "textura", "afirma": "es áspera", "corto": "Áspera", "proyeccion": "rugosa" },
+    "suave": { "tipo": "textura", "afirma": "es suave", "corto": "Suave", "proyeccion": "suave" },
+    "crujiente": { "tipo": "textura", "afirma": "es crujiente", "corto": "Crujiente", "proyeccion": "crujiente" },
+    "dura": { "tipo": "textura", "afirma": "es dura", "corto": "Dura", "proyeccion": "dura" },
+    "dura_lisa": { "tipo": "textura", "afirma": "es dura y lisa", "corto": "Dura y lisa", "proyeccion": "lisa" },
+
+    "natural": { "tipo": "origen", "afirma": "es natural", "corto": "Natural", "proyeccion": "natural" },
+    "fabricado": { "tipo": "origen", "afirma": "es fabricado", "corto": "Fabricado", "proyeccion": "fabricado" },
+
+    "cubre_tronco": { "tipo": "uso", "afirma": "cubre el tronco del árbol", "corto": "Cubre el tronco", "proyeccion": "tronco" },
+    "guarda_semillas": { "tipo": "uso", "afirma": "guarda las semillas del pino", "corto": "Guarda semillas", "proyeccion": "semilla" },
+    "cubre_piedras": { "tipo": "uso", "afirma": "cubre las piedras del bosque", "corto": "Cubre piedras", "proyeccion": "piedra_musgo" },
+    "cae_otono": { "tipo": "uso", "afirma": "cae del árbol en otoño", "corto": "Cae en otoño", "proyeccion": "otono" },
+    "abriga_pajaro": { "tipo": "uso", "afirma": "abriga al pájaro", "corto": "Abriga al pájaro", "proyeccion": "pajaro" },
+    "esta_rio": { "tipo": "uso", "afirma": "está en el río", "corto": "Está en el río", "proyeccion": "rio" },
+    "casita_caracol": { "tipo": "uso", "afirma": "es la casita del caracol", "corto": "Casita del caracol", "proyeccion": "caracol" },
+    "abriga_oveja": { "tipo": "uso", "afirma": "abriga a la oveja", "corto": "Abriga a la oveja", "proyeccion": "oveja" },
+    "cierra_ropa": { "tipo": "uso", "afirma": "sirve para cerrar la ropa", "corto": "Cierra la ropa", "proyeccion": "fabricado" }
+  },
+  "objetos": {
+    "corteza": { "nombre": "Corteza de árbol", "articulo": "la corteza", "img": "img/corteza.svg", "sonido": "corteza" },
+    "madera_lisa": { "nombre": "Madera lisa", "articulo": "la madera lisa", "img": "img/madera_lisa.svg", "sonido": "toc" },
+    "carton": { "nombre": "Cartón", "articulo": "el cartón", "img": "img/carton.svg", "sonido": "carton" },
+    "seda": { "nombre": "Pañuelo de seda", "articulo": "el pañuelo de seda", "img": "img/seda.svg", "sonido": "seda" },
+    "vidrio": { "nombre": "Vidrio", "articulo": "el vidrio", "img": "img/vidrio.svg", "sonido": "tap" },
+    "pina": { "nombre": "Piña de pino", "articulo": "la piña del pino", "img": "img/pina.svg", "sonido": "croc" },
+    "bellota": { "nombre": "Bellota", "articulo": "la bellota", "img": "img/bellota.svg", "sonido": "toc" },
+    "nuez": { "nombre": "Nuez", "articulo": "la nuez", "img": "img/nuez.svg", "sonido": "croc" },
+    "canica": { "nombre": "Canica", "articulo": "la canica", "img": "img/canica.svg", "sonido": "tap" },
+    "musgo": { "nombre": "Musgo", "articulo": "el musgo", "img": "img/musgo.svg", "sonido": "fluff" },
+    "algodon": { "nombre": "Copo de algodón", "articulo": "el algodón", "img": "img/algodon.svg", "sonido": "algodon" },
+    "alfombra": { "nombre": "Alfombra", "articulo": "la alfombra", "img": "img/alfombra.svg", "sonido": "tela" },
+    "lija": { "nombre": "Hoja de lija", "articulo": "la lija", "img": "img/lija.svg", "sonido": "lija" },
+    "hoja_seca": { "nombre": "Hoja seca", "articulo": "la hoja seca", "img": "img/hoja_seca.svg", "sonido": "crunch" },
+    "papel": { "nombre": "Papel", "articulo": "el papel", "img": "img/papel.svg", "sonido": "papel" },
+    "pluma": { "nombre": "Pluma", "articulo": "la pluma", "img": "img/pluma.svg", "sonido": "pluma" },
+    "plumero": { "nombre": "Plumero", "articulo": "el plumero", "img": "img/plumero.svg", "sonido": "pluma" },
+    "piedra": { "nombre": "Piedra de río", "articulo": "la piedra del río", "img": "img/piedra.svg", "sonido": "piedra" },
+    "huevo": { "nombre": "Huevo", "articulo": "el huevo", "img": "img/huevo.svg", "sonido": "tap" },
+    "esponja": { "nombre": "Esponja", "articulo": "la esponja", "img": "img/esponja.svg", "sonido": "esponja" },
+    "caracol": { "nombre": "Caparazón de caracol", "articulo": "el caparazón del caracol", "img": "img/caracol.svg", "sonido": "tap" },
+    "taza": { "nombre": "Taza", "articulo": "la taza", "img": "img/taza.svg", "sonido": "tap" },
+    "lana": { "nombre": "Lana de oveja", "articulo": "la lana de la oveja", "img": "img/lana.svg", "sonido": "fluff" },
+    "bufanda": { "nombre": "Bufanda", "articulo": "la bufanda", "img": "img/bufanda.svg", "sonido": "tela" },
+
+    "cuchara": { "nombre": "Cuchara", "articulo": "la cuchara", "img": "img/cuchara.svg", "sonido": "tap" },
+    "boton": { "nombre": "Botón", "articulo": "el botón", "img": "img/boton.svg", "sonido": "toc" },
+    "llave": { "nombre": "Llave", "articulo": "la llave", "img": "img/llave.svg", "sonido": "clin" },
+    "pelota": { "nombre": "Pelota", "articulo": "la pelota", "img": "img/pelota.svg", "sonido": "toc" },
+    "dado": { "nombre": "Dado", "articulo": "el dado", "img": "img/dado.svg", "sonido": "toc" }
+  },
+  "retos": [
+    {
+      "id": "corteza",
+      "escondido": "corteza",
+      "pistas": ["aspera", "natural", "cubre_tronco"],
+      "casi": ["madera_lisa", "carton"],
+      "otros": ["seda", "vidrio"],
+      "frasesCasi": "Tienen relación con los árboles, pero busca la capa áspera que está por FUERA del tronco. ¡Inténtalo otra vez!"
+    },
+    {
+      "id": "pina",
+      "escondido": "pina",
+      "pistas": ["aspera", "natural", "guarda_semillas"],
+      "casi": ["bellota", "nuez"],
+      "otros": ["canica", "seda"],
+      "frasesCasi": "Esas también son semillas de árboles, pero busca la que guarda las semillas del pino. ¡Inténtalo otra vez!"
+    },
+    {
+      "id": "musgo",
+      "escondido": "musgo",
+      "pistas": ["suave", "natural", "cubre_piedras"],
+      "casi": ["algodon", "alfombra"],
+      "otros": ["lija", "vidrio"],
+      "frasesCasi": "Ese también es suave, pero busca el que cubre las piedras del bosque. ¡Inténtalo otra vez!"
+    },
+    {
+      "id": "hoja_seca",
+      "escondido": "hoja_seca",
+      "pistas": ["crujiente", "natural", "cae_otono"],
+      "casi": ["papel", "carton"],
+      "otros": ["canica", "algodon"],
+      "frasesCasi": "Ese también cruje, pero busca el que cae del árbol en otoño. ¡Inténtalo otra vez!"
+    },
+    {
+      "id": "pluma",
+      "escondido": "pluma",
+      "pistas": ["suave", "natural", "abriga_pajaro"],
+      "casi": ["algodon", "plumero"],
+      "otros": ["piedra", "lija"],
+      "frasesCasi": "Ese también es suave, pero busca el que abriga al pájaro. ¡Inténtalo otra vez!"
+    },
+    {
+      "id": "piedra",
+      "escondido": "piedra",
+      "pistas": ["dura_lisa", "natural", "esta_rio"],
+      "casi": ["canica", "huevo"],
+      "otros": ["esponja", "seda"],
+      "frasesCasi": "Ese también es duro y liso, pero busca el que está en el río. ¡Inténtalo otra vez!"
+    },
+    {
+      "id": "caracol",
+      "escondido": "caracol",
+      "pistas": ["dura", "natural", "casita_caracol"],
+      "casi": ["taza", "nuez"],
+      "otros": ["algodon", "seda"],
+      "frasesCasi": "Ese también es duro, pero busca la casita del caracol. ¡Inténtalo otra vez!"
+    },
+    {
+      "id": "lana",
+      "escondido": "lana",
+      "pistas": ["suave", "natural", "abriga_oveja"],
+      "casi": ["bufanda", "algodon"],
+      "otros": ["piedra", "vidrio"],
+      "frasesCasi": "Ese también es suave, pero busca el que abriga a la oveja. ¡Inténtalo otra vez!"
+    }
+  ],
+  "demo": {
+    "escondido": "boton",
+    "pistas": ["dura", "fabricado", "cierra_ropa"],
+    "opciones": ["cuchara", "boton", "llave", "pelota", "dado"],
+    "primera": "cuchara",
+    "segunda": "dado"
+  },
+  "actividades": [
+    {
+      "id": "bandeja",
+      "mecanica": "bandeja",
+      "etiqueta": "NIVEL 1",
+      "nombre": "La Bandeja del Radar",
+      "sub": "Toca un objeto de la bandeja",
+      "color": "#e8590c",
+      "presenta": "¡Este es el Radar del Bosque! Escucha las tres pistas y toca el objeto de la bandeja que creas que es.",
+      "demo": "Mira: el radar da tres pistas y enciende una luz con cada una. Después toca un objeto de la bandeja para revisarlo. Si no es, ¡lo intentas otra vez!",
+      "completo": "¡Muy bien! Descubriste cuatro objetos con la bandeja del radar."
+    },
+    {
+      "id": "hojarasca",
+      "mecanica": "hojarasca",
+      "etiqueta": "NIVEL 2",
+      "nombre": "La Hojarasca Escondida",
+      "sub": "Barre las hojas y toca el objeto",
+      "color": "#2f9e44",
+      "presenta": "¡Cuántas hojas secas! Los objetos están escondidos debajo de los montones. ¡Vamos a descubrirlos!",
+      "demo": "Pasa el dedo sobre un montón de hojas para barrerlo. Cuando veas el objeto, tócalo para elegirlo.",
+      "completo": "¡Qué buenos barrenderos! Descubriste cuatro objetos entre las hojas."
+    },
+    {
+      "id": "telescopio",
+      "mecanica": "telescopio",
+      "etiqueta": "NIVEL 3",
+      "nombre": "El Visor del Radar",
+      "sub": "Arrastra el visor y suéltalo",
+      "color": "#7048e8",
+      "presenta": "¡Mira cuántos objetos en lo alto! Con el visor del radar podemos revisarlos uno por uno.",
+      "demo": "Arrastra el visor por el riel, a la izquierda o a la derecha. Cuando el haz de luz alumbre el objeto que quieres, suelta el dedo.",
+      "completo": "¡Qué buena puntería con el visor! Descubriste cuatro objetos en lo alto."
+    },
+    {
+      "id": "raiz",
+      "mecanica": "raiz",
+      "etiqueta": "NIVEL 4",
+      "nombre": "La Raíz Mágica",
+      "sub": "Traza una raíz desde el radar",
+      "color": "#a8721f",
+      "presenta": "¡El bosque está lleno de hongos y piedras! Con una raíz mágica podemos llegar hasta cada objeto.",
+      "demo": "Empieza en el radar y arrastra el dedo sin soltar: la raíz crece siguiendo tu dedo. Cuando llegue a un objeto, lo eliges.",
+      "completo": "¡Las raíces llegaron a todos lados! Descubriste cuatro objetos más."
     }
   ]
 }

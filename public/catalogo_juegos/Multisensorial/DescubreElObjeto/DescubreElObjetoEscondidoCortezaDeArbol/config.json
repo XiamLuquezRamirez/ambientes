@@ -1,10 +1,34 @@
 {
   "nombre": "¡Descubre el Objeto Escondido! (corteza de Árbol)",
+  "mostrarFeedBack": true,
+  "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
+    "letterSpacing": 2,
+    "volumenFondo": 20,
+    "rate": 5
+  },
+  "audios": {
+    "tema": "multisensorial",
+    "cierre": "../../../sounds/victory.mp3",
+    "fondo": "../../../sounds/fondo_multisensorial.wav"
+  },
+  "niveles": [
+    {
+      "id": "3",
+      "edad": "3-4 años",
+      "titulo": "El Cofre del Bosque",
+      "cierre": {
+        "voz": "zeus",
+        "texto": "¡Excelente! Usaste las pistas para descubrir todos los objetos escondidos del bosque."
+      }
+    }
+  ],
   "textos": {
+    "tituloJuego": "EL COFRE DEL BOSQUE",
     "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: escucha la pista, toca el objeto y llévalo hasta la cerradura del cofre.",
-    "demostracionAcierto": "¡Así se descubre el objeto escondido!",
-    "demostracionFin": "¡Ahora te toca a ti!",
     "conversacion": [
       {
         "personaje": 1,
@@ -18,162 +42,1149 @@
         "personaje": 1,
         "texto": "Escucha, observa y descubre. ¡Tú puedes!"
       }
-    ]
+    ],
+    "presentaSala": "¡Este es el claro del bosque! Dentro del cofre hay un objeto escondido. Las gemas de la tapa guardan las dos pistas.",
+    "demoTexto": "¡Vamos con un ejemplo! Mira cómo se hace: escucha la pista, toca una tarjeta para despertarla y luego toca la cerradura del cofre.",
+    "demoAcierto": "¡Así se descubre el objeto escondido!",
+    "demoFin": "¡Ahora te toca a ti!",
+    "pista": "Toca el altavoz del cofre para escuchar otra vez las pistas.",
+    "ayuda": "Escucha las pistas, toca una tarjeta y después toca la cerradura del cofre.",
+    "victoria": "¡GRAN EXPLORADOR\nDEL BOSQUE!",
+    "otraVez": "¿Quieres jugar nuevamente?"
   },
-  "accesibilidad": {
-    "letterSpacing": 2,
-    "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
-  },
-  "audios": {
-    "cierre": "../../../sounds/victory.mp3",
-    "fondo": "../../../sounds/fondo_multisensorial.wav"
+  "juego": {
+    "ayudaMs": 12000,
+    "vozPausaMs": 2200,
+    "pistaTras": 2,
+    "opciones": 4,
+    "sacudirGiros": 3,
+    "sacudirTramoPx": 18,
+    "resorteMinPx": 60,
+    "resorteMaxPx": 90,
+    "picoToques": 3,
+    "picoVentanaMs": 2500
   },
   "demo": {
-    "objeto": "pluma"
+    "escondido": "cepillo",
+    "pistas": [
+      "aspero",
+      "cepillar"
+    ],
+    "opciones": [
+      "boton",
+      "cepillo",
+      "cojin",
+      "globo"
+    ],
+    "correcta": "cepillo",
+    "primera": "boton"
+  },
+  "etiquetas": {
+    "suave": {
+      "tipo": "textura",
+      "adj": "suave{|s}",
+      "afirma": "{es|son} suave{|s}"
+    },
+    "aspero": {
+      "tipo": "textura",
+      "adj": "ásper[a|o]{|s}",
+      "afirma": "{es|son} ásper[a|o]{|s}"
+    },
+    "liso": {
+      "tipo": "textura",
+      "adj": "lis[a|o]{|s}",
+      "afirma": "{es|son} lis[a|o]{|s}"
+    },
+    "rugoso": {
+      "tipo": "textura",
+      "adj": "rugos[a|o]{|s}",
+      "afirma": "{es|son} rugos[a|o]{|s}"
+    },
+    "blandito": {
+      "tipo": "textura",
+      "adj": "blandit[a|o]{|s}",
+      "afirma": "{es|son} blandit[a|o]{|s}"
+    },
+    "tronco": {
+      "tipo": "origen",
+      "afirma": "{proviene|provienen} del tronco de un árbol",
+      "niega": "{no viene|no vienen} del tronco de un árbol"
+    },
+    "palito": {
+      "tipo": "origen",
+      "afirma": "{es|son} un palito del bosque"
+    },
+    "camino": {
+      "tipo": "rasgo",
+      "afirma": "{es|son} dur[a|o]{|s} y gris{|es}, del camino"
+    },
+    "casas": {
+      "tipo": "uso",
+      "afirma": "{sirve|sirven} para hacer casas"
+    },
+    "lavar": {
+      "tipo": "uso",
+      "afirma": "{sirve|sirven} para lavar los platos"
+    },
+    "frutaCorona": {
+      "tipo": "clase",
+      "afirma": "{es|son} una fruta con corona"
+    },
+    "frutoCascara": {
+      "tipo": "clase",
+      "afirma": "{es|son} un fruto pequeño con cáscara"
+    },
+    "charco": {
+      "tipo": "rasgo",
+      "afirma": "{salta|saltan} en el charco"
+    },
+    "casaEncima": {
+      "tipo": "rasgo",
+      "afirma": "{lleva|llevan} su casa encima"
+    },
+    "verdeBosque": {
+      "tipo": "origen",
+      "afirma": "{es|son} verde{|s} y {crece|crecen} en el bosque"
+    },
+    "pajaro": {
+      "tipo": "origen",
+      "afirma": "{es|son} de un pájaro"
+    },
+    "daLana": {
+      "tipo": "rasgo",
+      "afirma": "{da|dan} lana"
+    },
+    "dormirCalientito": {
+      "tipo": "uso",
+      "afirma": "{sirve|sirven} para dormir calientito"
+    },
+    "gallina": {
+      "tipo": "origen",
+      "afirma": "lo pone la gallina"
+    },
+    "frutaRoja": {
+      "tipo": "clase",
+      "afirma": "{es|son} una fruta roja"
+    },
+    "rio": {
+      "tipo": "origen",
+      "afirma": "{vive|viven} en el río"
+    },
+    "banera": {
+      "tipo": "rasgo",
+      "afirma": "{nada|nadan} en la bañera"
+    },
+    "banarse": {
+      "tipo": "uso",
+      "afirma": "{sirve|sirven} para bañarse"
+    },
+    "cabezaDormir": {
+      "tipo": "uso",
+      "afirma": "pones la cabeza para dormir"
+    },
+    "cepillar": {
+      "tipo": "uso",
+      "afirma": "{sirve|sirven} para cepillar"
+    }
   },
   "objetos": {
-    "oso": {
-      "img": "img/oso_peluche.svg",
-      "nombre": "Oso de peluche",
-      "sonido": "fluff"
+    "corteza": {
+      "nombre": "Corteza de árbol",
+      "corto": "corteza",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "aspero",
+        "tronco"
+      ],
+      "sonido": "corteza"
     },
-    "peluche": {
-      "img": "img/oso_peluche.svg",
-      "nombre": "Peluche",
-      "sonido": "fluff"
-    },
-    "gato": {
-      "img": "img/gato.svg",
-      "nombre": "Gato",
-      "sonido": "fluff"
+    "ramita": {
+      "nombre": "Ramita seca",
+      "corto": "ramita seca",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "aspero",
+        "palito"
+      ],
+      "sonido": "crunch"
     },
     "piedra": {
-      "img": "img/piedra.svg",
       "nombre": "Piedra",
-      "sonido": "toc"
+      "corto": "piedra",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "aspero",
+        "camino"
+      ],
+      "sonido": "piedra"
     },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
+    "ladrillo": {
+      "nombre": "Ladrillo",
+      "corto": "ladrillo",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "aspero",
+        "casas"
+      ],
       "sonido": "rasc"
     },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza",
+    "estropajo": {
+      "nombre": "Estropajo",
+      "corto": "estropajo",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "aspero",
+        "lavar"
+      ],
+      "sonido": "rasc"
+    },
+    "pina": {
+      "nombre": "Piña",
+      "corto": "piña",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "rugoso",
+        "frutaCorona"
+      ],
+      "sonido": "croc"
+    },
+    "nuez": {
+      "nombre": "Nuez",
+      "corto": "nuez",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "rugoso",
+        "frutoCascara"
+      ],
+      "sonido": "croc"
+    },
+    "sapo": {
+      "nombre": "Sapito",
+      "corto": "sapito",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "rugoso",
+        "charco"
+      ],
+      "sonido": "croc",
+      "reaccion": "croar"
+    },
+    "tortuga": {
+      "nombre": "Tortuga",
+      "corto": "tortuga",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "rugoso",
+        "casaEncima"
+      ],
+      "sonido": "croc"
+    },
+    "musgo": {
+      "nombre": "Musgo del bosque",
+      "corto": "musgo",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "suave",
+        "verdeBosque"
+      ],
+      "sonido": "fluff"
+    },
+    "pluma": {
+      "nombre": "Pluma",
+      "corto": "pluma",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "suave",
+        "pajaro"
+      ],
+      "sonido": "pluma"
+    },
+    "oveja": {
+      "nombre": "Ovejita",
+      "corto": "ovejita",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "suave",
+        "daLana"
+      ],
+      "sonido": "algodon",
+      "reaccion": "bee"
+    },
+    "cobija": {
+      "nombre": "Cobija",
+      "corto": "cobija",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "suave",
+        "dormirCalientito"
+      ],
+      "sonido": "tela"
+    },
+    "huevo": {
+      "nombre": "Huevo",
+      "corto": "huevo",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "liso",
+        "gallina"
+      ],
+      "sonido": "toc"
+    },
+    "manzana": {
+      "nombre": "Manzana",
+      "corto": "manzana",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "liso",
+        "frutaRoja"
+      ],
+      "sonido": "tap"
+    },
+    "cantoBlanco": {
+      "nombre": "Piedra de río",
+      "corto": "piedra de río",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "liso",
+        "rio"
+      ],
+      "sonido": "toc"
+    },
+    "patito": {
+      "nombre": "Patito de hule",
+      "corto": "patito de hule",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "liso",
+        "banera"
+      ],
+      "sonido": "tap"
+    },
+    "esponja": {
+      "nombre": "Esponja",
+      "corto": "esponja",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "blandito",
+        "banarse"
+      ],
+      "sonido": "esponja",
+      "anim": "blando"
+    },
+    "almohada": {
+      "nombre": "Almohada",
+      "corto": "almohada",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "blandito",
+        "cabezaDormir"
+      ],
+      "sonido": "fluff",
+      "anim": "blando"
+    },
+    "lija": {
+      "nombre": "Hoja de lija",
+      "corto": "lija",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "aspero"
+      ],
+      "sonido": "lija"
+    },
+    "felpudo": {
+      "nombre": "Felpudo",
+      "corto": "felpudo",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "aspero"
+      ],
+      "sonido": "rasc"
+    },
+    "piedraPomez": {
+      "nombre": "Piedra pómez",
+      "corto": "piedra pómez",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "aspero"
+      ],
+      "sonido": "rasc"
+    },
+    "coco": {
+      "nombre": "Coco",
+      "corto": "coco",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "rugoso"
+      ],
+      "sonido": "toc"
+    },
+    "aguacate": {
+      "nombre": "Aguacate",
+      "corto": "aguacate",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "rugoso"
+      ],
+      "sonido": "croc"
+    },
+    "brocoli": {
+      "nombre": "Brócoli",
+      "corto": "brócoli",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "rugoso"
+      ],
       "sonido": "croc"
     },
     "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Seda",
+      "nombre": "Pañuelo de seda",
+      "corto": "seda",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "suave"
+      ],
       "sonido": "seda"
     },
+    "algodon": {
+      "nombre": "Copo de algodón",
+      "corto": "copo de algodón",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "suave"
+      ],
+      "sonido": "algodon"
+    },
+    "toalla": {
+      "nombre": "Toalla",
+      "corto": "toalla",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "suave"
+      ],
+      "sonido": "tela"
+    },
+    "gorro": {
+      "nombre": "Gorro de lana",
+      "corto": "gorro de lana",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "suave"
+      ],
+      "sonido": "tela"
+    },
+    "conejo": {
+      "nombre": "Conejito de peluche",
+      "corto": "conejito de peluche",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "suave"
+      ],
+      "sonido": "peluche"
+    },
     "vidrio": {
-      "img": "img/vidrio.svg",
       "nombre": "Vidrio",
+      "corto": "vidrio",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "liso"
+      ],
       "sonido": "ting"
     },
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Algodón",
-      "sonido": "fluff"
-    },
-    "copo_algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Copo de algodón",
-      "sonido": "fluff"
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "sonido": "squish"
-    },
-    "madera_lisa": {
-      "img": "img/madera_lisa.svg",
-      "nombre": "Madera lisa",
+    "canica": {
+      "nombre": "Canica",
+      "corto": "canica",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "liso"
+      ],
       "sonido": "tap"
     },
-    "madera": {
-      "img": "img/madera.svg",
-      "nombre": "Madera",
+    "taza": {
+      "nombre": "Taza",
+      "corto": "taza",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "liso"
+      ],
       "sonido": "tap"
     },
-    "carton": {
-      "img": "img/carton.svg",
-      "nombre": "Cartón",
+    "plato": {
+      "nombre": "Plato",
+      "corto": "plato",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "liso"
+      ],
       "sonido": "tap"
     },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "sonido": "fluff"
+    "banano": {
+      "nombre": "Banano",
+      "corto": "banano",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "liso"
+      ],
+      "sonido": "tap"
+    },
+    "espejo": {
+      "nombre": "Espejo",
+      "corto": "espejo",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "liso"
+      ],
+      "sonido": "tap"
+    },
+    "pan": {
+      "nombre": "Tajada de pan",
+      "corto": "pan",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "blandito"
+      ],
+      "sonido": "fluff",
+      "anim": "blando"
+    },
+    "malvavisco": {
+      "nombre": "Malvavisco",
+      "corto": "malvavisco",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "blandito"
+      ],
+      "sonido": "fluff",
+      "anim": "blando"
+    },
+    "cepillo": {
+      "nombre": "Cepillo",
+      "corto": "cepillo",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "aspero",
+        "cepillar"
+      ],
+      "sonido": "rasc",
+      "demo": true
+    },
+    "boton": {
+      "nombre": "Botón",
+      "corto": "botón",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "liso"
+      ],
+      "sonido": "tap",
+      "demo": true
+    },
+    "cojin": {
+      "nombre": "Cojín",
+      "corto": "cojín",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "suave"
+      ],
+      "sonido": "fluff",
+      "demo": true
+    },
+    "globo": {
+      "nombre": "Globo",
+      "corto": "globo",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "liso"
+      ],
+      "sonido": "tap",
+      "demo": true
     }
   },
-  "niveles": [
+  "catalogo": [
     {
-      "id": "3",
-      "edad": "3-4 años",
-      "titulo": "La Caja Misteriosa de Texturas",
-      "escenario": "cofre",
+      "id": "corteza",
+      "objeto": "corteza",
+      "pistas": [
+        "aspero",
+        "tronco"
+      ],
+      "casi": [],
+      "soloFijo": true
+    },
+    {
+      "id": "ramita",
+      "objeto": "ramita",
+      "pistas": [
+        "aspero",
+        "palito"
+      ],
+      "casi": [
+        "lija",
+        "piedra"
+      ]
+    },
+    {
+      "id": "piedra",
+      "objeto": "piedra",
+      "pistas": [
+        "aspero",
+        "camino"
+      ],
+      "casi": [
+        "lija",
+        "ladrillo"
+      ]
+    },
+    {
+      "id": "ladrillo",
+      "objeto": "ladrillo",
+      "pistas": [
+        "aspero",
+        "casas"
+      ],
+      "casi": [
+        "piedra",
+        "estropajo"
+      ]
+    },
+    {
+      "id": "estropajo",
+      "objeto": "estropajo",
+      "pistas": [
+        "aspero",
+        "lavar"
+      ],
+      "casi": [
+        "lija",
+        "felpudo"
+      ]
+    },
+    {
+      "id": "pina",
+      "objeto": "pina",
+      "pistas": [
+        "rugoso",
+        "frutaCorona"
+      ],
+      "casi": [
+        "nuez",
+        "sapo"
+      ]
+    },
+    {
+      "id": "nuez",
+      "objeto": "nuez",
+      "pistas": [
+        "rugoso",
+        "frutoCascara"
+      ],
+      "casi": [
+        "pina",
+        "tortuga"
+      ]
+    },
+    {
+      "id": "sapo",
+      "objeto": "sapo",
+      "pistas": [
+        "rugoso",
+        "charco"
+      ],
+      "casi": [
+        "tortuga",
+        "pina"
+      ]
+    },
+    {
+      "id": "tortuga",
+      "objeto": "tortuga",
+      "pistas": [
+        "rugoso",
+        "casaEncima"
+      ],
+      "casi": [
+        "sapo",
+        "nuez"
+      ]
+    },
+    {
+      "id": "musgo",
+      "objeto": "musgo",
+      "pistas": [
+        "suave",
+        "verdeBosque"
+      ],
+      "casi": [
+        "algodon",
+        "pluma"
+      ]
+    },
+    {
+      "id": "pluma",
+      "objeto": "pluma",
+      "pistas": [
+        "suave",
+        "pajaro"
+      ],
+      "casi": [
+        "algodon",
+        "musgo"
+      ]
+    },
+    {
+      "id": "oveja",
+      "objeto": "oveja",
+      "pistas": [
+        "suave",
+        "daLana"
+      ],
+      "casi": [
+        "conejo",
+        "cobija"
+      ]
+    },
+    {
+      "id": "cobija",
+      "objeto": "cobija",
+      "pistas": [
+        "suave",
+        "dormirCalientito"
+      ],
+      "casi": [
+        "toalla",
+        "gorro"
+      ]
+    },
+    {
+      "id": "huevo",
+      "objeto": "huevo",
+      "pistas": [
+        "liso",
+        "gallina"
+      ],
+      "casi": [
+        "cantoBlanco",
+        "canica"
+      ]
+    },
+    {
+      "id": "manzana",
+      "objeto": "manzana",
+      "pistas": [
+        "liso",
+        "frutaRoja"
+      ],
+      "casi": [
+        "cantoBlanco",
+        "taza"
+      ]
+    },
+    {
+      "id": "cantoBlanco",
+      "objeto": "cantoBlanco",
+      "pistas": [
+        "liso",
+        "rio"
+      ],
+      "casi": [
+        "canica",
+        "huevo"
+      ]
+    },
+    {
+      "id": "patito",
+      "objeto": "patito",
+      "pistas": [
+        "liso",
+        "banera"
+      ],
+      "casi": [
+        "canica",
+        "taza"
+      ]
+    },
+    {
+      "id": "esponja",
+      "objeto": "esponja",
+      "pistas": [
+        "blandito",
+        "banarse"
+      ],
+      "casi": [
+        "almohada",
+        "pan"
+      ]
+    },
+    {
+      "id": "almohada",
+      "objeto": "almohada",
+      "pistas": [
+        "blandito",
+        "cabezaDormir"
+      ],
+      "casi": [
+        "esponja",
+        "malvavisco"
+      ]
+    }
+  ],
+  "actividades": [
+    {
+      "id": "claro",
+      "mecanica": "tocar2",
+      "etiqueta": "NIVEL 1",
+      "nombre": "¡El Cofre del Bosque!",
+      "escenario": "El claro del bosque",
+      "sub": "Toca una tarjeta y luego la cerradura del cofre",
+      "color": "#40c057",
       "retos": [
         {
-          "id": "corteza",
-          "tipo": "cofre",
-          "titulo": "¡Descubre el objeto escondido!",
-          "ambiente": "hojas",
-          "opciones": [
-            "corteza",
-            "seda",
-            "vidrio",
-            "algodon"
-          ],
-          "correcto": "corteza",
-          "pista": {
+          "fijo": {
+            "escondido": "corteza",
+            "opciones": [
+              "corteza",
+              "seda",
+              "vidrio",
+              "algodon"
+            ]
+          },
+          "presentacion": {
             "voz": "zeus",
             "texto": "¡Abre bien las orejitas! Es áspera y proviene del tronco de un árbol. ¿Qué objeto es?"
           },
           "acierto": {
-            "efecto": "hojitas",
-            "sonido": "crocyay",
             "voz": "zeus",
             "texto": "¡Excelente! Descubriste la corteza."
           },
-          "errores": [
-            {
-              "objetos": [
-                "seda",
-                "algodon"
-              ],
-              "efecto": "grave",
-              "sonido": "grave",
+          "errores": {
+            "seda": {
               "voz": "zoe",
               "texto": "¡Eso es muy suavecito! La pista dice que es áspera. ¡Inténtalo otra vez!"
             },
-            {
-              "objetos": [
-                "vidrio"
-              ],
+            "algodon": {
+              "voz": "zoe",
+              "texto": "¡Eso es muy suavecito! La pista dice que es áspera. ¡Inténtalo otra vez!"
+            },
+            "vidrio": {
               "voz": "zoe",
               "texto": "El vidrio es liso, no áspero. Escucha u observa nuevamente. ¡Inténtalo otra vez!"
             }
-          ],
-          "iOrigen": 1
+          },
+          "respaldo": {
+            "escondido": "corteza",
+            "opciones": [
+              "corteza",
+              "seda",
+              "vidrio",
+              "algodon"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "ramita",
+            "opciones": [
+              "ramita",
+              "manzana",
+              "algodon",
+              "pan"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "ladrillo",
+            "opciones": [
+              "ladrillo",
+              "piedra",
+              "taza",
+              "musgo"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "pina",
+            "opciones": [
+              "pina",
+              "nuez",
+              "conejo",
+              "plato"
+            ]
+          }
         }
       ],
-      "cierreEscena": {
-        "tipo": "galeria",
-        "titulo": "La gran galería de hallazgos"
+      "acierto": {
+        "voz": "zeus"
       },
-      "cierre": {
-        "voz": "zoe",
-        "texto": "¡Excelente! Usaste las pistas de textura para descubrir los objetos."
+      "error": {
+        "voz": "zoe"
       },
-      "premio": {
-        "titulo": "Medalla",
-        "nombre": "Gran Detective de las Texturas",
-        "icono": "fa-medal",
-        "tipo": "medalla"
+      "presentacion": {
+        "voz": "zeus"
+      },
+      "completo": {
+        "voz": "zeus",
+        "texto": "¡Qué bien! Abriste todos los cofres del claro del bosque."
+      },
+      "ayuda": "Toca una tarjeta para despertarla y después toca la cerradura del cofre para enviarla."
+    },
+    {
+      "id": "arbol",
+      "mecanica": "sacudir",
+      "etiqueta": "NIVEL 2",
+      "nombre": "¡El Árbol de las Sorpresas!",
+      "escenario": "El árbol gigante",
+      "sub": "Sacude un objeto para que caiga al cofre",
+      "color": "#f76707",
+      "retos": [
+        {
+          "respaldo": {
+            "escondido": "musgo",
+            "opciones": [
+              "musgo",
+              "canica",
+              "coco",
+              "estropajo"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "huevo",
+            "opciones": [
+              "huevo",
+              "toalla",
+              "lija",
+              "brocoli"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "pluma",
+            "opciones": [
+              "pluma",
+              "algodon",
+              "manzana",
+              "piedra"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "almohada",
+            "opciones": [
+              "almohada",
+              "esponja",
+              "banano",
+              "tortuga"
+            ]
+          }
+        }
+      ],
+      "acierto": {
+        "voz": "zeus"
+      },
+      "error": {
+        "voz": "zoe"
+      },
+      "presentacion": {
+        "voz": "zeus"
+      },
+      "completo": {
+        "voz": "zeus",
+        "texto": "¡Qué lluvia de hojas! Sacudiste todos los objetos hasta el cofre."
+      },
+      "ayuda": "Mueve el dedo de lado a lado sobre un objeto para sacudirlo: cada vez se balancea más hasta que cae al cofre.",
+      "intro": {
+        "voz": "zeus",
+        "texto": "¡Los objetos están en las ramas! Sacude uno con el dedo para que caiga al cofre."
+      }
+    },
+    {
+      "id": "hongos",
+      "mecanica": "resorte",
+      "etiqueta": "NIVEL 3",
+      "nombre": "¡Los Hongos Saltarines!",
+      "escenario": "El bosque de hongos",
+      "sub": "Jala el hongo hacia abajo y suéltalo",
+      "color": "#ae3ec9",
+      "retos": [
+        {
+          "respaldo": {
+            "escondido": "oveja",
+            "opciones": [
+              "oveja",
+              "espejo",
+              "felpudo",
+              "nuez"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "estropajo",
+            "opciones": [
+              "estropajo",
+              "gorro",
+              "plato",
+              "sapo"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "patito",
+            "opciones": [
+              "patito",
+              "canica",
+              "toalla",
+              "ramita"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "tortuga",
+            "opciones": [
+              "tortuga",
+              "sapo",
+              "cobija",
+              "espejo"
+            ]
+          }
+        }
+      ],
+      "acierto": {
+        "voz": "zeus"
+      },
+      "error": {
+        "voz": "zoe"
+      },
+      "presentacion": {
+        "voz": "zeus"
+      },
+      "completo": {
+        "voz": "zeus",
+        "texto": "¡Qué saltos! Los hongos lanzaron todos los objetos a la casita del árbol."
+      },
+      "ayuda": "Jala hacia abajo el hongo y suéltalo: si lo jalas bien, lanza el objeto hasta el cofre. Si lo sueltas antes, solo rebota.",
+      "intro": {
+        "voz": "zeus",
+        "texto": "¡El cofre está en la casita del árbol! Jala un hongo hacia abajo y suéltalo para lanzar el objeto."
+      }
+    },
+    {
+      "id": "carpintero",
+      "mecanica": "picotear",
+      "etiqueta": "NIVEL 4",
+      "nombre": "¡El Pájaro Carpintero!",
+      "escenario": "El bosque al atardecer",
+      "sub": "Toca tres veces el mismo tronco",
+      "color": "#d9480f",
+      "retos": [
+        {
+          "respaldo": {
+            "escondido": "esponja",
+            "opciones": [
+              "esponja",
+              "taza",
+              "felpudo",
+              "coco"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "cantoBlanco",
+            "opciones": [
+              "cantoBlanco",
+              "conejo",
+              "lija",
+              "aguacate"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "sapo",
+            "opciones": [
+              "sapo",
+              "tortuga",
+              "seda",
+              "piedraPomez"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "manzana",
+            "opciones": [
+              "manzana",
+              "taza",
+              "gorro",
+              "piedra"
+            ]
+          }
+        }
+      ],
+      "acierto": {
+        "voz": "zeus"
+      },
+      "error": {
+        "voz": "zoe"
+      },
+      "presentacion": {
+        "voz": "zeus"
+      },
+      "completo": {
+        "voz": "zeus",
+        "texto": "¡Qué picoteo! El carpintero llevó todos los objetos al nido."
+      },
+      "ayuda": "Toca tres veces seguidas el mismo tronco: toc, toc, toc. El carpintero saca el objeto y lo lleva volando al cofre.",
+      "intro": {
+        "voz": "zeus",
+        "texto": "¡El cofre está en un nido muy alto! Toca tres veces el mismo tronco: toc, toc, toc."
       }
     }
   ]

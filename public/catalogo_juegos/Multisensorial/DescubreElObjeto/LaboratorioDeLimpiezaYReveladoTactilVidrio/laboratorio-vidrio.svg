@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8ff"/><stop offset="1" stop-color="#d4f3ff"/></linearGradient>
+    <linearGradient id="marco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#6b3d18"/></linearGradient>
+    <linearGradient id="polvo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9ab92"/><stop offset="1" stop-color="#8f8068"/></linearGradient>
+    <linearGradient id="brillo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="hueco"><rect x="46" y="40" width="148" height="128" rx="6"/></clipPath>
+  </defs>
+  <rect x="30" y="24" width="180" height="160" rx="16" fill="url(#marco)"/>
+  <rect x="38" y="32" width="164" height="144" rx="10" fill="#4a2a10" opacity=".55"/>
+  <g clip-path="url(#hueco)">
+    <rect x="46" y="40" width="148" height="128" fill="url(#cielo)"/>
+    <circle cx="160" cy="70" r="14" fill="#ffe066"/>
+    <path d="M46 150 L92 86 L120 120 L148 80 L194 146 L194 168 L46 168Z" fill="#6c8fb0"/>
+    <path d="M92 86 L104 103 L96 100 L86 106Z M148 80 L160 97 L150 95 L140 101Z" fill="#fff"/>
+    <path d="M46 168 L46 148 Q90 136 120 150 T194 146 L194 168Z" fill="#51b85b"/>
+    <path d="M46 40 L120 40 Q96 90 46 120Z" fill="url(#polvo)" opacity=".95"/>
+    <path d="M46 40 L80 40 Q66 80 46 92Z" fill="#a49379"/>
+    <rect x="70" y="30" width="22" height="160" transform="rotate(30 120 100)" fill="url(#brillo)"/>
+  </g>
+  <rect x="24" y="176" width="192" height="18" rx="6" fill="#8a5a2b"/>
+  <rect x="100" y="56" width="56" height="34" rx="12" fill="#e7f5ff" stroke="#74c0fc" stroke-width="4" transform="rotate(-24 128 73)"/>
+  <path d="M182 30 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z" fill="#fff9db"/>
+  <path d="M206 92 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#e5dbff"/>
+</svg>

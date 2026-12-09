@@ -1,180 +1,1395 @@
 {
   "nombre": "¡Descubre el Objeto Escondido! (vidrio)",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: escucha la pista, toca el objeto y llévalo hasta la cerradura del cofre.",
-    "demostracionAcierto": "¡Así se descubre el objeto escondido!",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a descubrir objetos escondidos usando pistas de textura!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Escucha cada pista con atención y elige el objeto correcto."
-      },
-      {
-        "personaje": 1,
-        "texto": "Escucha, observa y descubre. ¡Tú puedes!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
+    "tema": "multisensorial",
     "cierre": "../../../sounds/victory.mp3",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "objeto": "pluma"
-  },
-  "objetos": {
-    "oso": {
-      "img": "img/oso_peluche.svg",
-      "nombre": "Oso de peluche",
-      "sonido": "fluff"
-    },
-    "peluche": {
-      "img": "img/oso_peluche.svg",
-      "nombre": "Peluche",
-      "sonido": "fluff"
-    },
-    "gato": {
-      "img": "img/gato.svg",
-      "nombre": "Gato",
-      "sonido": "fluff"
-    },
-    "piedra": {
-      "img": "img/piedra.svg",
-      "nombre": "Piedra",
-      "sonido": "toc"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "sonido": "rasc"
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza",
-      "sonido": "croc"
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Seda",
-      "sonido": "seda"
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "sonido": "ting"
-    },
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Algodón",
-      "sonido": "fluff"
-    },
-    "copo_algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Copo de algodón",
-      "sonido": "fluff"
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "sonido": "squish"
-    },
-    "madera_lisa": {
-      "img": "img/madera_lisa.svg",
-      "nombre": "Madera lisa",
-      "sonido": "tap"
-    },
-    "madera": {
-      "img": "img/madera.svg",
-      "nombre": "Madera",
-      "sonido": "tap"
-    },
-    "carton": {
-      "img": "img/carton.svg",
-      "nombre": "Cartón",
-      "sonido": "tap"
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "sonido": "fluff"
-    }
   },
   "niveles": [
     {
       "id": "3",
       "edad": "3-4 años",
-      "titulo": "La Caja Misteriosa de Texturas",
-      "escenario": "cofre",
+      "titulo": "El Cofre de Cristal",
+      "cierre": {
+        "voz": "zoe",
+        "texto": "¡Excelente! Usaste las tres pistas para descubrir todos los objetos escondidos."
+      }
+    }
+  ],
+  "textos": {
+    "tituloJuego": "EL COFRE DE CRISTAL",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      {
+        "personaje": 1,
+        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a abrir el cofre de cristal y descubrir objetos escondidos!"
+      },
+      {
+        "personaje": 0,
+        "texto": "¡Yo soy Zeus! Cada cofre guarda tres pistas en sus gemas brillantes. ¡Escúchalas bien!"
+      },
+      {
+        "personaje": 1,
+        "texto": "Escucha, observa y descubre. ¡Tú puedes!"
+      }
+    ],
+    "presentaSala": "¡Esta es la cueva de cristales! Dentro del cofre de cristal hay un objeto escondido. Las tres gemas de la tapa guardan las pistas.",
+    "demoTexto": "¡Vamos con un ejemplo! Mira cómo se hace: escucha las pistas, gira el carrusel para explorar los objetos y llama al cofre con el que creas.",
+    "demoAcierto": "¡Así se descubre el objeto escondido!",
+    "demoFin": "¡Ahora te toca a ti!",
+    "pista": "Toca el altavoz del cofre para escuchar otra vez las pistas.",
+    "ayuda": "Escucha las tres pistas y elige el objeto que las cumple.",
+    "victoria": "¡GRAN DETECTIVE\nDE LOS CRISTALES!",
+    "otraVez": "¿Quieres jugar nuevamente?"
+  },
+  "juego": {
+    "ayudaMs": 12000,
+    "vozPausaMs": 2200,
+    "pistaTras": 2,
+    "opciones": 4,
+    "tocarMs": 250,
+    "carruselEncajeMs": 420,
+    "carruselInercia": 0.92,
+    "carruselArrastreMin": 24,
+    "carruselCofreMs": 900,
+    "faroPausaMs": 1800,
+    "faroGiroMs": 700,
+    "faroBotonMs": 350,
+    "burbujaVel": 0.35,
+    "burbujaExploraMs": 1400,
+    "cuerdaCortePx": 60,
+    "cuerdaCruce": true
+  },
+  "demo": {
+    "escondido": "cuchara",
+    "pistas": [
+      "liso",
+      "brilla",
+      "comer"
+    ],
+    "opciones": [
+      "cojin",
+      "cuchara",
+      "cepillo",
+      "nuez"
+    ],
+    "correcta": "cuchara",
+    "primera": "cojin"
+  },
+  "etiquetas": {
+    "liso": {
+      "tipo": "textura",
+      "afirma": "{es|son} lis[a|o]{|s}",
+      "adj": "lis[a|o]{|s}",
+      "pictograma": {
+        "emoji": "✨",
+        "color": "#38bdf8"
+      }
+    },
+    "suave": {
+      "tipo": "textura",
+      "afirma": "{es|son} suave{|s}",
+      "adj": "suave{|s}",
+      "pictograma": {
+        "emoji": "☁️",
+        "color": "#f783ac"
+      }
+    },
+    "aspero": {
+      "tipo": "textura",
+      "afirma": "{es|son} ásper[a|o]{|s}",
+      "adj": "ásper[a|o]{|s}",
+      "pictograma": {
+        "emoji": "🪨",
+        "color": "#a8744a"
+      }
+    },
+    "rugoso": {
+      "tipo": "textura",
+      "afirma": "{es|son} rugos[a|o]{|s}",
+      "adj": "rugos[a|o]{|s}",
+      "pictograma": {
+        "emoji": "🌰",
+        "color": "#8a5a2b"
+      }
+    },
+    "blandito": {
+      "tipo": "textura",
+      "afirma": "{es|son} blandit[a|o]{|s}",
+      "adj": "blandit[a|o]{|s}",
+      "pictograma": {
+        "emoji": "🛏️",
+        "color": "#b197fc"
+      }
+    },
+    "transparente": {
+      "tipo": "rasgo",
+      "afirma": "{es|son} transparente{|s}",
+      "sinVerbo": "transparente{|s}",
+      "pictograma": {
+        "emoji": "🔍",
+        "color": "#74c0fc"
+      }
+    },
+    "duro": {
+      "tipo": "rasgo",
+      "afirma": "{es|son} dur[a|o]{|s}",
+      "sinVerbo": "dur[a|o]{|s}",
+      "pictograma": {
+        "emoji": "💎",
+        "color": "#4dabf7"
+      }
+    },
+    "frio": {
+      "tipo": "rasgo",
+      "afirma": "{está|están} muy fr[ía|ío]{|s}",
+      "pictograma": {
+        "emoji": "❄️",
+        "color": "#a5d8ff"
+      }
+    },
+    "redondo": {
+      "tipo": "rasgo",
+      "afirma": "{es|son} redond[a|o]{|s} y pequeñit[a|o]{|s}",
+      "pictograma": {
+        "emoji": "⚪",
+        "color": "#e7f5ff"
+      }
+    },
+    "verse": {
+      "tipo": "rasgo",
+      "afirma": "te puedes ver en [ella|él]",
+      "pictograma": {
+        "emoji": "👀",
+        "color": "#74c0fc"
+      }
+    },
+    "cocina": {
+      "tipo": "uso",
+      "afirma": "{está|están} en la cocina",
+      "pictograma": {
+        "emoji": "🍳",
+        "color": "#ffd43b"
+      }
+    },
+    "beber": {
+      "tipo": "uso",
+      "afirma": "{sirve|sirven} para beber",
+      "pictograma": {
+        "emoji": "🥛",
+        "color": "#e7f5ff"
+      }
+    },
+    "gallina": {
+      "tipo": "rasgo",
+      "afirma": "[la|lo] pone la gallina",
+      "pictograma": {
+        "emoji": "🐔",
+        "color": "#ffd43b"
+      }
+    },
+    "rojo": {
+      "tipo": "color",
+      "afirma": "{es|son} roj[a|o]{|s}",
+      "pictograma": {
+        "emoji": "🔴",
+        "color": "#fa5252"
+      }
+    },
+    "amarillo": {
+      "tipo": "color",
+      "afirma": "{es|son} amarill[a|o]{|s}",
+      "pictograma": {
+        "emoji": "🟡",
+        "color": "#ffd43b"
+      }
+    },
+    "anaranjado": {
+      "tipo": "color",
+      "afirma": "{es|son} anaranjad[a|o]{|s}",
+      "pictograma": {
+        "emoji": "🟠",
+        "color": "#ff922b"
+      }
+    },
+    "flota": {
+      "tipo": "rasgo",
+      "afirma": "{flota|flotan} en el aire",
+      "pictograma": {
+        "emoji": "🎈",
+        "color": "#ff6b6b"
+      }
+    },
+    "juguete": {
+      "tipo": "clase",
+      "afirma": "{es un juguete|son juguetes}",
+      "pictograma": {
+        "emoji": "🧸",
+        "color": "#c98a4f"
+      }
+    },
+    "comida": {
+      "tipo": "clase",
+      "afirma": "{es una comida|son comidas}",
+      "pictograma": {
+        "emoji": "🍽️",
+        "color": "#69db7c"
+      }
+    },
+    "animal": {
+      "tipo": "clase",
+      "afirma": "{es un animal|son animales}",
+      "pictograma": {
+        "emoji": "🐾",
+        "color": "#a9e34b"
+      }
+    },
+    "ropa": {
+      "tipo": "clase",
+      "afirma": "{es ropa|son ropa}",
+      "pictograma": {
+        "emoji": "👕",
+        "color": "#4dabf7"
+      }
+    },
+    "pajaro": {
+      "tipo": "clase",
+      "afirma": "{es|son} de un pájaro",
+      "pictograma": {
+        "emoji": "🐦",
+        "color": "#74c0fc"
+      }
+    },
+    "pelusitas": {
+      "tipo": "rasgo",
+      "afirma": "{tiene|tienen} pelusitas",
+      "pictograma": {
+        "emoji": "🧵",
+        "color": "#f783ac"
+      }
+    },
+    "orejas": {
+      "tipo": "rasgo",
+      "afirma": "{tiene|tienen} orejas largas",
+      "pictograma": {
+        "emoji": "🐰",
+        "color": "#dee2e6"
+      }
+    },
+    "cabeza": {
+      "tipo": "uso",
+      "afirma": "se {pone|ponen} en la cabeza",
+      "pictograma": {
+        "emoji": "🧢",
+        "color": "#ff8787"
+      }
+    },
+    "pies": {
+      "tipo": "uso",
+      "afirma": "se {pone|ponen} en los pies",
+      "pictograma": {
+        "emoji": "🦶",
+        "color": "#fcc2d7"
+      }
+    },
+    "abriga": {
+      "tipo": "uso",
+      "afirma": "{te abriga|te abrigan}",
+      "pictograma": {
+        "emoji": "🧣",
+        "color": "#ff922b"
+      }
+    },
+    "vuela": {
+      "tipo": "rasgo",
+      "afirma": "{vuela|vuelan} con el viento",
+      "pictograma": {
+        "emoji": "🍃",
+        "color": "#b2f2bb"
+      }
+    },
+    "lana": {
+      "tipo": "rasgo",
+      "afirma": "{tiene|tienen} lana",
+      "pictograma": {
+        "emoji": "🐑",
+        "color": "#f8f9fa"
+      }
+    },
+    "corona": {
+      "tipo": "rasgo",
+      "afirma": "{tiene|tienen} una corona de hojas",
+      "pictograma": {
+        "emoji": "👑",
+        "color": "#51cf66"
+      }
+    },
+    "salta": {
+      "tipo": "rasgo",
+      "afirma": "{salta|saltan}",
+      "pictograma": {
+        "emoji": "🐸",
+        "color": "#82c91e"
+      }
+    },
+    "caparazon": {
+      "tipo": "rasgo",
+      "afirma": "{tiene|tienen} caparazón",
+      "pictograma": {
+        "emoji": "🐢",
+        "color": "#82c91e"
+      }
+    },
+    "arbolito": {
+      "tipo": "rasgo",
+      "afirma": "{parece|parecen} un arbolito",
+      "pictograma": {
+        "emoji": "🌳",
+        "color": "#2f9e44"
+      }
+    },
+    "cabezaPones": {
+      "tipo": "uso",
+      "afirma": "pones la cabeza encima",
+      "pictograma": {
+        "emoji": "😴",
+        "color": "#bac8ff"
+      }
+    },
+    "casas": {
+      "tipo": "uso",
+      "afirma": "{sirve|sirven} para hacer casas",
+      "pictograma": {
+        "emoji": "🏠",
+        "color": "#e8590c"
+      }
+    },
+    "dormir": {
+      "tipo": "uso",
+      "afirma": "{sirve|sirven} para dormir",
+      "pictograma": {
+        "emoji": "🌙",
+        "color": "#b197fc"
+      }
+    },
+    "brilla": {
+      "tipo": "rasgo",
+      "afirma": "{brilla|brillan}",
+      "pictograma": {
+        "emoji": "🌟",
+        "color": "#ffe066"
+      }
+    },
+    "comer": {
+      "tipo": "uso",
+      "afirma": "{sirve|sirven} para comer",
+      "pictograma": {
+        "emoji": "🥄",
+        "color": "#ced4da"
+      }
+    }
+  },
+  "objetos": {
+    "vidrio": {
+      "nombre": "Vaso de vidrio",
+      "corto": "vidrio",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "liso",
+        "transparente",
+        "duro"
+      ],
+      "sonido": "clin"
+    },
+    "hielo": {
+      "nombre": "Cubo de hielo",
+      "corto": "cubo de hielo",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "liso",
+        "transparente",
+        "frio"
+      ],
+      "sonido": "escarcha"
+    },
+    "canica": {
+      "nombre": "Canica",
+      "corto": "canica",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "liso",
+        "redondo",
+        "juguete",
+        "duro"
+      ],
+      "sonido": "tap"
+    },
+    "espejo": {
+      "nombre": "Espejo",
+      "corto": "espejo",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "liso",
+        "verse",
+        "duro"
+      ],
+      "sonido": "tap"
+    },
+    "taza": {
+      "nombre": "Taza",
+      "corto": "taza",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "liso",
+        "cocina",
+        "beber",
+        "duro",
+        "amarillo"
+      ],
+      "sonido": "tap"
+    },
+    "plato": {
+      "nombre": "Plato",
+      "corto": "plato",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "liso",
+        "cocina",
+        "duro"
+      ],
+      "sonido": "tap"
+    },
+    "huevo": {
+      "nombre": "Huevo",
+      "corto": "huevo",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "liso",
+        "gallina",
+        "comida"
+      ],
+      "sonido": "toc"
+    },
+    "manzana": {
+      "nombre": "Manzana",
+      "corto": "manzana",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "liso",
+        "rojo",
+        "comida"
+      ],
+      "sonido": "tap"
+    },
+    "patito": {
+      "nombre": "Patito de hule",
+      "corto": "patito de hule",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "liso",
+        "amarillo",
+        "juguete"
+      ],
+      "sonido": "tap"
+    },
+    "globo": {
+      "nombre": "Globo",
+      "corto": "globo",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "liso",
+        "rojo",
+        "flota",
+        "juguete"
+      ],
+      "sonido": "tap"
+    },
+    "peluche": {
+      "nombre": "Oso de peluche",
+      "corto": "oso de peluche",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "suave",
+        "pelusitas",
+        "juguete"
+      ],
+      "sonido": "peluche"
+    },
+    "conejo": {
+      "nombre": "Conejito de peluche",
+      "corto": "conejito de peluche",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "suave",
+        "pelusitas",
+        "orejas",
+        "juguete"
+      ],
+      "sonido": "peluche"
+    },
+    "pollito": {
+      "nombre": "Pollito de peluche",
+      "corto": "pollito de peluche",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "suave",
+        "pelusitas",
+        "amarillo",
+        "juguete"
+      ],
+      "sonido": "peluche",
+      "reaccion": "pio"
+    },
+    "gorro": {
+      "nombre": "Gorro de lana",
+      "corto": "gorro de lana",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "suave",
+        "cabeza",
+        "ropa",
+        "abriga",
+        "lana"
+      ],
+      "sonido": "tela"
+    },
+    "pantuflas": {
+      "nombre": "Pantuflas peludas",
+      "corto": "pantuflas peludas",
+      "genero": "f",
+      "numero": "p",
+      "etiquetas": [
+        "suave",
+        "pelusitas",
+        "pies",
+        "ropa",
+        "abriga"
+      ],
+      "sonido": "peluche"
+    },
+    "algodon": {
+      "nombre": "Copo de algodón",
+      "corto": "copo de algodón",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "suave",
+        "vuela"
+      ],
+      "sonido": "algodon"
+    },
+    "pluma": {
+      "nombre": "Pluma",
+      "corto": "pluma",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "suave",
+        "vuela",
+        "pajaro"
+      ],
+      "sonido": "pluma"
+    },
+    "oveja": {
+      "nombre": "Ovejita",
+      "corto": "ovejita",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "suave",
+        "lana",
+        "animal"
+      ],
+      "sonido": "algodon",
+      "reaccion": "bee"
+    },
+    "lana": {
+      "nombre": "Ovillo de lana",
+      "corto": "ovillo de lana",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "suave",
+        "lana",
+        "anaranjado"
+      ],
+      "sonido": "algodon"
+    },
+    "almohada": {
+      "nombre": "Almohada",
+      "corto": "almohada",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "blandito",
+        "cabezaPones",
+        "dormir"
+      ],
+      "sonido": "fluff",
+      "anim": "blando"
+    },
+    "colchon": {
+      "nombre": "Colchón",
+      "corto": "colchón",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "blandito",
+        "dormir"
+      ],
+      "sonido": "fluff",
+      "anim": "blando"
+    },
+    "esponja": {
+      "nombre": "Esponja",
+      "corto": "esponja",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "blandito"
+      ],
+      "sonido": "squish",
+      "anim": "blando"
+    },
+    "pina": {
+      "nombre": "Piña",
+      "corto": "piña",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "rugoso",
+        "amarillo",
+        "corona",
+        "comida"
+      ],
+      "sonido": "croc"
+    },
+    "coco": {
+      "nombre": "Coco",
+      "corto": "coco",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "rugoso",
+        "comida"
+      ],
+      "sonido": "toc"
+    },
+    "sapo": {
+      "nombre": "Sapito",
+      "corto": "sapito",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "rugoso",
+        "salta",
+        "animal"
+      ],
+      "sonido": "croc",
+      "reaccion": "croar"
+    },
+    "tortuga": {
+      "nombre": "Caparazón de tortuga",
+      "corto": "tortuga",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "rugoso",
+        "caparazon",
+        "animal"
+      ],
+      "sonido": "croc"
+    },
+    "brocoli": {
+      "nombre": "Brócoli",
+      "corto": "brócoli",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "rugoso",
+        "arbolito",
+        "comida"
+      ],
+      "sonido": "croc"
+    },
+    "lija": {
+      "nombre": "Hoja de lija",
+      "corto": "lija",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "aspero"
+      ],
+      "sonido": "lija"
+    },
+    "piedra": {
+      "nombre": "Piedra rugosa",
+      "corto": "piedra",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "aspero",
+        "casas"
+      ],
+      "sonido": "piedra"
+    },
+    "ladrillo": {
+      "nombre": "Ladrillo",
+      "corto": "ladrillo",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "aspero",
+        "casas",
+        "anaranjado"
+      ],
+      "sonido": "rasc"
+    },
+    "cuchara": {
+      "nombre": "Cuchara",
+      "corto": "cuchara",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "liso",
+        "brilla",
+        "comer",
+        "duro"
+      ],
+      "sonido": "tap",
+      "demo": true
+    },
+    "cojin": {
+      "nombre": "Cojín",
+      "corto": "cojín",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "suave",
+        "blandito"
+      ],
+      "sonido": "cojin",
+      "demo": true,
+      "anim": "blando"
+    },
+    "cepillo": {
+      "nombre": "Cepillo",
+      "corto": "cepillo",
+      "genero": "m",
+      "numero": "s",
+      "etiquetas": [
+        "aspero"
+      ],
+      "sonido": "rasc",
+      "demo": true
+    },
+    "nuez": {
+      "nombre": "Nuez",
+      "corto": "nuez",
+      "genero": "f",
+      "numero": "s",
+      "etiquetas": [
+        "rugoso",
+        "comida"
+      ],
+      "sonido": "croc",
+      "demo": true
+    }
+  },
+  "catalogo": [
+    {
+      "id": "vidrio",
+      "objeto": "vidrio",
+      "pistas": [
+        "liso",
+        "transparente",
+        "duro"
+      ],
+      "casi": [],
+      "soloFijo": true
+    },
+    {
+      "id": "canica",
+      "objeto": "canica",
+      "pistas": [
+        "liso",
+        "redondo",
+        "juguete"
+      ],
+      "casi": [
+        "globo"
+      ]
+    },
+    {
+      "id": "espejo",
+      "objeto": "espejo",
+      "pistas": [
+        "liso",
+        "verse",
+        "duro"
+      ],
+      "casi": [
+        "plato",
+        "taza",
+        "vidrio"
+      ]
+    },
+    {
+      "id": "hielo",
+      "objeto": "hielo",
+      "pistas": [
+        "liso",
+        "transparente",
+        "frio"
+      ],
+      "casi": [
+        "vidrio"
+      ]
+    },
+    {
+      "id": "taza",
+      "objeto": "taza",
+      "pistas": [
+        "liso",
+        "cocina",
+        "beber"
+      ],
+      "casi": [
+        "plato"
+      ]
+    },
+    {
+      "id": "huevo",
+      "objeto": "huevo",
+      "pistas": [
+        "liso",
+        "gallina",
+        "comida"
+      ],
+      "casi": [
+        "manzana"
+      ]
+    },
+    {
+      "id": "manzana",
+      "objeto": "manzana",
+      "pistas": [
+        "liso",
+        "rojo",
+        "comida"
+      ],
+      "casi": [
+        "globo",
+        "huevo"
+      ]
+    },
+    {
+      "id": "patito",
+      "objeto": "patito",
+      "pistas": [
+        "liso",
+        "amarillo",
+        "juguete"
+      ],
+      "casi": [
+        "pollito",
+        "canica",
+        "globo"
+      ]
+    },
+    {
+      "id": "globo",
+      "objeto": "globo",
+      "pistas": [
+        "liso",
+        "flota",
+        "juguete"
+      ],
+      "casi": [
+        "canica",
+        "patito"
+      ]
+    },
+    {
+      "id": "conejo",
+      "objeto": "conejo",
+      "pistas": [
+        "suave",
+        "orejas",
+        "juguete"
+      ],
+      "casi": [
+        "pollito",
+        "peluche"
+      ]
+    },
+    {
+      "id": "pollito",
+      "objeto": "pollito",
+      "pistas": [
+        "suave",
+        "amarillo",
+        "juguete"
+      ],
+      "casi": [
+        "patito",
+        "conejo",
+        "peluche"
+      ]
+    },
+    {
+      "id": "gorro",
+      "objeto": "gorro",
+      "pistas": [
+        "suave",
+        "cabeza",
+        "ropa"
+      ],
+      "casi": [
+        "pantuflas"
+      ]
+    },
+    {
+      "id": "pantuflas",
+      "objeto": "pantuflas",
+      "pistas": [
+        "suave",
+        "pies",
+        "ropa"
+      ],
+      "casi": [
+        "gorro"
+      ]
+    },
+    {
+      "id": "pluma",
+      "objeto": "pluma",
+      "pistas": [
+        "suave",
+        "vuela",
+        "pajaro"
+      ],
+      "casi": [
+        "algodon"
+      ]
+    },
+    {
+      "id": "oveja",
+      "objeto": "oveja",
+      "pistas": [
+        "suave",
+        "lana",
+        "animal"
+      ],
+      "casi": [
+        "lana"
+      ]
+    },
+    {
+      "id": "pina",
+      "objeto": "pina",
+      "pistas": [
+        "rugoso",
+        "corona",
+        "comida"
+      ],
+      "casi": [
+        "coco"
+      ]
+    },
+    {
+      "id": "sapo",
+      "objeto": "sapo",
+      "pistas": [
+        "rugoso",
+        "salta",
+        "animal"
+      ],
+      "casi": [
+        "tortuga"
+      ]
+    },
+    {
+      "id": "tortuga",
+      "objeto": "tortuga",
+      "pistas": [
+        "rugoso",
+        "caparazon",
+        "animal"
+      ],
+      "casi": [
+        "sapo"
+      ]
+    },
+    {
+      "id": "brocoli",
+      "objeto": "brocoli",
+      "pistas": [
+        "rugoso",
+        "arbolito",
+        "comida"
+      ],
+      "casi": [
+        "pina",
+        "coco"
+      ]
+    },
+    {
+      "id": "almohada",
+      "objeto": "almohada",
+      "pistas": [
+        "blandito",
+        "cabezaPones",
+        "dormir"
+      ],
+      "casi": [
+        "colchon"
+      ]
+    },
+    {
+      "id": "ladrillo",
+      "objeto": "ladrillo",
+      "pistas": [
+        "aspero",
+        "casas",
+        "anaranjado"
+      ],
+      "casi": [
+        "piedra"
+      ]
+    }
+  ],
+  "actividades": [
+    {
+      "id": "cofre",
+      "mecanica": "carrusel",
+      "etiqueta": "NIVEL 1",
+      "nombre": "¡El Cofre de Cristal!",
+      "escenario": "La cueva de cristales",
+      "sub": "Gira el carrusel y toca el cofre",
+      "color": "#38bdf8",
+      "completo": {
+        "voz": "zoe",
+        "texto": "¡Qué bien! Giraste el carrusel de la cueva de cristales y abriste todos los cofres."
+      },
+      "ayuda": "Desliza el dedo de lado para girar el carrusel. El objeto que queda al frente hace su gesto. Toca el cofre para llamarlo: salta dentro.",
+      "acierto": {
+        "voz": "zoe"
+      },
+      "error": {
+        "voz": "zeus"
+      },
       "retos": [
         {
-          "id": "vidrio",
-          "tipo": "cofre",
-          "titulo": "¡Descubre el objeto escondido!",
-          "ambiente": "reflejos",
-          "opciones": [
-            "vidrio",
-            "lija",
-            "peluche",
-            "esponja"
-          ],
-          "correcto": "vidrio",
-          "pista": {
+          "fijo": {
+            "escondido": "vidrio",
+            "opciones": [
+              "vidrio",
+              "lija",
+              "peluche",
+              "esponja"
+            ]
+          },
+          "presentacion": {
             "voz": "zoe",
             "texto": "¡Última pista del cofre! Es liso, transparente y duro. ¿Qué objeto es?"
           },
           "acierto": {
-            "efecto": "cristal",
-            "sonido": "chimeglimmer",
             "voz": "zoe",
             "texto": "¡Excelente! Descubriste el vidrio."
           },
-          "errores": [
-            {
-              "objetos": [
-                "lija"
-              ],
-              "efecto": "raspa",
-              "sonido": "raspa",
+          "errores": {
+            "lija": {
               "voz": "zeus",
               "texto": "La lija es áspera y no se puede ver a través de ella. ¡Inténtalo otra vez!"
             },
-            {
-              "objetos": [
-                "peluche",
-                "esponja"
-              ],
+            "peluche": {
+              "voz": "zeus",
+              "texto": "Buscamos algo duro y liso como el cristal. Escucha u observa nuevamente. ¡Inténtalo otra vez!"
+            },
+            "esponja": {
               "voz": "zeus",
               "texto": "Buscamos algo duro y liso como el cristal. Escucha u observa nuevamente. ¡Inténtalo otra vez!"
             }
-          ],
-          "iOrigen": 2
+          },
+          "respaldo": {
+            "escondido": "vidrio",
+            "opciones": [
+              "vidrio",
+              "esponja",
+              "lija",
+              "peluche"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "canica",
+            "opciones": [
+              "canica",
+              "coco",
+              "ladrillo",
+              "pantuflas"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "sapo",
+            "opciones": [
+              "tortuga",
+              "algodon",
+              "sapo",
+              "piedra"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "almohada",
+            "opciones": [
+              "huevo",
+              "colchon",
+              "lija",
+              "almohada"
+            ]
+          }
         }
-      ],
-      "cierreEscena": {
-        "tipo": "galeria",
-        "titulo": "La gran galería de hallazgos"
-      },
-      "cierre": {
+      ]
+    },
+    {
+      "id": "faro",
+      "mecanica": "faro",
+      "etiqueta": "NIVEL 2",
+      "nombre": "¡El Faro de la Laguna!",
+      "escenario": "La laguna del faro",
+      "sub": "Toca el botón cuando la luz alumbre el objeto",
+      "color": "#4dabf7",
+      "completo": {
         "voz": "zoe",
-        "texto": "¡Excelente! Usaste las pistas de textura para descubrir los objetos."
+        "texto": "¡Qué luz! El faro de la laguna alumbró todos los objetos."
       },
-      "premio": {
-        "titulo": "Medalla",
-        "nombre": "Gran Detective de las Texturas",
-        "icono": "fa-medal",
-        "tipo": "medalla"
-      }
+      "ayuda": "Espera a que la luz del faro esté sobre el objeto y toca el gran botón luminoso: el objeto viaja en un rayo hasta el cofre.",
+      "intro": {
+        "voz": "zoe",
+        "texto": "¡El cofre de cristal llegó a la laguna del faro! La luz del faro pasa de un islote a otro. Toca el botón brillante cuando alumbre el objeto que elijas."
+      },
+      "acierto": {
+        "voz": "zoe"
+      },
+      "error": {
+        "voz": "zeus"
+      },
+      "retos": [
+        {
+          "respaldo": {
+            "escondido": "patito",
+            "opciones": [
+              "patito",
+              "almohada",
+              "lija",
+              "pluma"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "pina",
+            "opciones": [
+              "oveja",
+              "taza",
+              "esponja",
+              "pina"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "hielo",
+            "opciones": [
+              "vidrio",
+              "piedra",
+              "hielo",
+              "pantuflas"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "globo",
+            "opciones": [
+              "canica",
+              "globo",
+              "lana",
+              "ladrillo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "burbujas",
+      "mecanica": "burbujas",
+      "etiqueta": "NIVEL 3",
+      "nombre": "¡Las Burbujas Viajeras!",
+      "escenario": "El jardín de burbujas",
+      "sub": "Toca la burbuja para explorarla y otra vez para reventarla",
+      "color": "#a78bfa",
+      "completo": {
+        "voz": "zoe",
+        "texto": "¡Pop, pop, pop! Reventaste todas las burbujas viajeras."
+      },
+      "ayuda": "Toca una burbuja para explorarla. Tócala otra vez para reventarla: el objeto cae al cofre abierto.",
+      "intro": {
+        "voz": "zoe",
+        "texto": "¡El jardín está lleno de burbujas viajeras! Toca una para explorar el objeto que lleva y tócala otra vez para reventarla."
+      },
+      "acierto": {
+        "voz": "zoe"
+      },
+      "error": {
+        "voz": "zeus"
+      },
+      "retos": [
+        {
+          "respaldo": {
+            "escondido": "pollito",
+            "opciones": [
+              "pollito",
+              "coco",
+              "espejo",
+              "piedra"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "gorro",
+            "opciones": [
+              "brocoli",
+              "gorro",
+              "lija",
+              "hielo"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "manzana",
+            "opciones": [
+              "manzana",
+              "esponja",
+              "huevo",
+              "peluche"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "pluma",
+            "opciones": [
+              "ladrillo",
+              "pluma",
+              "algodon",
+              "sapo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "torre",
+      "mecanica": "cuerda",
+      "etiqueta": "NIVEL 4",
+      "nombre": "¡Los Globos de la Torre!",
+      "escenario": "La torre de cristal",
+      "sub": "Corta la cuerda pasando el dedo de lado",
+      "color": "#fbbf24",
+      "completo": {
+        "voz": "zoe",
+        "texto": "¡Qué alturas! Cortaste todas las cuerdas de la torre de cristal."
+      },
+      "ayuda": "Pasa el dedo de lado a través de la cuerda para cortarla: el objeto baja en paracaídas hasta el cofre.",
+      "intro": {
+        "voz": "zoe",
+        "texto": "¡Estamos en la torre de cristal! Cada objeto cuelga de un globo. Pasa el dedo de lado sobre la cuerda para cortarla."
+      },
+      "acierto": {
+        "voz": "zoe"
+      },
+      "error": {
+        "voz": "zeus"
+      },
+      "retos": [
+        {
+          "respaldo": {
+            "escondido": "tortuga",
+            "opciones": [
+              "espejo",
+              "esponja",
+              "tortuga",
+              "pollito"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "pantuflas",
+            "opciones": [
+              "lija",
+              "pantuflas",
+              "plato",
+              "sapo"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "ladrillo",
+            "opciones": [
+              "ladrillo",
+              "coco",
+              "piedra",
+              "colchon"
+            ]
+          }
+        },
+        {
+          "respaldo": {
+            "escondido": "huevo",
+            "opciones": [
+              "pluma",
+              "manzana",
+              "brocoli",
+              "huevo"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

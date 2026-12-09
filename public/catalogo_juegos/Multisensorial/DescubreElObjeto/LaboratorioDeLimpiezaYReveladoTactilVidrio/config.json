@@ -1,184 +1,136 @@
 {
-  "nombre": "Laboratorio de Limpieza y Revelado Táctil\" (vidrio)",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: escucha la pista, toca el objeto y llévalo hasta la cerradura del cofre.",
-    "demostracionAcierto": "¡Así se descubre el objeto escondido!",
-    "demostracionFin": "¡Ahora te toca a ti!",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Hola! Soy Zoe. ¡Hoy vamos a descubrir objetos escondidos usando pistas de textura!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Yo soy Zeus! Escucha cada pista con atención y elige el objeto correcto."
-      },
-      {
-        "personaje": 1,
-        "texto": "Escucha, observa y descubre. ¡Tú puedes!"
-      }
-    ]
-  },
+  "nombre": "Laboratorio de Limpieza y Revelado Táctil (vidrio)",
+  "mostrarFeedBack": true,
   "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
     "letterSpacing": 2,
     "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
+    "rate": 5
   },
   "audios": {
+    "tema": "multisensorial",
     "cierre": "../../../sounds/victory.mp3",
     "fondo": "../../../sounds/fondo_multisensorial.wav"
-  },
-  "demo": {
-    "objeto": "pluma"
-  },
-  "objetos": {
-    "oso": {
-      "img": "img/oso_peluche.svg",
-      "nombre": "Oso de peluche",
-      "sonido": "fluff"
-    },
-    "peluche": {
-      "img": "img/oso_peluche.svg",
-      "nombre": "Peluche",
-      "sonido": "fluff"
-    },
-    "gato": {
-      "img": "img/gato.svg",
-      "nombre": "Gato",
-      "sonido": "fluff"
-    },
-    "piedra": {
-      "img": "img/piedra.svg",
-      "nombre": "Piedra",
-      "sonido": "toc"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija",
-      "sonido": "rasc"
-    },
-    "corteza": {
-      "img": "img/corteza.svg",
-      "nombre": "Corteza",
-      "sonido": "croc"
-    },
-    "seda": {
-      "img": "img/seda.svg",
-      "nombre": "Seda",
-      "sonido": "seda"
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio",
-      "sonido": "ting"
-    },
-    "algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Algodón",
-      "sonido": "fluff"
-    },
-    "copo_algodon": {
-      "img": "img/algodon.svg",
-      "nombre": "Copo de algodón",
-      "sonido": "fluff"
-    },
-    "esponja": {
-      "img": "img/esponja.svg",
-      "nombre": "Esponja",
-      "sonido": "squish"
-    },
-    "madera_lisa": {
-      "img": "img/madera_lisa.svg",
-      "nombre": "Madera lisa",
-      "sonido": "tap"
-    },
-    "madera": {
-      "img": "img/madera.svg",
-      "nombre": "Madera",
-      "sonido": "tap"
-    },
-    "carton": {
-      "img": "img/carton.svg",
-      "nombre": "Cartón",
-      "sonido": "tap"
-    },
-    "pluma": {
-      "img": "img/pluma.svg",
-      "nombre": "Pluma",
-      "sonido": "fluff"
-    }
   },
   "niveles": [
     {
       "id": "5",
       "edad": "5-6 años",
-      "titulo": "El Radar del Detective Sensorial",
-      "escenario": "radar",
-      "demostracion": "¡Vamos con un ejemplo! Mira cómo se hace: escucha la pista, toca el objeto y llévalo hasta el radar.",
-      "luces": [
-        {
-          "id": "textura",
-          "nombre": "Textura",
-          "icono": "fa-hand-pointer"
-        },
-        {
-          "id": "propiedad",
-          "nombre": "Propiedad/origen",
-          "icono": "fa-seedling"
-        },
-        {
-          "id": "uso",
-          "nombre": "Uso/función",
-          "icono": "fa-gear"
-        }
-      ],
-      "retos": [
-        {
-          "id": "ventana",
-          "tipo": "limpieza",
-          "titulo": "Laboratorio de limpieza y revelado táctil",
-          "opciones": [
-            "piedra",
-            "madera",
-            "vidrio"
-          ],
-          "correcto": "vidrio",
-          "consigna": {
-            "voz": "zoe",
-            "texto": "Este objeto es liso y duro. Limpia el panel opaco frotando con tu dedo para descubrir qué hay detrás y comprobar si es transparente."
-          },
-          "limpiar": {
-            "sonido": "schwik",
-            "revelado": "glimmer",
-            "umbral": 0.7
-          },
-          "pregunta": {
-            "voz": "zeus",
-            "texto": "¡Mira! Al limpiar la superficie lisa y dura, descubrimos que se puede ver la montaña del fondo... ¡Es transparente! ¿De qué material transparente está hecha esta ventana?"
-          },
-          "acierto": {
-            "efecto": "encaja",
-            "sonido": "chimeglimmer"
-          },
-          "errores": [
-            {
-              "objetos": [
-                "piedra",
-                "madera"
-              ],
-              "voz": "zeus",
-              "texto": "¡Ese material no deja pasar la luz! Recuerda que debe ser transparente como el que acabas de limpiar. ¡Inténtalo otra vez!"
-            }
-          ],
-          "iOrigen": 2
-        }
-      ],
+      "titulo": "Laboratorio de Limpieza y Revelado Táctil",
       "cierre": {
         "voz": "zoe",
-        "texto": "¡Excelente! Usaste las pistas de textura para descubrir los objetos."
+        "texto": "¡Excelente! Limpiaste todas las ventanas y descubriste que el vidrio es liso, duro y transparente. ¡Deja pasar la luz!"
       }
+    }
+  ],
+  "textos": {
+    "tituloJuego": "Laboratorio de Limpieza",
+    "eligeNivel": "Elige tu edad",
+    "conversacion": [
+      { "personaje": 1, "texto": "¡Hola! Soy Zoe. Bienvenido al Laboratorio Mágico de Revelado. ¡Las ventanas están muy sucias!" },
+      { "personaje": 0, "texto": "¡Yo soy Zeus! Si las limpias, descubriremos qué hay detrás y de qué material están hechas." },
+      { "personaje": 1, "texto": "Frota, mira y descubre. ¡Tú puedes!" }
+    ],
+    "demoFin": "¡Ahora te toca a ti!",
+    "acierto": "¡Sí! Es vidrio: liso, duro y transparente. ¡Deja pasar la luz!",
+    "error": "¡Ese material no deja pasar la luz! Recuerda que debe ser transparente como el que acabas de limpiar. ¡Inténtalo otra vez!",
+    "ayudaLimpiar": "¡Sigue limpiando! Todavía hay partes sucias.",
+    "ayudaFichas": "Toca la ficha del material transparente.",
+    "seca": "¡La esponja se secó! Llévala a la cubeta para mojarla otra vez.",
+    "victoria": "¡EXCELENTE!",
+    "otraVez": "¿Quieres jugar otra vez?"
+  },
+  "juego": {
+    "ventanasPorNivel": 2,
+    "umbral": 0.98,
+    "ayudaMs": 11000,
+    "vozPausaMs": 350
+  },
+  "paisajes": {
+    "montana": { "nombre": "la montaña" },
+    "mar": { "nombre": "el mar" },
+    "nieve": { "nombre": "el bosque nevado" },
+    "pradera": { "nombre": "el arcoíris" },
+    "desierto": { "nombre": "el desierto" },
+    "noche": { "nombre": "la luna" }
+  },
+  "materiales": {
+    "vidrio": { "nombre": "vidrio", "transparente": true },
+    "piedra": { "nombre": "piedra" },
+    "madera": { "nombre": "madera" },
+    "ladrillo": { "nombre": "ladrillo" },
+    "metal": { "nombre": "metal" },
+    "carton": { "nombre": "cartón" }
+  },
+  "actividades": [
+    {
+      "id": "frotar",
+      "mecanica": "frotar",
+      "suciedad": "polvo",
+      "etiqueta": "NIVEL 1",
+      "nombre": "El Panel Polvoriento",
+      "sub": "Frota con el dedo",
+      "color": "#0ca678",
+      "paisajes": ["montana", "pradera", "desierto"],
+      "primero": "montana",
+      "distractores": [["piedra", "madera"], ["piedra", "madera"]],
+      "consigna": "Este objeto es liso y duro. Limpia el panel opaco frotando con tu dedo para descubrir qué hay detrás y comprobar si es transparente.",
+      "consigna2": "Otra ventana llena de polvo. Este objeto también es liso y duro. ¡Frótalo con tu dedo para ver si es transparente!",
+      "demo": "Mira: pon el dedo sobre el polvo y frota de un lado a otro. ¡El paño limpia por donde pasa!",
+      "pregunta": "¡Mira! Al limpiar la superficie lisa y dura, descubrimos que se puede ver la montaña del fondo... ¡Es transparente! ¿De qué material transparente está hecha esta ventana?",
+      "pregunta2": "¡Mira! Al limpiar la superficie lisa y dura, se puede ver {paisaje}... ¡Es transparente! ¿De qué material transparente está hecha esta ventana?",
+      "completo": "¡Muy bien! El panel polvoriento quedó brillante."
+    },
+    {
+      "id": "limpiaparabrisas",
+      "mecanica": "limpiaparabrisas",
+      "suciedad": "lluvia",
+      "etiqueta": "NIVEL 2",
+      "nombre": "El Limpiaparabrisas Mágico",
+      "sub": "Mueve la escobilla de lado a lado",
+      "color": "#1c7ed6",
+      "paisajes": ["mar", "montana", "pradera", "noche"],
+      "distractores": [["metal", "madera"], ["ladrillo", "piedra"], ["carton", "metal"]],
+      "consigna": "Esta ventana está llena de agua sucia. Es lisa y dura. Mueve el limpiaparabrisas de un lado a otro para descubrir qué hay detrás.",
+      "consigna2": "¡Llovió barro otra vez! Mueve el limpiaparabrisas de lado a lado para ver si esta ventana es transparente.",
+      "demo": "Mira: toca la escobilla y llévala de un lado a otro, como el limpiaparabrisas de un carro.",
+      "pregunta2": "¡Mira! Con el limpiaparabrisas descubrimos que se puede ver {paisaje}... ¡Es transparente! ¿De qué material está hecha esta ventana?",
+      "completo": "¡Muy bien! El limpiaparabrisas dejó las ventanas relucientes."
+    },
+    {
+      "id": "escarcha",
+      "mecanica": "escarcha",
+      "suciedad": "escarcha",
+      "etiqueta": "NIVEL 3",
+      "nombre": "La Ventana Congelada",
+      "sub": "Raspa el hielo de arriba hacia abajo",
+      "color": "#4dabf7",
+      "paisajes": ["nieve", "montana", "noche", "mar"],
+      "distractores": [["madera", "carton"], ["piedra", "metal"], ["ladrillo", "madera"]],
+      "consigna": "¡Brrr! Esta ventana lisa y dura se congeló. Pasa la rasqueta de arriba hacia abajo para quitar el hielo y descubrir qué hay detrás.",
+      "consigna2": "Otra ventana con escarcha. Raspa el hielo de arriba hacia abajo, franja por franja.",
+      "demo": "Mira: pon la rasqueta arriba y bájala hasta abajo. Así se cae el hielo. ¡Hazlo por toda la ventana!",
+      "pregunta2": "¡Mira! Sin el hielo se puede ver {paisaje}... ¡Es transparente! ¿De qué material transparente está hecha esta ventana?",
+      "completo": "¡Muy bien! Derretiste toda la escarcha."
+    },
+    {
+      "id": "esponja",
+      "mecanica": "esponja",
+      "suciedad": "barro",
+      "etiqueta": "NIVEL 4",
+      "nombre": "La Esponja Burbujeante",
+      "sub": "Moja la esponja y frota el barro",
+      "color": "#ae3ec9",
+      "paisajes": ["pradera", "desierto", "mar", "nieve"],
+      "distractores": [["carton", "ladrillo"], ["metal", "piedra"], ["madera", "ladrillo"]],
+      "consigna": "¡Qué barro tan pegajoso! Esta ventana es lisa y dura. Moja la esponja en la cubeta y frota el barro. Cuando se seque, ¡vuelve a mojarla!",
+      "consigna2": "Más barro. Moja la esponja en la cubeta y frota hasta que se vea qué hay detrás.",
+      "demo": "Mira: lleva la esponja a la cubeta para mojarla y luego frota el barro. Cuando deja de hacer burbujas, ¡otra vez a la cubeta!",
+      "pregunta2": "¡Mira! Al quitar el barro se puede ver {paisaje}... ¡Es transparente! ¿De qué material está hecha esta ventana?",
+      "completo": "¡Muy bien! La esponja burbujeante dejó todo limpio."
     }
   ]
 }

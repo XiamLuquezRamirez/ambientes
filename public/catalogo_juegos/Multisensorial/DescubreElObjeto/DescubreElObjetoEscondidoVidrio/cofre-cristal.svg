@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" width="240" height="200">
+  <defs>
+    <linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4ba0"/><stop offset="1" stop-color="#0b1e3f"/></linearGradient>
+    <linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6ad0"/><stop offset="1" stop-color="#163a80"/></linearGradient>
+    <linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d9930d"/></linearGradient>
+    <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f7ff"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+    <linearGradient id="c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ede9fe"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+    <radialGradient id="r" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#bae6fd" stop-opacity="0.95"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="120" cy="188" rx="94" ry="9" fill="#000" opacity="0.28"/>
+  <circle cx="120" cy="92" r="88" fill="url(#r)"/>
+  <rect x="34" y="94" width="172" height="86" rx="10" fill="url(#m)" stroke="#06122b" stroke-width="5"/>
+  <path d="M30 98 Q30 42 120 42 Q210 42 210 98 Z" fill="url(#t)" stroke="#06122b" stroke-width="5"/>
+  <rect x="34" y="94" width="172" height="12" fill="url(#o)" stroke="#7a4f06" stroke-width="3"/>
+  <rect x="62" y="42" width="14" height="138" fill="url(#o)" stroke="#7a4f06" stroke-width="3" opacity="0.95"/>
+  <rect x="164" y="42" width="14" height="138" fill="url(#o)" stroke="#7a4f06" stroke-width="3" opacity="0.95"/>
+  <path d="M44 150 L58 120 L72 150 L58 176 Z" fill="url(#c1)" stroke="#0b6aa8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M58 120 L58 176 M44 150 L72 150" stroke="#ffffff" stroke-width="1.6" opacity="0.75"/>
+  <path d="M170 152 L184 126 L198 152 L184 176 Z" fill="url(#c2)" stroke="#5b3fc4" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M184 126 L184 176 M170 152 L198 152" stroke="#ffffff" stroke-width="1.6" opacity="0.75"/>
+  <circle cx="120" cy="100" r="22" fill="#143c86" stroke="#fbbf24" stroke-width="5"/>
+  <text x="120" y="112" text-anchor="middle" font-family="Fredoka, Arial Rounded MT Bold, Arial, sans-serif" font-weight="700" font-size="32" fill="#ffffff">?</text>
+  <path d="M102 46 L112 18 L124 40 L136 14 L146 46 Z" fill="url(#c1)" stroke="#0b6aa8" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M112 18 L120 46 M136 14 L128 46 M124 40 L124 46" stroke="#ffffff" stroke-width="1.8" opacity="0.8"/>
+  <path d="M78 48 L86 30 L94 48 Z" fill="url(#c2)" stroke="#5b3fc4" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M152 48 L160 28 L168 48 Z" fill="url(#c2)" stroke="#5b3fc4" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M30 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#e0f7ff"/>
+  <path d="M208 30 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#fde68a"/>
+</svg>
