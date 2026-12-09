@@ -655,6 +655,19 @@
       ],
       "port": 8078,
       "autoPort": false
+    },
+    {
+      "name": "juegos-picnic-recuerdos",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8079",
+        "--directory",
+        "public"
+      ],
+      "port": 8079,
+      "autoPort": false
     }
   ]
 }
