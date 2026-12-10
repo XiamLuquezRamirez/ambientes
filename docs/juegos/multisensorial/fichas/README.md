@@ -23,3 +23,4 @@ Fichas nuevas, escritas directamente aquí (nunca fueron secciones de `estructur
 | Juego | Ficha |
 |---|---|
 | ¿Quién se Escondió? El Parque de los Objetos Mágicos (`MemoriaVisual/QuienSeEscondio`) | [24-quien-se-escondio-parque-objetos-magicos.md](24-quien-se-escondio-parque-objetos-magicos.md) |
+| El Caminito de las Estrellas 3D (`MemoriaVisual/ElCaminitoDeLasEstrellas`), solo especificación | [26-el-caminito-de-las-estrellas-3d.md](26-el-caminito-de-las-estrellas-3d.md) |
