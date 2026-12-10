@@ -109,7 +109,7 @@ body.esperando-inicio .pj, body.intro3d-activa .pj { visibility: hidden !importa
   position: fixed; left: 50%; top: 18%; z-index: 60; transform: translateX(-50%);
   min-width: min(560px, 86vw); padding: 18px 34px 20px; box-sizing: border-box; text-align: center;
   border-radius: 40px; border: 6px solid #ffffff;
-  background: linear-gradient(#74c0fc, #1c7ed6);
+  background: #3f98e5;
   box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35), inset 0 0 0 4px rgba(255, 255, 255, 0.25);
   pointer-events: none;
 }

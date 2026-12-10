@@ -112,11 +112,11 @@ body.esperando-inicio .pj, body.intro3d-activa .pj { visibility: hidden !importa
   position: fixed; left: 50%; top: 24%; z-index: 60; transform: translateX(-50%);
   min-width: min(560px, 86vw); padding: 18px 34px 20px; box-sizing: border-box; text-align: center;
   border-radius: 34px; border: 6px solid #ffffff;
-  background: linear-gradient(#9775fa, #7048e8);
+  background: #805aef;
   box-shadow: 0 10px 0 rgba(76, 42, 133, 0.45), inset 0 0 0 4px rgba(255, 255, 255, 0.25);
   pointer-events: none;
 }
-.letrero.roca { background: linear-gradient(#a8a294, #6f6a5e); box-shadow: 0 10px 0 rgba(0, 0, 0, 0.4), inset 0 0 0 4px rgba(255, 255, 255, 0.2); }
+.letrero.roca { background: #868074; box-shadow: 0 10px 0 rgba(0, 0, 0, 0.4), inset 0 0 0 4px rgba(255, 255, 255, 0.2); }
 .letrero::before, .letrero::after { content: ""; position: absolute; top: -24px; width: 76px; height: 40px; border-radius: 40px; background: #ffffff; z-index: -1; box-shadow: 30px 8px 0 -6px #f3f0ff; }
 .letrero::before { left: 10%; } .letrero::after { right: 22%; }
 .letrero.roca::before, .letrero.roca::after { background: #868e96; border-radius: 40% 55% 30% 50%; box-shadow: 30px 8px 0 -6px #adb5bd; }
@@ -186,7 +186,7 @@ html, body { background: #1b1033; }
 .marca.hecha { color: #ffe066; -webkit-text-stroke: 2px #e67700; text-shadow: 0 0 12px rgba(255, 249, 219, 1), 0 0 4px #fff; }
 .regla-retos { color: rgba(76, 42, 133, 0.22); }
 .reto-ico.hecha { color: #7950f2; text-shadow: 0 0 6px rgba(255, 255, 255, 0.95); }
-.letrero { --color-reto: #7950f2; background: linear-gradient(var(--color-reto), #1b1033); border-color: #ffe066; box-shadow: 0 10px 0 rgba(10, 5, 25, 0.6), 0 0 30px rgba(255, 212, 59, 0.55), inset 0 0 0 4px rgba(255, 255, 255, 0.2); }
+.letrero { --color-reto: #7950f2; background: var(--color-reto); background: color-mix(in srgb, var(--color-reto) 78%, #000000); border-color: #ffe066; box-shadow: 0 10px 0 rgba(10, 5, 25, 0.6), 0 0 30px rgba(255, 212, 59, 0.55), inset 0 0 0 4px rgba(255, 255, 255, 0.2); }
 .letrero::before, .letrero::after { background: #ffd43b; border: 3px solid #fff3bf; border-radius: 50%; width: 26px; height: 26px; top: -16px; box-shadow: 0 0 12px #ffe066; }
 .letrero::before { left: 14%; } .letrero::after { right: 14%; }
 .letrero-etq { color: var(--color-reto); }
