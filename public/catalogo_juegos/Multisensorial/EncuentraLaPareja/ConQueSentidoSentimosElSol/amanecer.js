@@ -18,6 +18,41 @@
     var U = B.util;
     var A = function () { return global.PedniaArte; };
 
+    // Arte del diseñador (img/diseno): fondos de día y de noche 1280×800 y piezas sueltas.
+    var DIS = 'img/diseno/';
+    var VER = '?v=20261214a';
+    var FW = 1280;
+    var FH = 800;
+    var F_HORIZ = 412;      // borde superior del lago en el dibujo
+    var F_ORILLA = 490;     // donde empieza la pradera
+    var LAGO_X = [[412, 1060], [430, 964], [446, 832], [458, 694], [466, 568], [474, 368], [480, 300]];   // x máxima del lago por fila
+    var PIEZAS = [
+        ['dis_fondo1', 'fondo1.svg', 1280, 800],
+        ['dis_fondo2', 'fondo2.svg', 1280, 800],
+        ['dis_sol_rayos', 'sol_rayos.svg', 400, 400],
+        ['dis_sol_disco', 'sol_disco.svg', 400, 400],
+        ['dis_luna', 'luna.svg', 320, 320],
+        ['dis_estrella', 'estrella.svg', 200, 200],
+        ['dis_nube', 'nube.svg', 512, 390],
+        ['dis_girasol', 'girasol.svg', 400, 400],
+        ['dis_tallo', 'tallo.svg', 400, 400]
+    ];
+    var REL_NUBE = 500 / 655.89;          // alto/ancho de nube.svg
+    var YEMA = { x: 249 / 500, y: 95 / 500 };   // centro del capullo en tallo.svg
+    var LARGO_TALLO = 363 / 500;          // de la yema al pie del tallo
+    // Estrellas del cielo nocturno (coordenadas del dibujo; solo sobre cielo despejado).
+    var ESTRELLAS = [[70, 60], [150, 120], [260, 40], [340, 100], [430, 50], [500, 110], [610, 36], [960, 60], [1040, 110],
+        [1120, 44], [1210, 100], [90, 230], [200, 290], [1230, 210], [60, 170], [330, 170], [1000, 170], [905, 95]];
+
+    function lagoX(yd) {
+        var t = LAGO_X;
+        if (yd <= t[0][0]) return t[0][1];
+        for (var i = 1; i < t.length; i++) {
+            if (yd <= t[i][0]) return t[i - 1][1] + (t[i][1] - t[i - 1][1]) * (yd - t[i - 1][0]) / (t[i][0] - t[i - 1][0]);
+        }
+        return t[t.length - 1][1];
+    }
+
     var escena = {
         create: function () {
             this.luz = 0.35;
@@ -27,7 +62,9 @@
             this.modo = '';
             this.arr = B.arrastrador(this);
             var ops = ((this.reto && this.reto.opciones) || ['oido', 'lengua', 'ojo', 'nariz']).filter(function (o) { return o !== 'mano'; });
+            this.nv = { v: 0 };   // 0 = día, 1 = noche (fondo2); objeto aparte para que ponerLuz no lo cancele
             this.dibujarFondo();
+            this.cargarArte();
             this.velo = this.add.rectangle(0, 0, 10, 10, 0x0b1a3a, 1).setOrigin(0).setDepth(8);
             this.fila = B.filaOrganos(this, ops, { depth: 20 });
             this.organos = this.fila.organos;
@@ -43,10 +80,15 @@
         m: function () {
             var w = this.scale.width;
             var h = this.scale.height;
+            // El dibujo del diseñador cubre toda la pantalla (cover, centrado).
+            var k = Math.max(w / FW, h / FH) * 1.02;
+            var ox = (w - FW * k) / 2;
+            var oy = (h - FH * k) / 2;
             return {
                 w: w, h: h,
-                horizonte: h * 0.5,
-                orilla: h * 0.64,
+                k: k, ox: ox, oy: oy,
+                horizonte: oy + F_HORIZ * k,
+                orilla: oy + F_ORILLA * k,
                 cx: w * 0.5,
                 obj: Phaser.Math.Clamp(Math.min(w, h) * 0.2, 90, 170),
                 r: this.fila ? this.fila.radio() : 60,
@@ -57,91 +99,117 @@
         /* ── Escenario: lago de montaña ─────────────────────────── */
 
         dibujarFondo: function () {
-            var m = this.m();
-            var w = m.w;
-            var h = m.h;
-            U.cielo(this, 'am:cielo', [[0, '#3b8fe0'], [0.6, '#9fd0f7'], [1, '#ffe3c2']]);
-            if (!this.cielo) this.cielo = this.add.image(0, 0, 'am:cielo').setOrigin(0).setDepth(-30);
-            this.cielo.setDisplaySize(w, m.horizonte + 4);
-            // Estrellas del cielo nocturno (se ven cuando falta la luz).
-            if (!this.estrellasCielo) {
-                this.estrellasCielo = this.add.graphics().setDepth(9);
-                for (var s = 0; s < 40; s++) {
-                    this.estrellasCielo.fillStyle(0xffffff, 0.6 + Math.random() * 0.4);
-                    this.estrellasCielo.fillCircle(Math.random() * w, Math.random() * m.horizonte * 0.85, Math.random() < 0.2 ? 2 : 1.2);
-                }
-            }
-            var f = this.fondoG || (this.fondoG = this.add.graphics().setDepth(-26));
-            f.clear();
-            // Montañas lejanas y cercanas con nieve.
-            var montes = [[0.12, 0.26, 0.3, 0x7c93b5], [0.38, 0.18, 0.34, 0x6b84aa], [0.66, 0.24, 0.3, 0x7c93b5], [0.9, 0.2, 0.3, 0x6b84aa]];
-            montes.forEach(function (mt) {
-                var x = w * mt[0];
-                var y = h * mt[1];
-                var ancho = w * mt[2];
-                f.fillStyle(mt[3], 1);
-                f.fillTriangle(x - ancho / 2, m.horizonte, x, y, x + ancho / 2, m.horizonte);
-                f.fillStyle(0x5a7299, 1);
-                f.fillTriangle(x, y, x + ancho / 2, m.horizonte, x + ancho * 0.12, m.horizonte);
-                f.fillStyle(0xffffff, 1);
-                f.fillTriangle(x - ancho * 0.11, y + (m.horizonte - y) * 0.22, x, y, x + ancho * 0.11, y + (m.horizonte - y) * 0.22);
-                f.fillTriangle(x - ancho * 0.11, y + (m.horizonte - y) * 0.22, x - ancho * 0.04, y + (m.horizonte - y) * 0.3, x + ancho * 0.02, y + (m.horizonte - y) * 0.2);
-            });
-            // Pinos en la orilla de enfrente.
-            for (var i = 0; i < 26; i++) {
-                var px = (i / 25) * w + ((i * 37) % 13);
-                var ph = h * (0.07 + ((i * 53) % 5) / 100);
-                f.fillStyle(i % 2 ? 0x2b6b45 : 0x24603d, 1);
-                f.fillTriangle(px - ph * 0.32, m.horizonte + 4, px, m.horizonte - ph, px + ph * 0.32, m.horizonte + 4);
-            }
-            // Lago con reflejo.
-            f.fillStyle(0x4a90c8, 1);
-            f.fillRect(0, m.horizonte, w, m.orilla - m.horizonte);
-            f.fillStyle(0x6aaedb, 1);
-            f.fillRect(0, m.horizonte + (m.orilla - m.horizonte) * 0.4, w, (m.orilla - m.horizonte) * 0.6);
-            montes.forEach(function (mt) {
-                var x = w * mt[0];
-                var ancho = w * mt[2];
-                f.fillStyle(0x8fb6dc, 0.55);
-                f.fillTriangle(x - ancho / 2 * 0.9, m.horizonte + 2, x, m.horizonte + (m.horizonte - h * mt[1]) * 0.4, x + ancho / 2 * 0.9, m.horizonte + 2);
-            });
-            // Orilla con pradera.
-            f.fillStyle(0x82c96b, 1);
-            f.fillRect(0, m.orilla, w, h - m.orilla);
-            f.fillStyle(0x6fbb58, 1);
-            f.fillEllipse(w * 0.5, m.orilla + 4, w * 1.2, 22);
-            for (var k = 0; k < 30; k++) {
-                var gx = (k * 89) % w;
-                var gy = m.orilla + 14 + ((k * 41) % 100) / 100 * (h - m.orilla - 20);
-                f.fillStyle(0x5fa84a, 1);
-                f.fillTriangle(gx, gy, gx + 4, gy - 9, gx + 8, gy);
-            }
-            // Muelle de madera.
-            f.fillStyle(0x8a5a2b, 1);
-            f.fillRect(w * 0.08, m.orilla - 8, w * 0.16, 10);
-            f.fillStyle(0x6b3e1f, 1);
-            for (var d = 0; d < 4; d++) f.fillRect(w * 0.09 + d * w * 0.045, m.orilla - 2, 6, 18);
-            // Cabaña.
-            var cx = w * 0.86;
-            var cy = m.orilla + 6;
-            f.fillStyle(0x000000, 0.15);
-            f.fillEllipse(cx, cy + 4, 150, 16);
-            f.fillStyle(0x9c5a2b, 1);
-            f.fillRect(cx - 60, cy - 70, 120, 70);
-            f.fillStyle(0x7a4520, 1);
-            for (var tb = 0; tb < 6; tb++) f.fillRect(cx - 60, cy - 70 + tb * 12, 120, 2);
-            f.fillStyle(0xa61e1e, 1);
-            f.fillTriangle(cx - 72, cy - 68, cx, cy - 118, cx + 72, cy - 68);
-            f.fillStyle(0x5c3a1e, 1);
-            f.fillRect(cx - 12, cy - 40, 24, 40);
-            this.ventana = { x: cx + 34, y: cy - 44 };
-            f.fillStyle(0x495057, 1);
-            f.fillRect(cx + 22, cy - 56, 26, 24);
-            if (!this.ventanaLuz) this.ventanaLuz = this.add.rectangle(cx + 35, cy - 44, 22, 20, 0xffd43b).setDepth(10).setAlpha(0);
-            this.ventanaLuz.setPosition(cx + 35, cy - 44);
-            if (!this.brillosLago) this.brillosLago = this.add.graphics().setDepth(-25);
+            // El paisaje es el dibujo del diseñador (img/diseno); aquí solo viven el arcoíris y los destellos del lago.
+            if (!this.brillosLago) this.brillosLago = this.add.graphics().setDepth(-24);
             if (!this.arcoG) this.arcoG = this.add.graphics().setDepth(-27);
+            this.posicionarArte();
             this.pintarArco();
+        },
+
+        /* ── Arte del diseñador ─────────────────────────────────── */
+
+        cargarArte: function () {
+            var scene = this;
+            var pend = 0;
+            PIEZAS.forEach(function (p) {
+                if (scene.textures.exists(p[0])) return;
+                scene.load.svg(p[0], DIS + p[1] + VER, { width: p[2], height: p[3] });
+                pend++;
+            });
+            if (!pend) { this.aplicarArte(); return; }
+            this.load.on('loaderror', function (f) { console.warn('[Amanecer] no cargó el arte del diseño:', f && f.src); });
+            this.load.once('complete', function () { scene.aplicarArte(); });
+            this.load.start();
+        },
+
+        aplicarArte: function () {
+            if (this.arteListo || !this.textures.exists('dis_fondo1') || !this.textures.exists('dis_fondo2')) return;
+            this.arteListo = true;
+            this.fondo1 = this.add.image(0, 0, 'dis_fondo1').setOrigin(0).setDepth(-40).setAlpha(0);
+            this.tweens.add({ targets: this.fondo1, alpha: 1, duration: 500 });
+            this.fondo2 = this.add.image(0, 0, 'dis_fondo2').setOrigin(0).setDepth(-39).setAlpha(0);
+            this.crearAmbiente();
+            this.posicionarArte();
+            this.pintarArco();
+        },
+
+        /** Las rondas esperan a que el dibujo del diseñador esté cargado (sin él no hay escenario). */
+        esperarArte: function () {
+            var scene = this;
+            return new Promise(function (res) {
+                var n = 0;
+                (function mirar() {
+                    if (scene.arteListo || ++n > 300) { res(); return; }
+                    setTimeout(mirar, 100);
+                })();
+            });
+        },
+
+        posicionarArte: function () {
+            if (!this.fondo1) return;
+            var m = this.m();
+            [this.fondo1, this.fondo2].forEach(function (f) { f.setPosition(m.ox, m.oy).setDisplaySize(FW * m.k, FH * m.k); });
+        },
+
+        /** Nubes de adorno, estrellas que titilan y luna: solo se ven con el cielo despejado / de noche. */
+        crearAmbiente: function () {
+            var scene = this;
+            this.nubesFondo = [];
+            if (this.textures.exists('dis_nube')) {
+                [[120, 70, 36], [520, 150, 52], [880, 60, 44], [1180, 190, 58], [330, 230, 40]].forEach(function (c, i) {
+                    var img = scene.add.image(0, 0, 'dis_nube').setDepth(-34);
+                    scene.nubesFondo.push({ img: img, x: c[0], yd: c[1], ancho: 190 + (i % 3) * 45, v: 7 + (i % 4) * 3, fase: i * 1.7 });
+                });
+            }
+            this.estrellasT = [];
+            if (this.textures.exists('dis_estrella')) {
+                ESTRELLAS.forEach(function (e, i) {
+                    var img = scene.add.image(0, 0, 'dis_estrella').setDepth(-30).setAlpha(0).setTint(0xfff3bf);
+                    scene.estrellasT.push({ img: img, xd: e[0], yd: e[1], tam: 14 + (i % 4) * 5, fase: i * 0.9 });
+                });
+            }
+            this.luna = null;
+            if (this.textures.exists('dis_luna')) {
+                var halo = this.add.image(0, 0, A().textura(this, 'humo', 128)).setTint(0xfff0c9).setAlpha(0.5).setBlendMode(Phaser.BlendModes.ADD);
+                var img2 = this.add.image(0, 0, 'dis_luna');
+                this.luna = this.add.container(0, 0, [halo, img2]).setDepth(-29).setAlpha(0);
+                this.luna.halo = halo;
+                this.luna.img = img2;
+            }
+        },
+
+        /** Nubes, estrellas y luna de adorno, cada cuadro. */
+        animarAmbiente: function (time, dt) {
+            if (!this.arteListo) return;
+            var m = this.m();
+            var noche = this.nv.v;
+            var quieto = U.reducido();
+            var gris = Math.round(215 + 40 * Math.max(0, Math.min(1, this.luz)));
+            var tinte = (gris << 16) | (gris << 8) | 255;
+            // Con las nubes de juego en pantalla, las de adorno se apartan para no confundir.
+            var objetivo = this.modo === 'nubes' ? 0 : 1;
+            this.nubesVis = (this.nubesVis === undefined ? 1 : this.nubesVis) + (objetivo - (this.nubesVis === undefined ? 1 : this.nubesVis)) * Math.min(1, dt * 2);
+            (this.nubesFondo || []).forEach(function (n) {
+                if (!quieto) n.x += n.v * dt;
+                if (n.x > FW + n.ancho) n.x = -n.ancho;
+                n.img.setPosition(m.ox + n.x * m.k, m.oy + (n.yd + Math.sin(time / 2600 + n.fase) * 5) * m.k)
+                    .setDisplaySize(n.ancho * m.k, n.ancho * REL_NUBE * m.k).setTint(tinte)
+                    .setAlpha(0.92 * this.nubesVis * (1 - noche * 0.9));
+            }, this);
+            (this.estrellasT || []).forEach(function (e) {
+                var br = 0.5 + 0.5 * Math.sin(time / (380 + (e.fase * 100) % 300) + e.fase);
+                e.img.setPosition(m.ox + e.xd * m.k, m.oy + e.yd * m.k)
+                    .setDisplaySize(e.tam * m.k * (0.75 + 0.35 * br), e.tam * m.k * (0.75 + 0.35 * br))
+                    .setAngle(quieto ? 0 : time / 60 * (e.fase % 2 > 1 ? 1 : -1) % 360)
+                    .setAlpha(noche * (0.35 + 0.65 * br));
+            });
+            if (this.luna) {
+                var L = this.luna;
+                var t = quieto ? 0 : time;
+                L.setPosition(m.ox + 800 * m.k, m.oy + (150 + Math.sin(t / 1900) * 5) * m.k).setAlpha(noche);
+                L.img.setDisplaySize(300 * m.k, 300 * m.k).setAngle(Math.sin(t / 2600) * 3);
+                L.halo.setDisplaySize(420 * m.k, 420 * m.k).setAlpha(0.4 + 0.12 * Math.sin(t / 700));
+            }
         },
 
         pintarArco: function () {
@@ -176,9 +244,12 @@
             var tam = m.obj * 1.05;
             var c = this.add.container(x, y).setDepth(12);
             var halo = this.add.image(0, 0, A().textura(this, 'chispa', 128)).setTint(0xffe066).setDisplaySize(tam * 2.2, tam * 2.2).setAlpha(0.55).setBlendMode(Phaser.BlendModes.ADD);
-            var rayos = this.add.image(0, 0, A().textura(this, 'sol_rayos', 256)).setDisplaySize(tam * 1.15, tam * 1.15);
-            var cara = this.add.image(0, 0, A().textura(this, 'sol', 256)).setDisplaySize(tam * 1.15, tam * 1.15);
+            var rayos = this.add.image(0, 0, 'dis_sol_rayos').setDisplaySize(tam * 1.15, tam * 1.15);
+            var cara = this.add.image(0, 0, 'dis_sol_disco').setDisplaySize(tam * 1.15, tam * 1.15);
             c.add([halo, rayos, cara]);
+            c.escRayos = rayos.scaleX;
+            c.escCara = cara.scaleX;
+            c.cara = cara;
             c.rayos = rayos;
             c.halo = halo;
             c.tam = tam;
@@ -314,7 +385,8 @@
             this.modo = 'sol';
             this.casaSol = { x: m.cx, y: m.h * 0.36 };
             var s = this.crearSol(m.cx, m.horizonte + 40);
-            s.setDepth(-27);
+            s.setDepth(-27).setAlpha(0);
+            this.tweens.add({ targets: s, alpha: 1, duration: 1400, ease: 'Sine.easeIn' });
             this.ponerLuz(0.75, 2200);
             await U.tween(this, { targets: s, y: this.casaSol.y, duration: 2000, ease: 'Sine.easeOut' });
             s.setDepth(12);
@@ -358,7 +430,7 @@
             if (!n.libre) {
                 // Deja de llegar: desde ahora la mueve el empujón.
                 this.tweens.killTweensOf(n.img);
-                n.img.setDisplaySize(n.ancho, n.ancho);
+                this.tamNube(n.img, n.ancho);
                 n.escala = n.img.scaleX;
             }
             n.libre = true;
@@ -370,6 +442,11 @@
             if (fuerza >= 1) U.sfx('zas');
         },
 
+        /** nube.svg no es cuadrada: se respeta su proporción. */
+        tamNube: function (img, ancho) {
+            img.setDisplaySize(ancho, ancho * REL_NUBE);
+        },
+
         traerNubes: function (cuantas) {
             var scene = this;
             var m = this.m();
@@ -377,7 +454,8 @@
             for (var i = 0; i < cuantas; i++) {
                 var ancho = m.obj * U.rnd(1.6, 2.1);
                 var desde = i % 2 ? m.w + ancho : -ancho;
-                var img = this.add.image(desde, s.y + U.rnd(-30, 30), A().textura(this, 'nube', 256)).setDisplaySize(ancho, ancho).setDepth(13);
+                var img = this.add.image(desde, s.y + U.rnd(-30, 30), 'dis_nube').setDepth(13);
+                this.tamNube(img, ancho);
                 var n = { img: img, ancho: ancho, vx: 0, vy: 0, libre: false, destino: { x: s.x + (i - (cuantas - 1) / 2) * ancho * 0.32, y: s.y + U.rnd(-12, 18) } };
                 this.nubes.push(n);
                 this.tweens.add({ targets: img, x: n.destino.x, y: n.destino.y, duration: 1400 + i * 200, ease: 'Sine.easeOut', onComplete: function () { void scene; } });
@@ -466,9 +544,10 @@
 
         crearCosaNoche: function (id, x, y, tam) {
             var c = this.add.container(x, y).setDepth(7);
-            var img = this.add.image(0, 0, A().textura(this, id, 200)).setDisplaySize(tam, tam);
+            var esEstrella = id === 'estrella';
+            var img = this.add.image(0, 0, esEstrella ? 'dis_estrella' : A().textura(this, id, 200)).setDisplaySize(esEstrella ? tam * 1.3 : tam, esEstrella ? tam * 1.3 : tam);
             c.add(img);
-            var k = { id: id, cont: c, img: img, tam: tam, da: { farol: true, estrella: true, luciernagas: true }[id] || false };
+            var k = { id: id, cont: c, img: img, esc0: img.scaleX, tam: tam, da: { farol: true, estrella: true, luciernagas: true }[id] || false };
             if (k.da) {
                 k.glow = this.add.image(x, y, A().textura(this, 'humo', 128)).setTint(0xffd43b).setDisplaySize(tam * 2.8, tam * 2.8)
                     .setBlendMode(Phaser.BlendModes.ADD).setDepth(9).setAlpha(0);
@@ -491,11 +570,12 @@
             this.nubes.forEach(function (n) { n.libre = true; n.sale = true; n.vx = n.img.x < m.w / 2 ? -420 : 420; });
             // Atardece: el sol se esconde detrás de las montañas.
             this.tweens.add({ targets: this.sol, y: m.horizonte + 60, duration: 2200, ease: 'Sine.easeIn' });
+            this.tweens.add({ targets: this.sol, alpha: 0, duration: 2000, ease: 'Sine.easeIn' });
+            this.tweens.add({ targets: this.nv, v: 1, duration: 2400, ease: 'Sine.easeInOut' });
             this.tweens.add({ targets: this.organos.ojo, sueno: 0.7, duration: 2200 });
             this.tweens.addCounter({ from: this.arco, to: 0, duration: 1500, onUpdate: function (tw) { scene.arco = tw.getValue(); scene.pintarArco(); } });
             await this.ponerLuz(0.08, 2400);
             this.sol.setVisible(false);
-            this.ventanaLuz.setAlpha(0.9);
             var tam = m.obj * 0.62;
             var lista = [
                 ['farol', m.w * 0.16, m.orilla - tam * 0.55],
@@ -570,25 +650,21 @@
         /* ── Ronda 4: los girasoles despiertan con la luz ─────── */
 
         crearGirasol: function (x, y, tam) {
+            // Tallo con capullo cerrado (tallo.svg) y flor abierta (girasol.svg) que crece sobre el capullo.
             var c = this.add.container(x, y).setDepth(7);
-            var g = this.add.graphics();
-            g.lineStyle(Math.max(5, tam * 0.08), 0x2f9e44, 1);
-            g.lineBetween(0, 0, 0, tam * 0.95);
-            g.fillStyle(0x40c057, 1);
-            g.fillEllipse(-tam * 0.2, tam * 0.55, tam * 0.34, tam * 0.15);
-            g.fillEllipse(tam * 0.2, tam * 0.72, tam * 0.34, tam * 0.15);
-            var bud = this.add.circle(0, 0, tam * 0.22, 0x40c057);
-            var petalos = this.add.graphics();
-            for (var i = 0; i < 14; i++) {
-                var a = i * Math.PI / 7;
-                petalos.fillStyle(i % 2 ? 0xffd43b : 0xfab005, 1);
-                petalos.fillTriangle(Math.cos(a - 0.22) * tam * 0.2, Math.sin(a - 0.22) * tam * 0.2, Math.cos(a) * tam * 0.52, Math.sin(a) * tam * 0.52, Math.cos(a + 0.22) * tam * 0.2, Math.sin(a + 0.22) * tam * 0.2);
-            }
-            petalos.setScale(0.001);
-            var centro = this.add.circle(0, 0, tam * 0.2, 0x7b4a1e).setAlpha(0);
-            c.add([g, bud, petalos, centro]);
-            c.bud = bud; c.petalos = petalos; c.centro = centro;
+            var T = tam * 0.95 / LARGO_TALLO;
+            var tallo = this.add.image(0, 0, 'dis_tallo').setOrigin(YEMA.x, YEMA.y).setDisplaySize(T, T);
+            var H = tam * 1.8;
+            var cabeza = this.add.image(0, 0, 'dis_girasol').setOrigin(0.499, 0.499).setDisplaySize(H, H);
+            var esc = cabeza.scaleX;
+            cabeza.setScale(0.001);
+            c.add([tallo, cabeza]);
+            c.tallo = tallo; c.cabeza = cabeza;
             c.tam = tam; c.luz = 0; c.abierta = false; c.fase = Math.random() * 6;
+            c.aplicar = function (k) {
+                cabeza.setScale(Math.max(0.001, esc * k));
+                cabeza.setAlpha(Math.min(1, k * 3));
+            };
             return c;
         },
 
@@ -602,9 +678,7 @@
                 var lit = scene.sol.visible && d < R;
                 f.luz = Math.max(0, Math.min(1, f.luz + (lit ? dt / 0.9 : -dt * 0.5)));
                 var k = f.luz * f.luz * (3 - 2 * f.luz);
-                f.petalos.setScale(Math.max(0.001, k));
-                f.centro.setAlpha(k);
-                f.bud.setScale(1 - k * 0.6);
+                f.aplicar(k);
                 if (lit) f.angle = Phaser.Math.Clamp((scene.sol.x - f.x) * 0.03, -10, 10);
                 if (f.luz >= 1) scene.abrirGirasol(f);
             });
@@ -641,9 +715,10 @@
                 scene.tweens.add({ targets: [k.cont, k.glow].filter(Boolean), alpha: 0, duration: 800 });
                 (k.bichos || []).forEach(function (b) { scene.tweens.add({ targets: b, alpha: 0, duration: 800 }); });
             });
-            this.ventanaLuz.setAlpha(0);
             this.casaSol = { x: m.cx, y: m.h * 0.3 };
-            this.sol.setVisible(true).setPosition(m.cx, m.horizonte + 60).setDepth(-27);
+            this.sol.setVisible(true).setPosition(m.cx, m.horizonte + 60).setDepth(-27).setAlpha(0);
+            this.tweens.add({ targets: this.sol, alpha: 1, duration: 1400, ease: 'Sine.easeIn' });
+            this.tweens.add({ targets: this.nv, v: 0, duration: 1800, ease: 'Sine.easeInOut' });
             this.tweens.add({ targets: this.organos.ojo, sueno: 0.25, duration: 1200 });
             this.ponerLuz(0.7, 1800);
             await U.tween(this, { targets: this.sol, y: this.casaSol.y, duration: 1800, ease: 'Sine.easeOut' });
@@ -677,6 +752,7 @@
         /* ── API ───────────────────────────────────────────────── */
 
         demo: async function () {
+            await this.esperarArte();
             var m = this.m();
             this.modo = 'demo';
             this.ponerLuz(0.7, 800);
@@ -686,6 +762,7 @@
         },
 
         jugar: async function () {
+            await this.esperarArte();
             await this.rondaSol();
             if (!this.ctx.vivo()) return;
             if (this.ganarNivel) await this.ganarNivel(0);
@@ -709,8 +786,9 @@
                 scene.tweens.add({ targets: [k.cont, k.glow].filter(Boolean), alpha: 0, duration: 800 });
                 (k.bichos || []).forEach(function (b) { scene.tweens.add({ targets: b, alpha: 0, duration: 800 }); });
             });
-            this.ventanaLuz.setAlpha(0);
-            this.sol.setVisible(true).setPosition(m.cielo.x, m.horizonte + 60).setDepth(-27);
+            this.sol.setVisible(true).setPosition(m.cielo.x, m.horizonte + 60).setDepth(-27).setAlpha(0);
+            this.tweens.add({ targets: this.sol, alpha: 1, duration: 1400, ease: 'Sine.easeIn' });
+            this.tweens.add({ targets: this.nv, v: 0, duration: 1800, ease: 'Sine.easeInOut' });
             this.tweens.add({ targets: this.sol, y: m.cielo.y, duration: 1800, ease: 'Sine.easeOut', onComplete: function () { scene.sol.setDepth(12); } });
             this.ponerLuz(1, 1800);
             this.tweens.add({ targets: this.organos.ojo, sueno: 0, duration: 800 });
@@ -730,23 +808,41 @@
             var scene = this;
             var quieto = U.reducido();
             this.velo.setSize(m.w, m.h);
-            this.velo.alpha = (1 - Math.max(0, Math.min(1, this.luz))) * 0.72;
-            this.estrellasCielo.alpha = Math.max(0, 1 - this.luz * 1.6);
+            // Si el aviso de carga se perdió (vista previa en iframe, carga lenta), se aplica en cuanto estén las texturas.
+            if (!this.arteListo && this.textures.exists('dis_fondo1') && this.textures.exists('dis_fondo2')) this.aplicarArte();
+            var noche = this.nv.v;
+            // El fondo de noche ya oscurece el paisaje: el velo solo suma un poco.
+            this.velo.alpha = (1 - Math.max(0, Math.min(1, this.luz))) * 0.72 * (1 - 0.6 * noche);
+            if (this.fondo2) this.fondo2.setAlpha(noche);
+            this.animarAmbiente(time, dt);
             if (this.sol && !quieto) {
                 this.sol.rayos.rotation += dt * 0.25;
                 this.sol.halo.alpha = 0.45 + 0.1 * Math.sin(time / 400);
+                // El disco late suavemente y los rayos respiran.
+                if (this.sol.escCara) {
+                    this.sol.cara.setScale(this.sol.escCara * (1 + 0.025 * Math.sin(time / 500)));
+                    this.sol.rayos.setScale(this.sol.escRayos * (1 + 0.04 * Math.sin(time / 700 + 1)));
+                }
             }
             this.moverNubes(dt);
             if (this.modo === 'girasoles') this.luzGirasoles(dt);
             this.dibujarRayos(time);
-            // Brillos del agua.
+            // Brillos del agua (con arte, solo sobre el lago del dibujo).
             var b = this.brillosLago;
             b.clear();
+            var lunar = Math.max(this.luz, noche * 0.5);
             for (var i = 0; i < 14; i++) {
-                var x = ((i * 137 + time * 0.02 * (i % 3 + 1)) % (m.w + 40)) - 20;
-                var y = m.horizonte + 10 + ((i * 53) % 100) / 100 * (m.orilla - m.horizonte - 20);
-                b.lineStyle(2, 0xffffff, (0.25 + 0.25 * Math.sin(time / 300 + i)) * this.luz);
-                b.lineBetween(x, y, x + 18, y);
+                var x;
+                var y;
+                var largo = 18;
+                var yd = F_HORIZ + 8 + ((i * 53) % 100) / 100 * 56;
+                var tope = lagoX(yd) - 40;
+                var xd = 20 + ((i * 137 + time * 0.02 * (i % 3 + 1)) % Math.max(60, tope - 20));
+                x = m.ox + xd * m.k;
+                y = m.oy + yd * m.k;
+                largo = 18 * m.k;
+                b.lineStyle(2, noche > 0.5 ? 0xdbe8ff : 0xffffff, (0.25 + 0.25 * Math.sin(time / 300 + i)) * lunar);
+                b.lineBetween(x, y, x + largo, y);
             }
             // Luciérnagas encendidas que revolotean junto al frasco.
             (this.cosasNoche || []).forEach(function (k) {
@@ -758,7 +854,19 @@
                 });
                 if (k.encendida && k.glow) k.glow.alpha = 0.75 + 0.15 * Math.sin(time / 200);
             });
-            if (this.estrellaG) void 0;
+            // La estrella encendida titila y los girasoles se mecen con la brisa.
+            (this.cosasNoche || []).forEach(function (k) {
+                if (k.id === 'estrella' && k.encendida) {
+                    k.img.setScale(k.esc0 * (1 + 0.07 * Math.sin(time / 220)));
+                    k.img.angle = Math.sin(time / 500) * 8;
+                }
+            });
+            (this.girasoles || []).forEach(function (f) {
+                if (!f.cabeza || quieto) return;
+                var t = time / 1000 + f.fase;
+                f.tallo.angle = Math.sin(t * 1.1) * 1.6;
+                if (f.abierta) f.cabeza.angle = Math.sin(t * 1.4) * 4;
+            });
             var foco = this.sol && this.sol.visible ? { x: this.sol.x, y: this.sol.y } : null;
             if (this.arr.cont) foco = { x: this.arr.cont.x, y: this.arr.cont.y };
             this.fila.actualizar(time, foco);
@@ -769,6 +877,8 @@
             var scene = this;
             return {
                 modo: this.modo,
+                arte: !!this.arteListo,
+                fondoNoche: Math.round(this.nv.v * 100) / 100,
                 luz: Math.round(this.luz * 100) / 100,
                 esperando: !!this.esperando,
                 ocupado: !!this.ocupado,

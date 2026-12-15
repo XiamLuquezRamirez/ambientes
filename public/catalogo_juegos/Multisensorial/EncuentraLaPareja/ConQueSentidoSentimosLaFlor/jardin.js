@@ -19,6 +19,35 @@
     var A = function () { return global.PedniaArte; };
     var COLORES = ['amarilla', 'azul', 'morada', 'roja', 'blanca'];
 
+    /* Recursos del diseñador (img/diseno): [clave, archivo, ancho y alto de rasterizado]. */
+    var DIR = 'img/diseno/';
+    var VER = '?v=20261214';
+    var FW = 1280;
+    var FH = 800;
+    var ARTE = [
+        ['fz:fondo', 'fondo.svg', 1920, 1200],
+        ['fz:florero', 'florero.svg', 568, 557],
+        ['fz:perfume', 'perfume.svg', 568, 645],
+        ['fz:arbusto1', 'arbusto1.svg', 587, 390],
+        ['fz:arbusto2', 'arbusto2.svg', 461, 339],
+        ['fz:flor1', 'flor1.svg', 250, 444],
+        ['fz:flor2', 'flor2.svg', 175, 425],
+        ['fz:flor3', 'flor3.svg', 158, 428],
+        ['fz:flor4', 'flor4.svg', 259, 594],
+        ['fz:flor5', 'flor5.svg', 377, 466]
+    ];
+    /* Cada flor del diseño es un tallo suelto: a = punta del tallo (ancla), h = centro de la cabeza (fracciones). */
+    var FLORES = {
+        amarilla: { k: 'fz:flor1', a: [0.762, 0.985], h: [0.50, 0.18] },
+        blanca: { k: 'fz:flor2', a: [0.896, 0.985], h: [0.52, 0.13] },
+        morada: { k: 'fz:flor3', a: [0.069, 0.985], h: [0.52, 0.12] },
+        roja: { k: 'fz:flor4', a: [0.042, 0.99], h: [0.53, 0.18] },
+        azul: { k: 'fz:flor5', a: [0.024, 0.985], h: [0.74, 0.155] }
+    };
+    /* Medidas (en unidades del SVG recortado) del frasco y del florero. */
+    var PERF = { w: 378.6, h: 429.9, oy: 22.5 + 0.9 * 429.9 };
+    var FLOR_V = { w: 378.6, h: 371.4, oy: 51.7 + 0.95 * 371.4 };
+
     var escena = {
         create: function () {
             this.cayendo = [];
@@ -33,6 +62,7 @@
             this.fila = B.filaOrganos(this, ops, { depth: 20 });
             this.organos = this.fila.organos;
             this.crearMariposas();
+            this.cargarArte();
             this.input.on('pointerdown', this.alTocar, this);
             this.input.on('pointermove', this.alMover, this);
             this.input.on('pointerup', this.alSoltar, this);
@@ -40,13 +70,105 @@
             this.scale.on('resize', function () { scene.dibujarFondo(); scene.fila.ubicar(); });
         },
 
+        /* ── Recursos del diseñador ─────────────────────────────── */
+
+        cargarArte: function () {
+            var scene = this;
+            var pend = ARTE.filter(function (a) { return !scene.textures.exists(a[0]); });
+            this.arteLista = new Promise(function (res) {
+                if (!pend.length) { scene.aplicarArte(); res(); return; }
+                pend.forEach(function (a) { scene.load.svg(a[0], DIR + a[1] + VER, { width: a[2], height: a[3] }); });
+                scene.load.once('complete', function () { scene.aplicarArte(); res(); });
+                scene.load.start();
+            });
+        },
+
+        /** Fondo 1280×800 a pantalla completa (cover), con un poco más de cielo recortado que de pasto. */
+        mapa: function () {
+            var w = this.scale.width;
+            var h = this.scale.height;
+            var k = Math.max(w / FW, h / FH);
+            var dw = FW * k;
+            var dh = FH * k;
+            var ox = (w - dw) / 2;
+            var oy = -(dh - h) * 0.3;
+            return { k: k, ox: ox, oy: oy, dw: dw, dh: dh, sx: function (x) { return ox + x * k; }, sy: function (y) { return oy + y * k; } };
+        },
+
+        /** Cuando llega el arte: apaga lo dibujado a mano, pone el fondo y rehace frasco, jarrón y flores del jardín. */
+        aplicarArte: function () {
+            if (this.arte || !this.textures.exists('fz:fondo')) return;
+            this.arte = true;
+            var scene = this;
+            this.floresCerca = [];
+            this.fondoImg = this.add.image(0, 0, 'fz:fondo').setOrigin(0).setDepth(-31);
+            // Fuentes de perfume: las flores del dibujo (cabezas tras la cerca y florecitas del borde), en unidades del fondo.
+            [[96, 320], [192, 315], [256, 330], [344, 325], [400, 335], [960, 330], [1080, 315], [1208, 320], [1264, 335],
+                [60, 456], [150, 458], [250, 455], [330, 456], [960, 456], [1060, 458], [1160, 455], [1250, 456]].forEach(function (p, i) {
+                scene.floresCerca.push({ fx: p[0], fy: p[1], x: 0, y: 0, angle: 0, fase: i * 1.7 });
+            });
+            this.crearAmbiente();
+            this.dibujarFondo();
+            this.fila.ubicar();
+        },
+
+        /** Vida del jardín que no cambia el escenario: nubes, polen y pétalos. */
+        crearAmbiente: function () {
+            var scene = this;
+            var F = this.mapa();
+            this.nubes = [];
+            [[120, 0.9, 14], [560, 0.7, 10], [980, 1.0, 17]].forEach(function (p, i) {
+                var c = scene.add.container(F.sx(p[0]), F.sy(70 + i * 38)).setDepth(-30);
+                for (var j = 0; j < 4; j++) {
+                    c.add(scene.add.image(j * 38 - 57, (j % 2) * -10, A().textura(scene, 'humo', 128)).setTint(0xffffff).setDisplaySize(96, 72).setAlpha(0.55));
+                }
+                c.setScale(p[1] * F.k);
+                c.vel = p[2];
+                scene.nubes.push(c);
+            });
+            this.polen = [];
+            for (var i = 0; i < 16; i++) {
+                var t = this.add.image(0, 0, A().textura(this, 'chispa', 64)).setTint(i % 3 ? 0xfff3a0 : 0xffd6e7).setDepth(29).setAlpha(0);
+                t.px = U.rnd(0.04, 0.96); t.py = U.rnd(0.35, 0.8); t.fase = Math.random() * 20; t.tam = U.rnd(8, 15);
+                t.setDisplaySize(t.tam, t.tam);
+                this.polen.push(t);
+            }
+            this.petalos = this.time.addEvent({
+                delay: 2300, loop: true, callback: function () {
+                    if (U.reducido() || scene.modo === 'atrapa' || scene.modo === 'brisa' || scene.modo === 'arbustos') return;
+                    var m = scene.m();
+                    var F2 = scene.mapa();
+                    var x = F2.sx(U.rnd(470, 810));
+                    var p = scene.add.ellipse(x, F2.sy(U.rnd(190, 330)), 11, 7, [0xf783ac, 0xffffff, 0xffd8e6][Math.floor(Math.random() * 3)]).setDepth(6);
+                    scene.tweens.add({ targets: p, y: m.suelo + m.h * 0.28, x: x + U.rnd(-70, 70), angle: U.rnd(-300, 300), alpha: { from: 1, to: 0 }, duration: U.rnd(4200, 5600), ease: 'Sine.easeIn', onComplete: function () { p.destroy(); } });
+                }
+            });
+            this.brisaAroma = this.time.addEvent({
+                delay: 2100, loop: true, callback: function () {
+                    if (U.reducido() || (scene.modo !== '' && scene.modo !== 'flor') || !scene.floresCerca.length) return;
+                    var f = scene.floresCerca[Math.floor(Math.random() * scene.floresCerca.length)];
+                    U.aroma(scene, f.x, f.y - 20, { n: 1, alto: 55, depth: 5 });
+                }
+            });
+        },
+
+        /** Flor del diseño (tallo suelto) con su ancla en la punta del tallo. */
+        florImg: function (color, dh) {
+            var d = FLORES[color || 'roja'] || FLORES.roja;
+            var im = this.add.image(0, 0, d.k).setOrigin(d.a[0], d.a[1]);
+            im.setDisplaySize(dh * im.width / im.height, dh);
+            im.def = d;
+            return im;
+        },
+
         m: function () {
             var w = this.scale.width;
             var h = this.scale.height;
+            var F = this.mapa();
             return {
                 w: w, h: h,
-                suelo: h * 0.6,
-                cx: w * 0.5,
+                suelo: F.sy(440),
+                cx: F.sx(638),
                 aw: Math.min(w * 0.3, 360, h * 0.5),
                 obj: Phaser.Math.Clamp(Math.min(w, h) * 0.2, 90, 170),
                 r: this.fila ? this.fila.radio() : 60
@@ -56,140 +178,16 @@
         /* ── Escenario ──────────────────────────────────────────── */
 
         dibujarFondo: function () {
+            if (!this.arte) return;
             var m = this.m();
-            var w = m.w;
-            var h = m.h;
-            var scene = this;
-            U.cielo(this, 'jd:cielo', [[0, '#7cc4f2'], [0.6, '#cfe9fb'], [1, '#ffe9d1']]);
-            if (!this.cielo) this.cielo = this.add.image(0, 0, 'jd:cielo').setOrigin(0).setDepth(-30);
-            this.cielo.setDisplaySize(w, m.suelo);
-
-            var f = this.fondoG || (this.fondoG = this.add.graphics().setDepth(-28));
-            f.clear();
-            // Sol suave detrás de los árboles.
-            f.fillStyle(0xfff3bf, 0.5);
-            f.fillCircle(w * 0.2, h * 0.24, 70);
-            f.fillStyle(0xffe066, 1);
-            f.fillCircle(w * 0.2, h * 0.24, 38);
-            // Arboleda lejana.
-            for (var i = 0; i < 14; i++) {
-                var x = (i / 13) * w;
-                var r = h * (0.07 + ((i * 37) % 10) / 100);
-                f.fillStyle(i % 2 ? 0x5fae6b : 0x4f9e5c, 1);
-                f.fillCircle(x, m.suelo - h * 0.08, r);
-            }
-            f.fillStyle(0x4f9e5c, 1);
-            f.fillRect(0, m.suelo - h * 0.08, w, h * 0.08);
-            // Césped.
-            f.fillStyle(0x7ccf6b, 1);
-            f.fillRect(0, m.suelo - h * 0.02, w, h - m.suelo + h * 0.02);
-            f.fillStyle(0x6cc05c, 1);
-            for (var k = 0; k < 40; k++) {
-                var gx = (k * 97) % w;
-                var gy = m.suelo + ((k * 53) % 100) / 100 * (h - m.suelo);
-                f.fillTriangle(gx, gy, gx + 4, gy - 10, gx + 8, gy);
-            }
-            // Camino de piedras.
-            [[0.5, 0.97, 70], [0.47, 0.88, 58], [0.53, 0.8, 50], [0.49, 0.73, 42], [0.52, 0.67, 34]].forEach(function (p) {
-                f.fillStyle(0xbfb3a4, 1);
-                f.fillEllipse(w * p[0], h * p[1] + 3, p[2] * 2, p[2] * 0.62);
-                f.fillStyle(0xe2d7c8, 1);
-                f.fillEllipse(w * p[0], h * p[1], p[2] * 2, p[2] * 0.6);
-            });
-            this.dibujarCerca(m);
-            this.dibujarArco(m);
-            this.dibujarMesa(m);
-            this.dibujarParterres(m);
-        },
-
-        dibujarCerca: function (m) {
-            var g = this.cercaG || (this.cercaG = this.add.graphics().setDepth(-24));
-            g.clear();
-            var y0 = m.suelo - m.h * 0.12;
-            var y1 = m.suelo + 4;
-            g.fillStyle(0xe9ecef, 1);
-            g.fillRect(0, y0 + (y1 - y0) * 0.25, m.w, 8);
-            g.fillRect(0, y0 + (y1 - y0) * 0.7, m.w, 8);
-            for (var x = 6; x < m.w; x += 26) {
-                g.fillStyle(0xffffff, 1);
-                g.fillRect(x, y0 + 8, 16, y1 - y0 - 8);
-                g.fillTriangle(x, y0 + 8, x + 16, y0 + 8, x + 8, y0 - 4);
-                g.fillStyle(0xdee2e6, 1);
-                g.fillRect(x + 12, y0 + 8, 4, y1 - y0 - 8);
-            }
-            // Flores detrás de la cerca (se mecen en update).
-            if (!this.floresCerca.length) {
-                for (var i = 0; i < 16; i++) {
-                    var fx = (i + 0.5) / 16 * m.w + U.rnd(-10, 10);
-                    var tam = U.rnd(42, 60);
-                    var img = this.add.image(fx, y0 + 18, A().textura(this, i % 3 ? 'flor_' + COLORES[i % 5] : 'flor', 128))
-                        .setOrigin(0.5, 0.95).setDisplaySize(tam, tam).setDepth(-25);
-                    img.fase = Math.random() * 6;
-                    this.floresCerca.push(img);
-                }
-            } else {
-                this.floresCerca.forEach(function (img, i) { img.x = (i + 0.5) / 16 * m.w; img.y = y0 + 18; });
-            }
-        },
-
-        dibujarArco: function (m) {
-            var g = this.arcoG || (this.arcoG = this.add.graphics().setDepth(-22));
-            g.clear();
-            var cx = m.cx;
-            var aw = m.aw;
-            var base = m.suelo + 6;
-            // El arco (y el pajarito de arriba) queda por debajo del globo de diálogo.
-            var alto = Math.min(m.h * 0.36, base - 118 - aw * 0.2);
-            var top = base - alto;
-            // Postes.
-            [-1, 1].forEach(function (s) {
-                g.fillStyle(0xffffff, 1);
-                g.fillRect(cx + s * aw / 2 - 8, top + aw * 0.3, 16, alto - aw * 0.3);
-                g.fillStyle(0xdee2e6, 1);
-                g.fillRect(cx + s * aw / 2 + 2, top + aw * 0.3, 6, alto - aw * 0.3);
-            });
-            // Arco blanco.
-            g.lineStyle(14, 0xffffff, 1);
-            g.beginPath();
-            g.arc(cx, top + aw * 0.3, aw / 2, Math.PI, 0);
-            g.strokePath();
-            // Enredadera con hojas y rosas.
-            var scene = this;
-            this.rosas = [];
-            for (var i = 0; i <= 22; i++) {
-                var a = Math.PI + (i / 22) * Math.PI;
-                var x = cx + Math.cos(a) * aw / 2;
-                var y = top + aw * 0.3 + Math.sin(a) * aw / 2;
-                g.fillStyle(i % 2 ? 0x2f9e44 : 0x40c057, 1);
-                g.fillEllipse(x + U.rnd(-8, 8), y + U.rnd(-6, 6), 22, 14);
-            }
-            for (var j = 0; j < 9; j++) {
-                var yy = top + aw * 0.3 + j * (alto - aw * 0.3) / 9;
-                [-1, 1].forEach(function (s) {
-                    g.fillStyle(j % 2 ? 0x2f9e44 : 0x40c057, 1);
-                    g.fillEllipse(cx + s * aw / 2 + (j % 2 ? 8 : -8), yy, 18, 12);
-                });
-            }
-            [[0.15, 0], [0.35, -1], [0.55, 1], [0.75, 0], [0.92, -1]].forEach(function (p, k) {
-                var a2 = Math.PI + p[0] * Math.PI;
-                var rx = cx + Math.cos(a2) * aw / 2;
-                var ry = top + aw * 0.3 + Math.sin(a2) * aw / 2;
-                scene.rosas.push({ x: rx, y: ry });
-                g.fillStyle(k % 2 ? 0xf06595 : 0xe03131, 1);
-                g.fillCircle(rx, ry, 9);
-                g.fillStyle(0xffffff, 0.35);
-                g.fillCircle(rx - 3, ry - 3, 3);
-            });
-            [0.3, 0.6].forEach(function (k, n) {
-                [-1, 1].forEach(function (s) {
-                    var ry = top + aw * 0.3 + k * (alto - aw * 0.3);
-                    g.fillStyle(n ? 0xf06595 : 0xe03131, 1);
-                    g.fillCircle(cx + s * aw / 2, ry, 8);
-                });
-            });
-            this.ramaPajaro = { x: cx + aw * 0.12, y: top + aw * 0.3 - aw / 2 - 4 };
+            var F = this.mapa();
+            this.fondoImg.setPosition(F.ox, F.oy).setDisplaySize(F.dw, F.dh);
+            this.floresCerca.forEach(function (f) { f.x = F.sx(f.fx); f.y = F.sy(f.fy); });
+            // El pajarito se posa en lo alto del arco del dibujo.
+            this.ramaPajaro = { x: F.sx(690), y: F.sy(150) };
             if (!this.pajaro) this.crearPajaro();
-            this.pajaro.setPosition(this.ramaPajaro.x, this.ramaPajaro.y);
+            this.pajaro.setPosition(this.ramaPajaro.x, this.ramaPajaro.y).setScale(Math.max(0.8, F.k));
+            this.dibujarMesa(m);
         },
 
         crearPajaro: function () {
@@ -249,72 +247,74 @@
             // Frasco de perfume (izquierda) sobre un tocón y jarrón del ramo (derecha).
             var fx = m.w * 0.16;
             var jx = m.w * 0.84;
-            [fx, jx].forEach(function (x) {
-                g.fillStyle(0x000000, 0.12);
-                g.fillEllipse(x, y + m.obj * 0.32, m.obj * 0.7, 14);
-                g.fillStyle(0x8a5a2b, 1);
-                g.fillRect(x - m.obj * 0.28, y, m.obj * 0.56, m.obj * 0.3);
-                g.fillStyle(0xd9a066, 1);
-                g.fillEllipse(x, y, m.obj * 0.56, 16);
-                g.lineStyle(2, 0xa0612b, 1);
-                g.strokeEllipse(x, y, m.obj * 0.34, 9);
-            });
-            if (!this.frasco) {
-                this.frasco = this.add.container(fx, y - m.obj * 0.3).setDepth(-10);
-                this.liquido = this.add.graphics();
-                var vidrio = this.add.image(0, 0, A().textura(this, 'frasco', 200)).setDisplaySize(m.obj * 0.62, m.obj * 0.62);
-                this.frasco.add([this.liquido, vidrio]);
-                this.frasco.tam = m.obj * 0.62;
-            }
-            this.frasco.setPosition(fx, y - m.obj * 0.3);
-            this.pintarPerfume();
-            if (!this.jarron) {
-                this.jarron = this.add.container(jx, y - m.obj * 0.22).setDepth(-10);
-                this.ramoCont = this.add.container(0, -m.obj * 0.1);
-                var jg = this.add.graphics();
-                var jw = m.obj * 0.42;
-                jg.fillStyle(0x74c0fc, 0.55);
-                jg.fillRoundedRect(-jw / 2, -jw * 0.2, jw, jw * 0.9, jw * 0.3);
-                jg.fillStyle(0xffffff, 0.5);
-                jg.fillRoundedRect(-jw / 2 + 5, -jw * 0.12, 6, jw * 0.6, 3);
-                jg.lineStyle(2, 0x4dabf7, 0.9);
-                jg.strokeRoundedRect(-jw / 2, -jw * 0.2, jw, jw * 0.9, jw * 0.3);
-                this.jarron.add([this.ramoCont, jg]);
-            }
-            this.jarron.setPosition(jx, y - m.obj * 0.22);
+            this.ponerFrascoYJarron(m, fx, jx, y);
         },
 
-        pintarPerfume: function () {
+        /** Frasco de perfume y florero del diseño, cada uno sobre su tocón. Se crean una vez y se reajustan al cambiar el tamaño. */
+        ponerFrascoYJarron: function (m, fx, jx, y) {
+            // Frasco: el vidrio del dibujo es translúcido; el líquido rosa se pinta encima, dentro del vidrio.
+            if (!this.frasco) {
+                this.frasco = this.add.container(0, 0).setDepth(-10);
+                var img = this.add.image(0, 0, 'fz:perfume');
+                this.liquido = this.add.graphics();
+                this.brilloFrasco = this.add.image(0, 0, A().textura(this, 'chispa', 64)).setTint(0xffffff).setAlpha(0);
+                this.frasco.add([img, this.liquido, this.brilloFrasco]);
+                this.frasco.img = img;
+            }
+            var H = m.obj * 1.25;
+            var s = H / PERF.h;
+            this.frasco.s = s;
+            this.frasco.oy = m.obj * 0.64;
+            this.frasco.tam = m.obj * 0.62;
+            this.frasco.setPosition(fx, y - m.obj * 0.3);
+            this.frasco.img.setOrigin(0.5, 0.9).setDisplaySize(PERF.w * s, H).setPosition(0, this.frasco.oy);
+            this.brilloFrasco.setPosition((283 - 250) * s, this.frasco.oy + (150 - PERF.oy) * s).setDisplaySize(m.obj * 0.26, m.obj * 0.26);
+            this.pintarPerfume();
+            // Florero: las flores del ramo salen por detrás del jarrón, de modo que solo asoman las cabezas.
+            if (!this.jarron) {
+                this.jarron = this.add.container(0, 0).setDepth(-10);
+                this.ramoCont = this.add.container(0, 0);
+                var v = this.add.image(0, 0, 'fz:florero');
+                this.jarron.add([this.ramoCont, v]);
+                this.jarron.img = v;
+            }
+            var Hj = m.obj * 1.1;
+            var sj = Hj / FLOR_V.h;
+            var oyj = m.obj * 0.54;
+            this.jarron.setPosition(jx, y - m.obj * 0.22);
+            this.jarron.img.setOrigin(0.5, 0.95).setDisplaySize(FLOR_V.w * sj, Hj).setPosition(0, oyj);
+            this.ramoCont.setPosition(7.9 * sj, oyj + (120 - FLOR_V.oy) * sj);
+        },
+
+        pintarPerfume: function (time) {
             var g = this.liquido;
             if (!g) return;
-            var s = this.frasco.tam;
-            g.clear();
             var k = Math.min(1, this.nivelPerfume);
-            if (k <= 0) return;
-            var alto = s * 0.66 * k;
-            g.fillStyle(0xf783ac, 0.85);
-            g.fillRoundedRect(-s * 0.3, s * 0.45 - alto, s * 0.6, alto, Math.min(s * 0.16, alto / 2));
-            g.fillStyle(0xffdeeb, 0.8);
-            g.fillRect(-s * 0.26, s * 0.45 - alto, s * 0.52, 3);
-        },
-
-        dibujarParterres: function (m) {
-            var g = this.parterreG || (this.parterreG = this.add.graphics().setDepth(-15));
             g.clear();
-            [[0.08, 0.72], [0.92, 0.72]].forEach(function (p) {
-                var x = m.w * p[0];
-                var y = m.h * p[1];
-                g.fillStyle(0x6b4423, 1);
-                g.fillEllipse(x, y, m.w * 0.16, 30);
-                for (var i = 0; i < 6; i++) {
-                    g.fillStyle(0x2f9e44, 1);
-                    g.fillEllipse(x - m.w * 0.06 + i * m.w * 0.024, y - 10, 12, 20);
-                    g.fillStyle([0xff6b6b, 0xfcc419, 0xcc5de8, 0xffffff][i % 4], 1);
-                    g.fillCircle(x - m.w * 0.06 + i * m.w * 0.024, y - 22 - (i % 2) * 6, 7);
-                    g.fillStyle(0xfff3bf, 1);
-                    g.fillCircle(x - m.w * 0.06 + i * m.w * 0.024, y - 22 - (i % 2) * 6, 2.5);
+            if (k <= 0) return;
+            {
+                // Medidas del vidrio en unidades del SVG: interior x 187..327, fondo y 277, alto máximo 164.
+                var s = this.frasco.s;
+                var oy = this.frasco.oy;
+                var x0 = (187 - 250) * s;
+                var x1 = (327 - 250) * s;
+                var yb = oy + (277 - PERF.oy) * s;
+                var yt = yb - 164 * k * s;
+                var t = (time || 0) / 380;
+                var pts = [];
+                for (var i = 0; i <= 12; i++) {
+                    var u = i / 12;
+                    pts.push({ x: x0 + (x1 - x0) * u, y: yt + Math.sin(t + u * 6) * 1.6 * s * 2 });
                 }
-            });
+                pts.push({ x: x1, y: yb }, { x: x0, y: yb });
+                g.fillStyle(0xf783ac, 0.62);
+                g.fillPoints(pts, true);
+                g.fillStyle(0xffdeeb, 0.7);
+                g.fillRect(x0, yt + 2, x1 - x0, 2.5);
+                g.fillStyle(0xffffff, 0.3);
+                g.fillRect(x0 + 5 * s, yt + 6, 6 * s, Math.max(0, yb - yt - 14));
+                return;
+            }
         },
 
         crearMariposas: function () {
@@ -354,7 +354,8 @@
             var m = this.m();
             var tam = m.obj;
             var c = this.add.container(x, y).setDepth(16);
-            var flor = this.add.image(0, -tam * 0.18, A().textura(this, color ? 'flor_' + color : 'flor', 256)).setOrigin(0.5, 0.92).setDisplaySize(tam, tam);
+            var flor = this.florImg(color, tam * 0.95);
+            flor.setPosition(0, -tam * 0.16);
             var maceta = this.add.image(0, tam * 0.06, A().textura(this, 'maceta', 200)).setDisplaySize(tam * 0.52, tam * 0.52);
             c.add([flor, maceta]);
             c.flor = flor;
@@ -362,28 +363,46 @@
             return c;
         },
 
-        cabezaFlor: function (c) {
-            return { x: c.x + Math.sin(c.rotation + (c.flor.rotation || 0)) * c.tam * 0.55 * c.scale, y: c.y - c.tam * 0.7 * c.scale };
+        /** Punto del mundo de un lugar de la maceta (x, y locales), con su giro y escala. */
+        puntoMaceta: function (c, lx, ly) {
+            var cs = Math.cos(c.rotation);
+            var sn = Math.sin(c.rotation);
+            return { x: c.x + (lx * cs - ly * sn) * c.scale, y: c.y + (lx * sn + ly * cs) * c.scale };
         },
 
-        /** La flor (sin maceta) se pone en el jarrón. */
+        cabezaFlor: function (c) {
+            var f = c.flor;
+            var d = f.def;
+            return this.puntoMaceta(c, f.x + (d.h[0] - d.a[0]) * f.displayWidth, f.y + (d.h[1] - d.a[1]) * f.displayHeight);
+        },
+
+        /** Donde el tallo entra en la maceta. */
+        baseFlor: function (c) {
+            return this.puntoMaceta(c, c.flor.x, c.flor.y);
+        },
+
+        /** La flor (sin maceta) se pone en el jarrón; `desde` es la punta de su tallo. */
         alRamo: function (color, desde) {
             var scene = this;
             var i = this.ramo.length;
-            var tam = this.m().obj * 0.55;
-            var img = this.add.image(0, 0, A().textura(this, color ? 'flor_' + color : 'flor', 128)).setOrigin(0.5, 0.95).setDisplaySize(tam, tam).setDepth(17);
-            img.setPosition(desde.x, desde.y);
+            var dh = this.m().obj * 1.25;
             var ang = [-22, 18, -6, 30, -34, 8][i % 6];
-            var destino = { x: this.jarron.x + Math.sin(ang * Math.PI / 180) * 10, y: this.jarron.y - this.m().obj * 0.12 };
-            this.ramo.push(img);
             var cont = this.add.container(desde.x, desde.y).setDepth(17);
-            img.setPosition(0, 0);
+            var img = this.florImg(color, dh);
             cont.add(img);
+            var ra = this.ramoCont;
+            var destino = { x: this.jarron.x + ra.x + Math.sin(ang * Math.PI / 180) * 10, y: this.jarron.y + ra.y };
+            this.ramo.push(null);
+            var pos = this.ramo.length - 1;
             return U.volarA(this, cont, destino.x, destino.y, 650, 1).then(function () {
                 cont.destroy();
-                var fija = scene.add.image(0, 0, img.texture.key).setOrigin(0.5, 0.95).setDisplaySize(tam, tam).setAngle(ang);
+                var fija = scene.florImg(color, dh);
+                fija.setAngle(ang);
+                fija.base = ang;
+                fija.fase = Math.random() * 6;
+                scene.ramo[pos] = fija;
                 scene.ramoCont.add(fija);
-                U.estallido(scene, destino.x, destino.y - tam * 0.6, { n: 10, dist: 70, tam: 18 });
+                U.estallido(scene, destino.x, destino.y - dh * 0.8, { n: 10, dist: 70, tam: 18 });
             });
         },
 
@@ -527,10 +546,10 @@
             await nariz.reaccion('acierto');
             await this.ctx.decir(this.reto.acierto || { voz: 'zeus', texto: '¡Muy bien!' }, { estado: 'acierto' });
             // La flor va al jarrón y la maceta se va.
-            var desde = this.cabezaFlor(c);
+            var desde = this.baseFlor(c);
             this.maceta = null;
             this.tweens.add({ targets: c, alpha: 0, duration: 300, onComplete: function () { c.destroy(); } });
-            await this.alRamo(null, { x: desde.x, y: desde.y + c.tam * 0.5 });
+            await this.alRamo(null, desde);
         },
 
         /* ── Ronda 2: atrapa los aromas ───────────────────────── */
@@ -697,9 +716,15 @@
             var tam = m.obj * 0.95;
             var y = m.suelo + m.h * 0.13;
             this.arbustos = [0.34, 0.5, 0.66].map(function (k, i) {
-                var img = scene.add.image(m.w * k, y + 30, A().textura(scene, 'arbusto', 256)).setOrigin(0.5, 0.85).setDisplaySize(tam, tam).setDepth(18);
+                var img = scene.add.image(m.w * k, y + 30, i === 1 ? 'fz:arbusto2' : 'fz:arbusto1').setOrigin(0.5, 0.92);
+                var ancho = tam * (i === 1 ? 1.2 : 1.4);
+                img.setDisplaySize(ancho, ancho * img.height / img.width);
+                img.setDepth(18);
                 img.alpha = 0;
                 scene.tweens.add({ targets: img, alpha: 1, y: y, duration: 500, delay: i * 120, ease: 'Back.easeOut' });
+                // Respira despacito mientras espera.
+                img.baseSY = img.scaleY;
+                scene.tweens.add({ targets: img, scaleY: img.baseSY * 1.035, duration: 1500 + i * 260, yoyo: true, repeat: -1, ease: 'Sine.easeInOut', delay: 700 + i * 200 });
                 return { img: img, x: m.w * k, y: y, tam: tam, contenido: null };
             });
             await this.ctx.decir({ voz: 'zeus', texto: '¡Una flor se escondió en un arbusto! Busca de dónde sale el perfume.' });
@@ -739,7 +764,7 @@
                 this.aromaArbusto.remove();
                 if (this.cantoArbusto) this.cantoArbusto.remove();
             }
-            this.arbustos.forEach(function (a) { scene.tweens.add({ targets: a.img, alpha: 0, y: a.y + 30, duration: 400, onComplete: function () { a.img.destroy(); } }); });
+            this.arbustos.forEach(function (a) { scene.tweens.killTweensOf(a.img); scene.tweens.add({ targets: a.img, alpha: 0, y: a.y + 30, duration: 400, onComplete: function () { a.img.destroy(); } }); });
             this.arbustos = [];
             this.modo = '';
         },
@@ -774,9 +799,9 @@
                 await nariz.reaccion('acierto');
                 var frases = ['¡La encontraste por su perfume! La nariz la huele.', '¡Muy bien! El olor nos dice dónde está la flor.', '¡Qué nariz tan buena! Encontraste todas las flores.'];
                 this.ctx.decir({ voz: 'zeus', texto: frases[Math.min(2, this.ramo.length - 1)] }, { estado: 'acierto' });
-                var desde = this.cabezaFlor(c);
+                var desde = this.baseFlor(c);
                 this.tweens.add({ targets: c, alpha: 0, duration: 250, onComplete: function () { c.destroy(); } });
-                await this.alRamo(this.florColor, { x: desde.x, y: desde.y + c.tam * 0.4 });
+                await this.alRamo(this.florColor, desde);
                 await U.esperar(this, 600);
                 this.ocupado = false;
                 if (this.resolverArbusto) this.resolverArbusto();
@@ -822,7 +847,8 @@
             var tam = m.obj * 0.62;
             var c = this.add.container(x, y).setDepth(30);
             var nube = this.add.image(0, 0, A().textura(this, 'humo', 128)).setTint(0xe64980).setDisplaySize(tam * 1.5, tam * 1.5).setAlpha(0.8);
-            var flor = this.add.image(0, 0, A().textura(this, 'flor_roja', 128)).setDisplaySize(tam * 0.55, tam * 0.55);
+            var flor = this.florImg('roja', tam * 0.8);
+            flor.setOrigin(flor.def.h[0], flor.def.h[1]);
             c.add([nube, flor]);
             c.tam = tam; c.vx = U.rnd(-40, 40); c.vy = -30; c.fase = Math.random() * 6; c.dentro = false;
             c.setScale(0.2);
@@ -899,7 +925,12 @@
             this.modo = '';
         },
 
+        esperarArte: function () {
+            return Promise.race([this.arteLista, U.esperar(this, 6000)]);
+        },
+
         demo: async function () {
+            await this.esperarArte();
             var m = this.m();
             this.modo = 'demo';
             await B.demoTambor(this, this.fila, m.cx, (this.mesaY || m.suelo) - m.obj * 0.3, m.obj * 0.8);
@@ -907,6 +938,7 @@
         },
 
         jugar: async function () {
+            await this.esperarArte();
             await this.rondaFlor();
             if (!this.ctx.vivo()) return;
             if (this.ganarNivel) await this.ganarNivel(0);
@@ -962,6 +994,7 @@
                 var ab = quieto ? 1 : 0.25 + 0.75 * Math.abs(Math.sin(t * 10));
                 mm.img.scaleX = mm.base * ab;
             });
+            this.animarJardin(time, dt, m, quieto);
             if (this.cayendo.length || this.modo === 'atrapa') this.moverCayendo(time, dt);
             if (this.modo === 'brisa') this.moverBrisa(time, dt);
             var foco = null;
@@ -969,6 +1002,38 @@
             else if (this.cayendo.length) foco = { x: this.cayendo[0].img.x, y: this.cayendo[0].img.y };
             else if (this.mariposas.length) foco = { x: this.mariposas[0].x, y: this.mariposas[0].y };
             this.fila.actualizar(time, foco);
+        },
+
+        /** Vida del jardín (solo con el arte del diseñador): nubes, polen, ramo, pajarito y perfume. */
+        animarJardin: function (time, dt, m, quieto) {
+            if (!this.arte) return;
+            if (this.nubes && !quieto) {
+                this.nubes.forEach(function (c) { c.x += c.vel * dt; if (c.x > m.w + 220) c.x = -220; });
+            }
+            if (this.polen) {
+                this.polen.forEach(function (p) {
+                    p.setAlpha(quieto ? 0.4 : 0.15 + 0.6 * Math.abs(Math.sin(time / 700 + p.fase)));
+                    if (quieto) { p.setPosition(m.w * p.px, m.h * p.py); return; }
+                    p.setPosition(m.w * p.px + Math.sin(time / 1300 + p.fase) * 34, m.h * p.py + Math.cos(time / 1700 + p.fase) * 24 - ((time / 90 + p.fase * 40) % 40));
+                });
+            }
+            if (!quieto) {
+                this.ramo.forEach(function (f) { if (f && f.base !== undefined) f.angle = f.base + Math.sin(time / 800 + f.fase) * 2.5; });
+                if (this.pajaro && this.ramaPajaro) {
+                    this.pajaro.y = this.ramaPajaro.y + Math.sin(time / 520) * 1.3;
+                    if (time > (this.proxAla || 0) && this.modo !== 'atrapa') {
+                        this.proxAla = time + U.rnd(3500, 6500);
+                        var p = this.pajaro;
+                        this.tweens.add({ targets: p.ala, scaleY: 0.4, duration: 90, yoyo: true, repeat: 3 });
+                        this.tweens.add({ targets: p, angle: { from: -6, to: 6 }, duration: 160, yoyo: true, repeat: 1, onComplete: function () { p.angle = 0; } });
+                    }
+                }
+                if (this.nivelPerfume > 0) this.pintarPerfume(time);
+                if (this.brilloFrasco) {
+                    var b = Math.sin(time / 900);
+                    this.brilloFrasco.setAlpha(b > 0 ? Math.pow(b, 6) * 0.9 : 0).setAngle(time / 12);
+                }
+            }
         },
 
         estado: function () {

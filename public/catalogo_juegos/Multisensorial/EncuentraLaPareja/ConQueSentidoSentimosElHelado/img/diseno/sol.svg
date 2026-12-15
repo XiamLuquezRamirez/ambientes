@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="500" height="500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <defs>
+    <style>
+      .cls-1 {
+        isolation: isolate;
+      }
+
+      .cls-2 {
+        fill: #ffa700;
+      }
+
+      .cls-3 {
+        fill: #fff;
+        mix-blend-mode: overlay;
+        opacity: .5;
+      }
+    </style>
+  </defs>
+  <g class="cls-1">
+    <g id="Capa_1" data-name="Capa 1">
+      <g>
+        <circle class="cls-2" cx="250" cy="250" r="172.78"/>
+        <circle class="cls-3" cx="250" cy="250" r="152"/>
+        <circle class="cls-3" cx="250" cy="250" r="129.58"/>
+        <circle class="cls-3" cx="250" cy="250" r="108.63"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -37,7 +37,7 @@
         Array.prototype.forEach.call(spans, function (s, i) {
             var img = s.querySelector('img');
             var nombre = lista[i];
-            if (!img || !nombre) return;
+            if (!img || !nombre || img.hasAttribute('data-fija')) return;   // data-fija: el juego trae su propia imagen
             var url = window.PedniaArte.dataURL(nombre, 220);
             if (!url) return;
             img.removeAttribute('data-laboratorio');

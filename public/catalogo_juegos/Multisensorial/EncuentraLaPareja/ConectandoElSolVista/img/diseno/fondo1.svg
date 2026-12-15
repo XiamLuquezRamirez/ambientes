@@ -1,0 +1,2973 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 800">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#_72);
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8, .cls-9, .cls-10, .cls-11, .cls-12, .cls-13, .cls-14, .cls-15, .cls-16, .cls-17, .cls-18, .cls-19, .cls-20, .cls-21, .cls-22, .cls-23, .cls-24, .cls-25, .cls-26, .cls-27, .cls-28, .cls-29, .cls-30, .cls-31, .cls-32, .cls-33, .cls-34, .cls-35, .cls-36, .cls-37, .cls-38, .cls-39, .cls-40, .cls-41, .cls-42, .cls-43, .cls-44, .cls-45, .cls-46, .cls-47, .cls-48, .cls-49, .cls-50, .cls-51 {
+        mix-blend-mode: multiply;
+      }
+
+      .cls-2 {
+        fill: url(#_12);
+      }
+
+      .cls-52 {
+        mask: url(#mask-35);
+      }
+
+      .cls-3 {
+        fill: url(#_57);
+      }
+
+      .cls-4 {
+        fill: url(#_14);
+      }
+
+      .cls-53 {
+        mask: url(#mask-64);
+      }
+
+      .cls-5 {
+        fill: url(#_37);
+      }
+
+      .cls-54 {
+        mask: url(#mask-15);
+      }
+
+      .cls-6 {
+        fill: url(#_66);
+      }
+
+      .cls-55 {
+        fill: url(#_49-2);
+      }
+
+      .cls-55, .cls-56, .cls-57, .cls-58, .cls-59, .cls-60, .cls-61 {
+        mix-blend-mode: color-dodge;
+      }
+
+      .cls-62 {
+        mask: url(#mask-5);
+      }
+
+      .cls-63 {
+        filter: url(#luminosity-noclip-89);
+      }
+
+      .cls-64 {
+        fill: url(#_135-2);
+      }
+
+      .cls-65 {
+        mask: url(#mask-78);
+      }
+
+      .cls-56 {
+        fill: url(#_73);
+      }
+
+      .cls-66 {
+        fill: url(#_135-26);
+      }
+
+      .cls-67 {
+        mask: url(#mask-13);
+      }
+
+      .cls-68 {
+        mask: url(#mask-63);
+      }
+
+      .cls-69 {
+        mask: url(#mask-79);
+      }
+
+      .cls-7 {
+        fill: url(#_8);
+      }
+
+      .cls-70 {
+        fill: url(#_135-41);
+      }
+
+      .cls-71 {
+        filter: url(#luminosity-noclip-67);
+      }
+
+      .cls-8 {
+        fill: url(#_26);
+      }
+
+      .cls-9 {
+        fill: url(#_6);
+      }
+
+      .cls-72 {
+        mask: url(#mask-1);
+      }
+
+      .cls-73 {
+        mask: url(#mask-56);
+      }
+
+      .cls-10 {
+        fill: url(#_40);
+      }
+
+      .cls-11 {
+        fill: url(#_83);
+      }
+
+      .cls-74 {
+        fill: url(#_135);
+      }
+
+      .cls-75 {
+        fill: #f8dac2;
+      }
+
+      .cls-12 {
+        fill: url(#_47);
+      }
+
+      .cls-76 {
+        mask: url(#mask-77);
+      }
+
+      .cls-77 {
+        fill: url(#_135-18);
+      }
+
+      .cls-78 {
+        fill: url(#_135-43);
+      }
+
+      .cls-79 {
+        filter: url(#luminosity-noclip-21);
+      }
+
+      .cls-80 {
+        fill: url(#_135-45);
+      }
+
+      .cls-81 {
+        fill: url(#_135-40);
+      }
+
+      .cls-13 {
+        fill: url(#_53);
+      }
+
+      .cls-82 {
+        filter: url(#luminosity-noclip-91);
+      }
+
+      .cls-83 {
+        mask: url(#mask-80);
+      }
+
+      .cls-14 {
+        fill: url(#_54);
+      }
+
+      .cls-84 {
+        mask: url(#mask-10);
+      }
+
+      .cls-85 {
+        mask: url(#mask-46);
+      }
+
+      .cls-86 {
+        mask: url(#mask-6);
+      }
+
+      .cls-15 {
+        fill: url(#_13);
+      }
+
+      .cls-87 {
+        mask: url(#mask-97);
+      }
+
+      .cls-16 {
+        fill: url(#_77);
+      }
+
+      .cls-17 {
+        fill: url(#_38);
+      }
+
+      .cls-88 {
+        mask: url(#mask-7);
+      }
+
+      .cls-18 {
+        fill: url(#_76);
+      }
+
+      .cls-89 {
+        mask: url(#mask-18);
+      }
+
+      .cls-19 {
+        fill: url(#_23);
+      }
+
+      .cls-90 {
+        filter: url(#luminosity-noclip-61);
+      }
+
+      .cls-91 {
+        filter: url(#luminosity-noclip-15);
+      }
+
+      .cls-92 {
+        filter: url(#luminosity-noclip-5);
+      }
+
+      .cls-93 {
+        filter: url(#luminosity-noclip-85);
+      }
+
+      .cls-94 {
+        fill: url(#_135-31);
+      }
+
+      .cls-20 {
+        fill: url(#_60);
+      }
+
+      .cls-95 {
+        fill: url(#_135-38);
+      }
+
+      .cls-96 {
+        fill: url(#_135-29);
+      }
+
+      .cls-97, .cls-98 {
+        fill: #fff;
+      }
+
+      .cls-99 {
+        mask: url(#mask-17);
+      }
+
+      .cls-100 {
+        mask: url(#mask);
+      }
+
+      .cls-101 {
+        fill: url(#_135-33);
+      }
+
+      .cls-57 {
+        fill: url(#_49);
+      }
+
+      .cls-21 {
+        fill: url(#_17);
+      }
+
+      .cls-102 {
+        mask: url(#mask-101);
+      }
+
+      .cls-103 {
+        fill: url(#_135-32);
+      }
+
+      .cls-58 {
+        fill: url(#_44-2);
+      }
+
+      .cls-104 {
+        filter: url(#luminosity-noclip-79);
+      }
+
+      .cls-22 {
+        fill: url(#_42);
+      }
+
+      .cls-105 {
+        filter: url(#luminosity-noclip-87);
+      }
+
+      .cls-106 {
+        filter: url(#luminosity-noclip-59);
+      }
+
+      .cls-107 {
+        fill: url(#_135-7);
+      }
+
+      .cls-108 {
+        fill: url(#_139);
+      }
+
+      .cls-108, .cls-109, .cls-110, .cls-111 {
+        opacity: .06;
+      }
+
+      .cls-112 {
+        filter: url(#luminosity-noclip-57);
+      }
+
+      .cls-113 {
+        mask: url(#mask-30);
+      }
+
+      .cls-23 {
+        fill: url(#_50);
+      }
+
+      .cls-24 {
+        fill: url(#_39);
+      }
+
+      .cls-114 {
+        mask: url(#mask-37);
+      }
+
+      .cls-115 {
+        mask: url(#mask-73);
+      }
+
+      .cls-116 {
+        mask: url(#mask-67);
+      }
+
+      .cls-59 {
+        fill: url(#_58);
+      }
+
+      .cls-117 {
+        mask: url(#mask-93);
+      }
+
+      .cls-118 {
+        mask: url(#mask-20);
+      }
+
+      .cls-119 {
+        fill: url(#_135-42);
+      }
+
+      .cls-25 {
+        fill: url(#_68);
+      }
+
+      .cls-120 {
+        mask: url(#mask-38);
+      }
+
+      .cls-121 {
+        fill: url(#_135-30);
+      }
+
+      .cls-122 {
+        filter: url(#luminosity-noclip-35);
+      }
+
+      .cls-123 {
+        fill: none;
+      }
+
+      .cls-124 {
+        fill: url(#_135-14);
+      }
+
+      .cls-125 {
+        filter: url(#luminosity-noclip-23);
+      }
+
+      .cls-126 {
+        mask: url(#mask-59);
+      }
+
+      .cls-127 {
+        mask: url(#mask-81);
+      }
+
+      .cls-128 {
+        filter: url(#luminosity-noclip-39);
+      }
+
+      .cls-129 {
+        mask: url(#mask-50);
+      }
+
+      .cls-130 {
+        mask: url(#mask-8);
+      }
+
+      .cls-26 {
+        fill: url(#_41);
+      }
+
+      .cls-131 {
+        mask: url(#mask-36);
+      }
+
+      .cls-132 {
+        filter: url(#luminosity-noclip-11);
+      }
+
+      .cls-133 {
+        mask: url(#mask-83);
+      }
+
+      .cls-134 {
+        mask: url(#mask-2);
+      }
+
+      .cls-135 {
+        mask: url(#mask-100);
+      }
+
+      .cls-136 {
+        filter: url(#luminosity-noclip-3);
+      }
+
+      .cls-137 {
+        mask: url(#mask-57);
+      }
+
+      .cls-138 {
+        filter: url(#luminosity-noclip-49);
+      }
+
+      .cls-139 {
+        mask: url(#mask-31);
+      }
+
+      .cls-140 {
+        mask: url(#mask-9);
+      }
+
+      .cls-141 {
+        fill: url(#_135-15);
+      }
+
+      .cls-142 {
+        clip-path: url(#clippath-1);
+      }
+
+      .cls-27 {
+        fill: url(#_65);
+      }
+
+      .cls-109 {
+        fill: url(#_139-4);
+      }
+
+      .cls-143 {
+        fill: url(#_135-36);
+      }
+
+      .cls-144 {
+        filter: url(#luminosity-noclip-63);
+      }
+
+      .cls-145 {
+        fill: url(#_135-10);
+      }
+
+      .cls-146 {
+        fill: url(#_135-46);
+      }
+
+      .cls-147 {
+        mask: url(#mask-87);
+      }
+
+      .cls-148 {
+        mask: url(#mask-95);
+      }
+
+      .cls-149 {
+        filter: url(#luminosity-noclip-95);
+      }
+
+      .cls-150 {
+        mask: url(#mask-21);
+      }
+
+      .cls-151 {
+        filter: url(#luminosity-noclip-83);
+      }
+
+      .cls-152 {
+        isolation: isolate;
+      }
+
+      .cls-153 {
+        filter: url(#luminosity-noclip-73);
+      }
+
+      .cls-154 {
+        mask: url(#mask-43);
+      }
+
+      .cls-155 {
+        fill: url(#_34);
+      }
+
+      .cls-156 {
+        opacity: .2;
+      }
+
+      .cls-156, .cls-157, .cls-98 {
+        mix-blend-mode: overlay;
+      }
+
+      .cls-158 {
+        fill: url(#_135-21);
+      }
+
+      .cls-159 {
+        filter: url(#luminosity-noclip-77);
+      }
+
+      .cls-160 {
+        mask: url(#mask-65);
+      }
+
+      .cls-161 {
+        mask: url(#mask-28);
+      }
+
+      .cls-162 {
+        mask: url(#mask-47);
+      }
+
+      .cls-28 {
+        fill: url(#_64);
+      }
+
+      .cls-163 {
+        mask: url(#mask-42);
+      }
+
+      .cls-164 {
+        fill: url(#_135-27);
+      }
+
+      .cls-165 {
+        mask: url(#mask-23);
+      }
+
+      .cls-166 {
+        filter: url(#luminosity-noclip-17);
+      }
+
+      .cls-167 {
+        mask: url(#mask-39);
+      }
+
+      .cls-168 {
+        filter: url(#luminosity-noclip-43);
+      }
+
+      .cls-169 {
+        mask: url(#mask-53);
+      }
+
+      .cls-170 {
+        filter: url(#luminosity-noclip-65);
+      }
+
+      .cls-29 {
+        fill: url(#_45);
+      }
+
+      .cls-30 {
+        fill: url(#_67);
+      }
+
+      .cls-31 {
+        fill: url(#_16);
+      }
+
+      .cls-171 {
+        filter: url(#luminosity-noclip-51);
+      }
+
+      .cls-172 {
+        mask: url(#mask-34);
+      }
+
+      .cls-32 {
+        fill: url(#_74);
+      }
+
+      .cls-173 {
+        filter: url(#luminosity-noclip-13);
+      }
+
+      .cls-174 {
+        mask: url(#mask-26);
+      }
+
+      .cls-175 {
+        filter: url(#luminosity-noclip-19);
+      }
+
+      .cls-176 {
+        mask: url(#mask-55);
+      }
+
+      .cls-110 {
+        fill: url(#_139-2);
+      }
+
+      .cls-177 {
+        fill: url(#_135-37);
+      }
+
+      .cls-178 {
+        fill: url(#_135-44);
+      }
+
+      .cls-179 {
+        mask: url(#mask-62);
+      }
+
+      .cls-180 {
+        mask: url(#mask-61);
+      }
+
+      .cls-33 {
+        fill: url(#_69);
+      }
+
+      .cls-181 {
+        mask: url(#mask-54);
+      }
+
+      .cls-182 {
+        mask: url(#mask-24);
+      }
+
+      .cls-183 {
+        filter: url(#luminosity-noclip-9);
+      }
+
+      .cls-184 {
+        filter: url(#luminosity-noclip-93);
+      }
+
+      .cls-185 {
+        fill: url(#_135-47);
+      }
+
+      .cls-186 {
+        mask: url(#mask-88);
+      }
+
+      .cls-34 {
+        fill: url(#_2);
+      }
+
+      .cls-187 {
+        mask: url(#mask-66);
+      }
+
+      .cls-188 {
+        mask: url(#mask-16);
+      }
+
+      .cls-189 {
+        fill: url(#_135-35);
+      }
+
+      .cls-190 {
+        fill: #26072d;
+      }
+
+      .cls-35 {
+        fill: url(#_11);
+      }
+
+      .cls-191 {
+        mask: url(#mask-89);
+      }
+
+      .cls-36 {
+        fill: url(#_84);
+      }
+
+      .cls-192 {
+        fill: url(#_135-34);
+      }
+
+      .cls-193 {
+        mask: url(#mask-32);
+      }
+
+      .cls-194 {
+        fill: url(#_135-39);
+      }
+
+      .cls-195 {
+        mask: url(#mask-19);
+      }
+
+      .cls-37 {
+        fill: url(#_85);
+      }
+
+      .cls-196 {
+        filter: url(#luminosity-noclip-37);
+      }
+
+      .cls-38 {
+        fill: url(#_30);
+      }
+
+      .cls-197 {
+        mask: url(#mask-76);
+      }
+
+      .cls-198 {
+        filter: url(#luminosity-noclip-81);
+      }
+
+      .cls-199 {
+        mask: url(#mask-51);
+      }
+
+      .cls-39 {
+        fill: url(#_24);
+      }
+
+      .cls-60 {
+        fill: url(#_63);
+      }
+
+      .cls-200 {
+        fill: url(#_135-28);
+      }
+
+      .cls-201 {
+        fill: url(#_210);
+      }
+
+      .cls-202 {
+        mask: url(#mask-94);
+      }
+
+      .cls-203 {
+        fill: url(#_135-22);
+      }
+
+      .cls-204 {
+        mask: url(#mask-33);
+      }
+
+      .cls-205 {
+        filter: url(#luminosity-noclip-75);
+      }
+
+      .cls-206 {
+        mask: url(#mask-58);
+      }
+
+      .cls-207 {
+        fill: #f1e3db;
+      }
+
+      .cls-208 {
+        fill: url(#_135-3);
+      }
+
+      .cls-209 {
+        mask: url(#mask-25);
+      }
+
+      .cls-210 {
+        mask: url(#mask-72);
+      }
+
+      .cls-211 {
+        filter: url(#luminosity-noclip-29);
+      }
+
+      .cls-212 {
+        filter: url(#luminosity-noclip-41);
+      }
+
+      .cls-213 {
+        filter: url(#luminosity-noclip-55);
+      }
+
+      .cls-214 {
+        filter: url(#luminosity-noclip-45);
+      }
+
+      .cls-215 {
+        mask: url(#mask-29);
+      }
+
+      .cls-216 {
+        fill: #fffaeb;
+      }
+
+      .cls-217 {
+        mask: url(#mask-49);
+      }
+
+      .cls-218 {
+        mask: url(#mask-11);
+      }
+
+      .cls-219 {
+        mask: url(#mask-48);
+      }
+
+      .cls-220 {
+        fill: url(#_135-19);
+      }
+
+      .cls-221 {
+        mask: url(#mask-98);
+      }
+
+      .cls-222 {
+        filter: url(#luminosity-noclip-101);
+      }
+
+      .cls-223 {
+        filter: url(#luminosity-noclip-33);
+      }
+
+      .cls-224 {
+        filter: url(#luminosity-noclip-47);
+      }
+
+      .cls-225 {
+        mask: url(#mask-12);
+      }
+
+      .cls-226 {
+        mask: url(#mask-44);
+      }
+
+      .cls-227 {
+        mask: url(#mask-90);
+      }
+
+      .cls-228 {
+        mask: url(#mask-85);
+      }
+
+      .cls-229 {
+        mask: url(#mask-69);
+      }
+
+      .cls-230 {
+        mask: url(#mask-60);
+      }
+
+      .cls-231 {
+        filter: url(#luminosity-noclip-99);
+      }
+
+      .cls-61 {
+        fill: url(#_44);
+      }
+
+      .cls-232 {
+        filter: url(#luminosity-noclip-27);
+      }
+
+      .cls-40 {
+        fill: url(#_15);
+      }
+
+      .cls-41 {
+        fill: url(#_20_2);
+      }
+
+      .cls-233 {
+        fill: url(#_135-8);
+      }
+
+      .cls-234 {
+        mask: url(#mask-22);
+      }
+
+      .cls-235 {
+        mask: url(#mask-75);
+      }
+
+      .cls-236 {
+        mask: url(#mask-45);
+      }
+
+      .cls-237 {
+        fill: url(#_135-25);
+      }
+
+      .cls-238 {
+        mask: url(#mask-99);
+      }
+
+      .cls-42 {
+        fill: url(#_70);
+      }
+
+      .cls-239 {
+        filter: url(#luminosity-noclip-97);
+      }
+
+      .cls-240 {
+        mask: url(#mask-4);
+      }
+
+      .cls-43 {
+        fill: url(#_22);
+      }
+
+      .cls-44 {
+        fill: url(#_48);
+      }
+
+      .cls-241 {
+        fill: url(#_135-13);
+      }
+
+      .cls-242 {
+        mask: url(#mask-74);
+      }
+
+      .cls-243 {
+        mask: url(#mask-70);
+      }
+
+      .cls-244 {
+        fill: url(#_135-20);
+      }
+
+      .cls-245 {
+        fill: url(#_135-23);
+      }
+
+      .cls-246 {
+        mask: url(#mask-96);
+      }
+
+      .cls-247 {
+        filter: url(#luminosity-noclip-69);
+      }
+
+      .cls-248 {
+        mask: url(#mask-52);
+      }
+
+      .cls-249 {
+        fill: url(#_135-24);
+      }
+
+      .cls-250 {
+        mask: url(#mask-14);
+      }
+
+      .cls-251 {
+        mask: url(#mask-84);
+      }
+
+      .cls-45 {
+        fill: url(#_81);
+      }
+
+      .cls-252 {
+        mask: url(#mask-91);
+      }
+
+      .cls-253 {
+        filter: url(#luminosity-noclip-31);
+      }
+
+      .cls-98 {
+        opacity: .05;
+      }
+
+      .cls-254 {
+        filter: url(#luminosity-noclip-53);
+      }
+
+      .cls-255 {
+        mask: url(#mask-92);
+      }
+
+      .cls-256 {
+        fill: url(#_135-16);
+      }
+
+      .cls-257 {
+        filter: url(#luminosity-noclip-7);
+      }
+
+      .cls-258 {
+        fill: url(#_135-9);
+      }
+
+      .cls-259 {
+        fill: #e0b0a9;
+      }
+
+      .cls-260 {
+        mask: url(#mask-71);
+      }
+
+      .cls-46 {
+        fill: url(#_19_2);
+      }
+
+      .cls-261 {
+        clip-path: url(#clippath);
+      }
+
+      .cls-47 {
+        fill: url(#_27);
+      }
+
+      .cls-262 {
+        fill: url(#_135-5);
+      }
+
+      .cls-263 {
+        filter: url(#luminosity-noclip-71);
+      }
+
+      .cls-264 {
+        fill: url(#_135-4);
+      }
+
+      .cls-48 {
+        fill: url(#_3);
+      }
+
+      .cls-265 {
+        fill: #f6e7db;
+      }
+
+      .cls-266 {
+        filter: url(#luminosity-noclip-25);
+      }
+
+      .cls-267 {
+        mask: url(#mask-27);
+      }
+
+      .cls-268 {
+        fill: url(#_135-6);
+      }
+
+      .cls-269 {
+        mask: url(#mask-86);
+      }
+
+      .cls-270 {
+        mask: url(#mask-40);
+      }
+
+      .cls-271 {
+        fill: url(#_135-17);
+      }
+
+      .cls-111 {
+        fill: url(#_139-3);
+      }
+
+      .cls-49 {
+        fill: url(#_43);
+      }
+
+      .cls-50 {
+        fill: url(#_78);
+      }
+
+      .cls-272 {
+        fill: url(#_135-12);
+      }
+
+      .cls-51 {
+        fill: url(#_36);
+      }
+
+      .cls-273 {
+        fill: url(#_135-11);
+      }
+
+      .cls-274 {
+        mask: url(#mask-68);
+      }
+
+      .cls-275 {
+        mask: url(#mask-3);
+      }
+
+      .cls-276 {
+        mask: url(#mask-41);
+      }
+
+      .cls-277 {
+        filter: url(#luminosity-noclip);
+      }
+
+      .cls-278 {
+        mask: url(#mask-82);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-123" width="1280" height="800"/>
+    </clipPath>
+    <linearGradient id="_210" data-name="  210" x1="640" y1="515.62" x2="640" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#be6498"/>
+      <stop offset=".07" stop-color="#b76092"/>
+      <stop offset=".38" stop-color="#a45682"/>
+      <stop offset=".68" stop-color="#985078"/>
+      <stop offset="1" stop-color="#954f75"/>
+    </linearGradient>
+    <linearGradient id="_34" data-name="  34" x1="640" y1="68.43" x2="640" y2="574.99" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38073e"/>
+      <stop offset=".29" stop-color="#380840"/>
+      <stop offset=".47" stop-color="#390e48"/>
+      <stop offset=".61" stop-color="#3c1757"/>
+      <stop offset=".73" stop-color="#3f256b"/>
+      <stop offset=".85" stop-color="#443685"/>
+      <stop offset=".96" stop-color="#494ba5"/>
+      <stop offset="1" stop-color="#4c56b5"/>
+    </linearGradient>
+    <filter id="luminosity-noclip" x="386.83" y="68.43" width="279.36" height="452.54" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-2" x="386.83" y="-12107.46" width="279.36" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-1" x="386.83" y="-12107.46" width="279.36" height="32766" maskUnits="userSpaceOnUse"/>
+    <linearGradient id="_85" data-name="  85" x1="526.51" y1="68.43" x2="526.51" y2="520.97" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4d4d4d"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="mask" x="386.83" y="68.43" width="279.36" height="452.54" maskUnits="userSpaceOnUse">
+      <g class="cls-277">
+        <g class="cls-72">
+          <polygon class="cls-37" points="596.36 68.43 386.83 520.97 462.54 518.52 666.19 68.43 596.36 68.43"/>
+        </g>
+      </g>
+    </mask>
+    <linearGradient id="_139" data-name="  139" x1="526.51" y1="68.43" x2="526.51" y2="520.97" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffeff"/>
+      <stop offset="1" stop-color="#fffeff"/>
+    </linearGradient>
+    <filter id="luminosity-noclip-3" x="763.24" y="68.43" width="308.16" height="451.25" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-4" x="763.24" y="-12107.46" width="308.16" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-3" x="763.24" y="-12107.46" width="308.16" height="32766" maskUnits="userSpaceOnUse"/>
+    <linearGradient id="_84" data-name="  84" x1="917.32" y1="68.43" x2="917.32" y2="519.68" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4d4d4d"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="mask-2" x="763.24" y="68.43" width="308.16" height="451.25" maskUnits="userSpaceOnUse">
+      <g class="cls-136">
+        <g class="cls-275">
+          <path class="cls-36" d="M950.67,68.43l-187.43,449.84c41.44-4.45,84.12-2.19,125.87,1.41l182.29-451.25h-120.73Z"/>
+        </g>
+      </g>
+    </mask>
+    <linearGradient id="_139-2" data-name="  139" x1="917.32" x2="917.32" y2="519.68" xlink:href="#_139"/>
+    <filter id="luminosity-noclip-5" x="1093.64" y="68.43" width="199.37" height="464.47" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-6" x="1093.64" y="-12107.46" width="199.37" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-5" x="1093.64" y="-12107.46" width="199.37" height="32766" maskUnits="userSpaceOnUse"/>
+    <linearGradient id="_83" data-name="  83" x1="1193.32" y1="68.43" x2="1193.32" y2="532.9" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4d4d4d"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="mask-4" x="1093.64" y="68.43" width="199.37" height="464.47" maskUnits="userSpaceOnUse">
+      <g class="cls-92">
+        <g class="cls-62">
+          <path class="cls-11" d="M1249.75,68.43l-156.12,461.05c17.38,2.46,34.02,3.2,51.13,3.42l148.24-464.47h-43.25Z"/>
+        </g>
+      </g>
+    </mask>
+    <linearGradient id="_139-3" data-name="  139" x1="1193.32" x2="1193.32" y2="532.9" xlink:href="#_139"/>
+    <filter id="luminosity-noclip-7" x="-5.87" y="68.43" width="422.29" height="473.74" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-8" x="-5.87" y="-12107.46" width="422.29" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-7" x="-5.87" y="-12107.46" width="422.29" height="32766" maskUnits="userSpaceOnUse"/>
+    <linearGradient id="_81" data-name="  81" x1="205.27" y1="68.43" x2="205.27" y2="542.17" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4d4d4d"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="mask-6" x="-5.87" y="68.43" width="422.29" height="473.74" maskUnits="userSpaceOnUse">
+      <g class="cls-257">
+        <g class="cls-88">
+          <polygon class="cls-45" points="212.29 68.43 -5.87 542.17 207.23 530.68 416.41 68.43 212.29 68.43"/>
+        </g>
+      </g>
+    </mask>
+    <linearGradient id="_139-4" data-name="  139" x1="205.27" x2="205.27" y2="542.17" xlink:href="#_139"/>
+    <filter id="luminosity-noclip-9" x="267.79" y="210.07" width="6.94" height="6.94" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-10" x="267.79" y="-12107.46" width="6.94" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-9" x="267.79" y="-12107.46" width="6.94" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_78" data-name="  78" cx="271.26" cy="213.54" fx="271.26" fy="213.54" r="3.47" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-8" x="267.79" y="210.07" width="6.94" height="6.94" maskUnits="userSpaceOnUse">
+      <g class="cls-183">
+        <g class="cls-140">
+          <circle class="cls-50" cx="271.26" cy="213.54" r="3.47"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135" data-name="  135" cx="271.26" cy="213.54" fx="271.26" fy="213.54" r="3.47" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffe3"/>
+      <stop offset=".88" stop-color="#ffffe3"/>
+      <stop offset="1" stop-color="#ffffe3"/>
+    </radialGradient>
+    <filter id="luminosity-noclip-11" x="428.31" y="214.52" width="6.94" height="6.94" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-12" x="428.31" y="-12107.46" width="6.94" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-11" x="428.31" y="-12107.46" width="6.94" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_77" data-name="  77" cx="431.78" cy="217.99" fx="431.78" fy="217.99" r="3.47" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-10" x="428.31" y="214.52" width="6.94" height="6.94" maskUnits="userSpaceOnUse">
+      <g class="cls-132">
+        <g class="cls-218">
+          <circle class="cls-16" cx="431.78" cy="217.99" r="3.47"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-2" data-name="  135" cx="431.78" cy="217.99" fx="431.78" fy="217.99" r="3.47" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-13" x="1184.01" y="308.95" width="6.94" height="6.94" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-14" x="1184.01" y="-12107.46" width="6.94" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-13" x="1184.01" y="-12107.46" width="6.94" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_76" data-name="  76" cx="1187.48" cy="312.42" fx="1187.48" fy="312.42" r="3.47" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-12" x="1184.01" y="308.95" width="6.94" height="6.94" maskUnits="userSpaceOnUse">
+      <g class="cls-173">
+        <g class="cls-67">
+          <path class="cls-18" d="M1190.95,312.42c0,1.92-1.55,3.47-3.47,3.47s-3.47-1.55-3.47-3.47,1.55-3.47,3.47-3.47,3.47,1.55,3.47,3.47Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-3" data-name="  135" cx="1187.48" cy="312.42" fx="1187.48" fy="312.42" r="3.47" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-15" x="728.41" y="258.88" width="6.94" height="6.94" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-16" x="728.41" y="-12107.46" width="6.94" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-15" x="728.41" y="-12107.46" width="6.94" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_74" data-name="  74" cx="731.88" cy="262.35" fx="731.88" fy="262.35" r="3.47" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-14" x="728.41" y="258.88" width="6.94" height="6.94" maskUnits="userSpaceOnUse">
+      <g class="cls-91">
+        <g class="cls-54">
+          <path class="cls-32" d="M735.35,262.35c0,1.92-1.55,3.47-3.47,3.47s-3.47-1.55-3.47-3.47,1.55-3.47,3.47-3.47,3.47,1.55,3.47,3.47Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-4" data-name="  135" cx="731.88" cy="262.35" fx="731.88" fy="262.35" r="3.47" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-17" x="927.88" y="223.77" width="6.94" height="6.94" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-18" x="927.88" y="-12107.46" width="6.94" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-17" x="927.88" y="-12107.46" width="6.94" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_72" data-name="  72" cx="931.35" cy="227.25" fx="931.35" fy="227.25" r="3.47" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-16" x="927.88" y="223.77" width="6.94" height="6.94" maskUnits="userSpaceOnUse">
+      <g class="cls-166">
+        <g class="cls-99">
+          <path class="cls-1" d="M934.82,227.25c0,1.92-1.55,3.47-3.47,3.47s-3.47-1.55-3.47-3.47,1.55-3.47,3.47-3.47,3.47,1.55,3.47,3.47Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-5" data-name="  135" cx="931.35" cy="227.25" fx="931.35" fy="227.25" r="3.47" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-19" x="516.25" y="264.28" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-20" x="516.25" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-19" x="516.25" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_70" data-name="  70" cx="517.8" cy="265.82" fx="517.8" fy="265.82" r="1.54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-18" x="516.25" y="264.28" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-175">
+        <g class="cls-195">
+          <path class="cls-42" d="M519.34,265.82c0,.85-.69,1.54-1.54,1.54s-1.54-.69-1.54-1.54.69-1.54,1.54-1.54,1.54.69,1.54,1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-6" data-name="  135" cx="517.8" cy="265.82" fx="517.8" fy="265.82" r="1.54" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-21" x="588.77" y="227.25" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-22" x="588.77" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-21" x="588.77" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_69" data-name="  69" cx="590.32" cy="228.79" fx="590.32" fy="228.79" r="1.54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-20" x="588.77" y="227.25" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-79">
+        <g class="cls-150">
+          <path class="cls-33" d="M591.86,228.79c0,.85-.69,1.54-1.54,1.54s-1.54-.69-1.54-1.54.69-1.54,1.54-1.54,1.54.69,1.54,1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-7" data-name="  135" cx="590.32" cy="228.79" fx="590.32" fy="228.79" r="1.54" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-23" x="779.33" y="207.19" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-24" x="779.33" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-23" x="779.33" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_68" data-name="  68" cx="780.87" cy="208.73" fx="780.87" fy="208.73" r="1.54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-22" x="779.33" y="207.19" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-125">
+        <g class="cls-165">
+          <path class="cls-25" d="M780.87,207.19c-.85,0-1.54.69-1.54,1.54s.69,1.54,1.54,1.54,1.54-.69,1.54-1.54-.69-1.54-1.54-1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-8" data-name="  135" cx="780.87" cy="208.73" fx="780.87" fy="208.73" r="1.54" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-25" x="809.03" y="284.72" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-26" x="809.03" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-25" x="809.03" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_67" data-name="  67" cx="810.57" cy="286.26" fx="810.57" fy="286.26" r="1.54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-24" x="809.03" y="284.72" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-266">
+        <g class="cls-209">
+          <path class="cls-30" d="M812.11,286.26c0,.85-.69,1.54-1.54,1.54s-1.54-.69-1.54-1.54.69-1.54,1.54-1.54,1.54.69,1.54,1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-9" data-name="  135" cx="810.57" cy="286.26" fx="810.57" fy="286.26" r="1.54" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-27" x="1069.3" y="236.37" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-28" x="1069.3" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-27" x="1069.3" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_66" data-name="  66" cx="1070.85" cy="237.91" fx="1070.85" fy="237.91" r="1.54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-26" x="1069.3" y="236.37" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-232">
+        <g class="cls-267">
+          <path class="cls-6" d="M1072.39,237.91c0,.85-.69,1.54-1.54,1.54s-1.54-.69-1.54-1.54.69-1.54,1.54-1.54,1.54.69,1.54,1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-10" data-name="  135" cx="1070.85" cy="237.91" fx="1070.85" fy="237.91" r="1.54" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-29" x="1028.57" y="293.21" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-30" x="1028.57" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-29" x="1028.57" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_65" data-name="  65" cx="1030.11" cy="294.75" fx="1030.11" fy="294.75" r="1.54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-28" x="1028.57" y="293.21" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-211">
+        <g class="cls-215">
+          <path class="cls-27" d="M1031.65,294.75c0,.85-.69,1.54-1.54,1.54s-1.54-.69-1.54-1.54.69-1.54,1.54-1.54,1.54.69,1.54,1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-11" data-name="  135" cx="1030.11" cy="294.75" fx="1030.11" fy="294.75" r="1.54" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-31" x="743.45" y="366.5" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-32" x="743.45" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-31" x="743.45" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_64" data-name="  64" cx="745" cy="368.04" fx="745" fy="368.04" r="1.54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-30" x="743.45" y="366.5" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-253">
+        <g class="cls-139">
+          <path class="cls-28" d="M746.54,368.04c0,.85-.69,1.54-1.54,1.54s-1.54-.69-1.54-1.54.69-1.54,1.54-1.54,1.54.69,1.54,1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-12" data-name="  135" cx="745" cy="368.04" fx="745" fy="368.04" r="1.54" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-33" x="1272.74" y="251.06" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-34" x="1272.74" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-33" x="1272.74" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_60" data-name="  60" cx="1274.29" cy="252.6" fx="1274.29" fy="252.6" r="1.54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-32" x="1272.74" y="251.06" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-223">
+        <g class="cls-204">
+          <path class="cls-20" d="M1275.83,252.6c0,.85-.69,1.54-1.54,1.54s-1.54-.69-1.54-1.54.69-1.54,1.54-1.54,1.54.69,1.54,1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-13" data-name="  135" cx="1274.29" cy="252.6" fx="1274.29" fy="252.6" r="1.54" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-35" x="40.42" y="299.17" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-36" x="40.42" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-35" x="40.42" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_57" data-name="  57" cx="41.96" cy="300.72" fx="41.96" fy="300.72" r="1.54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-34" x="40.42" y="299.17" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-122">
+        <g class="cls-52">
+          <circle class="cls-3" cx="41.96" cy="300.72" r="1.54"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-14" data-name="  135" cx="41.96" cy="300.72" fx="41.96" fy="300.72" r="1.54" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-37" x="219.19" y="244.02" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-38" x="219.19" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-37" x="219.19" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_54" data-name="  54" cx="220.73" cy="245.56" fx="220.73" fy="245.56" r="1.54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-36" x="219.19" y="244.02" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-196">
+        <g class="cls-114">
+          <circle class="cls-14" cx="220.73" cy="245.56" r="1.54"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-15" data-name="  135" cx="220.73" cy="245.56" fx="220.73" fy="245.56" r="1.54" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-39" x="132.4" y="218.56" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-40" x="132.4" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-39" x="132.4" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_53" data-name="  53" cx="133.94" cy="220.1" fx="133.94" fy="220.1" r="1.54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-38" x="132.4" y="218.56" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-128">
+        <g class="cls-167">
+          <circle class="cls-13" cx="133.94" cy="220.1" r="1.54"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-16" data-name="  135" cx="133.94" cy="220.1" fx="133.94" fy="220.1" r="1.54" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-41" x="960.86" y="288.18" width="6.94" height="6.94" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-42" x="960.86" y="-12107.46" width="6.94" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-41" x="960.86" y="-12107.46" width="6.94" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_50" data-name="  50" cx="-9362.12" cy="291.66" fx="-9362.12" fy="291.66" r="3.47" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-40" x="960.86" y="288.18" width="6.94" height="6.94" maskUnits="userSpaceOnUse">
+      <g class="cls-212">
+        <g class="cls-276">
+          <path class="cls-23" d="M960.86,291.66c0,1.92,1.55,3.47,3.47,3.47s3.47-1.55,3.47-3.47-1.55-3.47-3.47-3.47-3.47,1.55-3.47,3.47Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-17" data-name="  135" cx="-9362.12" cy="291.66" fx="-9362.12" fy="291.66" r="3.47" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-43" x="800.34" y="292.63" width="6.94" height="6.94" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-44" x="800.34" y="-12107.46" width="6.94" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-43" x="800.34" y="-12107.46" width="6.94" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_48" data-name="  48" cx="-9201.6" cy="296.1" fx="-9201.6" fy="296.1" r="3.47" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-42" x="800.34" y="292.63" width="6.94" height="6.94" maskUnits="userSpaceOnUse">
+      <g class="cls-168">
+        <g class="cls-154">
+          <path class="cls-44" d="M800.34,296.1c0,1.92,1.55,3.47,3.47,3.47s3.47-1.55,3.47-3.47-1.55-3.47-3.47-3.47-3.47,1.55-3.47,3.47Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-18" data-name="  135" cx="-9201.6" cy="296.1" fx="-9201.6" fy="296.1" r="3.47" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-45" x="44.64" y="387.06" width="6.94" height="6.94" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-46" x="44.64" y="-12107.46" width="6.94" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-45" x="44.64" y="-12107.46" width="6.94" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_47" data-name="  47" cx="-8445.9" cy="390.53" fx="-8445.9" fy="390.53" r="3.47" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-44" x="44.64" y="387.06" width="6.94" height="6.94" maskUnits="userSpaceOnUse">
+      <g class="cls-214">
+        <g class="cls-236">
+          <path class="cls-12" d="M44.64,390.53c0,1.92,1.55,3.47,3.47,3.47s3.47-1.55,3.47-3.47-1.55-3.47-3.47-3.47-3.47,1.55-3.47,3.47Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-19" data-name="  135" cx="-8445.9" cy="390.53" fx="-8445.9" fy="390.53" r="3.47" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-47" x="500.24" y="336.99" width="6.94" height="6.94" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-48" x="500.24" y="-12107.46" width="6.94" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-47" x="500.24" y="-12107.46" width="6.94" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_45" data-name="  45" cx="-8901.5" cy="340.46" fx="-8901.5" fy="340.46" r="3.47" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-46" x="500.24" y="336.99" width="6.94" height="6.94" maskUnits="userSpaceOnUse">
+      <g class="cls-224">
+        <g class="cls-162">
+          <path class="cls-29" d="M500.24,340.46c0,1.92,1.55,3.47,3.47,3.47s3.47-1.55,3.47-3.47-1.55-3.47-3.47-3.47-3.47,1.55-3.47,3.47Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-20" data-name="  135" cx="-8901.5" cy="340.46" fx="-8901.5" fy="340.46" r="3.47" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-49" x="300.77" y="301.89" width="6.94" height="6.94" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-50" x="300.77" y="-12107.46" width="6.94" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-49" x="300.77" y="-12107.46" width="6.94" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_43" data-name="  43" cx="-8702.03" cy="305.36" fx="-8702.03" fy="305.36" r="3.47" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-48" x="300.77" y="301.89" width="6.94" height="6.94" maskUnits="userSpaceOnUse">
+      <g class="cls-138">
+        <g class="cls-217">
+          <path class="cls-49" d="M300.77,305.36c0,1.92,1.55,3.47,3.47,3.47s3.47-1.55,3.47-3.47-1.55-3.47-3.47-3.47-3.47,1.55-3.47,3.47Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-21" data-name="  135" cx="-8702.03" cy="305.36" fx="-8702.03" fy="305.36" r="3.47" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-51" x="716.25" y="342.39" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-52" x="716.25" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-51" x="716.25" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_42" data-name="  42" cx="-9115.58" cy="343.93" fx="-9115.58" fy="343.93" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-50" x="716.25" y="342.39" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-171">
+        <g class="cls-199">
+          <path class="cls-22" d="M716.25,343.93c0,.85.69,1.54,1.54,1.54s1.54-.69,1.54-1.54-.69-1.54-1.54-1.54-1.54.69-1.54,1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-22" data-name="  135" cx="-9115.58" cy="343.93" fx="-9115.58" fy="343.93" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-53" x="643.73" y="305.36" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-54" x="643.73" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-53" x="643.73" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_41" data-name="  41" cx="-9043.07" cy="306.9" fx="-9043.07" fy="306.9" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-52" x="643.73" y="305.36" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-254">
+        <g class="cls-169">
+          <path class="cls-26" d="M643.73,306.9c0,.85.69,1.54,1.54,1.54s1.54-.69,1.54-1.54-.69-1.54-1.54-1.54-1.54.69-1.54,1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-23" data-name="  135" cx="-9043.07" cy="306.9" fx="-9043.07" fy="306.9" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-55" x="453.18" y="285.3" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-56" x="453.18" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-55" x="453.18" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_40" data-name="  40" cx="-8852.51" cy="286.84" fx="-8852.51" fy="286.84" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-54" x="453.18" y="285.3" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-213">
+        <g class="cls-176">
+          <path class="cls-10" d="M454.72,285.3c.85,0,1.54.69,1.54,1.54s-.69,1.54-1.54,1.54-1.54-.69-1.54-1.54.69-1.54,1.54-1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-24" data-name="  135" cx="-8852.51" cy="286.84" fx="-8852.51" fy="286.84" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-57" x="423.48" y="362.83" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-58" x="423.48" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-57" x="423.48" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_39" data-name="  39" cx="-8822.81" cy="364.37" fx="-8822.81" fy="364.37" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-56" x="423.48" y="362.83" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-112">
+        <g class="cls-137">
+          <path class="cls-24" d="M423.48,364.37c0,.85.69,1.54,1.54,1.54s1.54-.69,1.54-1.54-.69-1.54-1.54-1.54-1.54.69-1.54,1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-25" data-name="  135" cx="-8822.81" cy="364.37" fx="-8822.81" fy="364.37" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-59" x="163.2" y="314.48" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-60" x="163.2" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-59" x="163.2" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_38" data-name="  38" cx="-8562.54" cy="316.02" fx="-8562.54" fy="316.02" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-58" x="163.2" y="314.48" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-106">
+        <g class="cls-126">
+          <path class="cls-17" d="M163.2,316.02c0,.85.69,1.54,1.54,1.54s1.54-.69,1.54-1.54-.69-1.54-1.54-1.54-1.54.69-1.54,1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-26" data-name="  135" cx="-8562.54" cy="316.02" fx="-8562.54" fy="316.02" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-61" x="203.94" y="371.32" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-62" x="203.94" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-61" x="203.94" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_37" data-name="  37" cx="-8603.27" cy="372.86" fx="-8603.27" fy="372.86" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-60" x="203.94" y="371.32" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-90">
+        <g class="cls-180">
+          <path class="cls-5" d="M203.94,372.86c0,.85.69,1.54,1.54,1.54s1.54-.69,1.54-1.54-.69-1.54-1.54-1.54-1.54.69-1.54,1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-27" data-name="  135" cx="-8603.27" cy="372.86" fx="-8603.27" fy="372.86" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-63" x="489.05" y="444.61" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-64" x="489.05" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-63" x="489.05" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_36" data-name="  36" cx="-8888.39" cy="446.15" fx="-8888.39" fy="446.15" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-62" x="489.05" y="444.61" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-144">
+        <g class="cls-68">
+          <path class="cls-51" d="M489.05,446.15c0,.85.69,1.54,1.54,1.54s1.54-.69,1.54-1.54-.69-1.54-1.54-1.54-1.54.69-1.54,1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-28" data-name="  135" cx="-8888.39" cy="446.15" fx="-8888.39" fy="446.15" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-65" x="1192.09" y="377.29" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-66" x="1192.09" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-65" x="1192.09" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_30" data-name="  30" cx="-9591.42" cy="378.83" fx="-9591.42" fy="378.83" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-64" x="1192.09" y="377.29" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-170">
+        <g class="cls-160">
+          <circle class="cls-38" cx="1193.63" cy="378.83" r="1.54"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-29" data-name="  135" cx="-9591.42" cy="378.83" fx="-9591.42" fy="378.83" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-67" x="1013.32" y="322.13" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-68" x="1013.32" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-67" x="1013.32" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_27" data-name="  27" cx="-9412.65" cy="323.67" fx="-9412.65" fy="323.67" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-66" x="1013.32" y="322.13" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-71">
+        <g class="cls-116">
+          <circle class="cls-47" cx="1014.86" cy="323.67" r="1.54"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-30" data-name="  135" cx="-9412.65" cy="323.67" fx="-9412.65" fy="323.67" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-69" x="1100.11" y="296.67" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-70" x="1100.11" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-69" x="1100.11" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_26" data-name="  26" cx="-9499.44" cy="298.21" fx="-9499.44" fy="298.21" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-68" x="1100.11" y="296.67" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-247">
+        <g class="cls-229">
+          <circle class="cls-8" cx="1101.65" cy="298.21" r="1.54"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-31" data-name="  135" cx="-9499.44" cy="298.21" fx="-9499.44" fy="298.21" r="1.54" gradientTransform="translate(-8397.79) rotate(-180) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-71" x="267.79" y="489.55" width="6.94" height="6.94" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-72" x="267.79" y="-12107.46" width="6.94" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-71" x="267.79" y="-12107.46" width="6.94" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_24" data-name="  24" cx="271.26" cy="6069.93" fx="271.26" fy="6069.93" r="3.47" gradientTransform="translate(0 6562.95) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-70" x="267.79" y="489.55" width="6.94" height="6.94" maskUnits="userSpaceOnUse">
+      <g class="cls-263">
+        <g class="cls-260">
+          <path class="cls-39" d="M274.73,493.02c0-1.92-1.55-3.47-3.47-3.47s-3.47,1.55-3.47,3.47,1.55,3.47,3.47,3.47,3.47-1.55,3.47-3.47Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-32" data-name="  135" cy="6069.93" fy="6069.93" r="3.47" gradientTransform="translate(0 6562.95) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-73" x="428.31" y="485.11" width="6.94" height="6.94" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-74" x="428.31" y="-12107.46" width="6.94" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-73" x="428.31" y="-12107.46" width="6.94" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_23" data-name="  23" cx="431.78" cy="6074.37" fx="431.78" fy="6074.37" r="3.47" gradientTransform="translate(0 6562.95) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-72" x="428.31" y="485.11" width="6.94" height="6.94" maskUnits="userSpaceOnUse">
+      <g class="cls-153">
+        <g class="cls-115">
+          <path class="cls-19" d="M435.25,488.58c0-1.92-1.55-3.47-3.47-3.47s-3.47,1.55-3.47,3.47,1.55,3.47,3.47,3.47,3.47-1.55,3.47-3.47Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-33" data-name="  135" cx="431.78" cy="6074.37" fx="431.78" fy="6074.37" r="3.47" gradientTransform="translate(0 6562.95) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-75" x="1184.01" y="390.67" width="6.94" height="6.94" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-76" x="1184.01" y="-12107.46" width="6.94" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-75" x="1184.01" y="-12107.46" width="6.94" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_22" data-name="  22" cx="1187.48" cy="6168.81" fx="1187.48" fy="6168.81" r="3.47" gradientTransform="translate(0 6562.95) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-74" x="1184.01" y="390.67" width="6.94" height="6.94" maskUnits="userSpaceOnUse">
+      <g class="cls-205">
+        <g class="cls-235">
+          <path class="cls-43" d="M1190.95,394.14c0-1.92-1.55-3.47-3.47-3.47s-3.47,1.55-3.47,3.47,1.55,3.47,3.47,3.47,3.47-1.55,3.47-3.47Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-34" data-name="  135" cx="1187.48" cy="6168.81" fx="1187.48" fy="6168.81" r="3.47" gradientTransform="translate(0 6562.95) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-77" x="728.41" y="440.75" width="6.94" height="6.94" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-78" x="728.41" y="-12107.46" width="6.94" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-77" x="728.41" y="-12107.46" width="6.94" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_20_2" data-name="  20 2" cx="731.88" cy="6118.73" fx="731.88" fy="6118.73" r="3.47" gradientTransform="translate(0 6562.95) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-76" x="728.41" y="440.75" width="6.94" height="6.94" maskUnits="userSpaceOnUse">
+      <g class="cls-159">
+        <g class="cls-76">
+          <path class="cls-41" d="M735.35,444.22c0-1.92-1.55-3.47-3.47-3.47s-3.47,1.55-3.47,3.47,1.55,3.47,3.47,3.47,3.47-1.55,3.47-3.47Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-35" data-name="  135" cx="731.88" cy="6118.73" fx="731.88" fy="6118.73" r="3.47" gradientTransform="translate(0 6562.95) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-79" x="927.88" y="475.85" width="6.94" height="6.94" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-80" x="927.88" y="-12107.46" width="6.94" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-79" x="927.88" y="-12107.46" width="6.94" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_19_2" data-name="  19 2" cx="931.35" cy="6083.63" fx="931.35" fy="6083.63" r="3.47" gradientTransform="translate(0 6562.95) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-78" x="927.88" y="475.85" width="6.94" height="6.94" maskUnits="userSpaceOnUse">
+      <g class="cls-104">
+        <g class="cls-69">
+          <path class="cls-46" d="M934.82,479.32c0-1.92-1.55-3.47-3.47-3.47s-3.47,1.55-3.47,3.47,1.55,3.47,3.47,3.47,3.47-1.55,3.47-3.47Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-36" data-name="  135" cx="931.35" cy="6083.63" fx="931.35" fy="6083.63" r="3.47" gradientTransform="translate(0 6562.95) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-81" x="516.25" y="439.21" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-82" x="516.25" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-81" x="516.25" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_17" data-name="  17" cx="517.8" cy="6122.21" fx="517.8" fy="6122.21" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-80" x="516.25" y="439.21" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-198">
+        <g class="cls-127">
+          <path class="cls-21" d="M519.34,440.75c0-.85-.69-1.54-1.54-1.54s-1.54.69-1.54,1.54.69,1.54,1.54,1.54,1.54-.69,1.54-1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-37" data-name="  135" cx="517.8" cy="6122.21" fx="517.8" fy="6122.21" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-83" x="588.77" y="476.24" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-84" x="588.77" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-83" x="588.77" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_16" data-name="  16" cx="590.32" cy="6085.18" fx="590.32" fy="6085.18" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-82" x="588.77" y="476.24" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-151">
+        <g class="cls-133">
+          <path class="cls-31" d="M591.86,477.78c0-.85-.69-1.54-1.54-1.54s-1.54.69-1.54,1.54.69,1.54,1.54,1.54,1.54-.69,1.54-1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-38" data-name="  135" cx="590.32" cy="6085.18" fx="590.32" fy="6085.18" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-85" x="779.33" y="496.3" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-86" x="779.33" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-85" x="779.33" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_15" data-name="  15" cx="780.87" cy="6065.12" fx="780.87" fy="6065.12" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-84" x="779.33" y="496.3" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-93">
+        <g class="cls-228">
+          <path class="cls-40" d="M780.87,499.38c-.85,0-1.54-.69-1.54-1.54s.69-1.54,1.54-1.54,1.54.69,1.54,1.54-.69,1.54-1.54,1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-39" data-name="  135" cx="780.87" cy="6065.12" fx="780.87" fy="6065.12" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-87" x="809.03" y="418.76" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-88" x="809.03" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-87" x="809.03" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_14" data-name="  14" cx="810.57" cy="6142.65" fx="810.57" fy="6142.65" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-86" x="809.03" y="418.76" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-105">
+        <g class="cls-147">
+          <path class="cls-4" d="M812.11,420.31c0-.85-.69-1.54-1.54-1.54s-1.54.69-1.54,1.54.69,1.54,1.54,1.54,1.54-.69,1.54-1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-40" data-name="  135" cx="810.57" cy="6142.65" fx="810.57" fy="6142.65" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-89" x="1069.3" y="467.11" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-90" x="1069.3" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-89" x="1069.3" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_13" data-name="  13" cx="1070.85" cy="6094.3" fx="1070.85" fy="6094.3" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-88" x="1069.3" y="467.11" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-63">
+        <g class="cls-191">
+          <path class="cls-15" d="M1072.39,468.66c0-.85-.69-1.54-1.54-1.54s-1.54.69-1.54,1.54.69,1.54,1.54,1.54,1.54-.69,1.54-1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-41" data-name="  135" cx="1070.85" cy="6094.3" fx="1070.85" fy="6094.3" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-91" x="1028.57" y="410.28" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-92" x="1028.57" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-91" x="1028.57" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_12" data-name="  12" cx="1030.11" cy="6151.14" fx="1030.11" fy="6151.14" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-90" x="1028.57" y="410.28" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-82">
+        <g class="cls-252">
+          <path class="cls-2" d="M1031.65,411.82c0-.85-.69-1.54-1.54-1.54s-1.54.69-1.54,1.54.69,1.54,1.54,1.54,1.54-.69,1.54-1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-42" data-name="  135" cx="1030.11" cy="6151.14" fx="1030.11" fy="6151.14" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-93" x="743.45" y="336.99" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-94" x="743.45" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-93" x="743.45" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_11" data-name="  11" cx="745" cy="6224.43" fx="745" fy="6224.43" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-92" x="743.45" y="336.99" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-184">
+        <g class="cls-117">
+          <path class="cls-35" d="M746.54,338.53c0-.85-.69-1.54-1.54-1.54s-1.54.69-1.54,1.54.69,1.54,1.54,1.54,1.54-.69,1.54-1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-43" data-name="  135" cx="745" cy="6224.43" fx="745" fy="6224.43" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-95" x="1272.74" y="452.42" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-96" x="1272.74" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-95" x="1272.74" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_8" data-name="  8" cx="1274.29" cy="6108.99" fx="1274.29" fy="6108.99" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-94" x="1272.74" y="452.42" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-149">
+        <g class="cls-148">
+          <path class="cls-7" d="M1275.83,453.97c0-.85-.69-1.54-1.54-1.54s-1.54.69-1.54,1.54.69,1.54,1.54,1.54,1.54-.69,1.54-1.54Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-44" data-name="  135" cx="1274.29" cy="6108.99" fx="1274.29" fy="6108.99" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-97" x="40.42" y="404.31" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-98" x="40.42" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-97" x="40.42" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_6" data-name="  6" cx="41.96" cy="6157.1" fx="41.96" fy="6157.1" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-96" x="40.42" y="404.31" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-239">
+        <g class="cls-87">
+          <circle class="cls-9" cx="41.96" cy="405.85" r="1.54"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-45" data-name="  135" cx="41.96" cy="6157.1" fx="41.96" fy="6157.1" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-99" x="219.19" y="459.46" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-100" x="219.19" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-99" x="219.19" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_3" data-name="  3" cx="220.73" cy="6101.95" fx="220.73" fy="6101.95" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-98" x="219.19" y="459.46" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-231">
+        <g class="cls-238">
+          <circle class="cls-48" cx="220.73" cy="461.01" r="1.54"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-46" data-name="  135" cx="220.73" cy="6101.95" fx="220.73" fy="6101.95" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" xlink:href="#_135"/>
+    <filter id="luminosity-noclip-101" x="132.4" y="484.92" width="3.09" height="3.09" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <filter id="luminosity-noclip-102" x="132.4" y="-12107.46" width="3.09" height="32766" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-101" x="132.4" y="-12107.46" width="3.09" height="32766" maskUnits="userSpaceOnUse"/>
+    <radialGradient id="_2" data-name="  2" cx="133.94" cy="6076.49" fx="133.94" fy="6076.49" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".2" stop-color="#fcfcfc"/>
+      <stop offset=".33" stop-color="#f3f3f3"/>
+      <stop offset=".45" stop-color="#e4e4e4"/>
+      <stop offset=".55" stop-color="#cecece"/>
+      <stop offset=".65" stop-color="#b2b2b2"/>
+      <stop offset=".74" stop-color="#909090"/>
+      <stop offset=".83" stop-color="#676767"/>
+      <stop offset=".91" stop-color="#383838"/>
+      <stop offset=".99" stop-color="#040404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="mask-100" x="132.4" y="484.92" width="3.09" height="3.09" maskUnits="userSpaceOnUse">
+      <g class="cls-222">
+        <g class="cls-102">
+          <circle class="cls-34" cx="133.94" cy="486.47" r="1.54"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="_135-47" data-name="  135" cx="133.94" cy="6076.49" fx="133.94" fy="6076.49" r="1.54" gradientTransform="translate(0 6562.95) scale(1 -1)" xlink:href="#_135"/>
+    <radialGradient id="_44" data-name="  44" cx="236.45" cy="362.83" fx="236.45" fy="362.83" r="196.48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#faff6b"/>
+      <stop offset=".13" stop-color="#cace56"/>
+      <stop offset=".31" stop-color="#8d903c"/>
+      <stop offset=".48" stop-color="#5a5c26"/>
+      <stop offset=".64" stop-color="#333416"/>
+      <stop offset=".78" stop-color="#171709"/>
+      <stop offset=".91" stop-color="#060602"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <radialGradient id="_44-2" data-name="  44" cx="29.22" cy="245.51" fx="29.22" fy="245.51" r="45.02" xlink:href="#_44"/>
+    <radialGradient id="_49" data-name="  49" cx="927.29" cy="374.97" fx="927.29" fy="374.97" r="165.52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fad5d5"/>
+      <stop offset=".12" stop-color="#ceafaf"/>
+      <stop offset=".3" stop-color="#907a7a"/>
+      <stop offset=".47" stop-color="#5c4f4f"/>
+      <stop offset=".63" stop-color="#342c2c"/>
+      <stop offset=".78" stop-color="#171414"/>
+      <stop offset=".91" stop-color="#060505"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <radialGradient id="_58" data-name="  58" cx="1213.02" cy="327.94" fx="1213.02" fy="327.94" r="85.93" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a6fffc"/>
+      <stop offset=".13" stop-color="#86cecb"/>
+      <stop offset=".31" stop-color="#5d908e"/>
+      <stop offset=".48" stop-color="#3c5c5b"/>
+      <stop offset=".64" stop-color="#223433"/>
+      <stop offset=".78" stop-color="#0f1717"/>
+      <stop offset=".91" stop-color="#040606"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <radialGradient id="_63" data-name="  63" cx="7986.81" cy="10645.38" fx="7986.81" fy="10645.38" r="194.68" gradientTransform="translate(-7307.03 -1317.67) rotate(-41.19) scale(.6)" gradientUnits="userSpaceOnUse">
+      <stop offset=".27" stop-color="#faff6b"/>
+      <stop offset=".37" stop-color="#cace56"/>
+      <stop offset=".5" stop-color="#8d903c"/>
+      <stop offset=".62" stop-color="#5a5c26"/>
+      <stop offset=".74" stop-color="#333416"/>
+      <stop offset=".84" stop-color="#171709"/>
+      <stop offset=".93" stop-color="#060602"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <radialGradient id="_73" data-name="  73" cx="528.56" cy="380.37" fx="528.56" fy="380.37" r="29.91" gradientTransform="translate(777.32 -221.44) rotate(76.72)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a6fffc"/>
+      <stop offset=".35" stop-color="#a6fffc"/>
+      <stop offset=".35" stop-color="#a0f6f3"/>
+      <stop offset=".35" stop-color="#95e5e2"/>
+      <stop offset=".38" stop-color="#87cfcc"/>
+      <stop offset=".47" stop-color="#639997"/>
+      <stop offset=".56" stop-color="#456a68"/>
+      <stop offset=".66" stop-color="#2c4343"/>
+      <stop offset=".75" stop-color="#182625"/>
+      <stop offset=".83" stop-color="#0b1110"/>
+      <stop offset=".92" stop-color="#020404"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <radialGradient id="_49-2" data-name="  49" cx="307.71" cy="258.88" fx="307.71" fy="258.88" r="16.16" xlink:href="#_49"/>
+    <clipPath id="clippath-1">
+      <rect class="cls-123" x="1340" width="1280" height="800"/>
+    </clipPath>
+  </defs>
+  <g class="cls-152">
+    <g id="Capa_1" data-name="Capa 1">
+      <g class="cls-261">
+        <g>
+          <g>
+            <path class="cls-201" d="M1601.44,800v-223.83s-430.45-60.55-961.45-60.55-961.44,60.55-961.44,60.55v223.83h1922.89Z"/>
+            <path class="cls-98" d="M945.69,781.97c41.2,4.23,82.4,10.59,123.61,18.03h361.82c-133.57-36.22-269.9-63.13-408.98-70.75-398.04-23.72-790.81,31.63-1186.22,47.45-52.45,4.2-104.91,8.41-157.36,17.93v5.38H153.96c178.79-20.05,564.94-38.24,791.73-18.03Z"/>
+            <path class="cls-98" d="M1054.23,632.75c-466.91-66.7-1002.65-84.9-1375.67-9.53v123s108.51-18.11,212.77-30.47c400.24-47.43,819.76-65.58,1217.8-7.58,166.86,22.55,329.87,43.2,492.32,71.79v-153.39c-45.85-13.36-412.78,27.28-547.22,6.19Z"/>
+          </g>
+          <path class="cls-155" d="M1601.44,574.7V68.43H-321.45v503.86c90.91-11.73,477.76-57.86,941.22-57.86,530.99,0,961.45,60.55,961.45,60.55h0c6.93-.27,13.5-.7,20.23-.28Z"/>
+          <g>
+            <g class="cls-100">
+              <polygon class="cls-108" points="596.36 68.43 386.83 520.97 462.54 518.52 666.19 68.43 596.36 68.43"/>
+            </g>
+            <g class="cls-134">
+              <path class="cls-110" d="M950.67,68.43l-187.43,449.84c41.44-4.45,84.12-2.19,125.87,1.41l182.29-451.25h-120.73Z"/>
+            </g>
+            <g class="cls-240">
+              <path class="cls-111" d="M1249.75,68.43l-156.12,461.05c17.38,2.46,34.02,3.2,51.13,3.42l148.24-464.47h-43.25Z"/>
+            </g>
+            <g class="cls-86">
+              <polygon class="cls-109" points="212.29 68.43 -5.87 542.17 207.23 530.68 416.41 68.43 212.29 68.43"/>
+            </g>
+          </g>
+          <g>
+            <path class="cls-190" d="M632.1,283.89c-.97,0-1.88,0-2.85,0-315.87-.07-635.77-11.87-950.8-35.07l.19-2.63c314.97,23.2,634.79,35,950.6,35.07.95,0,1.9,0,2.85,0,322.58,0,639.66-12.15,969.25-37.13l.2,2.63c-329.64,24.99-646.82,37.14-969.45,37.14Z"/>
+            <path class="cls-190" d="M1601.34,475.98c-329.57-24.98-646.68-37.13-969.24-37.13-.97,0-1.89,0-2.85,0-315.81.07-635.64,11.87-950.6,35.07l-.19-2.63c315.03-23.2,634.92-35,950.8-35.07.95,0,1.91,0,2.85,0,322.65,0,639.78,12.15,969.44,37.14l-.2,2.63Z"/>
+            <rect class="cls-190" x="-321.45" y="358.73" width="1922.89" height="2.64"/>
+            <rect class="cls-190" x="152.64" y="124.98" width="2.64" height="406.64"/>
+            <rect class="cls-190" x="327.77" y="124.98" width="2.64" height="396.07"/>
+            <rect class="cls-190" x="478.12" y="124.98" width="2.64" height="396.07"/>
+            <rect class="cls-190" x="1135.86" y="124.98" width="2.64" height="407.23"/>
+            <rect class="cls-190" x="958.1" y="124.98" width="2.64" height="392.2"/>
+            <rect class="cls-190" x="801.43" y="124.98" width="2.64" height="392.2"/>
+          </g>
+          <g class="cls-156">
+            <path class="cls-97" d="M632.1,280.81c-.97,0-1.88,0-2.85,0-315.86-.07-635.75-11.87-950.77-35.07l.15-1.97c314.98,23.2,634.81,35,950.63,35.07.95,0,1.91,0,2.85,0,322.59,0,639.66-12.15,969.26-37.13l.15,1.97c-329.63,24.99-646.81,37.14-969.42,37.14Z"/>
+            <path class="cls-97" d="M1601.37,472.9c-329.58-24.98-646.7-37.13-969.26-37.13-.97,0-1.89,0-2.85,0-315.81.07-635.65,11.87-950.63,35.07l-.15-1.97c315.03-23.2,634.91-35,950.77-35.07.95,0,1.9,0,2.85,0,322.64,0,639.77,12.15,969.42,37.14l-.15,1.97Z"/>
+            <rect class="cls-97" x="-321.45" y="356.31" width="1922.89" height="1.98"/>
+            <rect class="cls-97" x="152.97" y="122.23" width="1.98" height="409.39"/>
+            <rect class="cls-97" x="328.1" y="122.23" width="1.98" height="396.07"/>
+            <rect class="cls-97" x="478.46" y="122.23" width="1.98" height="396.07"/>
+            <rect class="cls-97" x="1136.19" y="122.23" width="1.98" height="409.98"/>
+            <rect class="cls-97" x="958.43" y="122.23" width="1.98" height="392.2"/>
+            <rect class="cls-97" x="801.76" y="122.23" width="1.98" height="392.2"/>
+          </g>
+          <rect class="cls-265" x="610.31" y="124.98" width="52.74" height="392.2" transform="translate(1273.37 642.17) rotate(180)"/>
+          <path class="cls-259" d="M-321.45,19.23v79.97s430.45,60.55,961.45,60.55,961.44-60.55,961.44-60.55V19.23H-321.45Z"/>
+          <path class="cls-259" d="M-321.45,60.49v79.97s430.45,60.55,961.45,60.55,961.44-60.55,961.44-60.55V60.49H-321.45Z"/>
+          <path class="cls-265" d="M-321.45,52.41v79.97s430.45,60.55,961.45,60.55,961.44-60.55,961.44-60.55V52.41H-321.45Z"/>
+          <path class="cls-265" d="M640,509.32c-530.99,0-961.44,60.55-961.44,60.55v12.14s430.45-60.55,961.44-60.55,961.45,60.55,961.45,60.55v-12.14s-430.45-60.55-961.45-60.55Z"/>
+          <path class="cls-259" d="M-321.45,19.23v79.97s430.45,60.55,961.45,60.55,961.44-60.55,961.44-60.55V19.23H-321.45Z"/>
+          <path class="cls-75" d="M-321.45.46v79.97s429.71,60.55,959.79,60.55,959.79-60.55,959.79-60.55V.46H-321.45Z"/>
+          <path class="cls-207" d="M-321.45.46v79.97s430.45,60.55,961.45,60.55,961.44-60.55,961.44-60.55V.46H-321.45Z"/>
+          <rect class="cls-259" x="634.73" y=".46" width="10.54" height="139.81"/>
+          <g>
+            <g class="cls-130">
+              <circle class="cls-74" cx="271.26" cy="213.54" r="3.47"/>
+            </g>
+            <g class="cls-84">
+              <circle class="cls-64" cx="431.78" cy="217.99" r="3.47"/>
+            </g>
+            <g class="cls-225">
+              <path class="cls-208" d="M1190.95,312.42c0,1.92-1.55,3.47-3.47,3.47s-3.47-1.55-3.47-3.47,1.55-3.47,3.47-3.47,3.47,1.55,3.47,3.47Z"/>
+            </g>
+            <g class="cls-250">
+              <path class="cls-264" d="M735.35,262.35c0,1.92-1.55,3.47-3.47,3.47s-3.47-1.55-3.47-3.47,1.55-3.47,3.47-3.47,3.47,1.55,3.47,3.47Z"/>
+            </g>
+            <g class="cls-188">
+              <path class="cls-262" d="M934.82,227.25c0,1.92-1.55,3.47-3.47,3.47s-3.47-1.55-3.47-3.47,1.55-3.47,3.47-3.47,3.47,1.55,3.47,3.47Z"/>
+            </g>
+            <g class="cls-89">
+              <path class="cls-268" d="M519.34,265.82c0,.85-.69,1.54-1.54,1.54s-1.54-.69-1.54-1.54.69-1.54,1.54-1.54,1.54.69,1.54,1.54Z"/>
+            </g>
+            <g class="cls-118">
+              <path class="cls-107" d="M591.86,228.79c0,.85-.69,1.54-1.54,1.54s-1.54-.69-1.54-1.54.69-1.54,1.54-1.54,1.54.69,1.54,1.54Z"/>
+            </g>
+            <g class="cls-234">
+              <path class="cls-233" d="M780.87,207.19c-.85,0-1.54.69-1.54,1.54s.69,1.54,1.54,1.54,1.54-.69,1.54-1.54-.69-1.54-1.54-1.54Z"/>
+            </g>
+            <g class="cls-182">
+              <path class="cls-258" d="M812.11,286.26c0,.85-.69,1.54-1.54,1.54s-1.54-.69-1.54-1.54.69-1.54,1.54-1.54,1.54.69,1.54,1.54Z"/>
+            </g>
+            <g class="cls-174">
+              <path class="cls-145" d="M1072.39,237.91c0,.85-.69,1.54-1.54,1.54s-1.54-.69-1.54-1.54.69-1.54,1.54-1.54,1.54.69,1.54,1.54Z"/>
+            </g>
+            <g class="cls-161">
+              <path class="cls-273" d="M1031.65,294.75c0,.85-.69,1.54-1.54,1.54s-1.54-.69-1.54-1.54.69-1.54,1.54-1.54,1.54.69,1.54,1.54Z"/>
+            </g>
+            <g class="cls-113">
+              <path class="cls-272" d="M746.54,368.04c0,.85-.69,1.54-1.54,1.54s-1.54-.69-1.54-1.54.69-1.54,1.54-1.54,1.54.69,1.54,1.54Z"/>
+            </g>
+            <g class="cls-193">
+              <path class="cls-241" d="M1275.83,252.6c0,.85-.69,1.54-1.54,1.54s-1.54-.69-1.54-1.54.69-1.54,1.54-1.54,1.54.69,1.54,1.54Z"/>
+            </g>
+            <g class="cls-172">
+              <circle class="cls-124" cx="41.96" cy="300.72" r="1.54"/>
+            </g>
+            <g class="cls-131">
+              <circle class="cls-141" cx="220.73" cy="245.56" r="1.54"/>
+            </g>
+            <g class="cls-120">
+              <circle class="cls-256" cx="133.94" cy="220.1" r="1.54"/>
+            </g>
+          </g>
+          <g>
+            <g class="cls-270">
+              <path class="cls-271" d="M960.86,291.66c0,1.92,1.55,3.47,3.47,3.47s3.47-1.55,3.47-3.47-1.55-3.47-3.47-3.47-3.47,1.55-3.47,3.47Z"/>
+            </g>
+            <g class="cls-163">
+              <path class="cls-77" d="M800.34,296.1c0,1.92,1.55,3.47,3.47,3.47s3.47-1.55,3.47-3.47-1.55-3.47-3.47-3.47-3.47,1.55-3.47,3.47Z"/>
+            </g>
+            <g class="cls-226">
+              <path class="cls-220" d="M44.64,390.53c0,1.92,1.55,3.47,3.47,3.47s3.47-1.55,3.47-3.47-1.55-3.47-3.47-3.47-3.47,1.55-3.47,3.47Z"/>
+            </g>
+            <g class="cls-85">
+              <path class="cls-244" d="M500.24,340.46c0,1.92,1.55,3.47,3.47,3.47s3.47-1.55,3.47-3.47-1.55-3.47-3.47-3.47-3.47,1.55-3.47,3.47Z"/>
+            </g>
+            <g class="cls-219">
+              <path class="cls-158" d="M300.77,305.36c0,1.92,1.55,3.47,3.47,3.47s3.47-1.55,3.47-3.47-1.55-3.47-3.47-3.47-3.47,1.55-3.47,3.47Z"/>
+            </g>
+            <g class="cls-129">
+              <path class="cls-203" d="M716.25,343.93c0,.85.69,1.54,1.54,1.54s1.54-.69,1.54-1.54-.69-1.54-1.54-1.54-1.54.69-1.54,1.54Z"/>
+            </g>
+            <g class="cls-248">
+              <path class="cls-245" d="M643.73,306.9c0,.85.69,1.54,1.54,1.54s1.54-.69,1.54-1.54-.69-1.54-1.54-1.54-1.54.69-1.54,1.54Z"/>
+            </g>
+            <g class="cls-181">
+              <path class="cls-249" d="M454.72,285.3c.85,0,1.54.69,1.54,1.54s-.69,1.54-1.54,1.54-1.54-.69-1.54-1.54.69-1.54,1.54-1.54Z"/>
+            </g>
+            <g class="cls-73">
+              <path class="cls-237" d="M423.48,364.37c0,.85.69,1.54,1.54,1.54s1.54-.69,1.54-1.54-.69-1.54-1.54-1.54-1.54.69-1.54,1.54Z"/>
+            </g>
+            <g class="cls-206">
+              <path class="cls-66" d="M163.2,316.02c0,.85.69,1.54,1.54,1.54s1.54-.69,1.54-1.54-.69-1.54-1.54-1.54-1.54.69-1.54,1.54Z"/>
+            </g>
+            <g class="cls-230">
+              <path class="cls-164" d="M203.94,372.86c0,.85.69,1.54,1.54,1.54s1.54-.69,1.54-1.54-.69-1.54-1.54-1.54-1.54.69-1.54,1.54Z"/>
+            </g>
+            <g class="cls-179">
+              <path class="cls-200" d="M489.05,446.15c0,.85.69,1.54,1.54,1.54s1.54-.69,1.54-1.54-.69-1.54-1.54-1.54-1.54.69-1.54,1.54Z"/>
+            </g>
+            <g class="cls-53">
+              <circle class="cls-96" cx="1193.63" cy="378.83" r="1.54"/>
+            </g>
+            <g class="cls-187">
+              <circle class="cls-121" cx="1014.86" cy="323.67" r="1.54"/>
+            </g>
+            <g class="cls-274">
+              <circle class="cls-94" cx="1101.65" cy="298.21" r="1.54"/>
+            </g>
+          </g>
+          <g>
+            <g class="cls-243">
+              <path class="cls-103" d="M274.73,493.02c0-1.92-1.55-3.47-3.47-3.47s-3.47,1.55-3.47,3.47,1.55,3.47,3.47,3.47,3.47-1.55,3.47-3.47Z"/>
+            </g>
+            <g class="cls-210">
+              <path class="cls-101" d="M435.25,488.58c0-1.92-1.55-3.47-3.47-3.47s-3.47,1.55-3.47,3.47,1.55,3.47,3.47,3.47,3.47-1.55,3.47-3.47Z"/>
+            </g>
+            <g class="cls-242">
+              <path class="cls-192" d="M1190.95,394.14c0-1.92-1.55-3.47-3.47-3.47s-3.47,1.55-3.47,3.47,1.55,3.47,3.47,3.47,3.47-1.55,3.47-3.47Z"/>
+            </g>
+            <g class="cls-197">
+              <path class="cls-189" d="M735.35,444.22c0-1.92-1.55-3.47-3.47-3.47s-3.47,1.55-3.47,3.47,1.55,3.47,3.47,3.47,3.47-1.55,3.47-3.47Z"/>
+            </g>
+            <g class="cls-65">
+              <path class="cls-143" d="M934.82,479.32c0-1.92-1.55-3.47-3.47-3.47s-3.47,1.55-3.47,3.47,1.55,3.47,3.47,3.47,3.47-1.55,3.47-3.47Z"/>
+            </g>
+            <g class="cls-83">
+              <path class="cls-177" d="M519.34,440.75c0-.85-.69-1.54-1.54-1.54s-1.54.69-1.54,1.54.69,1.54,1.54,1.54,1.54-.69,1.54-1.54Z"/>
+            </g>
+            <g class="cls-278">
+              <path class="cls-95" d="M591.86,477.78c0-.85-.69-1.54-1.54-1.54s-1.54.69-1.54,1.54.69,1.54,1.54,1.54,1.54-.69,1.54-1.54Z"/>
+            </g>
+            <g class="cls-251">
+              <path class="cls-194" d="M780.87,499.38c-.85,0-1.54-.69-1.54-1.54s.69-1.54,1.54-1.54,1.54.69,1.54,1.54-.69,1.54-1.54,1.54Z"/>
+            </g>
+            <g class="cls-269">
+              <path class="cls-81" d="M812.11,420.31c0-.85-.69-1.54-1.54-1.54s-1.54.69-1.54,1.54.69,1.54,1.54,1.54,1.54-.69,1.54-1.54Z"/>
+            </g>
+            <g class="cls-186">
+              <path class="cls-70" d="M1072.39,468.66c0-.85-.69-1.54-1.54-1.54s-1.54.69-1.54,1.54.69,1.54,1.54,1.54,1.54-.69,1.54-1.54Z"/>
+            </g>
+            <g class="cls-227">
+              <path class="cls-119" d="M1031.65,411.82c0-.85-.69-1.54-1.54-1.54s-1.54.69-1.54,1.54.69,1.54,1.54,1.54,1.54-.69,1.54-1.54Z"/>
+            </g>
+            <g class="cls-255">
+              <path class="cls-78" d="M746.54,338.53c0-.85-.69-1.54-1.54-1.54s-1.54.69-1.54,1.54.69,1.54,1.54,1.54,1.54-.69,1.54-1.54Z"/>
+            </g>
+            <g class="cls-202">
+              <path class="cls-178" d="M1275.83,453.97c0-.85-.69-1.54-1.54-1.54s-1.54.69-1.54,1.54.69,1.54,1.54,1.54,1.54-.69,1.54-1.54Z"/>
+            </g>
+            <g class="cls-246">
+              <circle class="cls-80" cx="41.96" cy="405.85" r="1.54"/>
+            </g>
+            <g class="cls-221">
+              <circle class="cls-146" cx="220.73" cy="461.01" r="1.54"/>
+            </g>
+            <g class="cls-135">
+              <circle class="cls-185" cx="133.94" cy="486.47" r="1.54"/>
+            </g>
+          </g>
+          <path class="cls-61" d="M-3.73,440.37c5.3-5.95,13.25-9.4,17.47-16.15,3.57-5.7,3.87-12.82,3.58-19.54-.78-18.4-5.11-36.53-5.7-54.94-.59-18.41,3.22-38.11,16.11-51.28,24.37-24.9,65.25-14.95,100.07-16.05,62.63-1.97,118.68-45.44,181.34-45.59,58.78-.14,110.09,37.43,156.65,73.31,10.26,7.91,21.75,19.59,17.31,31.76-1.67,4.58-5.4,8.1-9.34,10.97-23.47,17.09-55.63,16.05-81.68,28.87-44.39,21.83-63.4,79.38-108.96,98.66-43.24,18.3-91.71-4.69-138.44-9.32-40.12-3.98-72.43,15.88-110.73,17.74-23.45,1.14-61.3-21.89-37.7-48.42Z"/>
+          <path class="cls-58" d="M40.34,260.77c15.17-10.73,31.9-25.74,28.96-44.08-.38-2.38-1.18-4.83-2.97-6.45-1.49-1.35-3.48-1.96-5.4-2.54-8.59-2.59-17.18-5.18-25.76-7.77-8.66-2.61-17.99-5.22-26.58-2.37-13.49,4.48-19.43,20.61-19.42,34.83,0,11.57-2.89,58.38,7.54,61.92,12.59,4.27,34.84-27.3,43.63-33.53Z"/>
+          <path class="cls-57" d="M727.15,425.22c-1.27-9.31,1.95-18.58,5.12-27.42,10.56-29.44,21.13-58.88,31.69-88.32,5.18-14.44,10.7-29.41,21.7-40.1,23.43-22.77,62.85-17.55,91.3-1.48,28.45,16.07,51.35,40.81,80.17,56.2,28.14,15.02,60.55,20.4,89.06,34.71,37.64,18.89,67.01,53.64,79.36,93.91,1.56,5.1,2.87,10.52,1.72,15.72-2.01,9.01-10.72,14.84-19.21,18.47-42.76,18.27-91.42,4.15-137.38-2.86-54.09-8.25-103.93,4.17-157.13,2.73-29.65-.8-82.05-29.75-86.39-61.56Z"/>
+          <path class="cls-59" d="M1285.15,275.62c1.54-6.23,2.48-13.25-.92-18.69-3.32-5.29-9.77-7.54-15.77-9.29-32.24-9.37-65.6-14.88-99.14-16.35-7.04-.31-14.72-.25-20.29,4.07-7,5.43-8.08,15.41-8.6,24.26-1.93,33.29-2.8,70.07,18.37,95.83,14.29,17.38,36.24,26.48,52.92,41.58,8.19,7.42,15.16,16.33,24.51,22.21,9.35,5.88,22.35,8.02,31.07,1.24,11.54-8.98,9.1-26.76,5.53-40.94-3.91-15.54-13.87-37.16-11-53.38,2.97-16.78,18.94-32.9,23.31-50.54Z"/>
+          <g>
+            <g class="cls-157">
+              <path class="cls-216" d="M448.87,368.49c-6.73,0-13.73-.44-20.85-1.34-18.89-2.37-36.27-7.65-48.95-14.84-12.81-7.27-19.31-15.67-18.3-23.66,1-7.98,9.38-14.51,23.59-18.39,14.06-3.84,32.21-4.64,51.1-2.27,18.89,2.37,36.27,7.65,48.95,14.84,12.81,7.27,19.31,15.67,18.3,23.66-1,7.98-9.38,14.51-23.59,18.39-8.77,2.39-19.12,3.61-30.25,3.61ZM414.63,307.66c-29.05,0-51.26,8.27-52.87,21.12-1.98,15.76,27.8,32.54,66.38,37.39,18.76,2.36,36.77,1.56,50.71-2.24,13.79-3.76,21.91-10,22.86-17.55h0c.95-7.56-5.37-15.6-17.81-22.66-12.56-7.14-29.82-12.36-48.58-14.72-7.15-.9-14.1-1.33-20.7-1.33Z"/>
+            </g>
+            <g class="cls-157">
+              <path class="cls-216" d="M438.61,397.21c-11.3,0-23.07-.74-35.02-2.25-31.72-3.99-60.91-12.84-82.2-24.92-21.41-12.16-32.29-26.17-30.62-39.45,1.67-13.28,15.67-24.16,39.43-30.64,23.61-6.44,54.08-7.79,85.81-3.8,31.72,3.99,60.91,12.84,82.2,24.92,21.41,12.16,32.29,26.17,30.62,39.45h0c-1.67,13.28-15.67,24.16-39.43,30.64-14.71,4.01-32.1,6.05-50.78,6.05ZM380.98,294.89c-18.6,0-35.88,2.03-50.52,6.02-23.34,6.37-37.09,16.95-38.7,29.81-3.36,26.7,46.86,55.08,111.95,63.26,65.08,8.18,120.76-6.88,124.12-33.58l.49.06-.49-.06c3.36-26.7-46.86-55.08-111.95-63.26-11.91-1.5-23.65-2.24-34.9-2.24Z"/>
+            </g>
+            <g class="cls-157">
+              <path class="cls-216" d="M427.96,425.23c-15.88,0-32.44-1.05-49.24-3.16-44.6-5.61-85.63-18.05-115.54-35.03-30.04-17.06-45.3-36.7-42.96-55.29,2.34-18.59,21.98-33.84,55.31-42.93,33.19-9.05,76.02-10.95,120.62-5.35,44.6,5.61,85.63,18.05,115.54,35.03,30.04,17.06,45.3,36.7,42.96,55.29-2.34,18.59-21.98,33.84-55.31,42.93-20.68,5.64-45.11,8.51-71.38,8.51ZM347.1,281.33c-69.13,0-122.04,19.82-125.9,50.55-2.28,18.17,12.8,37.45,42.47,54.3,29.8,16.92,70.7,29.32,115.17,34.91,44.47,5.59,87.17,3.7,120.23-5.32,32.92-8.98,52.3-23.93,54.58-42.1,4.73-37.67-65.98-77.69-157.64-89.21-16.88-2.12-33.31-3.13-48.92-3.13Z"/>
+            </g>
+            <g class="cls-157">
+              <path class="cls-216" d="M406.26,458.34c-21.73,0-44.38-1.43-67.38-4.32-61.02-7.67-117.16-24.69-158.08-47.93-41.05-23.31-61.9-50.12-58.72-75.49,3.19-25.37,30.03-46.18,75.57-58.61,45.4-12.39,104.01-14.98,165.02-7.31,61.02,7.67,117.16,24.69,158.08,47.93,41.05,23.31,61.9,50.12,58.72,75.49-3.19,25.37-30.03,46.18-75.57,58.61-28.29,7.72-61.72,11.64-97.65,11.64ZM295.3,261.35c-35.85,0-69.17,3.9-97.38,11.6-21.98,6-39.65,13.97-52.5,23.7-13.25,10.03-20.77,21.49-22.35,34.07-1.58,12.58,2.87,25.54,13.22,38.54,10.04,12.61,25.18,24.71,45,35.96,40.81,23.17,96.82,40.15,157.71,47.81,125.56,15.78,232.99-13.4,239.48-65.06l.49.06-.49-.06c6.49-51.66-90.37-106.52-215.93-122.31-22.95-2.89-45.57-4.32-67.26-4.32Z"/>
+            </g>
+            <g class="cls-157">
+              <path class="cls-216" d="M385.29,499.98c-28.19,0-57.56-1.86-87.38-5.61-79.13-9.95-151.94-32.02-205-62.16-25.83-14.67-45.58-30.46-58.7-46.93-13.63-17.11-19.48-34.22-17.39-50.85,2.09-16.63,11.99-31.76,29.43-44.96,16.79-12.71,39.83-23.12,68.49-30.94,58.87-16.06,134.88-19.43,214.01-9.48,79.13,9.95,151.94,32.02,205,62.16,25.83,14.67,45.58,30.46,58.7,46.93,13.63,17.11,19.48,34.22,17.39,50.85l-.49-.06.49.06c-2.09,16.63-11.99,31.76-29.43,44.96-16.79,12.71-39.83,23.12-68.49,30.94-36.68,10.01-80.03,15.09-126.63,15.09ZM241.81,244.49c-122.99,0-217.12,35.32-224,90.08-8.43,67.09,117.28,138.34,280.23,158.82,79.01,9.93,154.87,6.57,213.62-9.45,28.53-7.79,51.46-18.14,68.15-30.77,17.22-13.04,26.99-27.94,29.05-44.29,2.06-16.35-3.72-33.21-17.18-50.1-13.04-16.37-32.69-32.08-58.41-46.68-52.95-30.07-125.63-52.1-204.64-62.03-29.95-3.76-59.13-5.56-86.82-5.56Z"/>
+            </g>
+            <circle class="cls-216" cx="448.4" cy="321.28" r="31.07"/>
+            <circle class="cls-60" cx="448.4" cy="321.28" r="115.95" transform="translate(-95.84 411.17) rotate(-45)"/>
+          </g>
+          <circle class="cls-56" cx="528.56" cy="380.37" r="29.91" transform="translate(36.93 807.4) rotate(-76.72)"/>
+          <circle class="cls-55" cx="307.71" cy="258.88" r="16.16"/>
+        </g>
+      </g>
+      <g class="cls-142">
+        <path class="cls-97" d="M1234.27,134.21c3.2,4.44-1.64,9.41-5.97,6.13-.05-.04-.1-.09-.13-.14-3.2-4.44,1.64-9.41,5.97-6.13.05.04.1.09.13.14Z"/>
+        <g>
+          <path class="cls-97" d="M972.66,97.09c2.53,3.49-1.28,7.4-4.69,4.81-.03-.03-.07-.06-.09-.09-2.53-3.49,1.29-7.4,4.69-4.81.03.03.07.06.09.09Z"/>
+          <path class="cls-97" d="M1061.13,210.67c1.77,2.47-.91,5.22-3.32,3.4-.02-.03-.05-.05-.08-.08-1.78-2.47.91-5.22,3.32-3.4.02.03.05.05.08.08Z"/>
+          <path class="cls-97" d="M1121.76,418.51c1.78,2.47-.91,5.22-3.32,3.4-.02-.03-.05-.05-.08-.08-1.78-2.47.91-5.22,3.32-3.4.02.03.05.05.08.08Z"/>
+          <path class="cls-97" d="M910.17,313.56c4.15,5.72-2.1,12.12-7.67,7.87-.05-.04-.1-.09-.13-.14-4.15-5.72,2.1-12.12,7.67-7.87.05.04.1.09.13.14Z"/>
+        </g>
+        <g>
+          <path class="cls-97" d="M979.53,1.47c1.19,1.68-.63,3.55-2.27,2.32-.03-.02-.05-.05-.07-.07-1.2-1.68.63-3.55,2.27-2.32.03.02.05.05.07.07Z"/>
+          <path class="cls-97" d="M1021.03,143.73c1.19,1.68-.63,3.55-2.27,2.32-.03-.02-.05-.05-.07-.07-1.19-1.68.63-3.55,2.27-2.32.03.02.05.05.07.07Z"/>
+          <path class="cls-97" d="M1260.75,194.58c1.2,1.68-.63,3.55-2.27,2.33-.03-.02-.05-.05-.07-.07-1.19-1.68.63-3.55,2.27-2.33.03.02.05.05.07.07Z"/>
+          <path class="cls-97" d="M1158.21,133.47c1.7,2.38-.88,5.03-3.21,3.29-.03-.03-.07-.06-.09-.09-1.7-2.38.89-5.03,3.21-3.29.03.03.07.06.09.09Z"/>
+          <path class="cls-97" d="M1141.07,43.41c2.8,3.9-1.44,8.25-5.25,5.38-.05-.04-.1-.08-.13-.14-2.8-3.9,1.44-8.25,5.25-5.38.05.04.1.08.13.14Z"/>
+          <path class="cls-97" d="M876.21,71.9c2.8,3.9-1.44,8.25-5.25,5.38-.05-.04-.1-.08-.13-.14-2.8-3.9,1.44-8.25,5.25-5.38.05.04.1.08.13.14Z"/>
+        </g>
+        <g>
+          <path class="cls-97" d="M1282.96,583.75c1.95,2.72-1,5.75-3.65,3.75-.03-.03-.07-.06-.09-.09-1.95-2.72,1.01-5.75,3.65-3.75.03.03.07.06.09.09Z"/>
+          <path class="cls-97" d="M1234.27,752.43c3.2,4.44-1.64,9.41-5.97,6.13-.05-.04-.1-.09-.13-.14-3.2-4.44,1.64-9.41,5.97-6.13.05.04.1.09.13.14Z"/>
+        </g>
+        <path class="cls-97" d="M972.66,715.31c2.53,3.49-1.28,7.4-4.69,4.81-.03-.03-.07-.06-.09-.09-2.53-3.49,1.29-7.4,4.69-4.81.03.03.07.06.09.09Z"/>
+        <g>
+          <path class="cls-97" d="M918.98,541.95c1.7,2.38-.88,5.03-3.21,3.29-.03-.03-.07-.06-.09-.09-1.7-2.38.89-5.03,3.21-3.29.03.03.07.06.09.09Z"/>
+          <path class="cls-97" d="M979.53,619.69c1.19,1.68-.63,3.55-2.27,2.32-.03-.02-.05-.05-.07-.07-1.2-1.68.63-3.55,2.27-2.32.03.02.05.05.07.07Z"/>
+          <path class="cls-97" d="M1145.91,574.95c1.19,1.68-.63,3.55-2.27,2.33-.03-.02-.05-.05-.07-.07-1.2-1.68.63-3.55,2.27-2.33.03.02.05.05.07.07Z"/>
+          <path class="cls-97" d="M1021.03,761.95c1.19,1.68-.63,3.55-2.27,2.32-.03-.02-.05-.05-.07-.07-1.19-1.68.63-3.55,2.27-2.32.03.02.05.05.07.07Z"/>
+          <path class="cls-97" d="M1158.21,751.68c1.7,2.38-.88,5.03-3.21,3.29-.03-.03-.07-.06-.09-.09-1.7-2.38.89-5.03,3.21-3.29.03.03.07.06.09.09Z"/>
+          <path class="cls-97" d="M1281.26,577.14c2.8,3.9-1.44,8.25-5.25,5.38-.05-.04-.1-.08-.13-.14-2.8-3.9,1.44-8.25,5.25-5.38.05.04.1.08.13.14Z"/>
+          <path class="cls-97" d="M1141.07,661.63c2.8,3.9-1.44,8.25-5.25,5.38-.05-.04-.1-.08-.13-.14-2.8-3.9,1.44-8.25,5.25-5.38.05.04.1.08.13.14Z"/>
+          <path class="cls-97" d="M876.21,690.12c2.8,3.9-1.44,8.25-5.25,5.38-.05-.04-.1-.08-.13-.14-2.8-3.9,1.44-8.25,5.25-5.38.05.04.1.08.13.14Z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

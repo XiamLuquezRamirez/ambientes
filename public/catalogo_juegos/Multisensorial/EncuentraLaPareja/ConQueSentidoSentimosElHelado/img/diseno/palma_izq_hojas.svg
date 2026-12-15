@@ -1,0 +1,432 @@
+<?xml version="1.0" ?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="270" height="440" viewBox="60 150 270 440">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #b7ab7d;
+        stroke-width: .62px;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4 {
+        fill: none;
+      }
+
+      .cls-1, .cls-3, .cls-5, .cls-4 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-6 {
+        fill: #dda78a;
+      }
+
+      .cls-7 {
+        fill: #88afc4;
+      }
+
+      .cls-8 {
+        clip-path: url(#clippath-21);
+      }
+
+      .cls-9 {
+        fill: #07b4a1;
+      }
+
+      .cls-10 {
+        fill: #6b8484;
+      }
+
+      .cls-11 {
+        clip-path: url(#clippath-6);
+      }
+
+      .cls-12 {
+        clip-path: url(#clippath-7);
+      }
+
+      .cls-13 {
+        clip-path: url(#clippath-17);
+      }
+
+      .cls-14 {
+        fill: #d7f6ff;
+      }
+
+      .cls-15 {
+        fill: #d8ceb3;
+      }
+
+      .cls-16 {
+        clip-path: url(#clippath-15);
+      }
+
+      .cls-17 {
+        clip-path: url(#clippath-18);
+      }
+
+      .cls-18 {
+        clip-path: url(#clippath-4);
+      }
+
+      .cls-19 {
+        fill: #04b3a4;
+      }
+
+      .cls-20 {
+        fill: #58bfd1;
+      }
+
+      .cls-21 {
+        clip-path: url(#clippath-22);
+      }
+
+      .cls-22 {
+        fill: #43646c;
+      }
+
+      .cls-23 {
+        clip-path: url(#clippath-23);
+      }
+
+      .cls-24 {
+        fill: #9fc9d2;
+      }
+
+      .cls-25 {
+        mix-blend-mode: multiply;
+        opacity: .6;
+      }
+
+      .cls-25, .cls-26, .cls-5 {
+        fill: #cde8f2;
+      }
+
+      .cls-27 {
+        clip-path: url(#clippath-9);
+      }
+
+      .cls-28 {
+        fill: #4d7984;
+      }
+
+      .cls-29 {
+        clip-path: url(#clippath-10);
+      }
+
+      .cls-30 {
+        fill: #6a8e99;
+      }
+
+      .cls-31 {
+        fill: #f38e1f;
+      }
+
+      .cls-32 {
+        fill: #e0c689;
+      }
+
+      .cls-33, .cls-34 {
+        fill: #fff;
+      }
+
+      .cls-35 {
+        clip-path: url(#clippath-25);
+      }
+
+      .cls-36 {
+        fill: #e40537;
+      }
+
+      .cls-37 {
+        opacity: .58;
+      }
+
+      .cls-37, .cls-38 {
+        fill: #d0700d;
+      }
+
+      .cls-34, .cls-39 {
+        opacity: .5;
+      }
+
+      .cls-40 {
+        clip-path: url(#clippath-11);
+      }
+
+      .cls-41 {
+        fill: #6bdfe8;
+      }
+
+      .cls-42 {
+        fill: #85acb5;
+      }
+
+      .cls-43 {
+        fill: #70505d;
+      }
+
+      .cls-3 {
+        stroke: #d0700d;
+      }
+
+      .cls-3, .cls-4 {
+        stroke-width: 1.04px;
+      }
+
+      .cls-44 {
+        fill: #fff6ed;
+      }
+
+      .cls-45 {
+        fill: #e85754;
+      }
+
+      .cls-46 {
+        clip-path: url(#clippath-1);
+      }
+
+      .cls-47 {
+        opacity: .63;
+      }
+
+      .cls-48 {
+        fill: #f68e97;
+      }
+
+      .cls-49 {
+        isolation: isolate;
+      }
+
+      .cls-50 {
+        clip-path: url(#clippath-5);
+      }
+
+      .cls-51 {
+        clip-path: url(#clippath-20);
+      }
+
+      .cls-52 {
+        fill: #e5332a;
+      }
+
+      .cls-53 {
+        fill: #2ac4ae;
+      }
+
+      .cls-54 {
+        clip-path: url(#clippath-8);
+      }
+
+      .cls-55 {
+        fill: #36cde2;
+      }
+
+      .cls-56 {
+        fill: #c11b1b;
+      }
+
+      .cls-57 {
+        fill: #fffaf3;
+      }
+
+      .cls-5 {
+        stroke: #6ba1a8;
+        stroke-width: .73px;
+      }
+
+      .cls-58 {
+        clip-path: url(#clippath-3);
+      }
+
+      .cls-59 {
+        fill: #f73065;
+      }
+
+      .cls-60 {
+        fill: #badde8;
+      }
+
+      .cls-61 {
+        fill: #90bfd1;
+      }
+
+      .cls-62 {
+        fill: #337faf;
+      }
+
+      .cls-63 {
+        clip-path: url(#clippath-12);
+      }
+
+      .cls-4 {
+        stroke: #d08337;
+      }
+
+      .cls-64 {
+        clip-path: url(#clippath-14);
+      }
+
+      .cls-65 {
+        fill: #b2002f;
+      }
+
+      .cls-66 {
+        fill: #2e2e39;
+      }
+
+      .cls-67 {
+        fill: #4b5d75;
+      }
+
+      .cls-68 {
+        clip-path: url(#clippath-19);
+      }
+
+      .cls-69 {
+        fill: #f1ead4;
+      }
+
+      .cls-70 {
+        fill: #ead9c5;
+      }
+
+      .cls-71 {
+        fill: #2c272e;
+      }
+
+      .cls-72 {
+        opacity: .45;
+      }
+
+      .cls-73 {
+        fill: #b7d4da;
+      }
+
+      .cls-74 {
+        fill: #007578;
+      }
+
+      .cls-75 {
+        fill: url(#Degradado_sin_nombre_10);
+      }
+
+      .cls-76 {
+        fill: #964f0f;
+      }
+
+      .cls-77 {
+        opacity: .3;
+      }
+
+      .cls-78 {
+        fill: #fab3af;
+      }
+
+      .cls-79 {
+        fill: #f5b262;
+      }
+
+      .cls-80 {
+        opacity: .7;
+      }
+
+      .cls-81 {
+        clip-path: url(#clippath-16);
+      }
+
+      .cls-82 {
+        clip-path: url(#clippath-2);
+      }
+
+      .cls-83 {
+        fill: #86a3b1;
+      }
+
+      .cls-84 {
+        fill: #ea7340;
+      }
+
+      .cls-85 {
+        fill: #fdc5c4;
+      }
+
+      .cls-86 {
+        fill: #38384c;
+      }
+
+      .cls-87 {
+        fill: #e22423;
+      }
+
+      .cls-88 {
+        clip-path: url(#clippath-13);
+      }
+
+      .cls-89 {
+        fill: #26262d;
+      }
+
+      .cls-90 {
+        fill: #fdcc8a;
+      }
+
+      .cls-91 {
+        fill: #309aa9;
+      }
+
+      .cls-92 {
+        fill: #62c4e6;
+      }
+
+      .cls-93 {
+        clip-path: url(#clippath-24);
+      }
+
+      .cls-94 {
+        clip-path: url(#clippath);
+      }
+
+      .cls-95 {
+        fill: #b7ab7d;
+      }
+
+      .cls-96 {
+        fill: #5e7e8b;
+      }
+
+      .cls-97 {
+        fill: #434253;
+      }
+
+      .cls-98 {
+        fill: #662817;
+      }
+    </style>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </defs>
+  
+<g><path class="cls-53" d="M173.93,175.12c11.07,24.69,22.04,49.51,14.66,98.82,13.67-18.64,16.38-36.4,16.22-53.94l-5.13,2.68c-.21.11-.45-.11-.35-.33l4.22-9.63c-.19-7.07-4.34-18.75-8.29-21.31l-1.34,3.07c-.11.24-.47.18-.49-.08l-.43-6.03c-3.54-6.23-11.67-11.77-19.07-13.24Z"/><path class="cls-53" d="M188.2,274.08c9.49-19.1,19.44-37.58,34.65-48.82,5.98-4.42,12.9-7.37,20.14-9.09,13.18-3.13,25.56-3.06,36.95,1.07-9.48,25.36-47.9,41.92-91.74,56.84Z"/><path class="cls-53" d="M303.94,344.13c-24.94-34.06-65.94-69.15-115.73-70.04,24.89-8.36,50.22-15.38,80.25-8.29l-1.66,7.85c-.12.55.5.96.96.64l6.32-4.37c7.85,2.08,18.68,11.91,21.63,19.9l-11.11,6.97c-.47.3-.35,1.02.2,1.14l17.25,3.65c4.74,6.55,7.66,29.42,1.88,42.56Z"/><path class="cls-53" d="M81.33,188.32c34.34-10.7,58.91-9.76,77.89,7.6,19.88,19.22,28.91,46.89,28.98,78.17-10.55-34.95-40.46-64.98-106.87-85.77Z"/><path class="cls-9" d="M188.2,274.08c6.08-24.51,5.6-42.67-7.89-48.23-23.32-9.55-50.29,12.84-77.73,39.32,32.88-15.03,62.94-18.33,85.62,8.91Z"/><path class="cls-9" d="M246.7,369.44c6.12-25.46,10.47-49.24,9.33-67.88l-7.48-3.28c-.44-.19-.35-.85.13-.91l7.9-1.05c.27-9.43-2.55-22.77-6.71-26.42l-7.35,3.37c-.42.19-.85-.27-.61-.68l4.72-7.95c-15.28-16.28-36.05-7.14-58.43,9.43,32.9,1.02,53.93,29.29,58.5,95.36Z"/></g></svg>

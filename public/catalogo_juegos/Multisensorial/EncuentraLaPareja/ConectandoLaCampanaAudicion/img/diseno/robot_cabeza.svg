@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 413.31 645.63">
+  <defs>
+    <style>
+      .cls-1 {
+        opacity: .2;
+      }
+
+      .cls-1, .cls-2 {
+        fill: #fff;
+      }
+
+      .cls-3 {
+        fill: #537080;
+      }
+
+      .cls-4 {
+        opacity: .55;
+      }
+
+      .cls-4, .cls-5 {
+        mix-blend-mode: multiply;
+      }
+
+      .cls-6 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-7 {
+        opacity: .29;
+      }
+
+      .cls-8 {
+        fill: url(#linear-gradient-10);
+      }
+
+      .cls-9 {
+        opacity: .3;
+      }
+
+      .cls-9, .cls-10 {
+        fill: #bdf9ff;
+      }
+
+      .cls-9, .cls-10, .cls-11 {
+        mix-blend-mode: screen;
+      }
+
+      .cls-10, .cls-5, .cls-11 {
+        opacity: .5;
+      }
+
+      .cls-12 {
+        fill: #a4c0d0;
+      }
+
+      .cls-13 {
+        fill: url(#linear-gradient-4);
+      }
+
+      .cls-14 {
+        fill: url(#linear-gradient-3);
+      }
+
+      .cls-15 {
+        fill: #8395b3;
+      }
+
+      .cls-16 {
+        fill: url(#linear-gradient-5);
+      }
+
+      .cls-17 {
+        fill: #3d4e57;
+      }
+
+      .cls-18 {
+        isolation: isolate;
+      }
+
+      .cls-19 {
+        fill: url(#linear-gradient-8);
+      }
+
+      .cls-20 {
+        opacity: .15;
+      }
+
+      .cls-21 {
+        fill: #c04219;
+      }
+
+      .cls-5 {
+        fill: #664d66;
+      }
+
+      .cls-22 {
+        fill: url(#linear-gradient-7);
+      }
+
+      .cls-23 {
+        fill: url(#linear-gradient-9);
+      }
+
+      .cls-24 {
+        fill: #cc8316;
+      }
+
+      .cls-11 {
+        fill: url(#linear-gradient-11);
+      }
+
+      .cls-25 {
+        fill: url(#linear-gradient-6);
+      }
+
+      .cls-26 {
+        fill: #f8ab35;
+      }
+
+      .cls-27 {
+        fill: #ffdfb0;
+      }
+
+      .cls-28 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-29 {
+        fill: #173247;
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="268.86" y1="587.48" x2="268.86" y2="281.33" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a39ab0"/>
+      <stop offset=".98" stop-color="#504761"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="145.56" x2="145.56" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-3" x1="145.57" y1="585.72" x2="145.57" y2="470.61" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#786e83"/>
+      <stop offset=".98" stop-color="#231e2e"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-4" x1="268.89" x2="268.89" xlink:href="#linear-gradient-3"/>
+    <linearGradient id="linear-gradient-5" x1="148.43" y1="511.2" x2="267.88" y2="511.2" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-6" x1="226.51" y1="511.2" x2="267.88" y2="511.2" xlink:href="#linear-gradient-3"/>
+    <linearGradient id="linear-gradient-7" x1="224.74" x2="224.74" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-8" x1="224.72" x2="224.72" xlink:href="#linear-gradient-3"/>
+    <linearGradient id="linear-gradient-9" x1="206.65" y1="615.94" x2="206.65" y2="235.09" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-10" x1="123.11" y1="429.46" x2="290.68" y2="429.46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffbd00"/>
+      <stop offset="1" stop-color="#ff7f00"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-11" x1="123.12" y1="419.17" x2="239.05" y2="419.17" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b6ffff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+  </defs>
+  <g class="cls-18">
+    <g id="Capa_1" data-name="Capa 1">
+      <g>
+          <g>
+            <rect class="cls-29" x="202.21" y="69.78" width="7.32" height="17.28"/>
+            <path class="cls-26" d="M205.87,43c-8.85,0-16.02,7.17-16.02,16.02s7.17,16.02,16.02,16.02,16.02-7.17,16.02-16.02-7.17-16.02-16.02-16.02Z"/>
+            <path class="cls-27" d="M197.69,47.53c-3.26,2.19-4.63,5.87-3.05,8.21,1.58,2.35,5.5,2.48,8.76.29,3.26-2.19,4.63-5.87,3.05-8.21-1.58-2.35-5.5-2.48-8.76-.29Z"/>
+          </g>
+          <g>
+            <rect class="cls-12" x="122.79" y="79.48" width="165.92" height="130.54" rx="16.83" ry="16.83"/>
+            <path class="cls-15" d="M281.55,82.54c.4,1.43.61,2.94.61,4.5v96.88c0,9.3-7.54,16.83-16.83,16.83h-132.26c-3.6,0-6.93-1.13-9.66-3.05,1.97,7.11,8.48,12.33,16.22,12.33h132.26c9.3,0,16.83-7.54,16.83-16.83v-96.88c0-5.7-2.83-10.73-7.17-13.78Z"/>
+            <rect class="cls-29" x="136.83" y="98.67" width="137.86" height="92.18" rx="16.83" ry="16.83"/>
+            <rect class="cls-29" x="192.46" y="210.03" width="26.59" height="8.54"/>
+          </g>
+          <g>
+            <rect class="cls-12" x="109.85" y="83.98" width="6.71" height="51.51"/>
+            <rect class="cls-29" x="114.38" y="128.74" width="8.41" height="41.26"/>
+            <path class="cls-26" d="M97.3,149.38c0,.45.01.9.05,1.35.62,9.82,8,17.56,17.03,17.56v-37.82c-9.44,0-17.08,8.46-17.08,18.91Z"/>
+            <path class="cls-26" d="M113.07,70.39c-3.75,0-6.79,4.13-6.79,9.23s3.04,9.23,6.79,9.23,6.79-4.13,6.79-9.23-3.04-9.23-6.79-9.23Z"/>
+            <path class="cls-27" d="M105.47,134.53c-2.63,1.77-3.73,4.74-2.46,6.63,1.27,1.89,4.44,2,7.07.23,2.63-1.77,3.73-4.74,2.46-6.63-1.27-1.89-4.44-2-7.07-.23Z"/>
+            <path class="cls-24" d="M97.35,150.72c.62,9.82,8,17.56,17.03,17.56v-15.13c-5.84,2.72-12.68.02-17.03-2.43Z"/>
+          </g>
+          <g>
+            <rect class="cls-12" x="294.96" y="83.98" width="6.71" height="51.51"/>
+            <rect class="cls-29" x="288.72" y="128.74" width="8.41" height="41.26"/>
+            <path class="cls-26" d="M297.13,130.47v37.82c9.03,0,16.42-7.75,17.03-17.56.04-.44.05-.9.05-1.35,0-10.45-7.64-18.91-17.08-18.91Z"/>
+            <path class="cls-26" d="M298.45,70.39c-3.75,0-6.79,4.13-6.79,9.23s3.04,9.23,6.79,9.23,6.79-4.13,6.79-9.23-3.04-9.23-6.79-9.23Z"/>
+            <path class="cls-27" d="M306.05,134.53c-2.63-1.77-5.8-1.66-7.07.23-1.27,1.89-.17,4.86,2.46,6.63,2.63,1.77,5.8,1.66,7.07-.23,1.27-1.89.17-4.86-2.46-6.63Z"/>
+            <path class="cls-24" d="M297.13,153.16v15.13c9.03,0,16.42-7.75,17.03-17.56-4.36,2.45-11.19,5.15-17.03,2.43Z"/>
+          </g>
+      </g>
+    </g>
+  </g>
+</svg>

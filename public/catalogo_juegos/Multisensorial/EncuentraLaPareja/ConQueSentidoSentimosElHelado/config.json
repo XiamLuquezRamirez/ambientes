@@ -52,14 +52,14 @@
     },
     "helado": {
       "tipo": "estimulo",
-      "img": "img/helado.svg",
+      "img": "img/diseno/cono_helado.svg",
       "nombre": "Helado",
       "idle": "gotea",
       "sonidoIdle": "miamMiam"
     },
     "sol": {
       "tipo": "estimulo",
-      "img": "img/sol.svg",
+      "img": "img/diseno/sol.svg",
       "nombre": "Sol",
       "idle": "brilla",
       "sonidoIdle": "shineGlimmer"

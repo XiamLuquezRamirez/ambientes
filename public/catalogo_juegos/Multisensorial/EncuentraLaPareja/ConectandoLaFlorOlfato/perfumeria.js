@@ -38,12 +38,35 @@
 
     function rg(i) { var x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
 
+    var DIR = 'img/diseno/';
+    var ARTE = { w: 1280, h: 800 };
+    // Cada aroma lleva un pote del diseño (caja del dibujo dentro de su lienzo de 500, y alto relativo).
+    var POTES = {
+        pote2: { n: 'pote2', alto: 0.95, c: [202, 157, 297, 342] },
+        pote1: { n: 'pote1', alto: 1.0, c: [181, 132, 318, 367] },
+        pote4: { n: 'pote4', alto: 1.0, c: [165, 118, 334, 381] },
+        pote3: { n: 'pote3', alto: 1.25, c: [192, 86, 307, 413] }
+    };
+    function aclarar(col) { var r = (col >> 16) & 255, g = (col >> 8) & 255, b = col & 255; r += (255 - r) * 0.25; g += (255 - g) * 0.25; b += (255 - b) * 0.25; return (Math.round(r) << 16) | (Math.round(g) << 8) | Math.round(b); }
+
     var escena = {
+        preload: function () {
+            var C = this.load;
+            C.svg('perf_fondo', DIR + 'fondo.svg', { width: 1920, height: 1200 });
+            C.svg('perf_papel', DIR + 'papel.svg', { width: 512, height: 512 });
+            C.svg('perf_cono', DIR + 'cono.svg', { width: 256, height: 256 });
+            C.svg('perf_tubo', DIR + 'frasco.svg', { width: 512, height: 512 });
+            ['pote1', 'pote2', 'pote3', 'pote4'].forEach(function (n) { C.svg('perf_' + n, DIR + n + '.svg', { width: 256, height: 256 }); });
+            for (var i = 1; i <= 5; i++) C.svg('perf_mar' + i, DIR + 'mariposa' + i + '.svg', { width: 160, height: 160 });
+        },
+
         create: function () {
             var scene = this;
             this.modo = '';
-            this.contFondo = 0;
             this.sellos = {};
+            // En cada partida cada aroma se guarda en un pote distinto: no se aprende por la forma del frasco.
+            var potes = U.mezclar(['pote1', 'pote2', 'pote3', 'pote4']);
+            this.poteDe = { flor: potes[0], limon: potes[1], fresa: potes[2], helado: potes[3] };
             this.destila = 0;
             this.parts = [];
             this.polvo = [];
@@ -51,100 +74,52 @@
             this.dibujarFondo();
             this.crearSellos();
             this.alambiqueG = this.add.graphics().setDepth(6);
-            this.frascoG = this.add.graphics().setDepth(8);
+            this.tuboImg = this.add.image(0, 0, 'perf_tubo').setDepth(8).setVisible(false);
+            this.frascoG = this.add.graphics().setDepth(9);
             this.hojaG = this.add.graphics().setDepth(11);
             this.fxG = this.add.graphics().setDepth(36);
             this.polvoG = this.add.graphics().setDepth(5);
             this.luzG = this.add.graphics().setDepth(4);
+            this.mariposas = [];
+            for (var b = 0; b < 3; b++) this.mariposas.push({ s: this.add.image(0, 0, 'perf_mar' + (b * 2 % 5 + 1)).setDepth(3), f: b * 2.1 + 0.7 });
             this.slip = null;
             this.scale.on('resize', function () { scene.dibujarFondo(); scene.ubicar(); });
         },
 
+        /** Encaje del dibujo 1280×800 en la pantalla (cubre sin deformar). */
+        marco: function () {
+            var w = this.scale.width, h = this.scale.height, k = Math.max(w / ARTE.w, h / ARTE.h);
+            return { k: k, ox: (w - ARTE.w * k) / 2, oy: (h - ARTE.h * k) / 2 };
+        },
+
         m: function () {
-            var w = this.scale.width, h = this.scale.height;
-            var mesaY = h * 0.78, card = Math.min(h * 0.12, w * 0.085);
-            var sw = Math.min(w * 0.2, 250);
+            var w = this.scale.width, h = this.scale.height, f = this.marco(), k = f.k;
+            var X = function (a) { return f.ox + a * k; }, Y = function (a) { return f.oy + a * k; };
+            var card = Math.min(h * 0.12, w * 0.085), sw = Math.min(w * 0.2, 250);
+            // Tubo de ensayo del diseño bajo la gota del alambique (frasco de destilado y probeta de la receta).
+            var tb = Y(430), tt = Y(648), tk = (tt - tb) / 355;
+            var tubo = { x: X(589), top: tb, bot: tt, t: tk, iw: 58.9 * tk, rim: tt - 372 * tk, cy: tt - 182 * tk };
             return {
-                w: w, h: h, mesaY: mesaY, card: card,
-                hoja: { x: w * 0.52, y: h * 0.4, w: sw, h: sw * 1.1 },
-                rackY: h * 0.9,
-                alambique: { x: w * 0.21, y: h * 0.5, u: h * 0.17 },
-                manivela: { x: w * 0.21 + h * 0.17 * 1.5, y: h * 0.62, r: h * 0.075 },
-                frasco: { x: w * 0.36, y: mesaY - h * 0.06, w: h * 0.09, h: h * 0.13 },
-                probeta: { x: w * 0.5, y: mesaY - h * 0.15, w: h * 0.1, h: h * 0.3 }
+                w: w, h: h, k: k, X: X, Y: Y, mesaY: Y(630), card: card,
+                hoja: { x: X(835), y: Y(330), w: sw, h: sw * 1.1 },
+                rackY: Y(718), frascoY: Y(645) - h * 0.07,
+                tubo: tubo,
+                alambique: { x: X(275), y: Y(432), u: 140 * k },
+                manivela: { x: X(478), y: Y(470), r: 56 * k },
+                frasco: { x: tubo.x, y: (tb + tt) / 2, w: tubo.iw, h: tt - tb },
+                probeta: { x: tubo.x, y: (tb + tt) / 2, w: tubo.iw, h: tt - tb }
             };
         },
         rackX: function (i) { var m = this.m(); return m.w * 0.3 + i * (m.w * 0.48 / 4); },
+        /** Casilla de la hoja donde se estampa el sello. */
+        casilla: function () { var H = this.m().hoja, t = H.h / 374; return { x: H.x + 6 * t, y: H.y + 73.5 * t }; },
 
-        /* ── Escenario: la perfumería ──────────────────────────── */
+        /* ── Escenario: el laboratorio de la perfumería (arte del diseño) ───────── */
 
         dibujarFondo: function () {
-            var m = this.m(), w = m.w, h = m.h, mesaY = m.mesaY;
-            var clave = 'perf_fondo_' + (this.contFondo++);
-            var t = this.textures.createCanvas(clave, Math.max(2, Math.ceil(w)), Math.max(2, Math.ceil(h)));
-            var c = t.getContext();
-            var rr = function (x, y, ww, hh, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, ww, hh, r); else c.rect(x, y, ww, hh); };
-            // Pared: papel pintado con óvalos y zócalo de madera.
-            var g = c.createLinearGradient(0, 0, 0, mesaY); g.addColorStop(0, '#e9dcc0'); g.addColorStop(1, '#d3c19a'); c.fillStyle = g; c.fillRect(0, 0, w, h);
-            c.fillStyle = 'rgba(120,150,120,0.16)';
-            for (var yy = 20; yy < mesaY; yy += 56) for (var xx = 20 + ((yy / 56) % 2) * 28; xx < w; xx += 56) { c.beginPath(); c.ellipse(xx, yy, 9, 15, 0, 0, 6.2832); c.fill(); c.beginPath(); c.ellipse(xx, yy, 3, 5, 0, 0, 6.2832); c.fillStyle = 'rgba(160,110,60,0.22)'; c.fill(); c.fillStyle = 'rgba(120,150,120,0.16)'; }
-            c.fillStyle = '#5a3a22'; c.fillRect(0, mesaY - h * 0.1, w, h * 0.1);
-            c.fillStyle = 'rgba(255,230,190,0.18)'; c.fillRect(0, mesaY - h * 0.1, w, 4);
-            c.strokeStyle = 'rgba(0,0,0,0.3)'; c.lineWidth = 2; for (var p = 0; p < 12; p++) { c.beginPath(); c.moveTo(p * w / 12, mesaY - h * 0.1); c.lineTo(p * w / 12, mesaY); c.stroke(); }
-            // Frascos de cristal sobre un estante.
-            var botella = function (bx, by, bw, bh, col, tipo, seed) {
-                c.save(); c.shadowColor = 'rgba(40,20,5,0.45)'; c.shadowBlur = 8; c.shadowOffsetX = 3; c.shadowOffsetY = 4;
-                var gv = c.createLinearGradient(bx, 0, bx + bw, 0); gv.addColorStop(0, 'rgba(255,255,255,0.55)'); gv.addColorStop(0.3, 'rgba(210,235,240,0.4)'); gv.addColorStop(1, 'rgba(120,150,160,0.5)');
-                c.fillStyle = gv;
-                if (tipo === 0) { c.beginPath(); c.arc(bx + bw / 2, by + bh * 0.62, bw * 0.5, 0, 6.2832); c.fill(); c.fillRect(bx + bw * 0.38, by, bw * 0.24, bh * 0.3); }
-                else if (tipo === 1) { rr(bx, by + bh * 0.2, bw, bh * 0.8, 6); c.fill(); c.fillRect(bx + bw * 0.34, by, bw * 0.32, bh * 0.22); }
-                else { c.beginPath(); c.moveTo(bx + bw * 0.4, by); c.lineTo(bx + bw * 0.6, by); c.lineTo(bx + bw * 0.66, by + bh * 0.35); c.quadraticCurveTo(bx + bw, by + bh * 0.5, bx + bw, by + bh); c.lineTo(bx, by + bh); c.quadraticCurveTo(bx, by + bh * 0.5, bx + bw * 0.34, by + bh * 0.35); c.closePath(); c.fill(); }
-                c.restore();
-                c.fillStyle = col; c.globalAlpha = 0.85; var nv = 0.25 + rg(seed) * 0.4; rr(bx + bw * 0.12, by + bh * (1 - nv) - 3, bw * 0.76, bh * nv, 5); c.fill(); c.globalAlpha = 1;
-                c.fillStyle = 'rgba(255,255,255,0.7)'; rr(bx + bw * 0.16, by + bh * 0.3, bw * 0.1, bh * 0.45, 4); c.fill();
-                c.fillStyle = '#b5772f'; rr(bx + bw * 0.36, by - bh * 0.1, bw * 0.28, bh * 0.14, 3); c.fill();
-                c.fillStyle = '#f4ead2'; rr(bx + bw * 0.18, by + bh * 0.52, bw * 0.64, bh * 0.2, 3); c.fill();
-            };
-            var estante = function (ex, ey, ew, n, off) {
-                c.save(); c.shadowColor = 'rgba(40,20,5,0.55)'; c.shadowBlur = 10; c.shadowOffsetY = 7; c.fillStyle = '#7a4f2a'; c.fillRect(ex, ey, ew, 13); c.restore();
-                c.fillStyle = '#a06c3c'; c.fillRect(ex, ey, ew, 4);
-                var cols = ['#f783ac', '#ffd43b', '#74c0fc', '#b2f2bb', '#d0a0ff', '#ff922b', '#ff6b6b', '#63e6be'];
-                for (var i = 0; i < n; i++) { var bw = 30 + rg(i + off) * 18, bh = 50 + rg(i + off + 5) * 34; botella(ex + 14 + i * (ew - 40) / n, ey - bh, bw, bh, cols[(i + off) % 8], (i + off) % 3, i + off); }
-            };
-            estante(w * 0.02, h * 0.22, w * 0.3, 6, 0); estante(w * 0.02, h * 0.4, w * 0.3, 6, 6); estante(w * 0.02, h * 0.58, w * 0.3, 6, 12);
-            estante(w * 0.66, h * 0.52, w * 0.28, 5, 3);
-            // Ventana arqueada con luz de la mañana.
-            var vx = w * 0.7, vy = h * 0.06, vw = Math.min(w * 0.17, 230), vh = h * 0.36;
-            c.save(); c.shadowColor = 'rgba(0,0,0,0.4)'; c.shadowBlur = 14; c.shadowOffsetY = 6; c.fillStyle = '#7a4f2a'; c.beginPath(); c.moveTo(vx - 10, vy + vh); c.lineTo(vx - 10, vy + vw / 2); c.arc(vx + vw / 2, vy + vw / 2, vw / 2 + 10, Math.PI, 0); c.lineTo(vx + vw + 10, vy + vh); c.fill(); c.restore();
-            var cg = c.createLinearGradient(0, vy, 0, vy + vh); cg.addColorStop(0, '#ffe9a8'); cg.addColorStop(0.5, '#bfe6ff'); cg.addColorStop(1, '#8ccf7a');
-            c.fillStyle = cg; c.beginPath(); c.moveTo(vx, vy + vh); c.lineTo(vx, vy + vw / 2); c.arc(vx + vw / 2, vy + vw / 2, vw / 2, Math.PI, 0); c.lineTo(vx + vw, vy + vh); c.fill();
-            c.fillStyle = 'rgba(255,255,255,0.8)'; c.beginPath(); c.arc(vx + vw * 0.3, vy + vh * 0.35, 14, 0, 6.2832); c.arc(vx + vw * 0.43, vy + vh * 0.32, 18, 0, 6.2832); c.arc(vx + vw * 0.56, vy + vh * 0.36, 13, 0, 6.2832); c.fill();
-            c.strokeStyle = '#5c3a1e'; c.lineWidth = 6; c.beginPath(); c.moveTo(vx + vw / 2, vy); c.lineTo(vx + vw / 2, vy + vh); c.moveTo(vx, vy + vh * 0.55); c.lineTo(vx + vw, vy + vh * 0.55); c.stroke();
-            c.fillStyle = '#6b4526'; c.fillRect(vx - 14, vy + vh, vw + 28, 10);
-            // Hierbas y flores secas colgadas.
-            for (var k = 0; k < 7; k++) { var hx = w * (0.36 + k * 0.045), hh = 40 + rg(k + 30) * 50; c.strokeStyle = '#6b4526'; c.lineWidth = 2; c.beginPath(); c.moveTo(hx, 0); c.lineTo(hx, h * 0.07); c.stroke(); c.fillStyle = ['#c2255c', '#e8590c', '#74b816', '#7048e8'][k % 4]; c.beginPath(); c.ellipse(hx, h * 0.07 + hh * 0.5, 8, hh * 0.5, 0, 0, 6.2832); c.fill(); }
-            // Mostrador de madera con tablero, remate de latón y cajones.
-            var mg = c.createLinearGradient(0, mesaY, 0, h); mg.addColorStop(0, '#b27a44'); mg.addColorStop(0.15, '#8f5e32'); mg.addColorStop(1, '#5a3a1e');
-            c.fillStyle = mg; c.fillRect(0, mesaY, w, h - mesaY);
-            for (var q = 0; q < 70; q++) { c.strokeStyle = 'rgba(' + (rg(q) > 0.5 ? '0,0,0' : '255,230,190') + ',' + (0.05 + rg(q + 3) * 0.08) + ')'; c.lineWidth = 1 + rg(q + 5) * 1.5; c.beginPath(); var y2 = mesaY + 6 + rg(q) * h * 0.04; var x1 = rg(q + 1) * w; c.moveTo(x1, y2); c.bezierCurveTo(x1 + 60, y2 - 1, x1 + 120, y2 + 2, x1 + 100 + rg(q + 2) * 200, y2); c.stroke(); }
-            var latonG = c.createLinearGradient(0, mesaY, 0, mesaY + 10); latonG.addColorStop(0, '#f6d77a'); latonG.addColorStop(1, '#a97e23'); c.fillStyle = latonG; c.fillRect(0, mesaY + h * 0.045, w, 7);
-            c.fillStyle = 'rgba(0,0,0,0.18)'; c.fillRect(0, mesaY + h * 0.052, w, 6);
-            for (var d = 0; d < 6; d++) { var dx = w * (0.04 + d * 0.16); c.fillStyle = 'rgba(0,0,0,0.18)'; rr(dx, mesaY + h * 0.075, w * 0.13, h * 0.12, 6); c.fill(); c.strokeStyle = 'rgba(255,220,160,0.25)'; c.lineWidth = 2; c.stroke(); c.fillStyle = latonG; c.beginPath(); c.arc(dx + w * 0.065, mesaY + h * 0.135, 7, 0, 6.2832); c.fill(); }
-            // Balanza de latón y mortero sobre el mostrador.
-            c.save(); c.shadowColor = 'rgba(0,0,0,0.45)'; c.shadowBlur = 8; c.shadowOffsetY = 5;
-            c.fillStyle = latonG; c.fillRect(w * 0.052, mesaY - h * 0.1, 8, h * 0.1); c.fillRect(w * 0.025, mesaY - 8, w * 0.065, 8); c.fillRect(w * 0.02, mesaY - h * 0.1, w * 0.075, 5);
-            c.strokeStyle = '#a97e23'; c.lineWidth = 2; c.beginPath(); c.moveTo(w * 0.025, mesaY - h * 0.095); c.lineTo(w * 0.015, mesaY - h * 0.03); c.moveTo(w * 0.09, mesaY - h * 0.095); c.lineTo(w * 0.1, mesaY - h * 0.03); c.stroke(); c.beginPath(); c.ellipse(w * 0.015, mesaY - h * 0.03, 18, 5, 0, 0, 6.2832); c.ellipse(w * 0.1, mesaY - h * 0.03, 18, 5, 0, 0, 6.2832); c.stroke();
-            c.fillStyle = '#d8d2c4'; c.beginPath(); c.moveTo(w * 0.86, mesaY - 36); c.lineTo(w * 0.93, mesaY - 36); c.lineTo(w * 0.915, mesaY); c.lineTo(w * 0.875, mesaY); c.fill(); c.fillStyle = '#6b4526'; c.save(); c.translate(w * 0.905, mesaY - 34); c.rotate(0.5); c.fillRect(-5, -52, 10, 56); c.restore();
-            c.restore();
-            // Gancho del pedido y viñeta.
-            var hx2 = w * 0.52; c.fillStyle = latonG; c.beginPath(); c.arc(hx2, m.hoja.y - m.hoja.h / 2 - 14, 8, 0, 6.2832); c.fill();
-            var v = c.createRadialGradient(w / 2, h * 0.5, h * 0.4, w / 2, h * 0.5, w * 0.72); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(50,25,5,0.45)'); c.fillStyle = v; c.fillRect(0, 0, w, h);
-            for (var gn = 0; gn < 700; gn++) { c.fillStyle = 'rgba(255,255,255,' + (0.02 + rg(gn) * 0.03) + ')'; c.fillRect(rg(gn + 1) * w, rg(gn + 2) * h, 2, 2); }
-            t.refresh();
-            var vieja = this.fondoImg, claveVieja = this.fondoClave;
-            this.fondoImg = this.add.image(0, 0, clave).setOrigin(0, 0).setDepth(1);
-            this.fondoClave = clave;
-            if (vieja) { vieja.destroy(); if (claveVieja && this.textures.exists(claveVieja)) this.textures.remove(claveVieja); }
+            var f = this.marco();
+            if (!this.fondoImg || !this.fondoImg.active) this.fondoImg = this.add.image(0, 0, 'perf_fondo').setOrigin(0, 0).setDepth(1);
+            this.fondoImg.setPosition(f.ox, f.oy).setDisplaySize(ARTE.w * f.k, ARTE.h * f.k);
         },
 
         /* ── Sellos de madera con el dibujo de cada órgano ─────── */
@@ -194,22 +169,15 @@
             var m = this.m(), H = m.hoja;
             if (this.slip && this.slip.active) this.slip.destroy();
             var c = this.add.container(H.x, H.y - 60).setDepth(12);
+            var t = H.h / 374, iy = -H.h * 0.15;
+            c.add(this.add.image(-6 * t, 7 * t, 'perf_papel').setDisplaySize(500 * t, 500 * t));
             var g = this.add.graphics();
-            g.fillStyle(0x000000, 0.3); g.fillRoundedRect(-H.w / 2 + 5, -H.h / 2 + 9, H.w, H.h, 8);
-            g.fillStyle(0xfdf6e3, 1); g.fillRoundedRect(-H.w / 2, -H.h / 2, H.w, H.h, 8);
-            g.fillStyle(0xd9c9a0, 0.5); for (var i = 0; i < 5; i++) g.fillRect(-H.w * 0.4, H.h * (0.08 + i * 0.03) - H.h / 2 + 4, H.w * 0.8, 2);
-            g.lineStyle(3, 0xb28a4a, 1); g.strokeRoundedRect(-H.w / 2 + 8, -H.h / 2 + 8, H.w - 16, H.h - 16, 6);
-            g.fillStyle(0xc2255c, 0.12); g.fillCircle(0, -H.h * 0.08, H.w * 0.34);
+            g.fillStyle(0xc2255c, 0.12); g.fillCircle(0, iy, H.w * 0.32);
             var im;
-            if (id === 'sol') c.add(this.add.image(0, -H.h * 0.08, A().textura(this, 'sol_rayos', 160)).setDisplaySize(H.w * 0.66, H.w * 0.66));
+            if (id === 'sol') c.add(this.add.image(0, iy, A().textura(this, 'sol_rayos', 160)).setDisplaySize(H.w * 0.6, H.w * 0.6));
             c.add(g);
-            if (id === 'tambor') { var d = B.tambor(this, 0, -H.h * 0.08, H.w * 0.6); c.add(d.cont); c.tambor = d; }
-            else { im = this.add.image(0, -H.h * 0.08, A().textura(this, id, 160)).setDisplaySize(H.w * 0.58, H.w * 0.58); c.add(im); c.img = im; }
-            // Casilla donde se pone el sello.
-            var cas = this.add.graphics();
-            cas.lineStyle(3, 0x8a6a2a, 0.8); cas.strokeRoundedRect(-H.w * 0.34, H.h * 0.2, H.w * 0.68, H.h * 0.24, 8);
-            cas.lineStyle(1, 0x8a6a2a, 0.5); cas.lineBetween(-H.w * 0.28, H.h * 0.38, H.w * 0.28, H.h * 0.38);
-            c.add(cas);
+            if (id === 'tambor') { var d = B.tambor(this, 0, iy, H.w * 0.56); c.add(d.cont); c.tambor = d; }
+            else { im = this.add.image(0, iy, A().textura(this, id, 160)).setDisplaySize(H.w * 0.54, H.w * 0.54); c.add(im); c.img = im; }
             c.id = id;
             c.senal = function () { /* efecto del pedido */ };
             this.slip = c;
@@ -223,7 +191,7 @@
                 var cur = null, dx = 0, dy = 0;
                 var pista = U.crearPista(scene, 9000, function (cancelado) {
                     var c = scene.sellos[correcto], H = scene.m().hoja;
-                    return scene.ctx.mano({ punto: { x: c.x, y: c.y }, holdMs: 300, cancelado: cancelado, arrastre: { dx: H.x - c.x, dy: (H.y + H.h * 0.3) - c.y, durMs: 1100 } });
+                    return scene.ctx.mano({ punto: { x: c.x, y: c.y }, holdMs: 300, cancelado: cancelado, arrastre: { dx: H.x - c.x, dy: (H.y + H.h * 0.2) - c.y, durMs: 1100 } });
                 });
                 pista.reiniciar();
                 function abajo(p) {
@@ -254,14 +222,14 @@
         estampar: async function (id, ok) {
             var m = this.m(), H = m.hoja, c = this.sellos[id];
             c.enUso = true;
-            var ex = H.x, ey = H.y + H.h * 0.32;
+            var cs = this.casilla(), ex = cs.x, ey = cs.y;
             await U.tween(this, { targets: c, x: ex, y: ey - c.tam * 0.55, scale: 1.15, duration: 260, ease: 'Sine.easeOut' });
             await U.tween(this, { targets: c, y: ey - c.tam * 0.38, scale: 1.0, duration: 90, ease: 'Quad.easeIn' });
             this.cameras.main.shake(70, 0.002);
             K_ruido();
-            var tinta = this.add.image(ex, ey, A().textura(this, TEX_ORGANO[id], 128)).setDisplaySize(H.w * 0.3, H.w * 0.3).setDepth(13).setTint(ok ? TINTA[id] : 0xb02020).setAlpha(0);
+            var tinta = this.add.image(ex, ey, A().textura(this, TEX_ORGANO[id], 128)).setDisplaySize(H.w * 0.22, H.w * 0.22).setDepth(13).setTint(ok ? TINTA[id] : 0xb02020).setAlpha(0);
             this.tweens.add({ targets: tinta, alpha: ok ? 0.85 : 0.7, scale: { from: tinta.scale * 1.3, to: tinta.scale }, duration: 160 });
-            if (id === 'ojo') { var iris = this.add.image(ex, ey, A().textura(this, 'iris', 128)).setDisplaySize(H.w * 0.12, H.w * 0.12).setDepth(13).setTint(ok ? 0x0b3d7a : 0x701010).setAlpha(0); this.tweens.add({ targets: iris, alpha: 0.9, duration: 160 }); if (!ok) this.tweens.add({ targets: iris, alpha: 0, delay: 500, duration: 400, onComplete: function () { iris.destroy(); } }); else tinta.iris = iris; }
+            if (id === 'ojo') { var iris = this.add.image(ex, ey, A().textura(this, 'iris', 128)).setDisplaySize(H.w * 0.09, H.w * 0.09).setDepth(13).setTint(ok ? 0x0b3d7a : 0x701010).setAlpha(0); this.tweens.add({ targets: iris, alpha: 0.9, duration: 160 }); if (!ok) this.tweens.add({ targets: iris, alpha: 0, delay: 500, duration: 400, onComplete: function () { iris.destroy(); } }); else tinta.iris = iris; }
             this.destello = { x: ex, y: ey, t: this.time.now };
             await U.esperar(this, 320);
             await U.tween(this, { targets: c, y: ey - c.tam * 1.1, alpha: 1, duration: 200 });
@@ -354,14 +322,14 @@
         },
 
         embotellar: async function () {
-            var F = this.m().frasco;
+            var T = this.m().tubo;
             U.sfx('dingDingYay');
             this.embotellado = true;
-            U.estallido(this, F.x, F.y - F.h * 0.4, { n: 14, dist: 100, depth: 60 });
+            U.estallido(this, T.x, T.top + (T.bot - T.top) * 0.3, { n: 14, dist: 100, depth: 60 });
             await U.esperar(this, 900);
             // Se destapa el frasco (el corcho salta).
-            this.corcho = this.add.rectangle(F.x, F.y - F.h * 0.62, F.w * 0.3, F.h * 0.14, 0xb5772f).setDepth(9);
-            this.tweens.add({ targets: this.corcho, y: F.y - F.h * 1.8, angle: 220, alpha: 0, duration: 700, ease: 'Quad.easeOut', onComplete: function () { this.targets[0].destroy(); } });
+            this.corcho = this.add.rectangle(T.x, T.rim - 4 * T.t, T.iw * 0.8, 22 * T.t, 0xc9955a).setDepth(10);
+            this.tweens.add({ targets: this.corcho, y: T.rim - (T.bot - T.top) * 0.55, angle: 220, alpha: 0, duration: 700, ease: 'Quad.easeOut', onComplete: function () { this.targets[0].destroy(); } });
             U.sfx('pop');
             await U.esperar(this, 500);
         },
@@ -373,7 +341,7 @@
             this.cono = this.crearCono();
             this.cono.setPosition(m.w * 0.5, m.h * 0.35).setAlpha(0);
             this.tweens.add({ targets: this.cono, alpha: 1, duration: 300 });
-            this.atrapadas = 0; this.metaAroma = 8; this.proxPart = 0; this.parts = [];
+            this.atrapadas = 0; this.metaAroma = Math.round(U.rnd(6, 10)); this.proxPart = 0; this.parts = [];
             this.dijoNota = 0;
             var cv = function (p) { scene.conoMeta = { x: Phaser.Math.Clamp(p.x, 40, m.w - 190), y: Phaser.Math.Clamp(p.y, 110, m.mesaY) }; };
             var abajo = function (p) { scene.pista.reiniciar(); scene.ctx.quitarMano(); cv(p); };
@@ -397,22 +365,15 @@
         },
 
         crearCono: function () {
-            var c = this.add.container(0, 0).setDepth(30);
-            var g = this.add.graphics();
-            g.fillStyle(0x000000, 0.3); g.fillTriangle(-26, -30, 30, -26, 8, 52);
-            var gr = 0xd9953d; g.fillStyle(gr, 1); g.fillTriangle(-30, -34, 26, -30, 4, 48);
-            g.fillStyle(0xf6d77a, 0.7); g.fillTriangle(-30, -34, -8, -32, 2, 40);
-            g.fillStyle(0xb5772f, 1); g.fillEllipse(-2, -32, 58, 22);
-            g.fillStyle(0x4b2e12, 1); g.fillEllipse(-2, -32, 40, 12);
-            g.lineStyle(3, 0x7a4a1a, 1); g.strokeEllipse(-2, -32, 58, 22);
-            c.add(g);
+            var c = this.add.container(0, 0).setDepth(30), t = 80 / 283;
+            c.add(this.add.image(-2, -32 + (250 - 105) * t, 'perf_cono').setDisplaySize(500 * t, 500 * t));
             return c;
         },
 
         nacerParticula: function () {
             var m = this.m(), F = m.frasco;
             var r = Math.random(), tipo = r < 0.62 ? 'aroma' : (r < 0.81 ? 'nota' : 'chispa');
-            var c = this.add.container(F.x + U.rnd(-10, 10), F.y - F.h * 0.7).setDepth(17);
+            var c = this.add.container(F.x + U.rnd(-10, 10), m.tubo.rim - 10 * m.tubo.t).setDepth(17);
             if (tipo === 'aroma') {
                 var g = this.add.graphics(); g.lineStyle(4, 0xc2255c, 1); g.lineBetween(-12, 6, 0, -8); g.lineBetween(0, -8, 12, 6); c.add(g);
                 [[-12, 6, 0xf06595], [0, -8, 0xf783ac], [12, 6, 0xe64980]].forEach(function (a) {
@@ -480,16 +441,13 @@
         /* ── Ronda 3: aroma escondido ──────────────────────────── */
 
         crearFrasco: function (aroma, x, y, col) {
-            var m = this.m(), s = m.h * 0.14;
+            var m = this.m(), s = m.h * 0.14, P = POTES[this.poteDe[aroma]];
             var c = this.add.container(x, y).setDepth(20);
+            var t = s * P.alto / (P.c[3] - P.c[1]);
             var g = this.add.graphics();
-            g.fillStyle(0x000000, 0.25); g.fillEllipse(0, s * 0.52, s * 0.7, s * 0.14);
-            g.fillStyle(0xe8f4f8, 0.55); g.fillCircle(0, s * 0.16, s * 0.4); g.fillRect(-s * 0.1, -s * 0.38, s * 0.2, s * 0.3);
-            g.fillStyle(col, 0.85); g.fillCircle(0, s * 0.2, s * 0.33);
-            g.fillStyle(0xffffff, 0.6); g.fillEllipse(-s * 0.15, s * 0.02, s * 0.1, s * 0.22);
-            g.fillStyle(0xb5772f, 1); g.fillRoundedRect(-s * 0.12, -s * 0.5, s * 0.24, s * 0.14, 3);
-            g.lineStyle(2, 0xffffff, 0.5); g.strokeCircle(0, s * 0.16, s * 0.4);
-            c.add(g);
+            g.fillStyle(0x000000, 0.22); g.fillEllipse(0, s * P.alto * 0.5, (P.c[2] - P.c[0]) * t * 1.05, s * 0.12);
+            var im = this.add.image((250 - (P.c[0] + P.c[2]) / 2) * t, (250 - (P.c[1] + P.c[3]) / 2) * t, 'perf_' + P.n).setDisplaySize(500 * t, 500 * t).setTint(aclarar(col));
+            c.add([g, im]);
             c.aroma = aroma; c.s = s; c.nariz = 0; c.revelado = 0;
             return c;
         },
@@ -498,14 +456,14 @@
             var scene = this, m = this.m();
             this.modo = 'aroma';
             var aromas = ['flor', 'limon', 'fresa', 'helado'];
-            var colores = [0xf783ac, 0xffe066, 0xff6b6b, 0xffc9de];
+            var colores = [0xf783ac, 0xffe066, 0xff6b6b, 0xb197fc];
             await this.ctx.decir({ voz: 'zoe', texto: 'Cuatro frascos cerrados. Acerca el cono de oler para sentir su aroma y lleva al cliente el que huele a lo que pide.' });
             var orden = U.mezclar(aromas.slice());
-            var pedidos = U.mezclar(['flor', 'limon', 'fresa']);
+            var pedidos = U.mezclar(aromas.slice()).slice(0, 3);
             this.cono = this.crearCono(); this.cono.setPosition(m.w * 0.5, m.h * 0.5).setAlpha(0);
             this.tweens.add({ targets: this.cono, alpha: 1, duration: 300 });
             this.conoMeta = { x: m.w * 0.5, y: m.h * 0.5 };
-            this.frascos = orden.map(function (a, i) { var c = scene.crearFrasco(a, m.w * (0.3 + i * 0.12), m.mesaY - m.h * 0.07, colores[aromas.indexOf(a)]); c.casa = { x: c.x, y: c.y }; c.setAlpha(0); scene.tweens.add({ targets: c, alpha: 1, duration: 300, delay: i * 100 }); return c; });
+            this.frascos = orden.map(function (a, i) { var c = scene.crearFrasco(a, m.w * (0.3 + i * 0.12), m.frascoY, colores[aromas.indexOf(a)]); c.casa = { x: c.x, y: c.y }; c.setAlpha(0); scene.tweens.add({ targets: c, alpha: 1, duration: 300, delay: i * 100 }); return c; });
             for (var r = 0; r < 3; r++) {
                 var pide = pedidos[r];
                 // Tarjeta del cliente con el aroma que pide.
@@ -602,11 +560,14 @@
             this.modo = 'receta';
             this.nivel = 0; this.nivelObj = 0;
             await this.ctx.decir({ voz: 'zoe', texto: 'Vamos a preparar un perfume. Mantén pulsado un frasco para verter su aroma hasta la raya de la probeta.' });
-            var ingr = [{ id: 'flor', col: 0xf783ac, hasta: 0.3 }, { id: 'limon', col: 0xffe066, hasta: 0.6 }, { id: 'fresa', col: 0xff6b6b, hasta: 0.88 }];
+            var base = [{ id: 'flor', col: 0xf783ac, nom: 'la flor' }, { id: 'limon', col: 0xffe066, nom: 'limón' }, { id: 'fresa', col: 0xff6b6b, nom: 'fresa' }, { id: 'helado', col: 0xb197fc, nom: 'helado' }];
+            // Receta distinta cada vez: tres ingredientes al azar, en otro orden y con rayas en otras alturas.
+            var ingr = U.mezclar(base.slice()).slice(0, 3);
+            ingr[0].hasta = U.rnd(0.2, 0.36); ingr[1].hasta = U.rnd(0.46, 0.64); ingr[2].hasta = U.rnd(0.74, 0.92);
             this.capas = [];
             this.rayaActual = null;
             this.recetaFrascos = ingr.map(function (g, i) {
-                var c = scene.crearFrasco(g.id, m.w * (0.26 + i * 0.1) + (i > 0 ? m.w * 0.36 : 0), m.mesaY - m.h * 0.07, g.col);
+                var c = scene.crearFrasco(g.id, m.w * (0.26 + i * 0.1) + (i > 0 ? m.w * 0.36 : 0), m.frascoY, g.col);
                 c.casa = { x: c.x, y: c.y }; c.ing = g; c.setAlpha(0); scene.tweens.add({ targets: c, alpha: 1, duration: 300, delay: i * 100 });
                 return c;
             });
@@ -616,7 +577,7 @@
                 this.capas.push({ col: g.col, desde: base, hasta: base });
                 this.capaActual = this.capas[this.capas.length - 1];
                 await this.verter(this.recetaFrascos[i], g);
-                this.ctx.decir({ voz: 'zoe', texto: ['¡Muy bien! El aroma de la flor.', '¡Perfecto! Ahora el de limón.', '¡Qué buena mezcla!'][i] }, { estado: 'acierto' });
+                this.ctx.decir({ voz: 'zoe', texto: ['¡Muy bien! Primero el aroma de ' + g.nom + '.', '¡Perfecto! Ahora el de ' + g.nom + '.', '¡Qué buena mezcla!'][i] }, { estado: 'acierto' });
                 await U.esperar(this, 700);
             }
             this.rayaActual = null;
@@ -673,8 +634,8 @@
             var c = this.sellos.oido;
             await ctx.mano({
                 punto: { x: c.x, y: c.y }, holdMs: 300,
-                arrastre: { dx: m.hoja.x - c.x, dy: (m.hoja.y + m.hoja.h * 0.3) - c.y, durMs: 1100, soltarEnDestino: true },
-                onDuranteArrastre: function () { scene.tweens.add({ targets: c, x: m.hoja.x, y: m.hoja.y + m.hoja.h * 0.3, duration: 1100, ease: 'Sine.easeInOut' }); }
+                arrastre: { dx: m.hoja.x - c.x, dy: (m.hoja.y + m.hoja.h * 0.2) - c.y, durMs: 1100, soltarEnDestino: true },
+                onDuranteArrastre: function () { scene.tweens.add({ targets: c, x: m.hoja.x, y: m.hoja.y + m.hoja.h * 0.2, duration: 1100, ease: 'Sine.easeInOut' }); }
             });
             if (!ctx.vivo()) { await this.retirarHoja(); return; }
             c.setPosition(c.x, c.y);
@@ -752,82 +713,76 @@
             if (this.cono && this.cono.active && this.modo === 'moleculas' && !this.conoMeta) this.conoMeta = { x: this.cono.x, y: this.cono.y };
             // Sellos: brillan al acercarse el dedo.
             ORDEN.forEach(function (id) { var c = scene.sellos[id]; var p = scene.input.activePointer; var cerca = !c.enUso && Math.abs(p.x - c.x) < c.tam * 0.6 && Math.abs(p.y - c.y) < c.tam * 0.8; c.luz.fillAlpha += ((cerca ? 0.3 : 0) - c.luz.fillAlpha) * Math.min(1, dt * 8); });
-            // Alambique de cobre.
-            var A0 = m.alambique, u = A0.u, g = this.alambiqueG; g.clear();
-            var cobre = function (x0, x1, c1, c2) { return { x0: x0, x1: x1, c1: c1, c2: c2 }; };
-            void cobre;
-            g.fillStyle(0x000000, 0.3); g.fillEllipse(A0.x + u * 0.5, m.mesaY + 6, u * 3.2, u * 0.22);
-            g.fillStyle(0x3b2a1a, 1); g.fillRoundedRect(A0.x - u * 0.75, A0.y + u * 0.75, u * 1.5, m.mesaY - A0.y - u * 0.75, 8);
-            g.fillStyle(0x7a4f2a, 1); g.fillRoundedRect(A0.x - u * 0.8, A0.y + u * 0.7, u * 1.6, u * 0.12, 4);
-            // Caldera (olla).
-            g.fillStyle(0xb8642d, 1); g.fillCircle(A0.x, A0.y, u * 0.72);
-            g.fillStyle(0xe08a4c, 1); g.fillCircle(A0.x - u * 0.12, A0.y - u * 0.1, u * 0.58);
-            g.fillStyle(0xf6b98a, 0.6); g.fillEllipse(A0.x - u * 0.3, A0.y - u * 0.35, u * 0.4, u * 0.22);
-            g.lineStyle(4, 0x8a4520, 1); g.strokeCircle(A0.x, A0.y, u * 0.72);
-            g.fillStyle(0xb8642d, 1); g.fillRoundedRect(A0.x - u * 0.3, A0.y - u * 1.1, u * 0.6, u * 0.45, 8);
-            g.fillStyle(0xe08a4c, 1); g.fillRoundedRect(A0.x - u * 0.24, A0.y - u * 1.1, u * 0.12, u * 0.45, 4);
-            // Cuello de cisne hasta el condensador y el frasco.
-            var tuboPts = [[A0.x, A0.y - u * 1.1], [A0.x, A0.y - u * 1.55], [A0.x + u * 0.5, A0.y - u * 1.7], [A0.x + u * 1.3, A0.y - u * 1.3], [A0.x + u * 1.5, A0.y - u * 0.4], [m.frasco.x, m.frasco.y - m.frasco.h * 0.8]];
-            g.lineStyle(u * 0.22, 0x8a4520, 1); g.beginPath(); tuboPts.forEach(function (p, i) { if (!i) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]); }); g.strokePath();
-            g.lineStyle(u * 0.14, 0xe08a4c, 1); g.beginPath(); tuboPts.forEach(function (p, i) { if (!i) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]); }); g.strokePath();
-            g.lineStyle(u * 0.04, 0xfff0d0, 0.6); g.beginPath(); tuboPts.forEach(function (p, i) { if (!i) g.moveTo(p[0] - u * 0.03, p[1]); else g.lineTo(p[0] - u * 0.03, p[1]); }); g.strokePath();
-            // Condensador con serpentín.
-            g.fillStyle(0x9ad1e8, 0.35); g.fillRoundedRect(A0.x + u * 1.15, A0.y - u * 1.1, u * 0.7, u * 0.9, 10);
-            g.lineStyle(3, 0xb8642d, 1); for (var k = 0; k < 4; k++) g.lineBetween(A0.x + u * 1.2, A0.y - u * 1.0 + k * u * 0.2, A0.x + u * 1.8, A0.y - u * 0.92 + k * u * 0.2);
-            // Vapor que viaja por el tubo mientras se gira.
+            // Matraz del diseño: el líquido hierve mientras se gira la manivela.
+            var A0 = m.alambique, k = m.k, s0 = s, g = this.alambiqueG; g.clear();
             var flujo = this.destila > 0 && this.destila < 1 ? (this.vaporV || 0) : 0;
-            if (this.modo === 'flor' && flujo > 0.05 || (this.destila >= 1 && !this.embotellado)) {
-                for (var q = 0; q < 12; q++) { var tt = ((s * (0.6 + flujo) + q / 12) % 1) * (tuboPts.length - 1); var i0 = Math.floor(tt), fr = tt - i0, a = tuboPts[i0], b = tuboPts[Math.min(i0 + 1, tuboPts.length - 1)]; g.fillStyle(0xffe9f2, 0.8); g.fillCircle(a[0] + (b[0] - a[0]) * fr, a[1] + (b[1] - a[1]) * fr, 5); }
+            var T = m.tubo;
+            g.fillStyle(0x000000, 0.2); g.fillEllipse(T.x, T.bot + 8 * T.t, T.iw * 1.9, 11 * T.t);
+            if (this.modo === 'flor' && !this.embotellado) {
+                var rF = 74 * k, yL = A0.y + rF * 0.12, ang = Math.asin(Phaser.Math.Clamp((yL - A0.y) / rF, -1, 1));
+                g.fillStyle(0xf783ac, 0.42); g.beginPath(); g.arc(A0.x, A0.y, rF, ang, Math.PI - ang, false); g.closePath(); g.fillPath();
+                var vb = 0.5 + flujo * 2 + this.destila;
+                for (var bb = 0; bb < 8; bb++) {
+                    var pb = (s0 * vb * 0.5 + bb / 8) % 1, by = A0.y + rF * 0.8 - pb * (A0.y + rF * 0.8 - yL), bx = A0.x + Math.sin(bb * 2.3 + s0 * 2) * rF * 0.45;
+                    g.lineStyle(2 * k, 0xffffff, 0.75 * (1 - pb * 0.4)); g.strokeCircle(bx, by, (2.5 + (bb % 3)) * k);
+                }
+            }
+            // Vapor que viaja por el tubo de cristal del diseño mientras se gira.
+            var X = m.X, Y = m.Y;
+            var tuboPts = [[X(274), Y(300)], [X(274), Y(176)], [X(588), Y(176)], [X(588), Y(392)]];
+            if (this.modo === 'flor' && flujo > 0.05 || (this.destila >= 1 && !this.embotellado && this.modo === 'flor')) {
+                for (var q = 0; q < 12; q++) { var tt = ((s * (0.6 + flujo) + q / 12) % 1) * (tuboPts.length - 1); var i0 = Math.floor(tt), fr = tt - i0, a = tuboPts[i0], b = tuboPts[Math.min(i0 + 1, tuboPts.length - 1)]; g.fillStyle(0xf783ac, 0.85); g.fillCircle(a[0] + (b[0] - a[0]) * fr, a[1] + (b[1] - a[1]) * fr, 4.5 * k); g.fillStyle(0xffffff, 0.8); g.fillCircle(a[0] + (b[0] - a[0]) * fr - k, a[1] + (b[1] - a[1]) * fr - k, 1.6 * k); }
             }
             if (this.modo === 'flor' || this.modo === 'moleculas') {
                 var vp = this.modo === 'moleculas' ? 0.5 : 0.25 + flujo;
-                for (var z = 0; z < 4; z++) { var zz = ((s * 0.5 + z / 4) % 1); g.fillStyle(0xffffff, 0.22 * (1 - zz)); g.fillCircle(A0.x + Math.sin(s * 2 + z) * 10, A0.y - u * 1.2 - zz * u * 0.8, 10 + zz * 16 * vp); }
+                for (var z = 0; z < 4; z++) { var zz = ((s * 0.5 + z / 4) % 1); g.fillStyle(0xffffff, 0.3 * (1 - zz)); g.fillCircle(X(274) + Math.sin(s * 2 + z) * 6 * k, Y(250) - zz * 70 * k, (5 + zz * 14 * vp) * k); }
             }
             // Manivela (rueda con asa) y marcador de avance.
             var M = m.manivela;
             if (this.modo === 'flor' && !this.embotellado) {
                 g.fillStyle(0x000000, 0.3); g.fillCircle(M.x + 3, M.y + 5, M.r);
-                g.fillStyle(0x8a4520, 1); g.fillCircle(M.x, M.y, M.r); g.fillStyle(0xe08a4c, 1); g.fillCircle(M.x, M.y, M.r * 0.85); g.fillStyle(0x5c2c10, 1); g.fillCircle(M.x, M.y, M.r * 0.25);
-                var ang = this.manivelaAng || 0;
-                g.lineStyle(M.r * 0.14, 0x5c2c10, 1); g.lineBetween(M.x, M.y, M.x + Math.cos(ang) * M.r * 0.8, M.y + Math.sin(ang) * M.r * 0.8);
-                g.fillStyle(0xf6d77a, 1); g.fillCircle(M.x + Math.cos(ang) * M.r * 0.8, M.y + Math.sin(ang) * M.r * 0.8, M.r * 0.2);
+                g.fillStyle(0x4b6b7c, 1); g.fillCircle(M.x, M.y, M.r); g.fillStyle(0x9ad1e8, 1); g.fillCircle(M.x, M.y, M.r * 0.85); g.fillStyle(0x34505f, 1); g.fillCircle(M.x, M.y, M.r * 0.25);
+                var ang2 = this.manivelaAng || 0;
+                g.lineStyle(M.r * 0.14, 0x34505f, 1); g.lineBetween(M.x, M.y, M.x + Math.cos(ang2) * M.r * 0.8, M.y + Math.sin(ang2) * M.r * 0.8);
+                g.fillStyle(0xf6a04b, 1); g.fillCircle(M.x + Math.cos(ang2) * M.r * 0.8, M.y + Math.sin(ang2) * M.r * 0.8, M.r * 0.2);
                 if (!this.destila) { var aa = s * 3; g.lineStyle(5, 0xffffff, 0.8); g.beginPath(); g.arc(M.x, M.y, M.r * 1.3, aa, aa + 1.6); g.strokePath(); }
             }
-            // Frasco de destilado.
-            var Fq = m.frasco, fg = this.frascoG; fg.clear();
+            // Tubo de ensayo del diseño: frasco de destilado y probeta de la receta.
+            var fg = this.frascoG; fg.clear();
+            var verTubo = this.modo === 'flor' || this.modo === 'moleculas' || this.modo === 'receta';
+            this.tuboImg.setVisible(verTubo).setPosition(T.x, T.cy).setDisplaySize(500 * T.t, 500 * T.t);
+            var ny = function (nv) { return T.bot - (T.bot - T.top) * nv; };
+            var radB = { tl: 0, tr: 0, bl: T.iw * 0.4, br: T.iw * 0.4 };
             if (this.modo === 'flor' || this.modo === 'moleculas') {
-                fg.fillStyle(0x000000, 0.25); fg.fillEllipse(Fq.x, Fq.y + Fq.h * 0.55, Fq.w * 1.1, Fq.h * 0.14);
-                fg.fillStyle(0xe8f4f8, 0.5); fg.fillRoundedRect(Fq.x - Fq.w / 2, Fq.y - Fq.h * 0.5, Fq.w, Fq.h, 12); fg.fillRect(Fq.x - Fq.w * 0.2, Fq.y - Fq.h * 0.8, Fq.w * 0.4, Fq.h * 0.35);
                 var nivel = this.embotellado ? 0.8 : this.destila * 0.8;
-                fg.fillStyle(0xf783ac, 0.85); fg.fillRoundedRect(Fq.x - Fq.w * 0.4, Fq.y + Fq.h * 0.45 - Fq.h * 0.9 * nivel, Fq.w * 0.8, Fq.h * 0.9 * nivel, 8);
-                fg.fillStyle(0xffffff, 0.55); fg.fillRoundedRect(Fq.x - Fq.w * 0.4, Fq.y - Fq.h * 0.4, Fq.w * 0.1, Fq.h * 0.7, 4);
-                if (!this.embotellado || this.modo === 'flor') { fg.fillStyle(0xb5772f, 1); if (!(this.corcho && this.corcho.active) && !this.embotellado) fg.fillRoundedRect(Fq.x - Fq.w * 0.18, Fq.y - Fq.h * 0.92, Fq.w * 0.36, Fq.h * 0.16, 3); }
-                else if (this.modo === 'flor') { fg.fillStyle(0xb5772f, 1); fg.fillRoundedRect(Fq.x - Fq.w * 0.18, Fq.y - Fq.h * 0.92, Fq.w * 0.36, Fq.h * 0.16, 3); }
+                if (nivel > 0.004) { fg.fillStyle(0xf783ac, 0.9); fg.fillRoundedRect(T.x - T.iw * 0.46, ny(nivel), T.iw * 0.92, T.bot - ny(nivel), radB); fg.fillStyle(0xffffff, 0.5); fg.fillRect(T.x - T.iw * 0.34, ny(nivel) + 4 * T.t, T.iw * 0.08, Math.max(0, T.bot - ny(nivel) - 24 * T.t)); }
+                if (!this.embotellado && !(this.corcho && this.corcho.active)) { fg.fillStyle(0xc9955a, 1); fg.fillRoundedRect(T.x - T.iw * 0.4, T.rim - 14 * T.t, T.iw * 0.8, 24 * T.t, 3); }
             }
-            // Probeta de la receta.
             if (this.modo === 'receta') {
-                var P = m.probeta;
-                fg.fillStyle(0x000000, 0.25); fg.fillEllipse(P.x, P.y + P.h * 0.52, P.w * 1.3, P.h * 0.07);
-                fg.fillStyle(0xe8f4f8, 0.45); fg.fillRoundedRect(P.x - P.w / 2, P.y - P.h / 2, P.w, P.h, { tl: 6, tr: 6, bl: 14, br: 14 });
-                (this.capas || []).forEach(function (cp) { var y1 = P.y + P.h * 0.48 - P.h * 0.92 * cp.hasta, y0 = P.y + P.h * 0.48 - P.h * 0.92 * cp.desde; if (y0 - y1 > 0.5) { fg.fillStyle(cp.col, 0.85); fg.fillRect(P.x - P.w * 0.45, y1, P.w * 0.9, y0 - y1); } });
-                fg.fillStyle(0xffffff, 0.5); fg.fillRoundedRect(P.x - P.w * 0.4, P.y - P.h * 0.4, P.w * 0.08, P.h * 0.78, 4);
-                if (this.rayaActual != null) { var ry = P.y + P.h * 0.48 - P.h * 0.92 * this.rayaActual; fg.lineStyle(4, 0xc2255c, 1); fg.lineBetween(P.x - P.w * 0.6, ry, P.x + P.w * 0.6, ry); fg.fillStyle(0xc2255c, 1); fg.fillTriangle(P.x - P.w * 0.75, ry - 8, P.x - P.w * 0.75, ry + 8, P.x - P.w * 0.55, ry); }
-                if (this.mezclaFin) { var pulso = 0.5 + 0.5 * Math.sin(s * 5); fg.lineStyle(4, 0xffe066, pulso); fg.strokeRoundedRect(P.x - P.w * 0.55, P.y - P.h * 0.55, P.w * 1.1, P.h * 1.1, 14); }
+                (this.capas || []).forEach(function (cp) { var y1 = ny(cp.hasta), y0 = ny(cp.desde); if (y0 - y1 > 0.5) { fg.fillStyle(cp.col, 0.9); if (cp.desde < 0.01) fg.fillRoundedRect(T.x - T.iw * 0.46, y1, T.iw * 0.92, y0 - y1, radB); else fg.fillRect(T.x - T.iw * 0.46, y1, T.iw * 0.92, y0 - y1); } });
+                if (this.rayaActual != null) { var ry = ny(this.rayaActual); fg.lineStyle(4, 0xc2255c, 1); fg.lineBetween(T.x - T.iw * 0.95, ry, T.x + T.iw * 0.95, ry); fg.fillStyle(0xc2255c, 1); fg.fillTriangle(T.x - T.iw * 1.35, ry - 8, T.x - T.iw * 1.35, ry + 8, T.x - T.iw * 1.0, ry); }
+                if (this.mezclaFin) { var pulso = 0.5 + 0.5 * Math.sin(s * 5); fg.lineStyle(4, 0xffe066, pulso); fg.strokeRoundedRect(T.x - T.iw * 0.85, T.rim - 10 * T.t, T.iw * 1.7, T.bot - T.rim + 20 * T.t, 14); }
                 // Chorro del frasco que se vierte.
                 var vf = this.vertiendo;
                 if (vf && this.capaActual) {
                     this.capaActual.hasta = Math.min(1, this.capaActual.hasta + dt * 0.28);
                     vf.angle = -42;
                     var boca = { x: vf.x - vf.s * 0.45, y: vf.y - vf.s * 0.2 };
-                    var tope = P.y + P.h * 0.48 - P.h * 0.92 * this.capaActual.hasta;
-                    fg.lineStyle(7, this.capaActual.col, 0.9); fg.lineBetween(boca.x, boca.y, P.x, P.y - P.h * 0.5); fg.lineBetween(P.x, P.y - P.h * 0.5, P.x, tope);
+                    fg.lineStyle(7, this.capaActual.col, 0.9); fg.lineBetween(boca.x, boca.y, T.x, T.rim - 6 * T.t); fg.lineBetween(T.x, T.rim - 6 * T.t, T.x, ny(this.capaActual.hasta));
                 } else if (this.recetaFrascos) this.recetaFrascos.forEach(function (f) { if (f.active) f.angle += (0 - f.angle) * Math.min(1, dt * 10); });
             }
-            // Luz de la lámpara, polvo y destello del sello.
+            // Luz de la ventana del laboratorio, polvo en el aire y mariposas que entran por ella.
             var lg = this.luzG; lg.clear();
-            lg.fillStyle(0xfff0b8, 0.07); lg.fillTriangle(m.w * 0.5 - 24, 0, m.w * 0.5 + 24, 0, m.w * 0.5 + 260, m.mesaY); lg.fillTriangle(m.w * 0.5 - 24, 0, m.w * 0.5 + 260, m.mesaY, m.w * 0.5 - 260, m.mesaY);
+            var pul = 0.05 + 0.022 * Math.sin(s * 0.8), pul2 = 0.045 + 0.022 * Math.sin(s * 0.6 + 2);
+            lg.fillStyle(0xfff3c4, pul); lg.fillTriangle(X(950), Y(130), X(1010), Y(130), X(700), Y(640)); lg.fillTriangle(X(950), Y(130), X(700), Y(640), X(560), Y(640));
+            lg.fillStyle(0xfff3c4, pul2); lg.fillTriangle(X(1030), Y(130), X(1150), Y(130), X(880), Y(640)); lg.fillTriangle(X(1030), Y(130), X(880), Y(640), X(720), Y(640));
             var pg = this.polvoG; pg.clear();
-            this.polvo.forEach(function (d) { d.y += d.v * dt; if (d.y > 1) d.y = 0; pg.fillStyle(0xfff6d0, 0.15 + 0.25 * Math.abs(Math.sin(s * 1.2 + d.f))); pg.fillCircle(m.w * 0.3 + d.x * m.w * 0.4 + Math.sin(s + d.f) * 8, d.y * m.mesaY, d.r); });
+            this.polvo.forEach(function (d) { d.y += d.v * dt; if (d.y > 1) d.y = 0; var cxm = X(1000 + (720 - 1000) * d.y), hw = (70 + d.y * 130) * k; pg.fillStyle(0xfff6d0, 0.2 + 0.35 * Math.abs(Math.sin(s * 1.2 + d.f))); pg.fillCircle(cxm + (d.x - 0.5) * 2 * hw + Math.sin(s + d.f) * 6, Y(130) + d.y * (Y(640) - Y(130)), d.r * Math.max(0.8, k)); });
+            this.mariposas.forEach(function (mp, i) {
+                var cx = X(900 - i * 150) + Math.sin(s * (0.16 + 0.05 * i) + mp.f) * 330 * k, cy = Y(300 + i * 40) + Math.sin(s * (0.29 + 0.04 * i) + mp.f * 1.3) * 120 * k;
+                var base = 40 * k / 160;
+                mp.s.setPosition(cx, cy).setScale(base * (0.35 + 0.65 * Math.abs(Math.sin(time / 75 + mp.f * 3))), base).setRotation(Math.cos(s * (0.16 + 0.05 * i) + mp.f) * 0.3);
+            });
             var fx = this.fxG; fx.clear();
             if (this.destello && time - this.destello.t < 400) { var k = (time - this.destello.t) / 400; fx.lineStyle(5 * (1 - k) + 1, 0xffe066, 1 - k); fx.strokeCircle(this.destello.x, this.destello.y, 20 + k * 60); }
             if (this.pulverizar) { for (var sp = 0; sp < 6; sp++) { var sx = m.w * (0.1 + sp * 0.16), sk = (s * 0.7 + sp * 0.17) % 1; fx.fillStyle(0xf783ac, 0.25 * (1 - sk)); fx.fillCircle(sx + Math.sin(s * 2 + sp) * 20, m.h * 0.4 - sk * m.h * 0.3, 14 + sk * 24); } }

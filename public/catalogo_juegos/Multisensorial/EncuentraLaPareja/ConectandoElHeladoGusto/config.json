@@ -52,7 +52,7 @@
     },
     "helado": {
       "tipo": "estimulo",
-      "img": "img/helado.svg",
+      "img": "img/diseno/cono_fresa_vainilla.svg",
       "nombre": "Helado",
       "idle": "gotea",
       "sonidoIdle": "miamMiam"

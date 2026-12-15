@@ -24,13 +24,42 @@
         nariz: 'se huele con la nariz', lengua: 'se saborea con la lengua', ojo: 'se mira con los ojos'
     };
     var ORGANOS = ['oido', 'ojo', 'nariz', 'lengua'];
-    var COLORES_GLOBO = ['#ff6b6b', '#4dabf7', '#ffd43b', '#69db7c', '#da77f2', '#ff922b'];
+    // Globos del diseño: archivo + color del estallido (el de su cuerpo).
+    var GLOBOS = [
+        { id: 'rojo', color: 0xea3b54 }, { id: 'azul', color: 0x558be0 }, { id: 'amarillo', color: 0xffc024 },
+        { id: 'verde', color: 0x54e2c7 }, { id: 'morado', color: 0x853e93 }, { id: 'fucsia', color: 0xf94ea0 }
+    ];
+    var DIR = 'img/diseno/';
+    /* Medidas del fondo del diseño (fondo.svg, 1280×800), tomadas por color sobre el dibujo. */
+    var ARTE = {
+        w: 1280, h: 800,
+        cx: 645,        // centro de la glorieta
+        plat: 377,      // ancho de la plataforma (x 457–834)
+        piso: 466,      // donde apoyan los instrumentos (franja amarilla 449–490)
+        pivote: 296,    // bajo el festón del techo: de aquí cuelga la campana
+        horizonte: 395,
+        bombillas: { y: 285, x0: 461, paso: 40.9, n: 10 },
+        estrellas: [[621, 126, 7], [686, 159, 9], [553, 196, 6], [556, 343, 8], [498, 355, 6], [788, 363, 8], [593, 420, 6]]
+    };
+    var MARIPOSAS = 5;
 
     function sonidoDe(id) {
         return { campana: 'campana', tambor: 'tambor', maracas: 'maracas', pandereta: 'pandereta' }[id];
     }
 
     var escena = {
+        /** Arte del diseñador: SVG con tamaño explícito (sin él Phaser los rasteriza mal). */
+        preload: function () {
+            var L = this.load;
+            L.svg('cc:fondo', DIR + 'fondo.svg', { width: 1920, height: 1200 });
+            L.svg('cc:sol', DIR + 'sol.svg', { width: 400, height: 400 });
+            L.svg('cc:nube1', DIR + 'nube1.svg', { width: 400, height: 400 });
+            L.svg('cc:nube2', DIR + 'nube2.svg', { width: 400, height: 400 });
+            L.svg('cc:nube3', DIR + 'nube3.svg', { width: 518, height: 400 });
+            GLOBOS.forEach(function (g) { L.svg('cc:globo_' + g.id, DIR + 'globo_' + g.id + '.svg', { width: 240, height: 305 }); });
+            for (var i = 1; i <= MARIPOSAS; i++) L.svg('cc:mariposa' + i, DIR + 'mariposa' + i + '.svg', { width: 160, height: 160 });
+        },
+
         create: function () {
             this.organos = {};
             this.objetos = [];
@@ -50,11 +79,25 @@
 
         /* ── Escenario: parque con glorieta ─────────────────────── */
 
+        /** Encuadre del fondo del diseño: la glorieta queda centrada y su piso a ~60 % de la altura. */
+        marco: function () {
+            var w = this.scale.width;
+            var h = this.scale.height;
+            var k = Math.max(w / ARTE.w, h / ARTE.h);
+            if (ARTE.plat * k > w * 0.94) k = w * 0.94 / ARTE.plat;
+            var fijar = function (v, tam, pant) { return tam <= pant ? (pant - tam) / 2 : Phaser.Math.Clamp(v, pant - tam, 0); };
+            return {
+                k: k,
+                ox: fijar(w / 2 - ARTE.cx * k, ARTE.w * k, w),
+                oy: fijar(h * 0.6 - ARTE.piso * k, ARTE.h * k, h)
+            };
+        },
+
         medidas: function () {
             var w = this.scale.width;
             var h = this.scale.height;
             var bw = Math.min(w * 0.36, 440, h * 0.5);
-            return {
+            var m = {
                 w: w, h: h,
                 suelo: h * 0.6,
                 cx: w * 0.5,
@@ -64,194 +107,190 @@
                 r: Phaser.Math.Clamp(Math.min(Math.min(w, h) * 0.085, w * 0.068), 36, 72),
                 obj: Phaser.Math.Clamp(Math.min(w, h) * 0.2, 90, 170)
             };
+            var F = this.marco();
+            m.suelo = F.oy + ARTE.horizonte * F.k;
+            m.cx = F.ox + ARTE.cx * F.k;
+            m.bw = ARTE.plat / 1.04 * F.k;
+            m.piso = F.oy + ARTE.piso * F.k;
+            m.techo = F.oy + ARTE.pivote * F.k - m.bw * 0.16;
+            return m;
+        },
+
+        /* ── Fondo del diseño: capas, sol, nubes, luces y mariposas ── */
+
+        /** Separa el cielo del dibujo para que las nubes pasen por detrás de la glorieta y las colinas. */
+        crearCapasArte: function () {
+            var src = this.textures.get('cc:fondo').getSourceImage();
+            var W = src.width;
+            var H = src.height;
+            var cv = document.createElement('canvas');
+            cv.width = W;
+            cv.height = H;
+            var cx = cv.getContext('2d', { willReadFrequently: true });
+            cx.drawImage(src, 0, 0, W, H);
+            // Cielo: una columna sin árboles (x=300 del dibujo) estirada a todo el ancho.
+            var xs = Math.round(300 * W / ARTE.w);
+            var col = cx.getImageData(xs, 0, 1, H);
+            var t = this.textures.createCanvas('cc:cielo', 4, H);
+            var tc = t.getContext();
+            var fila = tc.createImageData(4, H);
+            for (var y = 0; y < H; y++) {
+                for (var q = 0; q < 4; q++) {
+                    var o = (y * 4 + q) * 4;
+                    fila.data[o] = col.data[y * 4];
+                    fila.data[o + 1] = col.data[y * 4 + 1];
+                    fila.data[o + 2] = col.data[y * 4 + 2];
+                    fila.data[o + 3] = 255;
+                }
+            }
+            tc.putImageData(fila, 0, 0);
+            t.refresh();
+            this.colorCielo = Phaser.Display.Color.GetColor(col.data[0], col.data[1], col.data[2]);
+            var pie = cx.getImageData(xs, H - 1, 1, 1).data;
+            this.colorPasto = Phaser.Display.Color.GetColor(pie[0], pie[1], pie[2]);
+            // Primer plano: el mismo dibujo con el azul del cielo vuelto transparente.
+            var px = cx.getImageData(0, 0, W, H);
+            var d = px.data;
+            for (var i = 0; i < d.length; i += 4) {
+                var dif = d[i + 2] - d[i];
+                if (d[i + 2] > 225 && dif > 20) d[i + 3] = Math.round(d[i + 3] * Phaser.Math.Clamp((36 - dif) / 16, 0, 1));
+            }
+            cx.putImageData(px, 0, 0);
+            var f = this.textures.createCanvas('cc:primer', W, H);
+            f.getContext().drawImage(cv, 0, 0);
+            f.refresh();
+        },
+
+        dibujarFondoArte: function () {
+            var scene = this;
+            var w = this.scale.width;
+            var h = this.scale.height;
+            var F = this.marco();
+            var k = F.k;
+            if (!this.textures.exists('cc:primer')) this.crearCapasArte();
+            if (!this.arteListo) {
+                this.arteListo = true;
+                this.relTop = this.add.rectangle(0, 0, 10, 10, this.colorCielo).setOrigin(0).setDepth(-32);
+                this.relBajo = this.add.rectangle(0, 0, 10, 10, this.colorPasto).setOrigin(0).setDepth(-32);
+                this.cielo = this.add.image(0, 0, 'cc:cielo').setOrigin(0).setDepth(-31);
+                this.primer = this.add.image(0, 0, 'cc:primer').setOrigin(0).setDepth(-20);
+                // Sol: halo que respira + disco con rayos que gira.
+                this.sol = this.add.container(0, 0).setDepth(-30);
+                var halo = this.add.circle(0, 0, 100, 0xfff3bf, 0.4);
+                var disco = this.add.image(0, 0, 'cc:sol');
+                this.sol.add([halo, disco]);
+                this.sol.rayos = disco;
+                this.sol.halo = halo;
+                // Nubes del diseño a distintas alturas y velocidades.
+                [1, 2, 3, 1, 2].forEach(function (n, i) {
+                    var nb = scene.add.image(0, 0, 'cc:nube' + n).setDepth(-29);
+                    nb.tipo = n;
+                    nb.vel = 5 + (i * 3.1) % 11;
+                    nb.fase = i * 1.7;
+                    nb.rel = (i + 0.35) / 5;
+                    nb.alto = 0.1 + ((i * 0.37) % 1) * 0.2;
+                    scene.nubes.push(nb);
+                });
+                this.lucesG = this.add.graphics().setDepth(-19).setBlendMode(Phaser.BlendModes.ADD);
+                this.brillosG = this.add.graphics().setDepth(-19).setBlendMode(Phaser.BlendModes.ADD);
+                this.crearMariposas();
+            }
+            this.relTop.setPosition(0, Math.min(0, F.oy - 1)).setSize(w, Math.max(0, F.oy + 1 - Math.min(0, F.oy - 1)));
+            this.relBajo.setPosition(0, F.oy + ARTE.h * k - 1).setSize(w, Math.max(0, h - (F.oy + ARTE.h * k) + 2));
+            this.cielo.setPosition(0, F.oy).setDisplaySize(w, ARTE.h * k);
+            this.primer.setPosition(F.ox, F.oy).setDisplaySize(ARTE.w * k, ARTE.h * k);
+            // Bajo los botones de la esquina, sin taparse con ellos.
+            var ds = Phaser.Math.Clamp(h * 0.27, 150, 290);
+            this.sol.setPosition(w * 0.88, Math.max(h * 0.3, 150));
+            this.sol.rayos.setDisplaySize(ds, ds);
+            this.sol.halo.setRadius(ds * 0.34);
+            this.sol.base = ds;
+            // Nubes: tamaño según la pantalla; reparto inicial a lo ancho.
+            var base = Phaser.Math.Clamp(h * 0.4, 220, 400);
+            this.nubes.forEach(function (nb) {
+                var ancho = nb.tipo === 3 ? base * 1.3 : base * (0.85 + (nb.fase % 0.3));
+                nb.setDisplaySize(ancho, nb.tipo === 3 ? ancho * 500 / 647.58 : ancho);
+                nb.mitad = ancho * 0.5;
+                if (nb.x === 0 && nb.y === 0) nb.x = nb.rel * (w + ancho) - nb.mitad;
+                nb.cy = F.oy + (40 + nb.alto * 1000) * k;
+                nb.y = nb.cy;
+            });
+            // Bombillas del festón y destellos de las estrellas, sobre el dibujo.
+            this.luces = [];
+            for (var l = 0; l < ARTE.bombillas.n; l++) {
+                this.luces.push({ x: F.ox + (ARTE.bombillas.x0 + l * ARTE.bombillas.paso) * k, y: F.oy + ARTE.bombillas.y * k, r: 4.6 * k });
+            }
+            this.estrellas = ARTE.estrellas.map(function (e) { return { x: F.ox + e[0] * k, y: F.oy + e[1] * k, r: e[2] * k * 1.7 }; });
+        },
+
+        crearMariposas: function () {
+            this.mariposas = [];
+            for (var i = 1; i <= MARIPOSAS; i++) {
+                if (!this.textures.exists('cc:mariposa' + i)) continue;
+                var im = this.add.image(0, 0, 'cc:mariposa' + i).setDepth(-15);
+                im.fase = i * 2.3;
+                im.ax = 0.12 + (i % 3) * 0.07;
+                im.ay = 0.04 + (i % 2) * 0.03;
+                im.fx = 0.00021 + i * 0.00004;
+                im.fy = 0.00033 + i * 0.00003;
+                im.px = (i * 0.19) % 1;
+                im.py = 0.64 + ((i * 0.13) % 0.22);
+                this.mariposas.push(im);
+            }
+            this.tamMariposas();
+        },
+
+        tamMariposas: function () {
+            var s = Phaser.Math.Clamp(this.scale.width * 0.05, 30, 54);
+            (this.mariposas || []).forEach(function (im) {
+                im.setDisplaySize(s, s);
+                im.bs = im.scaleX;
+            });
+        },
+
+        moverArte: function (time, dt) {
+            var w = this.scale.width;
+            var h = this.scale.height;
+            var calma = U.reducido();
+            // Sol: respira y gira despacio.
+            if (this.sol && this.sol.base && !calma) {
+                var p = 1 + 0.035 * Math.sin(time / 900);
+                this.sol.rayos.setDisplaySize(this.sol.base * p, this.sol.base * p);
+                this.sol.halo.setScale(1 + 0.12 * Math.sin(time / 700), 1 + 0.12 * Math.sin(time / 700));
+                this.sol.halo.setAlpha(0.32 + 0.12 * Math.sin(time / 700));
+            }
+            // Nubes: se mecen apenas mientras cruzan.
+            if (!calma) this.nubes.forEach(function (nb) { if (nb.cy != null) nb.y = nb.cy + Math.sin(time / 2600 + nb.fase) * 5; });
+            // Destellos de las estrellas del techo.
+            if (this.brillosG) {
+                var g = this.brillosG;
+                g.clear();
+                (this.estrellas || []).forEach(function (e, i) {
+                    var a = calma ? 0.5 : Math.max(0, Math.sin(time / 420 + i * 1.9));
+                    if (a < 0.05) return;
+                    var r = e.r * (0.35 + 0.65 * a);
+                    g.fillStyle(0xfff1a8, 0.75 * a);
+                    g.fillPoints([
+                        { x: e.x, y: e.y - r }, { x: e.x + r * 0.2, y: e.y - r * 0.2 }, { x: e.x + r, y: e.y }, { x: e.x + r * 0.2, y: e.y + r * 0.2 },
+                        { x: e.x, y: e.y + r }, { x: e.x - r * 0.2, y: e.y + r * 0.2 }, { x: e.x - r, y: e.y }, { x: e.x - r * 0.2, y: e.y - r * 0.2 }
+                    ], true);
+                });
+            }
+            // Mariposas por el prado: vuelan despacio y aletean.
+            (this.mariposas || []).forEach(function (im) {
+                var t = calma ? 0 : time;
+                var x = w * (im.px + im.ax * Math.sin(t * im.fx + im.fase) + 0.06 * Math.sin(t * im.fx * 3.1 + im.fase));
+                var y = h * (im.py + im.ay * Math.sin(t * im.fy + im.fase * 1.3));
+                im.angle = Phaser.Math.Clamp((x - im.x) * 6, -25, 25);
+                im.setPosition(x, y);
+                var ala = calma ? 1 : 0.35 + 0.65 * Math.abs(Math.sin(time / 70 + im.fase));
+                im.setScale(im.bs * ala, im.bs);
+            });
         },
 
         dibujarFondo: function () {
-            var m = this.medidas();
-            var w = m.w;
-            var h = m.h;
-            if (!this.textures.exists('cc:cielo')) {
-                var t = this.textures.createCanvas('cc:cielo', 4, 256);
-                var c = t.getContext();
-                var g = c.createLinearGradient(0, 0, 0, 256);
-                g.addColorStop(0, '#5fb0f5');
-                g.addColorStop(0.65, '#bfe3ff');
-                g.addColorStop(1, '#eaf6ff');
-                c.fillStyle = g;
-                c.fillRect(0, 0, 4, 256);
-                t.refresh();
-            }
-            if (!this.cielo) this.cielo = this.add.image(0, 0, 'cc:cielo').setOrigin(0).setDepth(-20);
-            this.cielo.setDisplaySize(w, m.suelo + 4);
-
-            if (!this.sol) {
-                this.sol = this.add.container(0, 0).setDepth(-19);
-                var halo = this.add.circle(0, 0, 70, 0xfff3bf, 0.45);
-                var rayos = this.add.image(0, 0, A().textura(this, 'sol_rayos', 256)).setDisplaySize(170, 170).setAlpha(0.9);
-                var disco = this.add.circle(0, 0, 40, 0xffe066);
-                var brillo = this.add.circle(-10, -10, 22, 0xfff9db, 0.8);
-                this.sol.add([halo, rayos, disco, brillo]);
-                this.sol.rayos = rayos;
-            }
-            // Bajo los botones de la esquina, sin taparse con ellos.
-            this.sol.setPosition(w * 0.88, Math.max(h * 0.3, 150));
-
-            if (!this.nubes.length) {
-                for (var i = 0; i < 4; i++) {
-                    var n = this.add.graphics().setDepth(-18);
-                    var s = 0.7 + Math.random() * 0.6;
-                    n.fillStyle(0xdbe9f6, 1);
-                    n.fillEllipse(0, 10 * s, 150 * s, 34 * s);
-                    n.fillStyle(0xffffff, 1);
-                    n.fillCircle(-40 * s, 0, 26 * s);
-                    n.fillCircle(-6 * s, -14 * s, 36 * s);
-                    n.fillCircle(34 * s, -2 * s, 26 * s);
-                    n.fillEllipse(0, 6 * s, 140 * s, 30 * s);
-                    n.x = Math.random() * w;
-                    n.y = h * (0.08 + Math.random() * 0.22);
-                    n.vel = 6 + Math.random() * 10;
-                    this.nubes.push(n);
-                }
-            }
-
-            var f = this.fondoG || (this.fondoG = this.add.graphics().setDepth(-17));
-            f.clear();
-            // Colinas lejanas.
-            f.fillStyle(0xa9dca0, 1);
-            f.fillEllipse(w * 0.18, m.suelo + 10, w * 0.7, h * 0.26);
-            f.fillEllipse(w * 0.86, m.suelo + 14, w * 0.6, h * 0.22);
-            f.fillStyle(0x8fcf86, 1);
-            f.fillEllipse(w * 0.55, m.suelo + 18, w * 0.8, h * 0.16);
-            // Árboles a los lados.
-            var scene = this;
-            [[w * 0.08, 1.05], [w * 0.2, 0.8], [w * 0.92, 1.1], [w * 0.8, 0.78]].forEach(function (a) {
-                scene.arbol(f, a[0], m.suelo + 4, Math.min(w, h) * 0.11 * a[1]);
-            });
-            // Césped con franjas.
-            f.fillStyle(0x69c25a, 1);
-            f.fillRect(0, m.suelo, w, h - m.suelo);
-            for (var k = 0; k < 9; k++) {
-                f.fillStyle(k % 2 ? 0x74cb64 : 0x62b954, 1);
-                var y0 = m.suelo + (h - m.suelo) * Math.pow(k / 9, 1.4);
-                var y1 = m.suelo + (h - m.suelo) * Math.pow((k + 1) / 9, 1.4);
-                f.fillRect(0, y0, w, y1 - y0);
-            }
-            // Camino de baldosas hacia la glorieta.
-            f.fillStyle(0xe9d8b4, 1);
-            f.fillTriangle(m.cx - m.bw * 0.16, m.piso + 10, m.cx + m.bw * 0.16, m.piso + 10, m.cx + w * 0.2, h);
-            f.fillTriangle(m.cx - m.bw * 0.16, m.piso + 10, m.cx + w * 0.2, h, m.cx - w * 0.2, h);
-            f.lineStyle(2, 0xcdb88f, 1);
-            for (var b = 1; b < 7; b++) {
-                var yy = m.piso + 10 + (h - m.piso) * Math.pow(b / 7, 1.3);
-                var ancho = m.bw * 0.16 + (w * 0.2 - m.bw * 0.16) * ((yy - m.piso) / (h - m.piso));
-                f.lineBetween(m.cx - ancho, yy, m.cx + ancho, yy);
-            }
-            // Macizos de flores.
-            [[w * 0.14, h * 0.7], [w * 0.86, h * 0.7], [w * 0.33, m.suelo + 14], [w * 0.67, m.suelo + 14]].forEach(function (p, i) {
-                f.fillStyle(0x2f9e44, 1);
-                f.fillEllipse(p[0], p[1], 90, 26);
-                for (var q = 0; q < 7; q++) {
-                    f.fillStyle([0xff6b6b, 0xfcc419, 0xf783ac, 0xffffff][(q + i) % 4], 1);
-                    f.fillCircle(p[0] - 36 + q * 12, p[1] - 6 - (q % 2) * 5, 5);
-                }
-            });
-            this.dibujarGlorieta(m);
-        },
-
-        arbol: function (f, x, y, s) {
-            f.fillStyle(0x000000, 0.12);
-            f.fillEllipse(x, y + 4, s * 1.6, s * 0.3);
-            f.fillStyle(0x7a4a24, 1);
-            f.fillRect(x - s * 0.1, y - s * 1.1, s * 0.2, s * 1.1);
-            f.fillStyle(0x2b8a3e, 1);
-            f.fillCircle(x - s * 0.4, y - s * 1.2, s * 0.5);
-            f.fillCircle(x + s * 0.42, y - s * 1.15, s * 0.48);
-            f.fillCircle(x, y - s * 1.6, s * 0.62);
-            f.fillStyle(0x40c057, 1);
-            f.fillCircle(x - s * 0.25, y - s * 1.45, s * 0.42);
-            f.fillCircle(x + s * 0.28, y - s * 1.35, s * 0.36);
-            f.fillStyle(0x8ce99a, 0.7);
-            f.fillCircle(x - s * 0.32, y - s * 1.62, s * 0.18);
-        },
-
-        dibujarGlorieta: function (m) {
-            var g = this.glorietaG || (this.glorietaG = this.add.graphics().setDepth(-6));
-            g.clear();
-            var cx = m.cx;
-            var bw = m.bw;
-            var piso = m.piso;
-            var techo = m.techo;
-            // Sombra.
-            g.fillStyle(0x000000, 0.14);
-            g.fillEllipse(cx, piso + 16, bw * 1.15, bw * 0.12);
-            // Plataforma.
-            g.fillStyle(0xc9a27a, 1);
-            g.fillRect(cx - bw * 0.52, piso - 4, bw * 1.04, 22);
-            g.fillStyle(0xe8cfae, 1);
-            g.fillEllipse(cx, piso - 4, bw * 1.04, bw * 0.12);
-            g.fillStyle(0xb5835a, 1);
-            for (var s = 0; s < 9; s++) g.fillRect(cx - bw * 0.5 + s * bw * 0.125, piso + 2, bw * 0.06, 14);
-            // Escalones.
-            g.fillStyle(0xdcc3a1, 1);
-            g.fillRect(cx - bw * 0.15, piso + 14, bw * 0.3, 8);
-            g.fillStyle(0xcfb38e, 1);
-            g.fillRect(cx - bw * 0.17, piso + 22, bw * 0.34, 8);
-            // Columnas.
-            var cols = 5;
-            for (var c = 0; c < cols; c++) {
-                var x = cx - bw * 0.46 + c * (bw * 0.92 / (cols - 1));
-                g.fillStyle(0xffffff, 1);
-                g.fillRect(x - 7, techo + bw * 0.12, 14, piso - techo - bw * 0.12 - 4);
-                g.fillStyle(0xdee2e6, 1);
-                g.fillRect(x + 2, techo + bw * 0.12, 5, piso - techo - bw * 0.12 - 4);
-                g.fillStyle(0xf1f3f5, 1);
-                g.fillRect(x - 10, piso - 12, 20, 8);
-                g.fillRect(x - 10, techo + bw * 0.12, 20, 7);
-            }
-            // Barandilla.
-            g.lineStyle(4, 0xffffff, 1);
-            g.lineBetween(cx - bw * 0.46, piso - bw * 0.12, cx - bw * 0.12, piso - bw * 0.12);
-            g.lineBetween(cx + bw * 0.12, piso - bw * 0.12, cx + bw * 0.46, piso - bw * 0.12);
-            g.lineStyle(2, 0xffffff, 1);
-            for (var bb = 0; bb < 12; bb++) {
-                var xb = cx - bw * 0.44 + bb * bw * 0.03;
-                g.lineBetween(xb, piso - bw * 0.12, xb, piso - 6);
-                g.lineBetween(cx + bw * 0.14 + bb * bw * 0.027, piso - bw * 0.12, cx + bw * 0.14 + bb * bw * 0.027, piso - 6);
-            }
-            // Cornisa y techo a rayas.
-            g.fillStyle(0xffffff, 1);
-            g.fillRect(cx - bw * 0.55, techo + bw * 0.06, bw * 1.1, bw * 0.07);
-            var franjas = 10;
-            for (var r = 0; r < franjas; r++) {
-                var x0 = cx - bw * 0.55 + r * bw * 1.1 / franjas;
-                var x1 = x0 + bw * 1.1 / franjas;
-                var t0 = (r / franjas - 0.5);
-                var t1 = ((r + 1) / franjas - 0.5);
-                g.fillStyle(r % 2 ? 0xffffff : 0xe03131, 1);
-                g.beginPath();
-                g.moveTo(x0, techo + bw * 0.06);
-                g.lineTo(cx + t0 * bw * 0.16, techo - bw * 0.3);
-                g.lineTo(cx + t1 * bw * 0.16, techo - bw * 0.3);
-                g.lineTo(x1, techo + bw * 0.06);
-                g.closePath();
-                g.fillPath();
-            }
-            // Festón.
-            for (var fe = 0; fe < franjas; fe++) {
-                g.fillStyle(fe % 2 ? 0xe03131 : 0xffffff, 1);
-                g.fillCircle(cx - bw * 0.55 + (fe + 0.5) * bw * 1.1 / franjas, techo + bw * 0.13, bw * 1.1 / franjas / 2);
-            }
-            // Remate con banderín.
-            g.fillStyle(0xfab005, 1);
-            g.fillCircle(cx, techo - bw * 0.31, 7);
-            g.lineStyle(3, 0x868e96, 1);
-            g.lineBetween(cx, techo - bw * 0.31, cx, techo - bw * 0.46);
-            g.fillStyle(0x1c7ed6, 1);
-            g.fillTriangle(cx, techo - bw * 0.46, cx + 26, techo - bw * 0.42, cx, techo - bw * 0.38);
-            // Bombillas en la cornisa (se encienden en update).
-            this.luces = [];
-            for (var l = 0; l < 11; l++) this.luces.push({ x: cx - bw * 0.52 + l * bw * 0.104, y: techo + bw * 0.1 });
-            if (!this.lucesG) this.lucesG = this.add.graphics().setDepth(-5);
+            this.dibujarFondoArte();
+            this.tamMariposas();
         },
 
         /* ── Órganos (burbujas del mural) ───────────────────────── */
@@ -576,16 +615,18 @@
             var tam = m.obj * 0.62;
             var x = U.rnd(m.w * 0.18, m.w * 0.82);
             var y = m.h + tam * 1.6;
-            var color = COLORES_GLOBO[Math.floor(Math.random() * COLORES_GLOBO.length)];
+            var dis = GLOBOS[Math.floor(Math.random() * GLOBOS.length)];
+            var gl = this.add.image(x, y, 'cc:globo_' + dis.id).setDisplaySize(tam * 0.88, tam * 1.12).setDepth(9);
             var g = {
                 id: id,
                 x: x, y: y,
                 vy: -(m.h / U.rnd(14, 17)),
                 fase: Math.random() * 6,
-                globo: this.add.image(x, y, A().globo(this, color, 200)).setDisplaySize(tam * 0.95, tam * 1.1).setDepth(9),
+                globo: gl,
+                esc: { x: gl.scaleX, y: gl.scaleY },
                 hilo: this.add.graphics().setDepth(9),
                 obj: this.crearObjeto(id, x, y + tam, tam),
-                color: Phaser.Display.Color.HexStringToColor(color).color,
+                color: dis.color,
                 tam: tam,
                 proxSonido: this.time.now + U.rnd(600, 1600)
             };
@@ -602,12 +643,15 @@
                 var sx = Math.sin(time / 900 + g.fase) * 26;
                 g.globo.setPosition(g.x + sx, g.y);
                 g.globo.angle = Math.sin(time / 700 + g.fase) * 6;
+                // El globo se estira y se aplasta un poco al subir, como si respirara.
+                var re = 1 + 0.035 * Math.sin(time / 260 + g.fase);
+                g.globo.setScale(g.esc.x * re, g.esc.y / re);
                 var ox = g.x + Math.sin(time / 900 + g.fase - 0.6) * 26;
                 var oy = g.y + g.tam * 1.25;
                 g.obj.cont.setPosition(ox, oy);
                 g.obj.cont.angle = (ox - (g.x + sx)) * 0.4;
                 g.hilo.clear();
-                g.hilo.lineStyle(2, 0x495057, 0.8);
+                g.hilo.lineStyle(3, 0x4f3e23, 0.9);
                 g.hilo.beginPath();
                 g.hilo.moveTo(g.x + sx, g.y + g.tam * 0.55);
                 g.hilo.lineTo((g.x + sx + ox) / 2 + Math.sin(time / 300 + g.fase) * 6, (g.y + oy) / 2 + g.tam * 0.2);
@@ -1133,8 +1177,9 @@
             var w = this.scale.width;
             if (!U.reducido()) {
                 this.nubes.forEach(function (n) {
+                    var mi = n.mitad || 120;
                     n.x += n.vel * dt;
-                    if (n.x > w + 120) n.x = -120;
+                    if (n.x > w + mi) n.x = -mi;
                 });
                 if (this.sol) this.sol.rayos.rotation += dt * 0.12;
             }
@@ -1143,11 +1188,12 @@
                 this.luces.forEach(function (l, i) {
                     var on = 0.55 + 0.45 * Math.sin(time / 300 + i * 1.3);
                     scene.lucesG.fillStyle(0xfff3bf, 0.35 * on);
-                    scene.lucesG.fillCircle(l.x, l.y, 9);
+                    scene.lucesG.fillCircle(l.x, l.y, l.r ? l.r * 2.3 : 9);
                     scene.lucesG.fillStyle([0xffd43b, 0xff8787, 0x74c0fc][i % 3], 0.6 + 0.4 * on);
-                    scene.lucesG.fillCircle(l.x, l.y, 4);
+                    scene.lucesG.fillCircle(l.x, l.y, l.r || 4);
                 });
             }
+            if (this.arteListo) this.moverArte(time, dt);
             this.fisicaCampana(dt);
             if (this.globos.length) this.moverGlobos(time, dt);
             // El ojo mira lo que se mueve: la campana, un globo o el centro.

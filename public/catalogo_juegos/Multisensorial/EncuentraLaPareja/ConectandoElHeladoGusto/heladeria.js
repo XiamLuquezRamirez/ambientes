@@ -1,9 +1,9 @@
 /**
  * PedniaHeladeria — «La heladería retro» (Conectando el helado — Gusto, 5-6 años).
  *
- * Una heladería de los años 50: paredes turquesa con azulejos, nevera de cristal con los botes de helado,
- * mostrador con borde cromado y, al otro lado, una barra con banquetas donde se sientan cinco CLIENTES
- * muy especiales: son los órganos de los sentidos (oído, ojo, nariz, lengua y mano).
+ * Una heladería retro (arte del diseñador, ver diseno.js): barra naranja, vitrina de cristal con los botes de helado y,
+ * abajo, cinco banquetas donde se sientan los CLIENTES muy especiales: son los órganos de los sentidos
+ * (oído, ojo, nariz, lengua y mano).
  *   1. El helado      (reto del documento): se sirve una bola con el cucharón (se saca del bote y se lleva al
  *                     cono) y se entrega el cono al cliente que lo percibe: la lengua lo prueba.
  *   2. Los pedidos    el montaplatos trae tambor, flor, helado, sol y osito: cada plato se lleva al cliente que
@@ -22,6 +22,7 @@
     var U = B.util;
     var L = function () { return global.PedniaLab; };
     var A = function () { return global.PedniaArte; };
+    var D = global.PedniaHeladeriaDiseno;   // arte del diseñador (diseno.js); si una pieza no carga, simplemente no se muestra
     var Sfx = function () { return global.EncuentraSonidoSfx; };
     var O = function () { return global.PedniaOrganos; };
 
@@ -42,126 +43,122 @@
         { id: 'menta', col: 0x8de3c4, osc: 0x3fb08a, nombre: 'menta', cata: 'fresco' }
     ];
 
+    /**
+     * Sorteo de cada partida (para que el niño no se aprenda el juego). Se puede forzar por la URL:
+     *   ?c1=fresa|limon|choco|menta   sabor que pide el cliente en la ronda 1
+     *   ?pedidos=a,b,c,d,e            orden de los 5 platos de la ronda 2 (tambor, flor, helado, sol, osito)
+     *   ?cata=a,b,c                   los 3 sabores que pide la tarjeta en la ronda 3 (fresa, limon, choco, menta)
+     *   ?n=3|4                        bolas del cono de la ronda 4
+     *   ?seq=a,b,c[,d]                sabores de la comanda de la ronda 4, de arriba abajo (sin repetir)
+     *   ?cli=a,b,c,d,e               orden fijo de los clientes en las banquetas (oido, ojo, nariz, lengua, mano)
+     * Gesto (verbo físico) de cada ronda, sorteado al empezar la partida (sin repetir el de la ronda anterior si se puede):
+     *   ?g1=arrastrar|lanzar          ronda 1: arrastrar bola y cono / empujarlos con un deslizamiento rápido hacia su destino
+     *   ?g2=arrastrar|tocar2          ronda 2: arrastrar el plato / tocar el plato y luego tocar al cliente
+     *   ?g3=arrastrar|mantener        ronda 3: arrastrar la cucharita a la lengua / mantener el dedo sobre ella hasta que se llena el anillo
+     *   ?g4=arrastrar|lanzar|tocar2   ronda 4: igual que las anteriores (bolas y cono)
+     */
+    function sorteo() {
+        var Q = new URLSearchParams((global.location && global.location.search) || '');
+        var ids = SABORES.map(function (q) { return q.id; });
+        var lista = function (k, validos, n) {
+            var v = (Q.get(k) || '').split(',').filter(function (x, i, a) { return validos.indexOf(x) >= 0 && a.indexOf(x) === i; });
+            return n && v.length === n ? v : (n ? null : v);
+        };
+        var o = {};
+        o.c1 = ids.indexOf(Q.get('c1')) >= 0 ? Q.get('c1') : U.mezclar(ids)[0];
+        o.pedidos = lista('pedidos', ['tambor', 'flor', 'helado', 'sol', 'osito'], 5) || U.mezclar(['tambor', 'flor', 'helado', 'sol', 'osito']);
+        o.cata = lista('cata', ids, 3) || U.mezclar(ids).slice(0, 3);
+        o.n = Q.get('n') === '3' ? 3 : (Q.get('n') === '4' ? 4 : (Math.random() < 0.5 ? 3 : 4));
+        var sq = lista('seq', ids);
+        o.seq = sq && sq.length >= 3 && sq.length <= 4 ? sq : U.mezclar(ids).slice(0, o.n);
+        o.n = o.seq.length;
+        o.cli = lista('cli', ORDEN, 5);
+        var GS = { 1: ['arrastrar', 'lanzar'], 2: ['arrastrar', 'tocar2'], 3: ['arrastrar', 'mantener'], 4: ['arrastrar', 'lanzar', 'tocar2'] };
+        o.g = {};
+        for (var n = 1; n <= 4; n++) {
+            var f = Q.get('g' + n);
+            var opc = GS[n].filter(function (x) { return x !== o.g[n - 1]; });
+            o.g[n] = GS[n].indexOf(f) >= 0 ? f : U.mezclar(opc)[0];
+        }
+        return o;
+    }
+
     function rg(i) { var x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
 
     var escena = {
+        preload: function () {
+            if (D) D.cargar(this);
+        },
+
         create: function () {
             var scene = this;
             this.modo = '';
-            this.contFondo = 0;
+            this.sorteo = sorteo();
             this.polvo = [];
             this.cono = null;
             this.destello = null;
             for (var i = 0; i < 24; i++) this.polvo.push({ x: rg(i), y: rg(i + 9), r: 1 + rg(i + 3) * 1.6, v: 0.01 + rg(i + 5) * 0.02, f: rg(i + 7) * 6 });
             this.dibujarFondo();
             this.crearClientes();
-            this.neonG = this.add.graphics().setDepth(3);
             this.bandejaG = this.add.graphics().setDepth(10);
             this.fxG = this.add.graphics().setDepth(36);
             this.polvoG = this.add.graphics().setDepth(4);
             this.scale.on('resize', function () { scene.dibujarFondo(); scene.ubicar(); });
         },
 
+        /** Todo se mide sobre el dibujo del diseñador (1280×800) con el factor `k` del marco «cubrir». */
         m: function () {
             var w = this.scale.width, h = this.scale.height;
+            var F = D.marco(this), k = F.k;
+            var botes = Object.keys(D.BOTES).map(function (id) { return { id: id, x: F.sx(D.BOTES[id][0]), y: F.sy(D.BOTES[id][1]) }; });
             return {
-                w: w, h: h, barra: h * 0.66, clienteY: h * 0.865, rc: Math.min(h * 0.07, w * 0.055),
-                nevera: { x0: w * 0.03, x1: w * 0.3, y0: h * 0.34, y1: h * 0.62 },
-                cono: { x: w * 0.5, y: h * 0.6 },
-                bandeja: { x: w * 0.5, y: h * 0.4, w: Math.min(w * 0.2, 260) },
-                letrero: { x: w * 0.78, y: h * 0.2 }
+                w: w, h: h, F: F, k: k,
+                barra: F.sy(D.BARRA_Y),                        // borde de la barra: donde se apoyan las cucharitas
+                clienteY: F.sy(D.ASIENTO_Y) - 56 * k * 0.9,    // el cliente se sienta sobre la banqueta
+                rc: 56 * k,
+                botes: botes,
+                vitrina: { x0: F.sx(40), x1: F.sx(1240), y0: F.sy(527), y1: F.sy(614) },
+                cono: { x: F.sx(640), y: F.sy(480) },
+                bandeja: { x: F.sx(640), y: F.sy(320), w: 256 * k },   // tiquetes (tarjeta de la cata y comanda)
+                plato: { x: F.sx(640), y: F.sy(403) }                   // los platos del montaplatos llegan a la barra
             };
         },
-        clienteX: function (i) { var m = this.m(); return m.w * 0.31 + i * (m.w * 0.46 / 4); },
+        clienteX: function (i) { return this.m().F.sx(D.BANQUETAS[i]); },
 
-        /* ── Escenario: heladería de los años 50 ───────────────── */
+        /* ── Escenario: la heladería del diseñador (fondo.svg) ─── */
 
         dibujarFondo: function () {
-            var m = this.m(), w = m.w, h = m.h;
-            var clave = 'hel_fondo_' + (this.contFondo++);
-            var t = this.textures.createCanvas(clave, Math.max(2, Math.ceil(w)), Math.max(2, Math.ceil(h)));
-            var c = t.getContext();
-            var rr = function (x, y, ww, hh, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, ww, hh, r); else c.rect(x, y, ww, hh); };
-            var cromo = function (y0, y1) { var g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#f4f7fa'); g.addColorStop(0.45, '#aab6c3'); g.addColorStop(1, '#6b7886'); return g; };
-            // Pared turquesa con azulejos y franja rosa.
-            var barraY = m.barra;
-            var g = c.createLinearGradient(0, 0, 0, barraY); g.addColorStop(0, '#6fd6c9'); g.addColorStop(1, '#4fb7ac'); c.fillStyle = g; c.fillRect(0, 0, w, barraY);
-            var az = Math.max(40, w * 0.03);
-            c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 2;
-            for (var x = 0; x < w; x += az) { c.beginPath(); c.moveTo(x, h * 0.3); c.lineTo(x, barraY); c.stroke(); }
-            for (var y = h * 0.3; y < barraY; y += az * 0.55) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
-            c.fillStyle = 'rgba(255,255,255,0.1)'; for (var x2 = 0; x2 < w; x2 += az * 2) c.fillRect(x2 + 3, h * 0.3 + 3, az - 6, barraY - h * 0.3);
-            c.fillStyle = '#ff9fb8'; c.fillRect(0, h * 0.3 - 10, w, 10); c.fillStyle = cromo(h * 0.3, h * 0.3 + 8); c.fillRect(0, h * 0.3, w, 7);
-            // Carta de sabores (pictogramas) y reloj.
-            var cx0 = w * 0.34, cy0 = h * 0.06, cw = w * 0.26, ch = h * 0.19;
-            c.save(); c.shadowColor = 'rgba(0,0,0,0.4)'; c.shadowBlur = 12; c.shadowOffsetY = 6; c.fillStyle = '#23313f'; rr(cx0, cy0, cw, ch, 10); c.fill(); c.restore();
-            c.strokeStyle = cromo(cy0, cy0 + ch); c.lineWidth = 7; rr(cx0, cy0, cw, ch, 10); c.stroke();
-            SABORES.forEach(function (s, i) { var bx = cx0 + cw * (0.14 + i * 0.24), by = cy0 + ch * 0.45; var gr = c.createRadialGradient(bx - 6, by - 6, 2, bx, by, ch * 0.2); gr.addColorStop(0, '#fff'); gr.addColorStop(0.3, '#' + ('000000' + s.col.toString(16)).slice(-6)); gr.addColorStop(1, '#' + ('000000' + s.osc.toString(16)).slice(-6)); c.fillStyle = gr; c.beginPath(); c.arc(bx, by, ch * 0.17, 0, 6.2832); c.fill(); c.fillStyle = '#e8c99a'; c.beginPath(); c.moveTo(bx - ch * 0.12, by + ch * 0.1); c.lineTo(bx + ch * 0.12, by + ch * 0.1); c.lineTo(bx, by + ch * 0.38); c.fill(); });
-            c.fillStyle = '#f4ead2'; c.beginPath(); c.arc(w * 0.66, h * 0.15, Math.min(36, h * 0.05), 0, 6.2832); c.fill(); c.strokeStyle = cromo(0, 60); c.lineWidth = 6; c.beginPath(); c.arc(w * 0.66, h * 0.15, Math.min(36, h * 0.05), 0, 6.2832); c.stroke();
-            c.strokeStyle = '#23313f'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(w * 0.66, h * 0.15); c.lineTo(w * 0.66, h * 0.15 - 20); c.moveTo(w * 0.66, h * 0.15); c.lineTo(w * 0.66 + 14, h * 0.15 + 4); c.stroke();
-            // Ventana a la calle (derecha) con toldo a rayas.
-            var vx = w * 0.84, vy = h * 0.05, vw = Math.min(w * 0.13, 170), vh = h * 0.22;
-            var cg = c.createLinearGradient(0, vy, 0, vy + vh); cg.addColorStop(0, '#ffd9a8'); cg.addColorStop(1, '#9ed8ff'); c.fillStyle = cg; c.fillRect(vx, vy, vw, vh);
-            for (var b = 0; b < 5; b++) { c.fillStyle = ['#d96a6a', '#6a8fd9', '#d9b46a'][b % 3]; c.fillRect(vx + b * vw / 5, vy + vh * (0.5 + rg(b) * 0.2), vw / 5 - 2, vh); }
-            c.strokeStyle = cromo(vy, vy + vh); c.lineWidth = 8; c.strokeRect(vx, vy, vw, vh);
-            // Nevera de cristal con los botes.
-            var N = m.nevera;
-            c.save(); c.shadowColor = 'rgba(0,0,0,0.45)'; c.shadowBlur = 16; c.shadowOffsetY = 8; c.fillStyle = '#eef3f6'; rr(N.x0, N.y0, N.x1 - N.x0, N.y1 - N.y0, 14); c.fill(); c.restore();
-            var gn = c.createLinearGradient(0, N.y0, 0, N.y1); gn.addColorStop(0, '#cfeef7'); gn.addColorStop(1, '#8ac4d6'); c.fillStyle = gn; rr(N.x0 + 10, N.y0 + 14, N.x1 - N.x0 - 20, N.y1 - N.y0 - 34, 10); c.fill();
-            SABORES.forEach(function (s, i) {
-                var bx = N.x0 + (N.x1 - N.x0) * (0.14 + i * 0.24), by = N.y0 + (N.y1 - N.y0) * 0.5, br = (N.x1 - N.x0) * 0.1;
-                c.fillStyle = 'rgba(0,0,0,0.25)'; c.beginPath(); c.ellipse(bx + 3, by + br * 1.5, br * 1.1, br * 0.3, 0, 0, 6.2832); c.fill();
-                var gt = c.createLinearGradient(bx - br, 0, bx + br, 0); gt.addColorStop(0, '#cfd8e0'); gt.addColorStop(0.5, '#f7fafc'); gt.addColorStop(1, '#8997a6'); c.fillStyle = gt; c.fillRect(bx - br, by, br * 2, br * 1.5);
-                c.fillStyle = '#' + ('000000' + s.osc.toString(16)).slice(-6); c.beginPath(); c.ellipse(bx, by, br, br * 0.34, 0, 0, 6.2832); c.fill();
-            });
-            c.strokeStyle = cromo(N.y0, N.y1); c.lineWidth = 8; rr(N.x0, N.y0, N.x1 - N.x0, N.y1 - N.y0, 14); c.stroke();
-            c.fillStyle = 'rgba(255,255,255,0.22)'; c.beginPath(); c.moveTo(N.x0 + 20, N.y0 + 16); c.lineTo(N.x0 + 70, N.y0 + 16); c.lineTo(N.x0 + 20, N.y1 - 34); c.fill();
-            // Máquina de batidos y vitrola.
-            var bm = w * 0.67, by2 = h * 0.35;
-            c.save(); c.shadowColor = 'rgba(0,0,0,0.4)'; c.shadowBlur = 10; c.shadowOffsetY = 6; c.fillStyle = cromo(by2, by2 + h * 0.2); rr(bm, by2, w * 0.06, h * 0.2, 12); c.fill(); c.restore();
-            c.fillStyle = '#d63b5a'; rr(bm + 6, by2 + h * 0.03, w * 0.06 - 12, h * 0.05, 6); c.fill(); c.fillStyle = 'rgba(255,255,255,0.5)'; c.fillRect(bm + 10, by2 + h * 0.04, 4, h * 0.03);
-            c.fillStyle = cromo(by2, by2 + h * 0.2); c.fillRect(bm + w * 0.022, by2 + h * 0.1, w * 0.016, h * 0.09);
-            var jx = w * 0.76, jy = h * 0.34;
-            c.save(); c.shadowColor = 'rgba(0,0,0,0.45)'; c.shadowBlur = 12; c.shadowOffsetY = 6; var gj = c.createLinearGradient(jx, 0, jx + w * 0.09, 0); gj.addColorStop(0, '#b02a4a'); gj.addColorStop(0.5, '#e24a6a'); gj.addColorStop(1, '#8c1f3b'); c.fillStyle = gj; c.beginPath(); c.moveTo(jx, jy + h * 0.28); c.lineTo(jx, jy + h * 0.08); c.quadraticCurveTo(jx + w * 0.045, jy - h * 0.04, jx + w * 0.09, jy + h * 0.08); c.lineTo(jx + w * 0.09, jy + h * 0.28); c.fill(); c.restore();
-            c.fillStyle = '#ffe6a8'; c.beginPath(); c.arc(jx + w * 0.045, jy + h * 0.1, w * 0.025, 0, 6.2832); c.fill(); c.strokeStyle = cromo(0, 40); c.lineWidth = 5; c.stroke();
-            for (var q = 0; q < 6; q++) { c.fillStyle = ['#ffd43b', '#4dabf7', '#69db7c'][q % 3]; c.fillRect(jx + w * 0.012 + q * w * 0.012, jy + h * 0.19, w * 0.008, h * 0.05); }
-            // Barra (mostrador): superficie de formica, frente rojo acolchado y borde cromado.
-            var topY = barraY;
-            var gm = c.createLinearGradient(0, topY, 0, topY + h * 0.05); gm.addColorStop(0, '#fff5e6'); gm.addColorStop(1, '#e8d9bd'); c.fillStyle = gm; c.fillRect(0, topY, w, h * 0.05);
-            c.fillStyle = cromo(topY + h * 0.05, topY + h * 0.065); c.fillRect(0, topY + h * 0.05, w, h * 0.014);
-            var gf = c.createLinearGradient(0, topY + h * 0.064, 0, h * 0.8); gf.addColorStop(0, '#d63b4a'); gf.addColorStop(1, '#8c1f2e'); c.fillStyle = gf; c.fillRect(0, topY + h * 0.064, w, h * 0.8 - topY - h * 0.064);
-            c.fillStyle = 'rgba(255,255,255,0.12)'; for (var cs = 0; cs < w; cs += 70) { c.beginPath(); c.arc(cs + 35, topY + h * 0.095, 6, 0, 6.2832); c.fill(); }
-            c.fillStyle = 'rgba(0,0,0,0.22)'; c.fillRect(0, h * 0.8 - 14, w, 14);
-            // Suelo de baldosas blanco y negro.
-            var suelo = h * 0.8, tl = Math.max(54, w * 0.04);
-            for (var r = 0; suelo + r * tl * 0.5 < h; r++) for (var cc = -1; cc < w / tl + 1; cc++) { c.fillStyle = (r + cc) % 2 ? '#f1ece0' : '#2a2f38'; c.fillRect(cc * tl + (r % 2) * 0, suelo + r * tl * 0.5, tl, tl * 0.5 + 1); }
-            var gs = c.createLinearGradient(0, suelo, 0, h); gs.addColorStop(0, 'rgba(0,0,0,0.35)'); gs.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gs; c.fillRect(0, suelo, w, h - suelo);
-            // Banquetas de los clientes (asiento rojo, poste cromado, base).
-            var self = this;
-            for (var i2 = 0; i2 < 5; i2++) {
-                var sx = this.clienteX(i2), sy = m.clienteY + m.rc * 0.9;
-                c.fillStyle = 'rgba(0,0,0,0.35)'; c.beginPath(); c.ellipse(sx, h * 0.97, m.rc * 1.0, m.rc * 0.18, 0, 0, 6.2832); c.fill();
-                var gp = c.createLinearGradient(sx - 8, 0, sx + 8, 0); gp.addColorStop(0, '#6b7886'); gp.addColorStop(0.5, '#f4f7fa'); gp.addColorStop(1, '#6b7886'); c.fillStyle = gp; c.fillRect(sx - 7, sy + m.rc * 0.3, 14, h * 0.97 - sy - m.rc * 0.3);
-                c.fillStyle = cromo(h * 0.95, h); c.beginPath(); c.ellipse(sx, h * 0.965, m.rc * 0.9, m.rc * 0.2, 0, 0, 6.2832); c.fill();
-                var gc = c.createLinearGradient(0, sy - m.rc * 0.25, 0, sy + m.rc * 0.35); gc.addColorStop(0, '#ff5c6c'); gc.addColorStop(1, '#a8202f'); c.fillStyle = gc; c.beginPath(); c.ellipse(sx, sy, m.rc * 1.1, m.rc * 0.34, 0, 0, 6.2832); c.fill(); c.fillRect(sx - m.rc * 1.1, sy, m.rc * 2.2, m.rc * 0.22); c.beginPath(); c.ellipse(sx, sy + m.rc * 0.22, m.rc * 1.1, m.rc * 0.34, 0, 0, 3.1416); c.fill();
-                c.strokeStyle = cromo(sy, sy + 30); c.lineWidth = 5; c.beginPath(); c.ellipse(sx, sy, m.rc * 1.1, m.rc * 0.34, 0, 0, 6.2832); c.stroke();
-                c.fillStyle = 'rgba(255,255,255,0.35)'; c.beginPath(); c.ellipse(sx - m.rc * 0.35, sy - m.rc * 0.1, m.rc * 0.4, m.rc * 0.1, 0, 0, 6.2832); c.fill();
+            var m = this.m();
+            if (!this.fondoImg && D.hay(this, 'fondo')) this.fondoImg = this.add.image(0, 0, 'hd:fondo').setOrigin(0, 0).setDepth(1);
+            if (this.fondoImg) this.fondoImg.setPosition(m.F.ox, m.F.oy).setDisplaySize(1280 * m.F.k, 800 * m.F.k);
+            this.crearBotes(m);
+            D.montar(this);
+            D.ubicar(this, m.F);
+        },
+
+        /** Una bola de muestra sobre cada bote de la vitrina que se usa (limón, chocolate, fresa y menta). */
+        crearBotes: function (m) {
+            var scene = this;
+            if (!this.botesImg) {
+                this.botesImg = {};
+                m.botes.forEach(function (b, i) {
+                    var im = D.imagen(scene, 'bola_' + b.id, 64).setDepth(5);
+                    scene.botesImg[b.id] = im;
+                    if (!U.reducido()) scene.tweens.add({ targets: im, angle: { from: -3, to: 3 }, duration: 1300 + i * 190, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+                });
             }
-            var v = c.createRadialGradient(w / 2, h * 0.5, h * 0.4, w / 2, h * 0.5, w * 0.72); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,30,40,0.4)'); c.fillStyle = v; c.fillRect(0, 0, w, h);
-            for (var gn2 = 0; gn2 < 700; gn2++) { c.fillStyle = 'rgba(255,255,255,' + (0.02 + rg(gn2) * 0.03) + ')'; c.fillRect(rg(gn2 + 1) * w, rg(gn2 + 2) * h, 2, 2); }
-            t.refresh();
-            var vieja = this.fondoImg, claveVieja = this.fondoClave;
-            this.fondoImg = this.add.image(0, 0, clave).setOrigin(0, 0).setDepth(1);
-            this.fondoClave = clave;
-            if (vieja) { vieja.destroy(); if (claveVieja && this.textures.exists(claveVieja)) this.textures.remove(claveVieja); }
-            void self;
+            m.botes.forEach(function (b) {
+                var im = scene.botesImg[b.id];
+                D.escalar(im, 'bola_' + b.id, 64 * m.k);
+                im.setPosition(b.x, b.y - 8 * m.k);
+            });
         },
 
         /** Los cinco clientes de la barra: los órganos de los sentidos sentados en sus banquetas. */
         crearClientes: function () {
             var scene = this, m = this.m();
             this.cli = {};
-            this.ordenClientes = U.mezclar(ORDEN.slice());
+            this.ordenClientes = this.nuevoOrden();
             this.ordenClientes.forEach(function (id, i) {
                 var o = O().crear(scene, id === 'oido' ? 'oreja' : id, scene.clienteX(i), m.clienteY, m.rc, { id: id, burbuja: false, flotar: false });
                 o.cont.setDepth(20);
@@ -170,9 +167,18 @@
         },
 
         /** Los clientes cambian de banqueta (para que no se memorice el sitio). */
+        /** Orden de banquetas: el forzado por URL o uno al azar que cambie de sitio al cliente de la lengua. */
+        nuevoOrden: function () {
+            if (this.sorteo.cli) return this.sorteo.cli.slice();
+            var antes = this.ordenClientes ? this.ordenClientes.indexOf('lengua') : -1;
+            var o;
+            do { o = U.mezclar(ORDEN.slice()); } while (antes >= 0 && o.indexOf('lengua') === antes);
+            return o;
+        },
+
         barajarClientes: async function () {
             var scene = this, m = this.m();
-            this.ordenClientes = U.mezclar(ORDEN.slice());
+            this.ordenClientes = this.nuevoOrden();
             await Promise.all(this.ordenClientes.map(function (id, i) { var o = scene.cli[id]; o.base.x = scene.clienteX(i); o.base.y = m.clienteY; return U.tween(scene, { targets: o.cont, x: scene.clienteX(i), y: m.clienteY - 30, duration: 260, ease: 'Sine.easeInOut' }).then(function () { return U.tween(scene, { targets: o.cont, y: m.clienteY, duration: 200, ease: 'Bounce.easeOut' }); }); }));
         },
 
@@ -192,30 +198,16 @@
 
         crearBola: function (sab, r) {
             var c = this.add.container(0, 0).setDepth(32);
-            var g = this.add.graphics();
-            g.fillStyle(0x000000, 0.25); g.fillEllipse(3, r * 0.95, r * 1.5, r * 0.4);
-            g.fillStyle(sab.osc, 1); g.fillCircle(0, 0, r);
-            g.fillStyle(sab.col, 1); g.fillCircle(-r * 0.1, -r * 0.1, r * 0.9);
-            g.fillStyle(0xffffff, 0.5); g.fillEllipse(-r * 0.35, -r * 0.4, r * 0.5, r * 0.28);
-            g.fillStyle(sab.col, 1); for (var i = -2; i <= 2; i++) g.fillEllipse(i * r * 0.36, r * 0.85, r * 0.34, r * 0.3 + (i % 2) * r * 0.1);
-            if (sab.id === 'choco') { g.fillStyle(0x3a2010, 0.8); [[-0.4, -0.2], [0.3, 0.2], [0, -0.5]].forEach(function (q) { g.fillCircle(q[0] * r, q[1] * r, r * 0.07); }); }
-            c.add(g); c.sab = sab; c.r = r;
+            c.add(D.imagen(this, 'bola_' + sab.id, r * 2));
+            c.sab = sab; c.r = r;
             return c;
         },
 
         crearCono: function () {
-            var m = this.m(), r = Math.min(m.h * 0.062, m.w * 0.045);
+            var m = this.m(), r = 49 * m.k;
             if (this.cono && this.cono.active) this.cono.destroy();
             var c = this.add.container(m.cono.x, m.cono.y).setDepth(22);
-            var g = this.add.graphics();
-            g.fillStyle(0x000000, 0.25); g.fillEllipse(3, r * 1.9, r * 1.5, r * 0.3);
-            var gc = r * 1.0;
-            g.fillStyle(0xe0a85c, 1); g.fillTriangle(-gc, 0, gc, 0, 0, r * 2.4);
-            g.fillStyle(0xf0c27a, 1); g.fillTriangle(-gc, 0, -gc * 0.1, 0, 0, r * 2.4);
-            g.lineStyle(2, 0xa8742c, 0.8); for (var i = -3; i <= 3; i++) { g.lineBetween(i * gc * 0.3, 0, i * gc * 0.02, r * 2.35); }
-            for (var j = 1; j < 5; j++) { var yy = j * r * 0.5, ww = gc * (1 - j * 0.2); g.lineBetween(-ww, yy, ww, yy); }
-            g.fillStyle(0xd9a050, 1); g.fillRoundedRect(-gc * 1.08, -r * 0.14, gc * 2.16, r * 0.3, 6);
-            c.add(g);
+            c.add(D.imagen(this, 'cono', r * 2.55, 'arriba').setY(-r * 0.08));
             c.r = r; c.capas = []; c.sabores = [];
             c.setScale(1);
             this.cono = c;
@@ -228,27 +220,100 @@
             bola.x = cono.x; bola.y = cono.y - r * 0.2 - cono.capas.length * r * 1.35;
             cono.capas.push(bola); cono.sabores.push(sab.id);
             this.add.existing(bola);
+            // Cae con squash y stretch: se aplasta al llegar y rebota.
+            this.tweens.add({ targets: bola, scaleX: { from: 1.18, to: 1 }, scaleY: { from: 0.78, to: 1 }, duration: 320, ease: 'Back.easeOut' });
             return bola;
         },
 
-        /** Arrastra una cosa (cono, plato, cucharita) hasta un cliente. Resuelve con el id del cliente al soltarla sobre uno. */
+        /** La cereza cae sobre la última bola del cono y rebota (su posición la sigue update). */
+        ponerCereza: function (cono) {
+            var im = D.imagen(this, 'cereza', cono.r * 1.15, 'base').setDepth(24 + cono.capas.length);
+            im.dy = -cono.r * 4;
+            cono.cereza = im;
+            this.tweens.add({ targets: im, dy: 0, duration: 700, ease: 'Bounce.easeOut' });
+        },
+
+        /** Gesto sorteado de la ronda en curso. */
+        gesto: function () { return this.sorteo.g[this.rn] || 'arrastrar'; },
+
+        /** Frase corta con el gesto; se dice si cambia respecto a la ronda anterior. Literales para pre-generar la voz. */
+        decirGesto: async function () {
+            var g = this.gesto();
+            if (this.rn > 1 && this.sorteo.g[this.rn - 1] === g) return;
+            var T = {
+                arrastrar: { voz: 'zoe', texto: 'Arrastra con el dedo, sin soltarlo, hasta donde va.' },
+                lanzar: { voz: 'zoe', texto: 'Dale un empujón rápido con el dedo hacia donde va.' },
+                tocar2: { voz: 'zoe', texto: 'Toca lo que quieres mover y luego toca el sitio donde va.' },
+                mantener: { voz: 'zoe', texto: 'Mantén el dedo apretado sobre la cucharita un momento.' }
+            };
+            if (T[g]) await this.ctx.decir(T[g]);
+        },
+
+        /** Dirección de un deslizamiento: devuelve la clave del candidato {x,y} más alineado con el empujón, o null. */
+        haciaDonde: function (traza, desde, candidatos) {
+            if (!traza || traza.length < 2) return null;
+            var a = traza[0], b = traza[traza.length - 1];
+            if (Phaser.Math.Distance.Between(a.x, a.y, b.x, b.y) < 40) return null;
+            var dir = Math.atan2(b.y - a.y, b.x - a.x), mejor = null, amin = 0.7;
+            Object.keys(candidatos).forEach(function (k) {
+                var c = candidatos[k];
+                var ang = Math.abs(Phaser.Math.Angle.Wrap(Math.atan2(c.y - desde.y, c.x - desde.x) - dir));
+                if (ang < amin) { amin = ang; mejor = k; }
+            });
+            return mejor;
+        },
+
+        /** Arrastra una cosa (cono, plato, cucharita) hasta un cliente. Resuelve con el id del cliente al soltarla sobre uno.
+         *  Según el gesto: arrastrar, lanzar (empujón hacia el cliente) o tocar2 (tocar la cosa y luego al cliente). */
         llevarACliente: function (obj, casa, correcto, radio) {
-            var scene = this;
+            var scene = this, g = this.gesto();
             return new Promise(function (resolver) {
-                var arr = false, dx = 0, dy = 0;
+                var arr = false, dx = 0, dy = 0, traza = null, sel = false, halo = null;
                 var pista = U.crearPista(scene, 9000, function (cancelado) {
                     var o = scene.cli[correcto];
-                    return scene.ctx.mano({ punto: { x: obj.x, y: obj.y }, holdMs: 300, cancelado: cancelado, arrastre: { dx: o.cont.x - obj.x, dy: (o.cont.y - o.radio * 0.8) - obj.y, durMs: 1200 } });
+                    if (g === 'tocar2') {
+                        return scene.ctx.mano({ punto: { x: obj.x, y: obj.y }, holdMs: 400, cancelado: cancelado }).then(function () {
+                            return scene.ctx.mano({ punto: { x: o.cont.x, y: o.cont.y }, holdMs: 400, cancelado: cancelado });
+                        });
+                    }
+                    return scene.ctx.mano({ punto: { x: obj.x, y: obj.y }, holdMs: 300, cancelado: cancelado, arrastre: { dx: o.cont.x - obj.x, dy: (o.cont.y - o.radio * 0.8) - obj.y, durMs: g === 'lanzar' ? 500 : 1200 } });
                 });
                 pista.reiniciar();
+                function fin(id) {
+                    scene.input.off('pointerdown', abajo); scene.input.off('pointermove', mover); scene.input.off('pointerup', arriba);
+                    if (halo) { halo.destroy(); halo = null; }
+                    obj.setAngle(0);
+                    pista.parar(); resolver(id);
+                }
                 function abajo(p) {
+                    if (g === 'tocar2') {
+                        var cerca = Phaser.Math.Distance.Between(p.x, p.y, obj.x, obj.y) <= (radio || 70);
+                        if (cerca) {
+                            sel = !sel;
+                            pista.reiniciar(); scene.ctx.quitarMano(); U.sfx('pop');
+                            if (halo) { halo.destroy(); halo = null; }
+                            if (sel) { halo = scene.add.graphics().setDepth(41); halo.lineStyle(7, 0xffd43b, 1); halo.strokeCircle(obj.x, obj.y, (radio || 70) * 0.95); scene.tweens.add({ targets: halo, alpha: { from: 1, to: 0.45 }, duration: 500, yoyo: true, repeat: -1 }); }
+                            return;
+                        }
+                        if (!sel) return;
+                        var idc = scene.clienteBajo(p.x, p.y);
+                        if (idc) fin(idc);
+                        else { sel = false; if (halo) { halo.destroy(); halo = null; } }
+                        return;
+                    }
                     if (Phaser.Math.Distance.Between(p.x, p.y, obj.x, obj.y) > (radio || 70)) return;
+                    if (g === 'lanzar') { arr = true; traza = [{ x: p.x, y: p.y }]; pista.reiniciar(); scene.ctx.quitarMano(); U.sfx('pop'); return; }
                     arr = true; dx = obj.x - p.x; dy = obj.y - p.y;
                     scene.tweens.killTweensOf(obj);
                     obj.setDepth(40); pista.reiniciar(); scene.ctx.quitarMano(); U.sfx('pop');
                 }
                 function mover(p) {
                     if (!arr) return;
+                    if (g === 'lanzar') {
+                        traza.push({ x: p.x, y: p.y }); if (traza.length > 8) traza.shift();
+                        obj.setAngle(Phaser.Math.Clamp((p.x - traza[0].x) * 0.25, -18, 18));
+                        return;
+                    }
                     obj.setPosition(p.x + dx, p.y + dy);
                     var sobre = scene.clienteBajo(obj.x, obj.y);
                     ORDEN.forEach(function (k) { scene.cli[k].cont.setScale(k === sobre ? 1.12 : 1); });
@@ -256,38 +321,99 @@
                 function arriba() {
                     if (!arr) return;
                     arr = false;
+                    if (g === 'lanzar') {
+                        var cands = {};
+                        ORDEN.forEach(function (k) { cands[k] = { x: scene.cli[k].cont.x, y: scene.cli[k].cont.y }; });
+                        var dest = scene.haciaDonde(traza, obj, cands);
+                        if (dest) { fin(dest); return; }
+                        scene.tweens.add({ targets: obj, angle: 0, scaleX: { from: 1.1, to: 1 }, duration: 250 });
+                        return;
+                    }
                     ORDEN.forEach(function (k) { scene.cli[k].cont.setScale(1); });
                     var id = scene.clienteBajo(obj.x, obj.y);
                     obj.setDepth(30);
                     if (!id) { scene.tweens.add({ targets: obj, x: casa.x, y: casa.y, duration: 450, ease: 'Back.easeOut' }); return; }
-                    scene.input.off('pointerdown', abajo); scene.input.off('pointermove', mover); scene.input.off('pointerup', arriba);
-                    pista.parar(); resolver(id);
+                    fin(id);
                 }
                 scene.input.on('pointerdown', abajo); scene.input.on('pointermove', mover); scene.input.on('pointerup', arriba);
             });
         },
 
-        /** Saca una bola del bote (arrastrando desde la nevera) y la suelta sobre el cono. Resuelve {sab} si cayó en el cono. */
+        /** Saca una bola del bote (arrastrando desde la vitrina) y la suelta sobre el cono. Resuelve {sab} si cayó en el cono. */
         sacarBola: function (cono, esperado) {
-            var scene = this, m = this.m(), N = m.nevera;
+            var scene = this, m = this.m(), g = this.gesto();
             return new Promise(function (resolver) {
-                var bola = null, dx = 0, dy = 0;
-                var botes = SABORES.map(function (s, i) { return { sab: s, x: N.x0 + (N.x1 - N.x0) * (0.14 + i * 0.24), y: N.y0 + (N.y1 - N.y0) * 0.5 }; });
+                var bola = null, dx = 0, dy = 0, traza = null, ini = null, selB = null, anillo = null;
+                var botes = m.botes.map(function (b) { return { sab: SABORES.find(function (s) { return s.id === b.id; }), x: b.x, y: b.y }; });
+                var capaY = function () { return cono.y - cono.r * (0.2 + cono.capas.length * 1.35); };
                 var pista = U.crearPista(scene, 9000, function (cancelado) {
                     var b = botes.find(function (q) { return q.sab.id === esperado; }) || botes[0];
-                    return scene.ctx.mano({ punto: { x: b.x, y: b.y }, holdMs: 300, cancelado: cancelado, arrastre: { dx: cono.x - b.x, dy: (cono.y - cono.r * (0.3 + cono.capas.length * 1.35)) - b.y, durMs: 1200 } });
+                    if (g === 'tocar2') {
+                        return scene.ctx.mano({ punto: { x: b.x, y: b.y }, holdMs: 400, cancelado: cancelado }).then(function () {
+                            return scene.ctx.mano({ punto: { x: cono.x, y: capaY() }, holdMs: 400, cancelado: cancelado });
+                        });
+                    }
+                    return scene.ctx.mano({ punto: { x: b.x, y: b.y }, holdMs: 300, cancelado: cancelado, arrastre: { dx: cono.x - b.x, dy: (cono.y - cono.r * (0.3 + cono.capas.length * 1.35)) - b.y, durMs: g === 'lanzar' ? 500 : 1200 } });
                 });
                 pista.reiniciar();
+                function bajoBote(p) { return botes.find(function (q) { return Phaser.Math.Distance.Between(p.x, p.y, q.x, q.y) < 44 * m.k; }); }
+                /** La bola sale del bote y vuela hasta el cono (gestos lanzar y tocar2). */
+                function volarAlCono(b) {
+                    scene.input.off('pointerdown', abajo); scene.input.off('pointermove', mover); scene.input.off('pointerup', arriba);
+                    if (anillo) { anillo.destroy(); anillo = null; }
+                    pista.parar(); scene.ctx.quitarMano(); U.sfx('pop');
+                    var bl = scene.crearBola(b.sab, cono.r * 0.98);
+                    bl.setPosition(b.x, b.y);
+                    var vista = scene.botesImg && scene.botesImg[b.sab.id];
+                    if (vista) scene.tweens.add({ targets: vista, scaleX: vista.scaleX * 0.82, scaleY: vista.scaleY * 0.82, duration: 130, yoyo: true, ease: 'Back.easeOut' });
+                    scene.tweens.add({ targets: bl, x: cono.x, y: capaY(), duration: 380, ease: 'Quad.easeIn', onComplete: function () { bl.destroy(); resolver(b.sab); } });
+                }
                 function abajo(p) {
-                    var b = botes.find(function (q) { return Phaser.Math.Distance.Between(p.x, p.y, q.x, q.y) < (N.x1 - N.x0) * 0.13; });
+                    if (g === 'tocar2') {
+                        var bt = bajoBote(p);
+                        if (bt) {
+                            selB = bt; pista.reiniciar(); scene.ctx.quitarMano(); U.sfx('pop');
+                            if (anillo) anillo.destroy();
+                            anillo = scene.add.graphics().setDepth(41); anillo.lineStyle(7, 0xffd43b, 1); anillo.strokeCircle(bt.x, bt.y, 42 * m.k);
+                            scene.tweens.add({ targets: anillo, alpha: { from: 1, to: 0.45 }, duration: 500, yoyo: true, repeat: -1 });
+                            return;
+                        }
+                        if (selB && Phaser.Math.Distance.Between(p.x, p.y, cono.x, cono.y - cono.r * 1.2) < cono.r * 2.6) { volarAlCono(selB); return; }
+                        selB = null; if (anillo) { anillo.destroy(); anillo = null; }
+                        return;
+                    }
+                    if (g === 'lanzar') {
+                        var bz = bajoBote(p);
+                        if (!bz) return;
+                        ini = bz; traza = [{ x: p.x, y: p.y }];
+                        pista.reiniciar(); scene.ctx.quitarMano();
+                        return;
+                    }
+                    var b = bajoBote(p);
                     if (!b || bola) return;
                     bola = scene.crearBola(b.sab, cono.r * 0.98);
                     bola.setPosition(p.x, p.y); dx = 0; dy = 0;
                     pista.reiniciar(); scene.ctx.quitarMano(); U.sfx('pop');
                     scene.tweens.add({ targets: bola, scale: { from: 0.4, to: 1 }, duration: 160 });
+                    var vista = scene.botesImg && scene.botesImg[b.sab.id];
+                    if (vista) scene.tweens.add({ targets: vista, scaleX: vista.scaleX * 0.82, scaleY: vista.scaleY * 0.82, duration: 130, yoyo: true, ease: 'Back.easeOut' });
                 }
-                function mover(p) { if (bola) bola.setPosition(p.x + dx, p.y + dy); }
+                function mover(p) {
+                    if (traza) { traza.push({ x: p.x, y: p.y }); if (traza.length > 8) traza.shift(); return; }
+                    if (bola) bola.setPosition(p.x + dx, p.y + dy);
+                }
                 function arriba() {
+                    if (traza) {
+                        // Lanzar: el empujón debe ir hacia el cono.
+                        var bz = ini; var tr = traza; traza = null; ini = null;
+                        var dest = scene.haciaDonde(tr, bz, { cono: { x: cono.x, y: capaY() } });
+                        if (dest) volarAlCono(bz);
+                        else {
+                            var vi = scene.botesImg && scene.botesImg[bz.sab.id];
+                            if (vi) scene.tweens.add({ targets: vi, scaleX: vi.scaleX * 1.18, scaleY: vi.scaleY * 0.86, duration: 110, yoyo: true, repeat: 1 });
+                        }
+                        return;
+                    }
                     if (!bola) return;
                     var b = bola; bola = null;
                     var capa = cono.y - cono.r * (0.2 + cono.capas.length * 1.35);
@@ -306,21 +432,20 @@
 
         /** Plato con un estímulo que sale por el montaplatos. */
         crearPlato: function (id) {
-            var m = this.m(), B2 = m.bandeja, t = B2.w * 0.5;
-            var c = this.add.container(B2.x, B2.y - 50).setDepth(30);
-            var g = this.add.graphics();
-            g.fillStyle(0x000000, 0.28); g.fillEllipse(4, t * 0.62, t * 1.7, t * 0.34);
-            g.fillStyle(0xaab6c3, 1); g.fillEllipse(0, t * 0.5, t * 1.7, t * 0.4);
-            g.fillStyle(0xf4f7fa, 1); g.fillEllipse(0, t * 0.46, t * 1.55, t * 0.34);
-            g.fillStyle(0xdfe6ec, 1); g.fillEllipse(0, t * 0.46, t * 1.2, t * 0.24);
-            c.add(g);
-            if (id === 'tambor') { var d = B.tambor(this, 0, -t * 0.15, t * 1.0); c.add(d.cont); c.tambor = d; }
+            var m = this.m(), t = m.bandeja.w * 0.5, scene = this;
+            var c = this.add.container(m.plato.x, m.plato.y - 50 * m.k).setDepth(30);
+            c.add(D.imagen(this, 'plato', t * 1.72).setY(t * 0.46));
+            // Lo que se sirve va en un contenedor aparte: así respira sin chocar con los arrastres del plato.
+            var ci = this.add.container(0, 0);
+            c.add(ci); c.in = ci;
+            if (id === 'tambor') { var d = B.tambor(this, 0, -t * 0.15, t * 1.0); ci.add(d.cont); c.tambor = d; }
+            else if (id === 'helado') { ci.add(D.imagen(this, 'cono_fresa_vainilla', t * 1.3).setY(-t * 0.3)); }
             else {
-                if (id === 'sol') { var rayos = this.add.image(0, -t * 0.1, A().textura(this, 'sol_rayos', 160)).setDisplaySize(t * 1.15, t * 1.15); c.add(rayos); c.rayos = rayos; }
-                c.add(this.add.image(0, -t * 0.1, A().textura(this, id, 160)).setDisplaySize(t * 0.9, t * 0.9));
+                if (id === 'sol') { var rayos = this.add.image(0, -t * 0.1, A().textura(this, 'sol_rayos', 160)).setDisplaySize(t * 1.15, t * 1.15); ci.add(rayos); c.rayos = rayos; }
+                ci.add(this.add.image(0, -t * 0.1, A().textura(this, id, 160)).setDisplaySize(t * 0.9, t * 0.9));
             }
+            this.vida(c);
             c.id = id; c.t = t;
-            var scene = this;
             c.senal = function () {
                 if (id === 'tambor') c.tambor.sonar();
                 else if (id === 'flor') U.aroma(scene, c.x, c.y - t * 0.2, { n: 3, alto: 50, depth: 31 });
@@ -331,6 +456,29 @@
             return c;
         },
 
+        /** El objeto se asienta (squash y stretch) y luego respira y se balancea mientras espera. Solo mueve c.in. */
+        vida: function (c, retraso) {
+            var inn = c && c.in;
+            if (!inn || U.reducido()) return;
+            var scene = this, idle = [];
+            inn.setScale(1.14, 0.84);
+            this.tweens.add({
+                targets: inn, scaleX: 1, scaleY: 1, duration: 520, delay: (retraso || 0) + 250, ease: 'Back.easeOut',
+                onComplete: function () {
+                    if (!c.scene || !inn.scene) return;
+                    idle.push(scene.tweens.add({ targets: inn, scaleY: 1.04, scaleX: 0.98, duration: 900 + Math.random() * 300, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }));
+                    idle.push(scene.tweens.add({ targets: inn, angle: { from: -2.5, to: 2.5 }, duration: 1500 + Math.random() * 500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }));
+                }
+            });
+            c.once('destroy', function () { idle.forEach(function (t) { t.stop(); }); });
+        },
+
+        /** El plato tintinea al recibirlo el cliente. */
+        tintinear: function (c) {
+            if (U.reducido()) return;
+            this.tweens.add({ targets: c, angle: { from: -7, to: 7 }, duration: 70, yoyo: true, repeat: 5, onComplete: function () { if (c.active) c.angle = 0; } });
+        },
+
         desvanecer: function (obj) { this.tweens.add({ targets: obj, alpha: 0, duration: 300, onComplete: function () { if (obj.active) obj.destroy(); } }); },
 
         /* ── Ronda 1: servir el helado ─────────────────────────── */
@@ -338,15 +486,16 @@
         rondaHelado: async function () {
             var scene = this, m = this.m(), r = this.reto;
             this.modo = 'helado';
+            this.rn = 1;
             await this.ctx.decir(r.presentacion || { voz: 'zoe', texto: '¡Bienvenido a la heladería! Un cliente quiere un helado. Saca una bola de un bote, ponla en el cono y llévaselo al cliente que lo disfruta.' });
-            var sab = SABORES[Math.floor(Math.random() * 3)];
+            await this.decirGesto();
+            var sab = SABORES.find(function (q) { return q.id === scene.sorteo.c1; });
             var cono = this.crearCono();
             cono.setAlpha(0); cono.y += 40;
             await U.tween(this, { targets: cono, alpha: 1, y: m.cono.y, duration: 450, ease: 'Back.easeOut' });
             var s1 = await this.sacarBola(cono, sab.id);
             var bola = this.ponerBola(cono, s1);
             U.sfx('recompensa');
-            this.tweens.add({ targets: bola, scaleY: { from: 0.8, to: 1 }, duration: 260, ease: 'Back.easeOut' });
             await this.ctx.decir({ voz: 'zeus', texto: '¡Qué rico helado de ' + s1.nombre + '! Llévaselo al cliente que lo disfruta con su sentido.' });
             await this.entregarCono(cono, 'lengua', 'helado');
             await this.ctx.decir(r.acierto || { voz: 'zoe', texto: '¡Muy bien! Helado se relaciona con la lengua.' }, { estado: 'acierto' });
@@ -382,11 +531,13 @@
         rondaPedidos: async function () {
             var scene = this, m = this.m();
             this.modo = 'pedidos';
+            this.rn = 2;
             await this.barajarClientes();
             await this.ctx.decir({ voz: 'zeus', texto: '¡Llegan más pedidos por el montaplatos! Lleva cada plato al cliente que lo disfruta con su sentido.' });
-            var orden = U.mezclar(['tambor', 'flor', 'helado', 'sol', 'osito']);
+            await this.decirGesto();
+            var orden = this.sorteo.pedidos;
             var frases = ['¡Servido!', '¡Muy bien!', '¡Otro pedido!', '¡Excelente!', '¡Todos están servidos!'];
-            var casa = { x: m.bandeja.x, y: m.bandeja.y };
+            var casa = { x: m.plato.x, y: m.plato.y };
             for (var i = 0; i < orden.length; i++) {
                 var id = orden[i];
                 var plato = this.crearPlato(id);
@@ -407,6 +558,7 @@
                 var oc = this.cli[SENTIDO[id]];
                 await U.tween(this, { targets: plato, x: oc.cont.x, y: oc.cont.y - oc.radio * 0.9, scale: 0.55, duration: 450, ease: 'Sine.easeInOut' });
                 U.sfx('recompensa');
+                this.tintinear(plato);
                 await oc.reaccion('acierto');
                 this.ctx.decir({ voz: 'zoe', texto: frases[i] + ' ' + POR_QUE[id] }, { estado: 'acierto' });
                 this.desvanecer(plato);
@@ -418,78 +570,103 @@
         /* ── Ronda 3: la cata con los ojos tapados ─────────────── */
 
         crearCucharita: function (sab, x, y) {
-            var m = this.m(), s = m.h * 0.075;
+            var m = this.m(), s = 60 * m.k;
             var c = this.add.container(x, y).setDepth(30);
-            var g = this.add.graphics();
-            g.fillStyle(0x000000, 0.25); g.fillEllipse(4, s * 0.55, s * 1.8, s * 0.28);
-            g.fillStyle(0xaab6c3, 1); g.fillRoundedRect(-s * 0.1, -s * 0.1, s * 1.1, s * 0.2, s * 0.1);
-            g.fillStyle(0xf4f7fa, 1); g.fillEllipse(-s * 0.35, 0, s * 0.9, s * 0.65);
-            g.fillStyle(sab.osc, 1); g.fillEllipse(-s * 0.35, -s * 0.05, s * 0.74, s * 0.46);
-            g.fillStyle(sab.col, 1); g.fillEllipse(-s * 0.35, -s * 0.12, s * 0.66, s * 0.38);
-            g.fillStyle(0xffffff, 0.5); g.fillEllipse(-s * 0.5, -s * 0.2, s * 0.2, s * 0.1);
-            c.add(g);
+            var inn = this.add.container(0, 0);
+            inn.add(D.imagen(this, 'cuchara_' + sab.id, s * 2.5));
+            c.add(inn);
+            c.in = inn;
             c.sab = sab; c.s = s;
+            // Se mece suavemente sobre la barra mientras espera (solo c.in: el arrastre mueve c).
+            if (!U.reducido()) {
+                var mece = this.tweens.add({ targets: inn, angle: { from: -3.5, to: 3.5 }, duration: 1400 + Math.random() * 500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+                c.once('destroy', function () { mece.stop(); });
+            }
             return c;
         },
 
         rondaCata: async function () {
             var scene = this, m = this.m(), casa0 = m.bandeja;
             this.modo = 'cata';
+            this.rn = 3;
             await this.barajarClientes();
             var L0 = this.cli.lengua;
             await this.ctx.decir({ voz: 'zoe', texto: 'Ahora es la hora de la cata. La lengua se tapa los ojos y prueba la cucharita que le des. Mira la tarjeta: ¿qué sabor pide?' });
-            var pedidos = U.mezclar(['fresa', 'limon', 'choco']);
-            var CATA = { fresa: { icono: 'corazon', txt: 'dulce' }, limon: { icono: 'chispa', txt: 'ácido' }, choco: { icono: 'helado', txt: 'chocolate' } };
+            await this.decirGesto();
+            var pedidos = this.sorteo.cata;
+            var CATA = { fresa: { icono: 'corazon', txt: 'dulce' }, limon: { icono: 'chispa', txt: 'ácido' }, choco: { icono: 'helado', txt: 'chocolate' }, menta: { icono: 'estrella', txt: 'fresco' } };
             for (var r = 0; r < 3; r++) {
                 var pide = SABORES.find(function (s) { return s.id === pedidos[r]; });
                 // Tarjeta con la cara del sabor (dulce, ácido o chocolate).
-                var tj = this.add.container(casa0.x, casa0.y - m.h * 0.04).setDepth(12);
-                var tw = Math.min(m.w * 0.17, 210);
-                var g = this.add.graphics();
-                g.fillStyle(0x000000, 0.3); g.fillRoundedRect(-tw / 2 + 4, -tw * 0.45 + 8, tw, tw * 0.9, 14);
-                g.fillStyle(0xfdf6e3, 1); g.fillRoundedRect(-tw / 2, -tw * 0.45, tw, tw * 0.9, 14);
-                g.lineStyle(4, 0xd9457a, 1); g.strokeRoundedRect(-tw / 2 + 8, -tw * 0.45 + 8, tw - 16, tw * 0.9 - 16, 10);
-                g.fillStyle(pide.col, 1); g.fillCircle(0, -tw * 0.04, tw * 0.28); g.fillStyle(pide.osc, 0.3); g.fillCircle(0, tw * 0.0, tw * 0.2);
+                var tj = this.add.container(casa0.x, casa0.y - 32 * m.k).setDepth(12);
+                var H = 250 * m.k, fw = H * 0.57;
+                tj.add(D.imagen(this, 'tiquete', H));
+                var g = this.add.graphics().setPosition(0, -H * 0.1);
+                g.fillStyle(pide.col, 1); g.fillCircle(0, -fw * 0.04, fw * 0.28); g.fillStyle(pide.osc, 0.3); g.fillCircle(0, fw * 0.0, fw * 0.2);
                 g.fillStyle(0x2b2b3b, 1);
-                if (pide.id === 'limon') { g.fillCircle(-tw * 0.09, -tw * 0.1, 4); g.fillCircle(tw * 0.09, -tw * 0.1, 4); g.lineStyle(5, 0x2b2b3b, 1); g.beginPath(); g.arc(0, tw * 0.06, tw * 0.09, 3.4, 6.0); g.strokePath(); g.fillStyle(0x4dabf7, 1); g.fillEllipse(tw * 0.2, -tw * 0.1, 8, 14); }
-                else { g.fillCircle(-tw * 0.09, -tw * 0.1, 4); g.fillCircle(tw * 0.09, -tw * 0.1, 4); g.lineStyle(5, 0x2b2b3b, 1); g.beginPath(); g.arc(0, -tw * 0.02, tw * 0.11, 0.3, 2.84); g.strokePath(); if (pide.id === 'fresa') { g.fillStyle(0xff4d6d, 0.6); g.fillCircle(-tw * 0.17, 0, 7); g.fillCircle(tw * 0.17, 0, 7); } }
-                tj.add(g); tj.add(this.add.image(0, tw * 0.3, A().textura(this, CATA[pide.id].icono, 96)).setDisplaySize(tw * 0.22, tw * 0.22));
+                if (pide.id === 'limon') { g.fillCircle(-fw * 0.09, -fw * 0.1, 3); g.fillCircle(fw * 0.09, -fw * 0.1, 3); g.lineStyle(4, 0x2b2b3b, 1); g.beginPath(); g.arc(0, fw * 0.06, fw * 0.09, 3.4, 6.0); g.strokePath(); g.fillStyle(0x4dabf7, 1); g.fillEllipse(fw * 0.2, -fw * 0.1, 6, 11); }
+                else { g.fillCircle(-fw * 0.09, -fw * 0.1, 3); g.fillCircle(fw * 0.09, -fw * 0.1, 3); g.lineStyle(4, 0x2b2b3b, 1); g.beginPath(); g.arc(0, -fw * 0.02, fw * 0.11, 0.3, 2.84); g.strokePath(); if (pide.id === 'fresa') { g.fillStyle(0xff4d6d, 0.6); g.fillCircle(-fw * 0.17, 0, 5); g.fillCircle(fw * 0.17, 0, 5); } }
+                tj.add(g); tj.add(CATA[pide.id].icono === 'helado' ? D.imagen(this, 'bola_choco', fw * 0.3).setY(H * 0.27) : this.add.image(0, H * 0.27, A().textura(this, CATA[pide.id].icono, 96)).setDisplaySize(fw * 0.24, fw * 0.24));
                 tj.setAlpha(0); tj.y -= 30;
-                await U.tween(this, { targets: tj, alpha: 1, y: casa0.y - m.h * 0.04, duration: 420, ease: 'Back.easeOut' });
+                await U.tween(this, { targets: tj, alpha: 1, y: casa0.y - 32 * m.k, angle: { from: -9, to: 0 }, duration: 420, ease: 'Back.easeOut' });
+                if (!U.reducido()) { var osc = this.tweens.add({ targets: tj, angle: { from: -2, to: 2 }, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }); tj.once('destroy', function () { osc.stop(); }); }
                 // Tres cucharitas sobre el mostrador.
-                var cuch = U.mezclar([pide].concat(U.mezclar(SABORES.filter(function (s) { return s.id !== pide.id; })).slice(0, 2))).map(function (s, i) { var c = scene.crearCucharita(s, m.w * (0.42 + i * 0.1), m.barra - m.h * 0.015); c.casa = { x: c.x, y: c.y }; c.setAlpha(0); scene.tweens.add({ targets: c, alpha: 1, duration: 300, delay: i * 120 }); return c; });
+                var cuch = U.mezclar([pide].concat(U.mezclar(SABORES.filter(function (s) { return s.id !== pide.id; })).slice(0, 2))).map(function (s, i) { var c = scene.crearCucharita(s, m.F.sx(490 + i * 150), m.F.sy(467)); c.casa = { x: c.x, y: c.y }; c.setAlpha(0); scene.tweens.add({ targets: c, alpha: 1, duration: 300, delay: i * 120 }); return c; });
                 // La lengua se pone un antifaz.
                 var anti = this.add.graphics().setDepth(22); anti.fillStyle(0x23313f, 1); anti.fillRoundedRect(L0.cont.x - L0.radio * 0.9, L0.cont.y - L0.radio * 1.55, L0.radio * 1.8, L0.radio * 0.55, 10); anti.lineStyle(3, 0x111c27, 1); anti.strokeRoundedRect(L0.cont.x - L0.radio * 0.9, L0.cont.y - L0.radio * 1.55, L0.radio * 1.8, L0.radio * 0.55, 10);
                 if (r === 0) await this.ctx.decir({ voz: 'zeus', texto: 'La tarjeta enseña cómo sabe lo que pide. Dale a la lengua la cucharita que sepa así.' });
                 var ok = false;
                 while (!ok) {
                     var elegida = await this.cucharaALengua(cuch, pide.id);
+                    this.tweens.add({ targets: elegida, angle: -16, duration: 150, yoyo: true, delay: 150 });
                     await U.tween(this, { targets: elegida, x: L0.cont.x, y: L0.cont.y - L0.radio * 0.2, duration: 300 });
                     await L0.lamer(1);
                     if (elegida.sab.id === pide.id) { ok = true; U.sfx('miamMiam'); await L0.reaccion('acierto'); break; }
-                    var dice = { fresa: 'dulce', limon: 'ácido', choco: 'a chocolate' }[elegida.sab.id];
+                    var dice = { fresa: 'dulce', limon: 'ácido', choco: 'a chocolate', menta: 'fresco' }[elegida.sab.id];
                     U.sfx('boing');
                     await this.ctx.decir({ voz: 'zeus', texto: 'Esa cucharita sabe ' + dice + '. ¡Prueba con otra!' });
                     await U.tween(this, { targets: elegida, x: elegida.casa.x, y: elegida.casa.y, duration: 420, ease: 'Back.easeOut' });
                 }
-                await this.ctx.decir({ voz: 'zoe', texto: ['¡Qué dulce! La lengua saborea el helado.', '¡Qué ácido! Saboreamos con la lengua.', '¡Qué rico chocolate!'][r] }, { estado: 'acierto' });
+                await this.ctx.decir({ voz: 'zoe', texto: { fresa: '¡Qué dulce! La lengua saborea el helado.', limon: '¡Qué ácido! Saboreamos con la lengua.', choco: '¡Qué rico chocolate!', menta: '¡Qué fresquito! La lengua saborea la menta.' }[pide.id] }, { estado: 'acierto' });
                 this.desvanecer(tj); cuch.forEach(function (c) { scene.desvanecer(c); }); this.desvanecer(anti);
                 await U.esperar(this, 500);
             }
         },
 
         cucharaALengua: function (cuch, correcto) {
-            var scene = this;
+            var scene = this, g = this.gesto();
             return new Promise(function (resolver) {
-                var cur = null, dx = 0, dy = 0;
+                var cur = null, dx = 0, dy = 0, holdTw = null, aro = null;
                 var pista = U.crearPista(scene, 9000, function (cancelado) {
                     var c = cuch.find(function (q) { return q.sab.id === correcto; }), o = scene.cli.lengua;
+                    if (g === 'mantener') return scene.ctx.mano({ punto: { x: c.x, y: c.y }, holdMs: 1400, cancelado: cancelado });
                     return scene.ctx.mano({ punto: { x: c.x, y: c.y }, holdMs: 300, cancelado: cancelado, arrastre: { dx: o.cont.x - c.x, dy: (o.cont.y - o.radio * 0.5) - c.y, durMs: 1200 } });
                 });
                 pista.reiniciar();
-                function abajo(p) { var hit = cuch.find(function (c) { return c.active && Phaser.Math.Distance.Between(p.x, p.y, c.x, c.y) < c.s * 0.9; }); if (!hit) return; cur = hit; dx = hit.x - p.x; dy = hit.y - p.y; scene.tweens.killTweensOf(hit); hit.setDepth(40); pista.reiniciar(); scene.ctx.quitarMano(); U.sfx('pop'); }
+                function quitarAro() { if (holdTw) { holdTw.stop(); holdTw = null; } if (aro) { aro.destroy(); aro = null; } }
+                function abajo(p) {
+                    var hit0 = cuch.find(function (c) { return c.active && Phaser.Math.Distance.Between(p.x, p.y, c.x, c.y) < c.s * 0.9; });
+                    if (g === 'mantener') {
+                        // Mantener: el anillo se llena mientras el dedo sigue apretado; al llenarse la cucharita va a la lengua.
+                        if (!hit0) return;
+                        quitarAro(); pista.reiniciar(); scene.ctx.quitarMano(); U.sfx('pop');
+                        aro = scene.add.graphics().setDepth(41);
+                        var pr = { v: 0 };
+                        holdTw = scene.tweens.add({
+                            targets: pr, v: 1, duration: 900,
+                            onUpdate: function () { aro.clear(); aro.lineStyle(9, 0xffd43b, 1); aro.beginPath(); aro.arc(hit0.x, hit0.y, hit0.s * 1.0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pr.v); aro.strokePath(); },
+                            onComplete: function () {
+                                quitarAro();
+                                scene.input.off('pointerdown', abajo); scene.input.off('pointermove', mover); scene.input.off('pointerup', arriba);
+                                pista.parar(); resolver(hit0);
+                            }
+                        });
+                        return;
+                    }
+                    var hit = hit0; if (!hit) return; cur = hit; dx = hit.x - p.x; dy = hit.y - p.y; scene.tweens.killTweensOf(hit); hit.setDepth(40); pista.reiniciar(); scene.ctx.quitarMano(); U.sfx('pop'); }
                 function mover(p) { if (cur) cur.setPosition(p.x + dx, p.y + dy); }
                 function arriba() {
+                    if (g === 'mantener') { quitarAro(); return; }
                     if (!cur) return;
                     var c = cur; cur = null; c.setDepth(30);
                     var o = scene.cli.lengua;
@@ -506,30 +683,31 @@
         rondaCono: async function () {
             var scene = this, m = this.m();
             this.modo = 'cono';
+            this.rn = 4;
             await this.barajarClientes();
-            var secuencia = U.mezclar(SABORES.slice()).slice(0, 3);
+            var secuencia = this.sorteo.seq.map(function (id) { return SABORES.find(function (q) { return q.id === id; }); });
+            var NB = secuencia.length;
             this.secuenciaIds = secuencia.map(function (q) { return q.id; });
             await this.ctx.decir({ voz: 'zoe', texto: '¡Una comanda especial! Mira los colores de arriba abajo y sirve las bolas en el mismo orden. Luego se la llevas a la lengua.' });
+            await this.decirGesto();
             // Comanda: tres bolitas de colores en una tarjeta.
-            var cm = this.add.container(m.bandeja.x, m.bandeja.y - m.h * 0.02).setDepth(12);
-            var g = this.add.graphics(); var tw = Math.min(m.w * 0.08, 110);
-            g.fillStyle(0x000000, 0.3); g.fillRoundedRect(-tw * 0.55 + 4, -tw * 1.9 + 8, tw * 1.1, tw * 3.8, 14);
-            g.fillStyle(0xfdf6e3, 1); g.fillRoundedRect(-tw * 0.55, -tw * 1.9, tw * 1.1, tw * 3.8, 14);
-            g.lineStyle(4, 0xd9457a, 1); g.strokeRoundedRect(-tw * 0.48, -tw * 1.82, tw * 0.96, tw * 3.64, 10);
-            cm.add(g);
+            var cm = this.add.container(m.bandeja.x, m.bandeja.y - 16 * m.k).setDepth(12);
+            var tw = 102 * m.k, paso = tw * 2.1 / (NB - 1);
+            cm.add(D.imagen(this, 'tiquete', 330 * m.k));
             var marcas = [];
-            secuencia.forEach(function (s, i) { var yy = -tw * 1.05 + i * tw * 1.05; var b = scene.crearBola(s, tw * 0.36); b.setPosition(0, yy).setDepth(13); cm.add(b); marcas.push(b); });
+            secuencia.forEach(function (s, i) { var yy = -tw * 1.05 + i * paso; var b = scene.crearBola(s, tw * (NB > 3 ? 0.3 : 0.36)); b.setPosition(0, yy).setDepth(13); cm.add(b); marcas.push(b); });
             var chk = this.add.graphics(); cm.add(chk);
             cm.setAlpha(0); cm.y -= 30;
-            await U.tween(this, { targets: cm, alpha: 1, y: m.bandeja.y - m.h * 0.02, duration: 420, ease: 'Back.easeOut' });
+            await U.tween(this, { targets: cm, alpha: 1, y: m.bandeja.y - 16 * m.k, angle: { from: -9, to: 0 }, duration: 420, ease: 'Back.easeOut' });
+            if (!U.reducido()) { var oscC = this.tweens.add({ targets: cm, angle: { from: -2, to: 2 }, duration: 1900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }); cm.once('destroy', function () { oscC.stop(); }); }
             var cono = this.crearCono();
             cono.setAlpha(0);
             await U.tween(this, { targets: cono, alpha: 1, duration: 350 });
-            for (var i = 0; i < 3; i++) {
+            for (var i = 0; i < NB; i++) {
                 var objetivo = secuencia[i], ok = false;
                 while (!ok) {
                     var sab = await this.sacarBola(cono, objetivo.id);
-                    if (sab.id === objetivo.id) { ok = true; var bola = this.ponerBola(cono, sab); U.sfx('recompensa'); this.tweens.add({ targets: bola, scaleY: { from: 0.8, to: 1 }, duration: 260, ease: 'Back.easeOut' }); this.tweens.add({ targets: marcas[i], scale: 1.25, duration: 200, yoyo: true }); chk.lineStyle(5, 0x2b8a3e, 1); chk.beginPath(); var yy2 = -tw * 1.05 + i * tw * 1.05; chk.moveTo(tw * 0.3, yy2 - 4); chk.lineTo(tw * 0.38, yy2 + 6); chk.lineTo(tw * 0.5, yy2 - 12); chk.strokePath(); }
+                    if (sab.id === objetivo.id) { ok = true; var bola = this.ponerBola(cono, sab); U.sfx('recompensa'); this.tweens.add({ targets: marcas[i], scale: 1.25, duration: 200, yoyo: true }); chk.lineStyle(5, 0x2b8a3e, 1); chk.beginPath(); var yy2 = -tw * 1.05 + i * paso; chk.moveTo(tw * 0.3, yy2 - 4); chk.lineTo(tw * 0.38, yy2 + 6); chk.lineTo(tw * 0.5, yy2 - 12); chk.strokePath(); }
                     else {
                         U.sfx('boing');
                         var salpicadura = this.add.image(cono.x, cono.y - cono.r * (0.2 + cono.capas.length * 1.35), A().textura(this, 'chispa', 64)).setDisplaySize(60, 60).setTint(sab.col).setDepth(31);
@@ -538,10 +716,12 @@
                     }
                 }
             }
+            this.ponerCereza(cono);
             await this.ctx.decir({ voz: 'zeus', texto: '¡Un cono altísimo! Llévaselo al cliente que lo saborea.' });
             await this.entregarCono(cono, 'lengua', 'helado');
             await this.ctx.decir({ voz: 'zoe', texto: '¡Qué rico! La lengua nos permite saborear.' }, { estado: 'acierto' });
             this.desvanecer(cono); this.cono = null; cono.capas.forEach(function (b) { scene.desvanecer(b); });
+            if (cono.cereza) this.desvanecer(cono.cereza);
             this.desvanecer(cm);
             await U.esperar(this, 500);
             this.modo = '';
@@ -554,7 +734,7 @@
             var t = ctx.textos || {};
             this.modo = 'demo';
             var plato = this.crearPlato('tambor');
-            var casa = { x: m.bandeja.x, y: m.bandeja.y };
+            var casa = { x: m.plato.x, y: m.plato.y };
             plato.alpha = 0;
             await U.tween(this, { targets: plato, alpha: 1, y: casa.y, duration: 450, ease: 'Back.easeOut' });
             var limpiar = function () { scene.desvanecer(plato); ctx.quitarMano(); scene.modo = ''; };
@@ -598,14 +778,13 @@
             var scene = this, m = this.m();
             this.modo = 'final';
             this.ctx.decir({ voz: 'zoe', texto: '¡Excelente! Encontraste todas las parejas sensoriales.' });
-            var L1 = m.letrero;
             var pares = [{ id: 'campana', o: 'oido' }, { id: 'flor', o: 'nariz' }, { id: 'helado', o: 'lengua' }, { id: 'sol', o: 'ojo' }];
             this.neon = [];
             var x0 = m.w * 0.2, paso = (m.w * 0.68 - x0) / 3;
             for (var i = 0; i < pares.length; i++) {
                 var p = pares[i], o = this.cli[p.o];
                 var ico = this.add.container(x0 + i * paso, m.h * 0.2).setDepth(32);
-                ico.add([this.add.circle(0, 0, 38, 0x1b2a4a).setStrokeStyle(4, COLOR[p.o]), this.add.image(0, 0, A().textura(this, p.id, 128)).setDisplaySize(58, 58)]);
+                ico.add([this.add.circle(0, 0, 38, 0x1b2a4a).setStrokeStyle(4, COLOR[p.o]), p.id === 'helado' ? D.imagen(this, 'cono_fresa_vainilla', 64) : this.add.image(0, 0, A().textura(this, p.id, 128)).setDisplaySize(58, 58)]);
                 ico.setScale(0.1);
                 await U.tween(this, { targets: ico, scale: 1, duration: 350, ease: 'Back.easeOut' });
                 this.neon.push({ x0: ico.x, y0: ico.y + 40, o: o, col: COLOR[p.o], t0: this.time.now });
@@ -619,23 +798,17 @@
             var tt = L().titulo(this, '¡Ingeniero de Conexiones Sensoriales!', { y: m.h - 46, x: (m.w - 140) / 2, ancho: m.w - 190 });
             U.sfx('celebracion');
             await U.esperar(this, 3400);
-            void tt; void L1;
+            void tt;
         },
 
         update: function (time, delta) {
             var scene = this, dt = Math.min(delta || 16, 50) / 1000, m = this.m(), s = time / 1000;
-            if (!this.neonG || !this.neonG.active) return;
+            if (!this.fxG || !this.fxG.active) return;
             ORDEN.forEach(function (id) { if (scene.cli[id]) scene.cli[id].actualizar(time); });
             // Clientes: miran hacia lo que se está sirviendo.
             var foco = this.cono && this.cono.active ? this.cono : null;
             ORDEN.forEach(function (id) { var o = scene.cli[id]; if (foco) o.mirar(foco.x, foco.y); });
-            // Letrero de neón (cono) y luz de la nevera: respiran suavemente.
-            var ng = this.neonG; ng.clear();
-            var L1 = m.letrero, br = 0.55 + 0.45 * Math.sin(s * 3);
-            ng.lineStyle(14, 0xff6fa6, 0.18 * br); ng.strokeCircle(L1.x, L1.y, m.h * 0.075);
-            ng.lineStyle(5, 0xff9fc6, 0.9 * br + 0.1); ng.strokeCircle(L1.x, L1.y, m.h * 0.075);
-            ng.lineStyle(5, 0x7fe3ff, 0.9); ng.beginPath(); ng.moveTo(L1.x - m.h * 0.045, L1.y + m.h * 0.02); ng.lineTo(L1.x, L1.y + m.h * 0.075 * 0.95); ng.lineTo(L1.x + m.h * 0.045, L1.y + m.h * 0.02); ng.strokePath();
-            ng.fillStyle(0xff9fc6, 0.8 * br + 0.1); ng.fillCircle(L1.x, L1.y - m.h * 0.012, m.h * 0.03);
+            D.actualizar(this, time);
             // Rayos de neón del final: del estímulo al cliente que lo percibe.
             var fx = this.fxG; fx.clear();
             if (this.neon) this.neon.forEach(function (n) {
@@ -645,14 +818,16 @@
                 var k = ((s * 0.8) % 1); fx.fillStyle(0xffffff, 0.9); fx.fillCircle(n.x0 + (tx - n.x0) * k, n.y0 + (ty - n.y0) * k, 7);
             });
             if (this.destello && time - this.destello.t < 500) { var kk = (time - this.destello.t) / 500; fx.lineStyle(5 * (1 - kk) + 1, 0xffe066, 1 - kk); fx.strokeCircle(this.destello.x, this.destello.y, 20 + kk * 70); }
-            // Hielo seco / vaho frío saliendo de la nevera y polvo en la luz.
+            // Vaho frío saliendo de la vitrina y polvo en la luz.
             var pg = this.polvoG; pg.clear();
-            for (var z = 0; z < 5; z++) { var zz = ((s * 0.25 + z / 5) % 1); pg.fillStyle(0xffffff, 0.12 * (1 - zz)); pg.fillCircle(m.nevera.x0 + (m.nevera.x1 - m.nevera.x0) * (0.2 + z * 0.15) + Math.sin(s + z) * 10, m.nevera.y1 - zz * 40, 14 + zz * 18); }
-            this.polvo.forEach(function (d) { d.y += d.v * dt; if (d.y > 1) d.y = 0; pg.fillStyle(0xfff6d0, 0.12 + 0.2 * Math.abs(Math.sin(s * 1.2 + d.f))); pg.fillCircle(m.w * 0.3 + d.x * m.w * 0.5, d.y * m.barra, d.r); });
+            var V = m.vitrina, quieto = D.quieto();
+            if (!quieto) for (var z = 0; z < 5; z++) { var zz = ((s * 0.25 + z / 5) % 1); pg.fillStyle(0xffffff, 0.14 * (1 - zz)); pg.fillCircle(V.x0 + (V.x1 - V.x0) * (0.06 + z * 0.1) + Math.sin(s + z) * 10 * m.k, V.y0 - zz * 40 * m.k, (14 + zz * 18) * m.k); }
+            this.polvo.forEach(function (d) { d.y += d.v * dt; if (d.y > 1) d.y = 0; pg.fillStyle(0xfff6d0, 0.12 + 0.2 * Math.abs(Math.sin(s * 1.2 + d.f))); pg.fillCircle(m.w * 0.3 + d.x * m.w * 0.5, d.y * m.barra, d.r * m.k); });
             // Bolas del cono: se balancean un poquito mientras se apilan.
             if (this.cono && this.cono.active) {
                 var cn = this.cono;
                 cn.capas.forEach(function (b, i) { if (b.active) { b.x = cn.x + Math.sin(s * 3 + i) * (1 + i * 1.5); b.y = cn.y - cn.r * (0.2 + i * 1.35); b.depth = 23 + i; } });
+                if (cn.cereza && cn.cereza.active) { var nn = cn.capas.length - 1; cn.cereza.x = cn.x + Math.sin(s * 3 + nn) * (1 + nn * 1.5); cn.cereza.y = cn.y - cn.r * (0.2 + nn * 1.35) - cn.r * 0.8 + cn.cereza.dy; cn.cereza.angle = Math.sin(s * 3) * 4; }
                 if (!this.tweens.isTweening(cn)) cn.angle = Math.sin(s * 2) * (cn.capas.length * 0.8);
             }
         },

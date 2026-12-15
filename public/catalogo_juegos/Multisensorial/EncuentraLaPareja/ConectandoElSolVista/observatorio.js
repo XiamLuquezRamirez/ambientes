@@ -27,6 +27,16 @@
         return [3, 2, 1, 0][dir];
     }
 
+    /* Recursos del diseñador (img/diseno): [clave, archivo, ancho y alto de rasterizado]. */
+    var DIR = 'img/diseno/';
+    var VER = '?v=20261214';
+    var FW = 1280;
+    var FH = 800;
+    var ARTE = [
+        ['ob:fondo1', 'fondo1.svg', 1920, 1200],
+        ['ob:fondo2', 'fondo2.svg', 1920, 1200]
+    ];
+
     var COLORES = [
         { n: 'rojo', c: 0xfa5252 }, { n: 'azul', c: 0x339af0 }, { n: 'verde', c: 0x51cf66 }, { n: 'amarillo', c: 0xfcc419 }
     ];
@@ -35,11 +45,13 @@
         create: function () {
             this.modo = '';
             this.cablesLab = [];
-            var ops = (this.reto && this.reto.opciones) || ['oido', 'lengua', 'ojo', 'nariz', 'mano'];
+            // Los cinco sentidos se barajan: el ojo no queda siempre en el mismo lugar.
+            var ops = U.mezclar(((this.reto && this.reto.opciones) || ['oido', 'lengua', 'ojo', 'nariz', 'mano']).slice());
             this.dibujarFondo();
             this.est = L().estaciones(this, ops, { depth: 20 });
             this.organos = this.est.organos;
             this.rayo = this.add.graphics().setDepth(18).setBlendMode(Phaser.BlendModes.ADD);
+            this.cargarArte();
             var scene = this;
             this.scale.on('resize', function () { scene.dibujarFondo(); scene.est.ubicar(); });
         },
@@ -47,6 +59,7 @@
         m: function () {
             var w = this.scale.width;
             var h = this.scale.height;
+            var F = this.mapa();
             return {
                 w: w, h: h, cx: w * 0.5,
                 // La esfera de cristal empieza por debajo del globo de diálogo.
@@ -54,50 +67,146 @@
                     var r = Math.min(w * 0.11, h * 0.15, 110);
                     return { x: w * 0.5, y: Math.max(h * 0.31, 110 + r), r: r };
                 })(),
-                piso: h * 0.6,
+                piso: F.sy(530),
                 obj: Phaser.Math.Clamp(Math.min(w, h) * 0.2, 90, 160)
             };
         },
 
-        /* ── Escenario: observatorio ───────────────────────────── */
+        /* ── Escenario: observatorio (arte del diseñador) ─────────── */
+
+        cargarArte: function () {
+            var scene = this;
+            var pend = ARTE.filter(function (a) { return !scene.textures.exists(a[0]); });
+            this.arteLista = new Promise(function (res) {
+                if (!pend.length) { scene.aplicarArte(); res(); return; }
+                pend.forEach(function (a) { scene.load.svg(a[0], DIR + a[1] + VER, { width: a[2], height: a[3] }); });
+                scene.load.once('complete', function () { scene.aplicarArte(); res(); });
+                scene.load.start();
+            });
+        },
+
+        esperarArte: function () {
+            return Promise.race([this.arteLista, U.esperar(this, 6000)]);
+        },
+
+        /** Fondo 1280×800 a pantalla completa (cover), con más recorte arriba que abajo. */
+        mapa: function () {
+            var w = this.scale.width;
+            var h = this.scale.height;
+            var k = Math.max(w / FW, h / FH);
+            var dw = FW * k;
+            var dh = FH * k;
+            var ox = (w - dw) / 2;
+            var oy = -(dh - h) * 0.3;
+            return { k: k, ox: ox, oy: oy, dw: dw, dh: dh, sx: function (x) { return ox + x * k; }, sy: function (y) { return oy + y * k; } };
+        },
+
+        aplicarArte: function () {
+            if (this.arte || !this.textures.exists('ob:fondo1')) return;
+            this.arte = true;
+            this.fondo1 = this.add.image(0, 0, 'ob:fondo1').setOrigin(0).setDepth(-31);
+            this.fondo2 = this.textures.exists('ob:fondo2') ? this.add.image(0, 0, 'ob:fondo2').setOrigin(0).setDepth(-31).setAlpha(0) : null;
+            this.crearAmbiente();
+            this.dibujarFondo();
+            this.est.ubicar();
+        },
+
+        /** Pasa del observatorio (1) al cielo de estrellas (2) y viceversa. */
+        cambiarFondo: function (n) {
+            if (!this.fondo2) return;
+            this.tweens.add({ targets: this.fondo1, alpha: n === 1 ? 1 : 0, duration: 900 });
+            this.tweens.add({ targets: this.fondo2, alpha: n === 2 ? 1 : 0, duration: 900 });
+            if (this.telescopioG) this.tweens.add({ targets: this.telescopioG, alpha: n === 1 ? 1 : 0, duration: 600 });
+        },
+
+        /** Vida del fondo sin cambiarlo: estrellas que titilan, resplandor de las galaxias, estrellas fugaces y ondas de luz. */
+        crearAmbiente: function () {
+            var scene = this;
+            var Atex = A();
+            this.tw1 = [];
+            this.tw2 = [];
+            this.halos = [];
+            function chispa(lista, x0, x1, y0, y1, n, tint) {
+                for (var q = 0; q < n; q++) {
+                    var s = scene.add.image(0, 0, Atex.textura(scene, 'chispa', 64)).setTint(tint || 0xffffff).setDepth(-29).setAlpha(0);
+                    s.fx = U.rnd(x0, x1); s.fy = U.rnd(y0, y1); s.fase = Math.random() * 20; s.vel = U.rnd(0.8, 2.2); s.tam = U.rnd(6, 14);
+                    lista.push(s);
+                }
+            }
+            // Estrellas nuevas dentro de los dos ventanales y por todo el cielo del fondo 2.
+            chispa(this.tw1, 25, 590, 200, 500, 14);
+            chispa(this.tw1, 690, 1265, 200, 500, 14);
+            chispa(this.tw2, 0, 1280, 0, 800, 40);
+            // Resplandor de las galaxias y soles de los ventanales (fx, fy, color, tamaño).
+            [[499, 291, 0xffe066, 150], [237, 363, 0xffa94d, 110], [925, 376, 0xf06fff, 190], [1208, 326, 0x748ffc, 100], [528, 379, 0x74c0fc, 60], [29, 245, 0xff6b6b, 60]].forEach(function (p, i) {
+                var h = scene.add.image(0, 0, Atex.textura(scene, 'humo', 128)).setTint(p[2]).setBlendMode(Phaser.BlendModes.ADD).setDepth(-29).setAlpha(0);
+                h.fx = p[0]; h.fy = p[1]; h.tam = p[3]; h.fase = i * 1.9;
+                scene.halos.push(h);
+            });
+            // Centro del cielo estrellado (fondo 2).
+            this.centro2 = this.add.image(0, 0, Atex.textura(this, 'humo', 128)).setTint(0xb197fc).setBlendMode(Phaser.BlendModes.ADD).setDepth(-29).setAlpha(0);
+            this.fugaces = this.time.addEvent({
+                delay: 4200, loop: true, callback: function () {
+                    if (U.reducido() || !scene.fondo1 || scene.fondo1.alpha < 0.9 || scene.modo === 'telescopio') return;
+                    var F = scene.mapa();
+                    var izq = Math.random() < 0.5;
+                    var x = F.sx(izq ? U.rnd(60, 350) : U.rnd(720, 1000));
+                    var y = F.sy(U.rnd(210, 300));
+                    var e = scene.add.image(x, y, Atex.textura(scene, 'chispa', 64)).setDepth(-28).setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(26 * F.k, 5 * F.k).setAngle(28);
+                    scene.tweens.add({ targets: e, x: x + 170 * F.k, y: y + 90 * F.k, alpha: { from: 1, to: 0 }, duration: 900, ease: 'Sine.easeIn', onComplete: function () { e.destroy(); } });
+                }
+            });
+            this.ondas = this.time.addEvent({
+                delay: 2600, loop: true, callback: function () {
+                    if (U.reducido() || !scene.fondo2 || scene.fondo2.alpha < 0.9) return;
+                    var F = scene.mapa();
+                    var c = scene.add.circle(F.sx(640), F.sy(402), 60 * F.k).setStrokeStyle(2, 0xcfc4ff, 0.8).setDepth(-28);
+                    scene.tweens.add({ targets: c, scale: 7, alpha: 0, duration: 3200, ease: 'Sine.easeOut', onComplete: function () { c.destroy(); } });
+                }
+            });
+        },
+
+        animarFondo: function (time, quieto) {
+            if (!this.arte) return;
+            var F = this.mapa();
+            var a1 = this.fondo1.alpha;
+            var a2 = this.fondo2 ? this.fondo2.alpha : 0;
+            this.tw1.forEach(function (s) {
+                s.setPosition(F.sx(s.fx), F.sy(s.fy)).setDisplaySize(s.tam * F.k, s.tam * F.k);
+                s.setAlpha(a1 * (quieto ? 0.5 : Math.pow(Math.abs(Math.sin(time / 1000 * s.vel + s.fase)), 3)) * 0.9);
+            });
+            this.tw2.forEach(function (s) {
+                s.setPosition(F.sx(s.fx), F.sy(s.fy)).setDisplaySize(s.tam * F.k, s.tam * F.k);
+                s.setAlpha(a2 * (quieto ? 0.5 : Math.pow(Math.abs(Math.sin(time / 1000 * s.vel + s.fase)), 3)) * 0.9);
+            });
+            this.halos.forEach(function (h) {
+                var p = quieto ? 0.5 : 0.5 + 0.5 * Math.sin(time / 1400 + h.fase);
+                h.setPosition(F.sx(h.fx), F.sy(h.fy)).setDisplaySize(h.tam * F.k * (1 + 0.12 * p), h.tam * F.k * (1 + 0.12 * p));
+                h.setAlpha(a1 * (0.12 + 0.2 * p));
+            });
+            var pc = quieto ? 0.5 : 0.5 + 0.5 * Math.sin(time / 900);
+            this.centro2.setPosition(F.sx(640), F.sy(402)).setDisplaySize(180 * F.k * (1 + 0.2 * pc), 180 * F.k * (1 + 0.2 * pc)).setAlpha(a2 * (0.25 + 0.3 * pc));
+        },
 
         dibujarFondo: function () {
             var m = this.m();
-            var w = m.w;
-            var h = m.h;
-            U.cielo(this, 'ob:cupula', [[0, '#0b1533'], [0.7, '#1f2f5c'], [1, '#2b3d70']]);
-            if (!this.cupula) this.cupula = this.add.image(0, 0, 'ob:cupula').setOrigin(0).setDepth(-30);
-            this.cupula.setDisplaySize(w, h);
-            var g = this.fondoG || (this.fondoG = this.add.graphics().setDepth(-28));
+            if (this.arte) {
+                var F = this.mapa();
+                this.fondo1.setPosition(F.ox, F.oy).setDisplaySize(F.dw, F.dh);
+                if (this.fondo2) this.fondo2.setPosition(F.ox, F.oy).setDisplaySize(F.dw, F.dh);
+                this.dibujarTelescopio(m);
+            }
+            this.dibujarEsfera();
+        },
+
+        /** Telescopio sobre el suelo del observatorio, a la izquierda. */
+        dibujarTelescopio: function (m) {
+            var g = this.telescopioG || (this.telescopioG = this.add.graphics().setDepth(-20));
             g.clear();
-            // Costillas de la cúpula.
-            g.lineStyle(3, 0x3b4f87, 0.8);
-            for (var i = -4; i <= 4; i++) {
-                g.beginPath();
-                g.moveTo(w / 2 + i * w * 0.02, -10);
-                g.lineTo(w / 2 + i * w * 0.14, m.piso);
-                g.strokePath();
-            }
-            for (var k = 1; k < 4; k++) {
-                g.beginPath();
-                g.arc(w / 2, -h * 0.6, h * (0.7 + k * 0.17), Math.PI * 0.15, Math.PI * 0.85);
-                g.strokePath();
-            }
-            // Ranura abierta con estrellas.
-            g.fillStyle(0x050a1a, 1);
-            g.fillRect(w * 0.44, 0, w * 0.12, h * 0.16);
-            for (var s = 0; s < 18; s++) {
-                g.fillStyle(0xffffff, 0.5 + Math.random() * 0.5);
-                g.fillCircle(w * 0.44 + Math.random() * w * 0.12, Math.random() * h * 0.15, Math.random() < 0.2 ? 2 : 1);
-            }
-            // Estrellas pintadas en la cúpula.
-            for (var e = 0; e < 40; e++) {
-                g.fillStyle(0xd0ebff, 0.25 + Math.random() * 0.4);
-                g.fillCircle(Math.random() * w, Math.random() * m.piso * 0.9, 1.3);
-            }
-            // Telescopio a la izquierda.
-            var tx = w * 0.14;
-            var ty = m.piso;
+            var tx = m.w * 0.14;
+            var ty = m.piso + m.h * 0.07;
+            g.fillStyle(0x000000, 0.18);
+            g.fillEllipse(tx, ty + 4, 96, 16);
             g.fillStyle(0x495057, 1);
             g.fillTriangle(tx - 40, ty, tx, ty - 80, tx + 40, ty);
             g.fillStyle(0x343a40, 1);
@@ -110,21 +219,6 @@
             g.fillStyle(0x4dabf7, 1);
             g.fillRoundedRect(80, -16, 16, 32, 6);
             g.restore();
-            // Suelo de madera.
-            g.fillStyle(0x6b4423, 1);
-            g.fillRect(0, m.piso, w, h - m.piso);
-            g.lineStyle(2, 0x5a381c, 1);
-            for (var y = m.piso; y < h; y += 26) g.lineBetween(0, y, w, y);
-            // Planetas colgantes.
-            [[0.9, 0.24, 24, 0xff922b], [0.96, 0.4, 14, 0x74c0fc], [0.85, 0.42, 11, 0xb197fc]].forEach(function (p) {
-                g.lineStyle(2, 0xadb5bd, 0.6);
-                g.lineBetween(w * p[0], 0, w * p[0], h * p[1] - p[2]);
-                g.fillStyle(p[3], 1);
-                g.fillCircle(w * p[0], h * p[1], p[2]);
-                g.fillStyle(0xffffff, 0.3);
-                g.fillCircle(w * p[0] - p[2] * 0.3, h * p[1] - p[2] * 0.3, p[2] * 0.35);
-            });
-            this.dibujarEsfera();
         },
 
         dibujarEsfera: function () {
@@ -303,6 +397,7 @@
             var scene = this;
             var m = this.m();
             this.modo = 'telescopio';
+            this.cambiarFondo(2);
             this.cablesLab.forEach(function (c) { c.destruir(); });
             this.cablesLab = [];
             this.est.orden.forEach(function (id) { scene.est.encender(id, false); });
@@ -352,6 +447,7 @@
             this.pista.parar();
             this.ctx.quitarMano();
             this.tweens.add({ targets: this.lente, alpha: 0, duration: 400, onComplete: function () { scene.lente.destroy(); } });
+            this.cambiarFondo(1);
             this.modo = '';
         },
 
@@ -411,14 +507,15 @@
             if (x0 < lado * 1.5) { cS = Math.max(1, Math.floor((ojoP.x - lado * 1.5) / lado - 0.5)); x0 = ojoP.x - (cS + 0.5) * lado; }
             if (x0 + cols * lado > m.w - 10) { cS = cols - 1; x0 = ojoP.x - (cS + 0.5) * lado; }
             var y0 = abajo - filas * lado;
-            var r0 = 0;
+            // La entrada del rayo y el camino cambian en cada partida.
+            var r0 = nivel === 1 ? Phaser.Math.Between(0, 2) : Phaser.Math.Between(0, 1);
             // Camino solución.
             var espejos = [];
             if (nivel === 1) {
                 espejos.push({ f: r0, c: cS, sol: '\\' });
             } else {
-                var c1 = Math.max(1, cS - 2);
-                var r1 = 2;
+                var c1 = cS >= 2 ? Phaser.Math.Between(1, cS - 1) : 1;
+                var r1 = Phaser.Math.Between(r0 + 1, filas - 1);
                 espejos.push({ f: r0, c: c1, sol: '\\' });
                 espejos.push({ f: r1, c: c1, sol: '\\' });
                 espejos.push({ f: r1, c: cS, sol: '\\' });
@@ -598,6 +695,7 @@
         /* ── API ───────────────────────────────────────────────── */
 
         demo: async function () {
+            await this.esperarArte();
             var e = this.m().esfera;
             this.modo = 'demo';
             await L().demoCable(this, this.est, e.x, e.y, Math.min(e.r * 1.4, this.m().obj), this.toma);
@@ -605,6 +703,7 @@
         },
 
         jugar: async function () {
+            await this.esperarArte();
             await this.rondaSol();
             if (!this.ctx.vivo()) return;
             if (this.ganarNivel) await this.ganarNivel(0);
@@ -632,6 +731,7 @@
                 this.sol.rayos.rotation += dt * 0.3;
                 this.sol.halo.alpha = 0.55 + 0.15 * Math.sin(time / 300);
             }
+            this.animarFondo(time, U.reducido());
             if (this.dibujarRayo) this.dibujarRayo(time);
             if (this.modo === 'telescopio' && this.lente && this.lente.active) this.luzTelescopio(dt);
             L().dibujarCables(this, time);
