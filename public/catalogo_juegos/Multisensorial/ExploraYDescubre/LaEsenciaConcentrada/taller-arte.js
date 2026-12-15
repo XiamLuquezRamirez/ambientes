@@ -1,65 +1,82 @@
 /**
- * PedniaTallerArte — dibujos de «El taller del perfumista» (La esencia concentrada, 5-6 años).
- * Todo es Canvas 2D / Phaser Graphics (sin archivos). Cada pieza se dibuja centrada en (0,0) y mide ≈100 unidades.
+ * PedniaTallerArte — arte de «El taller del perfumista» (La esencia concentrada, 5-6 años).
+ * Las piezas son los SVG del diseñador (img/diseno/): fondo, tazón, pétalos, frasco de vidrio, frasco abierto y frasco completo.
+ * Aquí solo se cargan, se anclan por su base y se derivan piezas sueltas (cada pétalo, la tapa del frasco).
+ * Lo único dibujado en código: las tarjetas de distractores (campana, carro, algodón, jabón), el escáner, la marca, el líquido y la pizarra
+ * (el diseño no trae arte para ellos).
  */
 (function (global) {
     'use strict';
 
-    var PALETAS = [
-        { id: 'rosa', pared: ['#ffeaf1', '#ffc9dc'], petalo: 0xf06595, esencia: 0xf783ac, madera: ['#c98a4a', '#a86d34'] },
-        { id: 'lavanda', pared: ['#f0e9ff', '#d3c3ff'], petalo: 0x9775fa, esencia: 0xb197fc, madera: ['#c08a52', '#9d6b3a'] },
-        { id: 'menta', pared: ['#e3f8ec', '#b9ecd0'], petalo: 0xffa94d, esencia: 0xffc078, madera: ['#b9814a', '#946236'] }
-    ];
+    var BASE = 'img/diseno/', VER = '?v=20261216a';
+
+    // clave → [archivo, ancho, alto de la textura]
+    var LISTA = {
+        fondo: ['fondo', 1920, 1080],
+        vidrio: ['frasco_vidrio', 500, 500], abierto: ['frasco_abierto', 500, 500], completo: ['frasco_completo', 500, 500],
+        petalos: ['petalos', 500, 500], tazon: ['tazon', 500, 500]
+    };
+    // Caja visible de cada dibujo dentro de su lienzo de 500×500: [x0, y0, x1, y1].
+    var CAJA = {
+        vidrio: [119, 35, 380, 464], abierto: [136, 165, 392, 441], completo: [117, 29, 373, 449],
+        petalos: [39, 192, 460, 290], tazon: [53, 160, 434, 398]
+    };
+    // El frasco abierto es el completo corrido (+19, −8); la tapa son las filas 0..CORTE del completo.
+    var CORTE = 180;
+    // Interior del tazón (elipse oscura), en px del dibujo.
+    var TZ = { cx: 243, cy: 222, rx: 168, ry: 50 };
+    // Contorno del frasco de vidrio: [y, x izquierda, x derecha].
+    var VID = [[55, 195, 304], [135, 196, 302], [155, 177, 322], [175, 160, 339], [195, 145, 353], [215, 133, 366], [235, 124, 375], [255, 119, 380], [275, 120, 379], [295, 124, 375], [315, 129, 370], [335, 135, 364], [355, 141, 358], [375, 148, 350], [395, 156, 342], [415, 165, 333], [435, 176, 323], [455, 189, 310], [464, 205, 295]];
+
+    var PAL = { id: 'rosa', petalo: 0xf06595, esencia: 0xf783ac };
     var CARTAS = ['perfume', 'campana', 'carro', 'algodon', 'jabon'];
-    var TIPOS_FRASCO = ['frasco', 'bolsa', 'caja'];
+    var TIPOS_FRASCO = ['frasco', 'tazon'];
+    var NPET = 3;
 
-    function geometria(w, h) { var u = h / 768; return { w: w, h: h, u: u, escenaY: h * 0.74, suelo: h * 0.92 }; }
-
-    function hoja(c, x, y, len, ang, col) {
-        c.save(); c.translate(x, y); c.rotate(ang); c.fillStyle = col;
-        c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(len * 0.5, -len * 0.3, len, 0); c.quadraticCurveTo(len * 0.5, len * 0.3, 0, 0); c.fill(); c.restore();
-    }
-
-    function botellaEstante(c, x, y, s, col) {
-        c.fillStyle = col; c.beginPath(); c.arc(x, y - 18 * s, 18 * s, 0, 7); c.fill();
-        c.fillRect(x - 6 * s, y - 52 * s, 12 * s, 22 * s);
-        c.fillStyle = '#e9d8a6'; c.fillRect(x - 8 * s, y - 58 * s, 16 * s, 8 * s);
-        c.fillStyle = 'rgba(255,255,255,0.4)'; c.beginPath(); c.ellipse(x - 7 * s, y - 22 * s, 4 * s, 8 * s, 0, 0, 7); c.fill();
-    }
-
-    function fondo(scene, w, h, v) {
-        var clave = 'pn_taller_fondo_' + v.pal.id + '_' + w + 'x' + h;
-        if (scene.textures.exists(clave)) return clave;
-        var t = scene.textures.createCanvas(clave, w, h), c = t.getContext(), G = geometria(w, h), u = G.u, pal = v.pal;
-        var g = c.createLinearGradient(0, 0, 0, G.escenaY); g.addColorStop(0, pal.pared[0]); g.addColorStop(1, pal.pared[1]);
-        c.fillStyle = g; c.fillRect(0, 0, w, h);
-        // Papel pintado de florecitas.
-        c.fillStyle = 'rgba(255,255,255,0.35)';
-        for (var yy = 40 * u; yy < G.escenaY; yy += 90 * u) for (var xx = ((yy / (90 * u)) % 2) * 45 * u + 30 * u; xx < w; xx += 90 * u) { c.beginPath(); c.arc(xx, yy, 7 * u, 0, 7); c.fill(); c.beginPath(); c.arc(xx + 11 * u, yy, 4 * u, 0, 7); c.fill(); c.beginPath(); c.arc(xx - 11 * u, yy, 4 * u, 0, 7); c.fill(); }
-        // Estantes laterales con frascos.
-        var cols = ['#74c0fc', '#f783ac', '#b197fc', '#ffd43b', '#69db7c', '#ff8787'];
-        [[0.02, 0.3], [0.72, 0.3], [0.02, 0.5], [0.72, 0.5]].forEach(function (e, k) {
-            var x0 = w * e[0], y0 = h * e[1], aw = w * 0.26;
-            c.fillStyle = '#8a5a2b'; c.fillRect(x0, y0, aw, 10 * u); c.fillStyle = 'rgba(0,0,0,0.15)'; c.fillRect(x0, y0 + 10 * u, aw, 5 * u);
-            for (var i = 0; i < 5; i++) botellaEstante(c, x0 + aw * (0.1 + i * 0.2), y0, u * (0.8 + ((i + k) % 3) * 0.12), cols[(i + k * 2) % 6]);
+    function cargar(scene) {
+        Object.keys(LISTA).forEach(function (k) {
+            var d = LISTA[k], clave = 'pn_' + k;
+            if (!scene.textures.exists(clave)) scene.load.svg(clave, BASE + d[0] + '.svg' + VER, { width: d[1], height: d[2] });
         });
-        // Ramos de flores secas colgando arriba.
-        [0.12, 0.88].forEach(function (f) {
-            c.strokeStyle = '#8a5a2b'; c.lineWidth = 3 * u; c.beginPath(); c.moveTo(w * f, 0); c.lineTo(w * f, 40 * u); c.stroke();
-            for (var i = 0; i < 6; i++) { c.fillStyle = ['#' + pal.petalo.toString(16).padStart(6, '0'), '#ffd43b', '#ffffff'][i % 3]; c.beginPath(); c.arc(w * f + (i - 2.5) * 9 * u, 55 * u + (i % 2) * 10 * u, 9 * u, 0, 7); c.fill(); }
-            hoja(c, w * f, 44 * u, 40 * u, 1.9, '#4f9d63'); hoja(c, w * f, 44 * u, 40 * u, 1.2, '#4f9d63');
-        });
-        // Mesa de trabajo.
-        var m = c.createLinearGradient(0, G.escenaY, 0, G.suelo); m.addColorStop(0, pal.madera[0]); m.addColorStop(1, pal.madera[1]);
-        c.fillStyle = m; c.fillRect(0, G.escenaY, w, G.suelo - G.escenaY);
-        c.strokeStyle = 'rgba(0,0,0,0.14)'; c.lineWidth = 3 * u;
-        for (var p = 0; p < w; p += 130 * u) { c.beginPath(); c.moveTo(p, G.escenaY); c.lineTo(p - 20 * u, G.suelo); c.stroke(); }
-        c.fillStyle = 'rgba(255,255,255,0.22)'; c.fillRect(0, G.escenaY, w, 8 * u);
-        c.fillStyle = '#6b4a2b'; c.fillRect(0, G.suelo, w, h - G.suelo);
-        c.fillStyle = 'rgba(0,0,0,0.2)'; c.fillRect(0, G.suelo, w, 8 * u);
-        t.refresh();
-        return clave;
     }
+
+    /** Deriva del dibujo: cada grupo de pétalos (pn_pet0..2) y la tapa del frasco (pn_tapa). Hay que llamarlo en create. */
+    function derivar(scene) {
+        if (scene.textures.exists('pn_tapa')) return;
+        var src = scene.textures.get('pn_petalos').getSourceImage(), c = document.createElement('canvas');
+        c.width = c.height = 500; var x = c.getContext('2d'); x.drawImage(src, 0, 0, 500, 500);
+        var d = x.getImageData(0, 0, 500, 500), D = d.data, lab = new Int16Array(250000).fill(-1), cajas = [], n = 0, s, q;
+        for (s = 0; s < 250000; s++) {
+            if (lab[s] >= 0 || D[s * 4 + 3] <= 20) continue;
+            var pila = [s], b = [999, 999, -1, -1, 0]; lab[s] = n;
+            while (pila.length) {
+                var p = pila.pop(), px = p % 500, py = (p / 500) | 0;
+                b[4] += 1; if (px < b[0]) b[0] = px; if (py < b[1]) b[1] = py; if (px > b[2]) b[2] = px; if (py > b[3]) b[3] = py;
+                [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (dd) {
+                    var X = px + dd[0], Y = py + dd[1]; if (X < 0 || Y < 0 || X >= 500 || Y >= 500) return;
+                    var qq = Y * 500 + X; if (lab[qq] < 0 && D[qq * 4 + 3] > 20) { lab[qq] = n; pila.push(qq); }
+                });
+            }
+            cajas.push({ id: n, b: b }); n += 1;
+        }
+        cajas = cajas.filter(function (o) { return o.b[4] > 400; }).sort(function (a, b2) { return a.b[0] - b2.b[0]; }).slice(0, NPET);
+        cajas.forEach(function (o, i) {
+            var w = o.b[2] - o.b[0] + 1, h = o.b[3] - o.b[1] + 1, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+            var cx = cv.getContext('2d'), od = cx.createImageData(w, h);
+            for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) {
+                var si = ((o.b[1] + yy) * 500 + o.b[0] + xx), a = D[si * 4 + 3];
+                if (a > 0 && (lab[si] === o.id || a <= 20)) { var di = (yy * w + xx) * 4; od.data[di] = D[si * 4]; od.data[di + 1] = D[si * 4 + 1]; od.data[di + 2] = D[si * 4 + 2]; od.data[di + 3] = a; }
+            }
+            cx.putImageData(od, 0, 0); scene.textures.addCanvas('pn_pet' + i, cv);
+        });
+        var cs = scene.textures.get('pn_completo').getSourceImage(), tv = document.createElement('canvas'); tv.width = 500; tv.height = CORTE;
+        tv.getContext('2d').drawImage(cs, 0, 0, 500, CORTE, 0, 0, 500, CORTE); scene.textures.addCanvas('pn_tapa', tv);
+        q = cajas.length; while (q < NPET) { scene.textures.addCanvas('pn_pet' + q, document.createElement('canvas')); q += 1; }
+    }
+
+    function tiene(scene, k) { return scene.textures.exists('pn_' + k); }
+
+    function geometria(w, h) { var k = Math.max(w / 1280, h / 720); return { w: w, h: h, k: k, u: k * 0.9375 }; }
 
     function glow(scene, clave, color) {
         if (scene.textures.exists(clave)) return clave;
@@ -76,137 +93,88 @@
         return cont;
     }
 
-    /* ── Flores y pétalos ─────────────────────────────────────── */
-
-    function petalo(g, color) {
-        g.fillStyle(0x000000, 0.12); g.fillEllipse(2, 4, 22, 34);
-        g.fillStyle(color, 1); g.fillEllipse(0, 0, 22, 34);
-        g.fillStyle(0xffffff, 0.35); g.fillEllipse(-4, -6, 7, 14);
+    /** Imagen anclada por el centro de la base de su caja visible. */
+    function imagen(scene, k, tex) {
+        var c = CAJA[k];
+        return scene.add.image(0, 0, tex || 'pn_' + k).setOrigin((c[0] + c[2]) / 1000, c[3] / 500);
     }
 
-    function flor(g, color) {
-        g.fillStyle(0x000000, 0.12); g.fillEllipse(0, 62, 60, 10);
-        g.fillStyle(0x4f9d63, 1); g.fillRoundedRect(-3, 8, 6, 54, 3);
-        g.fillEllipse(-16, 40, 26, 12); g.fillEllipse(16, 30, 26, 12);
-        for (var i = 0; i < 6; i++) { var a = i * Math.PI / 3; g.fillStyle(color, 1); g.fillEllipse(Math.cos(a) * 22, Math.sin(a) * 22 - 14, 26, 26); }
-        g.fillStyle(0xffffff, 0.25); g.fillEllipse(-12, -30, 10, 10);
-        g.fillStyle(0xffd43b, 1); g.fillCircle(0, -14, 12); g.fillStyle(0xf59f00, 1); g.fillCircle(-3, -16, 4);
+    /* ── Pétalos ─────────────────────────────────────────────── */
+
+    /** Un grupo de pétalos (i = 0..2) centrado en (0,0); la escala se pone en el contenedor (px del dibujo → pantalla). */
+    function petalo(scene, i) {
+        var c = scene.add.container(0, 0), im = scene.add.image(0, 0, 'pn_pet' + (i % NPET)).setOrigin(0.5);
+        c.add(im); c.im = im; c.g = null; return c;
     }
 
-    /* ── Estaciones de trabajo ────────────────────────────────── */
+    /* ── Tazón (estación de trabajo y copa) ──────────────────── */
 
-    /** Posición (en unidades del dibujo) por donde sale el líquido. */
-    var BOCA = { cuenco: { x: 0, y: 0 }, mortero: { x: 84, y: 8 }, prensa: { x: -112, y: 58 }, alambique: { x: 118, y: 72 } };
+    var SITIOS = [[-0.6, 0.1, 0], [0.1, -0.5, 1], [0.55, 0.2, 2], [-0.2, 0.55, 0], [-0.75, -0.3, 1], [0.35, 0.75, 2], [0.8, -0.2, 0], [-0.4, -0.55, 2], [0.05, 0.15, 1], [0.68, 0.55, 1], [-0.65, 0.6, 2], [0.3, -0.25, 0], [-0.1, -0.85, 1], [0.0, 0.85, 0]];
 
-    function petalosMonton(g, o, cx, cy, ancho, alto, n) {
-        var sx = [-0.5, 0.2, -0.1, 0.6, -0.3, 0.35, 0, -0.6, 0.5, 0.1, -0.2, 0.7, -0.45, 0.25];
-        for (var i = 0; i < n; i++) {
-            g.fillStyle(i % 3 === 0 ? 0xffffff : o.color, i % 3 === 0 ? 0.5 : 1);
-            g.fillEllipse(cx + sx[i % 14] * ancho * 0.5, cy + ((i * 7) % 5 - 2) * alto * 0.12, 22, 14);
+    /** Contenedor con el origen en el centro del interior del tazón. o.petalos: crea el montón de pétalos. */
+    function tazon(scene, o) {
+        var c = scene.add.container(0, 0), im = scene.add.image(-TZ.cx, -TZ.cy, 'pn_tazon').setOrigin(0, 0);
+        c.add(im); c.im = im; c.pet = [];
+        if (o && o.petalos) SITIOS.forEach(function (s, i) {
+            var p = scene.add.image(s[0] * TZ.rx * 0.7, s[1] * TZ.ry * 0.62, 'pn_pet' + s[2]).setScale(0.34).setAngle(-50 + ((i * 47) % 100)).setVisible(false);
+            c.add(p); c.pet.push(p);
+        });
+        c.liq = scene.add.graphics(); c.add(c.liq);
+        return c;
+    }
+
+    /** p = pétalos (0..1), n = líquido (0..1). */
+    function llenarTazon(c, p, n, color) {
+        if (!c || !c.active) return;
+        var cuantos = Math.round(Math.max(0, Math.min(1, p)) * 14 * (1 - Math.max(0, Math.min(1, n)) * 0.9));
+        c.pet.forEach(function (im, i) { im.setVisible(i < cuantos); });
+        var g = c.liq; g.clear(); n = Math.max(0, Math.min(1, n));
+        if (n > 0.02) {
+            var cy = 24 - 22 * n, rx = 60 + 108 * n, ry = 10 + 38 * n;
+            g.fillStyle(color, 0.88); g.fillEllipse(0, cy, rx * 2, ry * 2);
+            g.fillStyle(0xffffff, 0.3); g.fillEllipse(-rx * 0.25, cy - ry * 0.25, rx * 0.8, ry * 0.7);
         }
     }
 
-    /** tipo: cuenco | mortero | prensa | alambique. o = { color, p (pétalos 0..1), k (avance 0..1), f (fuego 0..1) }. */
-    function estacion(g, tipo, o) {
-        o = o || {}; var p = o.p == null ? 1 : o.p, k = o.k || 0, f = o.f || 0, n = Math.round(p * 14);
-        g.fillStyle(0x000000, 0.16); g.fillEllipse(0, 112, 240, 16);
-        if (tipo === 'cuenco') {
-            g.fillStyle(0xa86d34, 1); g.fillRoundedRect(-100, 10, 200, 100, { tl: 8, tr: 8, bl: 70, br: 70 });
-            g.fillStyle(0xffffff, 0.14); g.fillRoundedRect(-84, 20, 24, 70, 12);
-            g.fillStyle(0x6b4a2b, 1); g.fillEllipse(0, 12, 200, 44);
-            g.fillStyle(0x3a2412, 1); g.fillEllipse(0, 14, 180, 34);
-            petalosMonton(g, o, 0, 12, 170, 34, n);
-            g.fillStyle(0x8a5326, 1); g.fillRoundedRect(-40, 104, 80, 10, 5);
-        } else if (tipo === 'mortero') {
-            g.fillStyle(0x868e96, 1); g.fillRoundedRect(-92, 0, 184, 108, { tl: 10, tr: 10, bl: 74, br: 74 });
-            g.fillStyle(0xffffff, 0.2); g.fillRoundedRect(-78, 14, 22, 70, 11);
-            g.fillStyle(0x5c636a, 1); g.fillEllipse(0, 2, 190, 44);
-            g.fillStyle(0x343a40, 1); g.fillEllipse(0, 4, 168, 32);
-            petalosMonton(g, o, 0, 4, 150, 30, Math.max(0, Math.round(n * (1 - k))));
-            if (k > 0) { g.fillStyle(o.esencia, 0.85); g.fillEllipse(0, 6, 150 * Math.min(1, k * 1.2), 22); }
-            g.fillStyle(0xced4da, 1); g.fillRoundedRect(-14, 90, 28, 16, 6); g.fillStyle(0x868e96, 1); g.fillRect(70, -2, 28, 12);
-            // maja
-            var dy = -70 - (o.alza || 0) * 40;
-            g.fillStyle(0xd9a05a, 1); g.fillRoundedRect(-9, dy - 40, 18, 90, 8); g.fillStyle(0xf3d9a8, 1); g.fillEllipse(0, dy + 50, 40, 22);
-        } else if (tipo === 'prensa') {
-            g.fillStyle(0x8a5326, 1); g.fillRoundedRect(-84, 78, 168, 32, 8);
-            g.fillStyle(0xa86d34, 1); g.fillRoundedRect(-60, 30, 120, 52, { tl: 4, tr: 4, bl: 14, br: 14 });
-            g.fillStyle(0x3a2412, 1); g.fillEllipse(0, 32, 118, 16);
-            petalosMonton(g, o, 0, 32, 100, 12, Math.max(0, Math.round(n * (1 - k * 0.8))));
-            g.fillStyle(0x6b4a2b, 1); g.fillRoundedRect(-84, -80, 14, 160, 6); g.fillRoundedRect(70, -80, 14, 160, 6); g.fillRoundedRect(-84, -92, 168, 22, 8);
-            var py = -50 + k * 70;
-            g.fillStyle(0x868e96, 1); g.fillRoundedRect(-8, -80, 16, py + 40, 4);
-            g.fillStyle(0xadb5bd, 1); g.fillRoundedRect(-52, py + 18, 104, 14, 5);
-            g.fillStyle(0xced4da, 1); g.fillRect(-84, 70, -28, 0);
-            g.fillStyle(0x868e96, 1); g.fillRoundedRect(-120, 64, 40, 12, 4); g.fillStyle(0x343a40, 1); g.fillEllipse(-116, 76, 8, 4);
-        } else {   // alambique
-            g.fillStyle(0x495057, 1); g.fillRoundedRect(-70, 86, 140, 22, 8); g.fillRect(-52, 70, 8, 20); g.fillRect(44, 70, 8, 20);
-            if (f > 0.02) {
-                g.fillStyle(0xff922b, 0.95); g.fillTriangle(-26, 86, 26, 86, 0, 86 - 44 * f); g.fillStyle(0xffd43b, 1); g.fillTriangle(-14, 86, 14, 86, 0, 86 - 26 * f);
-            }
-            g.fillStyle(0xbfe6ff, 0.45); g.fillCircle(0, 20, 58); g.fillRoundedRect(-14, -50, 28, 50, 6);
-            g.fillStyle(o.esencia, 0.8); g.fillEllipse(0, 40, 100, 44 + k * 10);
-            petalosMonton(g, o, 0, 40, 90, 20, Math.max(0, Math.round(n * (1 - k))));
-            g.lineStyle(5, 0xffffff, 0.7); g.strokeCircle(0, 20, 58);
-            g.fillStyle(0xd9a05a, 1); g.fillRoundedRect(-18, -58, 36, 14, 5);
-            g.lineStyle(10, 0xb08a3a, 1); g.beginPath(); g.moveTo(6, -52); g.lineTo(60, -52); g.lineTo(110, -10); g.lineTo(118, 60); g.strokePath();
-            g.lineStyle(4, 0xffe9a8, 0.6); g.beginPath(); g.moveTo(6, -52); g.lineTo(60, -52); g.lineTo(110, -10); g.lineTo(118, 60); g.strokePath();
-            g.fillStyle(0xb08a3a, 1); g.fillRoundedRect(108, 56, 20, 14, 4);
+    /** Mantiene el líquido horizontal aunque el tazón gire. */
+    function contraGiro(c) { if (c && c.active && c.liq) { c.liq.setRotation(-c.rotation); } }
+
+    /* ── Frasco de vidrio con líquido ────────────────────────── */
+
+    function ancho(y) {
+        for (var i = 1; i < VID.length; i++) if (y <= VID[i][0]) {
+            var a = VID[i - 1], b = VID[i], t = (y - a[0]) / (b[0] - a[0]);
+            return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
         }
+        var z = VID[VID.length - 1]; return [z[1], z[2]];
     }
 
-    /* ── Recipientes ─────────────────────────────────────────── */
-
-    function copa(g, nivel, color) {
-        g.fillStyle(0x000000, 0.14); g.fillEllipse(0, 52, 80, 10);
-        var h = 80 * Math.max(0, Math.min(1, nivel));
-        if (h > 1) { g.fillStyle(color, 0.9); g.fillRoundedRect(-26, 48 - h, 52, h, { tl: 0, tr: 0, bl: 12, br: 12 }); g.fillStyle(0xffffff, 0.35); g.fillEllipse(0, 48 - h, 52, 8); }
-        g.fillStyle(0xbfe6ff, 0.28); g.fillRoundedRect(-28, -34, 56, 84, { tl: 2, tr: 2, bl: 14, br: 14 });
-        g.lineStyle(3, 0xffffff, 0.8); g.strokeRoundedRect(-28, -34, 56, 84, { tl: 2, tr: 2, bl: 14, br: 14 });
-        g.fillStyle(0xffffff, 0.5); g.fillRoundedRect(-20, -26, 6, 50, 3);
+    /** Frasco anclado por la base (el origen es el centro de su base). tipo: vidrio | abierto | completo. */
+    function frasco(scene, tipo) {
+        var c = scene.add.container(0, 0), g = scene.add.graphics(), im = imagen(scene, tipo || 'vidrio');
+        c.add(g); c.add(im); c.g = g; c.im = im; c.tipo = tipo || 'vidrio'; return c;
     }
 
-    /** Frasco de perfume de cristal. o = { nivel 0..1, color, tapa } */
-    function frasco(g, o) {
-        o = o || {}; var nivel = o.nivel || 0;
-        g.fillStyle(0x000000, 0.14); g.fillEllipse(0, 54, 96, 12);
-        g.fillStyle(0xdff3ff, 0.55); g.fillRoundedRect(-40, -16, 80, 68, 20);
-        if (nivel > 0.01) { var h = 54 * nivel; g.fillStyle(o.color || 0xf783ac, 0.92); g.fillRoundedRect(-34, 46 - h, 68, h, { tl: 6, tr: 6, bl: 15, br: 15 }); g.fillStyle(0xffffff, 0.4); g.fillEllipse(0, 46 - h, 68, 7); }
-        g.lineStyle(4, 0xffffff, 0.9); g.strokeRoundedRect(-40, -16, 80, 68, 20);
-        g.fillStyle(0xffffff, 0.55); g.fillRoundedRect(-30, -6, 8, 40, 4);
-        g.fillStyle(0xdff3ff, 0.7); g.fillRoundedRect(-14, -30, 28, 16, 4); g.lineStyle(3, 0xffffff, 0.8); g.strokeRoundedRect(-14, -30, 28, 16, 4);
-        if (o.tapa) {
-            g.fillStyle(0xf2b705, 1); g.fillRoundedRect(-17, -42, 34, 14, 4); g.fillStyle(0xffe066, 1); g.fillRoundedRect(-17, -42, 34, 5, 3);
-            g.fillStyle(0xe9ecef, 1); g.fillRoundedRect(-8, -56, 16, 16, 4); g.fillStyle(0xadb5bd, 1); g.fillRect(8, -52, 12, 5);
-        }
+    /** Nivel (0..1) de líquido dentro del frasco de vidrio. */
+    function nivelFrasco(c, n, color) {
+        var g = c.g; g.clear(); if (!(n > 0.01)) return;
+        var cx = (CAJA.vidrio[0] + CAJA.vidrio[2]) / 2, base = CAJA.vidrio[3], top = 462 - n * 290, pts = [], izq = [], der = [], y;
+        for (y = top; y <= 460; y += 8) { var a = ancho(y); izq.push({ x: a[0] + 12 - cx, y: y - base }); der.push({ x: a[1] - 12 - cx, y: y - base }); }
+        var a2 = ancho(460); izq.push({ x: a2[0] + 12 - cx, y: 460 - base }); der.push({ x: a2[1] - 12 - cx, y: 460 - base });
+        pts = izq.concat(der.reverse());
+        g.fillStyle(color || PAL.esencia, 0.92); g.fillPoints(pts, true);
+        var s = ancho(top); g.fillStyle(0xffffff, 0.4); g.fillEllipse(0, top - base, (s[1] - s[0]) - 26, 9);
     }
 
-    function rociador(g) {
-        g.fillStyle(0x000000, 0.14); g.fillEllipse(0, 20, 50, 8);
-        g.fillStyle(0xf2b705, 1); g.fillRoundedRect(-18, -2, 36, 16, 4); g.fillStyle(0xffe066, 1); g.fillRoundedRect(-18, -2, 36, 5, 3);
-        g.fillStyle(0xe9ecef, 1); g.fillRoundedRect(-9, -18, 18, 18, 4); g.fillStyle(0xadb5bd, 1); g.fillRect(9, -14, 13, 5);
-        g.fillStyle(0xe9ecef, 1); g.fillRect(-2, 14, 4, 22);
+    /** La tapa (corazón y cuello) del frasco completo, con el origen en el punto donde se apoya sobre el frasco abierto. */
+    function tapa(scene) {
+        var c = scene.add.container(0, 0), im = scene.add.image(-245, -CORTE, 'pn_tapa').setOrigin(0, 0);
+        c.add(im); c.im = im; return c;
     }
+    // Altura de la unión de la tapa sobre la base del frasco abierto/completo (px del dibujo).
+    var ALTO_TAPA = CAJA.completo[3] - CORTE;
 
-    function bolsa(g) {
-        g.fillStyle(0x000000, 0.14); g.fillEllipse(0, 54, 96, 12);
-        g.fillStyle(0xd9b878, 1); g.fillRoundedRect(-40, -12, 80, 64, { tl: 8, tr: 8, bl: 18, br: 18 });
-        g.fillStyle(0xc49a52, 1); g.fillRect(-40, -12, 80, 10);
-        g.lineStyle(4, 0x8a5a33, 1); g.lineBetween(-18, -12, -8, -30); g.lineBetween(18, -12, 8, -30); g.strokeCircle(0, -34, 9);
-        g.lineStyle(2, 0xa8782f, 0.7); g.lineBetween(-24, 10, -24, 42); g.lineBetween(0, 10, 0, 42); g.lineBetween(24, 10, 24, 42);
-    }
-
-    function caja(g) {
-        g.fillStyle(0x000000, 0.14); g.fillEllipse(0, 54, 100, 12);
-        g.fillStyle(0xc9965a, 1); g.fillRoundedRect(-42, -6, 84, 58, 6); g.fillStyle(0xd9a86a, 1); g.fillRoundedRect(-42, -6, 84, 14, 4);
-        g.fillStyle(0xb7804a, 1); g.fillTriangle(-42, -6, -20, -26, -4, -6); g.fillTriangle(42, -6, 20, -26, 4, -6);
-        g.fillStyle(0xefd9a8, 1); g.fillRoundedRect(-14, 16, 28, 16, 3);
-    }
-
-    function manivela(g) {
-        g.fillStyle(0x868e96, 1); g.fillCircle(0, 0, 18); g.fillStyle(0xced4da, 1); g.fillCircle(0, 0, 11);
-        g.fillStyle(0x7c4a21, 1); g.fillRoundedRect(-6, -52, 12, 52, 5); g.fillCircle(0, -56, 15); g.fillStyle(0xd9a05a, 1); g.fillCircle(-4, -60, 5);
-    }
+    /* ── Piezas dibujadas en código ───────────────────────────── */
 
     function marca(g) {
         g.lineStyle(4, 0xffd43b, 0.9); g.strokeCircle(0, 0, 30); g.lineStyle(2, 0xffffff, 0.8); g.strokeCircle(0, 0, 38);
@@ -220,13 +188,17 @@
         g.lineStyle(3, 0xffffff, 0.8); g.strokeEllipse(0, -3, 182, 34); g.strokeEllipse(0, -3, 120, 22);
     }
 
+    /** Dibuja una imagen del diseño dentro de un contenedor de ≈100 unidades: alto máximo `alto`, centrada en (dx,dy). */
+    function ponerImagen(scene, cont, tex, k, alto, dx, dy) {
+        var c = CAJA[k], h = c[3] - c[1], im = scene.add.image(dx || 0, dy || 0, tex || 'pn_' + k).setOrigin((c[0] + c[2]) / 1000, (c[1] + c[3]) / 1000).setScale(alto / h);
+        cont.add(im); return im;
+    }
+
     /* ── Tarjetas ─────────────────────────────────────────────── */
 
+    // Distractores: el diseño no trae arte para ellos.
     function icono(g, id) {
-        if (id === 'perfume') {
-            g.fillStyle(0xf783ac, 1); g.fillRoundedRect(-22, -8, 44, 42, 10); g.fillStyle(0xffd6e7, 0.9); g.fillRoundedRect(-14, 0, 28, 26, 6);
-            g.fillStyle(0xadb5bd, 1); g.fillRoundedRect(-8, -24, 16, 16, 3); g.fillStyle(0xf2b705, 1); g.fillRoundedRect(-6, -34, 12, 10, 3);
-        } else if (id === 'campana') {
+        if (id === 'campana') {
             g.fillStyle(0xffd43b, 1); g.fillTriangle(-30, 24, 30, 24, 0, -26); g.fillEllipse(0, -10, 44, 52); g.fillRoundedRect(-34, 18, 68, 12, 6);
             g.fillStyle(0xf59f00, 1); g.fillCircle(0, 36, 7); g.fillStyle(0xfff3b0, 0.8); g.fillEllipse(-9, -8, 8, 28);
         } else if (id === 'carro') {
@@ -242,37 +214,38 @@
         }
     }
 
-    function tarjeta(g, id) {
+    function tarjeta(scene, g, cont, id) {
         g.fillStyle(0x000000, 0.16); g.fillRoundedRect(-52, -44, 108, 108, 18);
         g.fillStyle(0xffffff, 1); g.fillRoundedRect(-54, -54, 108, 108, 18);
         g.lineStyle(4, 0xffd43b, 1); g.strokeRoundedRect(-54, -54, 108, 108, 18);
-        icono(g, id);
+        if (id === 'perfume') ponerImagen(scene, cont, null, 'completo', 92, 0, 0); else icono(g, id);
     }
 
-    function pistaFrasco(g) {
+    function pistaFrasco(scene, g, cont) {
         g.fillStyle(0xffffff, 1); g.fillRoundedRect(-60, -45, 120, 90, 14); g.lineStyle(4, 0x74c0fc, 1); g.strokeRoundedRect(-60, -45, 120, 90, 14);
-        g.fillStyle(0xdff3ff, 0.8); g.fillRoundedRect(-24, -12, 48, 46, 14); g.fillStyle(0xf783ac, 0.9); g.fillRoundedRect(-19, 6, 38, 24, { tl: 3, tr: 3, bl: 10, br: 10 });
-        g.lineStyle(3, 0x74c0fc, 1); g.strokeRoundedRect(-24, -12, 48, 46, 14); g.fillStyle(0xdff3ff, 0.9); g.fillRoundedRect(-9, -26, 18, 14, 3); g.lineStyle(2, 0x74c0fc, 1); g.strokeRoundedRect(-9, -26, 18, 14, 3);
+        ponerImagen(scene, cont, null, 'vidrio', 74, 0, 0);
     }
 
-    function pistaAroma(g) {
+    function pistaAroma(scene, g, cont) {
         g.fillStyle(0xffffff, 1); g.fillRoundedRect(-60, -45, 120, 90, 14); g.lineStyle(4, 0xf06595, 1); g.strokeRoundedRect(-60, -45, 120, 90, 14);
         g.lineStyle(4, 0xf783ac, 0.9);
-        [-26, -6, 14].forEach(function (x, i) { g.beginPath(); g.moveTo(x, 30); g.lineTo(x - 8, 14); g.lineTo(x + 8, -2); g.lineTo(x - 4, -18); g.strokePath(); });
-        g.fillStyle(0xf783ac, 1); [[34, -24], [30, 8]].forEach(function (c) { for (var i = 0; i < 5; i++) { var a = i * 1.2566; g.fillEllipse(c[0] + Math.cos(a) * 7, c[1] + Math.sin(a) * 7, 9, 9); } g.fillStyle(0xffd43b, 1); g.fillCircle(c[0], c[1], 4); g.fillStyle(0xf783ac, 1); });
+        [-34, -14, 6].forEach(function (x) { g.beginPath(); g.moveTo(x, 30); g.lineTo(x - 8, 14); g.lineTo(x + 8, -2); g.lineTo(x - 4, -18); g.strokePath(); });
+        var im = scene.add.image(34, 4, 'pn_pet2').setScale(0.33).setAngle(-25); cont.add(im);
+        var im2 = scene.add.image(36, -26, 'pn_pet1').setScale(0.2).setAngle(20); cont.add(im2);
     }
 
-    function medalla(g, clave) {
-        if (clave === 'petalos') { for (var i = 0; i < 5; i++) { var a = i * 1.2566; g.fillStyle(0xf06595, 1); g.fillEllipse(Math.cos(a) * 18, Math.sin(a) * 18, 26, 26); } g.fillStyle(0xffd43b, 1); g.fillCircle(0, 0, 11); }
-        else if (clave === 'esencia') { g.fillStyle(0xf783ac, 1); g.fillTriangle(-22, 8, 22, 8, 0, -38); g.fillCircle(0, 12, 24); g.fillStyle(0xffffff, 0.55); g.fillEllipse(-9, 8, 8, 16); }
-        else if (clave === 'frasco') { frasco(g, { nivel: 0.8, color: 0xf783ac, tapa: true }); g.y = 0; }
-        else { icono(g, 'perfume'); g.lineStyle(4, 0xf783ac, 0.9); [[38, -20], [44, -4], [38, 12]].forEach(function (p) { g.lineBetween(p[0] - 8, p[1], p[0] + 6, p[1]); }); }
+    /** Medalla del álbum: el dibujo del paso, dentro de ≈100 unidades. */
+    function medalla(scene, g, cont, clave) {
+        if (clave === 'petalos') { var im = scene.add.image(0, 0, 'pn_pet0').setScale(0.5).setAngle(-12); cont.add(im); }
+        else if (clave === 'esencia') { ponerImagen(scene, cont, null, 'tazon', 78, 0, 0); g.fillStyle(PAL.esencia, 0.9); g.fillEllipse(0, -6, 62, 18); g.fillStyle(0xffffff, 0.35); g.fillEllipse(-10, -9, 26, 7); }
+        else if (clave === 'frasco') ponerImagen(scene, cont, null, 'vidrio', 92, 0, 0);
+        else ponerImagen(scene, cont, null, 'completo', 96, 0, 0);
     }
 
     global.PedniaTallerArte = {
-        PALETAS: PALETAS, CARTAS: CARTAS, TIPOS_FRASCO: TIPOS_FRASCO, BOCA: BOCA,
-        geometria: geometria, fondo: fondo, glow: glow, pieza: pieza,
-        petalo: petalo, flor: flor, estacion: estacion, copa: copa, frasco: frasco, rociador: rociador, bolsa: bolsa, caja: caja,
-        manivela: manivela, marca: marca, escaner: escaner, icono: icono, tarjeta: tarjeta, pistaFrasco: pistaFrasco, pistaAroma: pistaAroma, medalla: medalla
+        PAL: PAL, CARTAS: CARTAS, TIPOS_FRASCO: TIPOS_FRASCO, CAJA: CAJA, TZ: TZ, ALTO_TAPA: ALTO_TAPA, NPET: NPET,
+        cargar: cargar, derivar: derivar, tiene: tiene, geometria: geometria, glow: glow, pieza: pieza, imagen: imagen,
+        petalo: petalo, tazon: tazon, llenarTazon: llenarTazon, contraGiro: contraGiro, frasco: frasco, nivelFrasco: nivelFrasco, tapa: tapa,
+        marca: marca, escaner: escaner, icono: icono, tarjeta: tarjeta, pistaFrasco: pistaFrasco, pistaAroma: pistaAroma, medalla: medalla, ponerImagen: ponerImagen
     };
 })(typeof window !== 'undefined' ? window : this);

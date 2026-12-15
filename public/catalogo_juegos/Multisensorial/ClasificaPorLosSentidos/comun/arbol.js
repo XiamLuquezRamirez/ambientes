@@ -14,6 +14,7 @@
     var esperar = Ut.esperar;
     var tw = Ut.tween;
     var UMBRAL = 250;
+    var ART = { w: 1280, h: 720 };
 
     var escena = {
         iniciar: function () {
@@ -23,16 +24,29 @@
             this.sacudiendo = null;
         },
 
+        precargar: function () {
+            var C = this.load, D = 'img/diseno/';
+            C.svg('ar_fondo', D + 'fondo.svg', { width: 1920, height: 1080 });
+            C.svg('ar_canasto', D + 'canasto.svg', { width: 512, height: 512 });
+            C.svg('ar_ojo', D + 'ojo_base.svg', { width: 512, height: 512 });
+            C.svg('ar_iris', D + 'ojo_iris.svg', { width: 512, height: 512 });
+            for (var i = 1; i <= 5; i++) C.svg('ar_mar' + i, D + 'mariposa' + i + '.svg', { width: 160, height: 160 });
+        },
+
         calcular: function () {
             var W = this.scale.width, H = this.scale.height;
             var L = { W: W, H: H };
+            // Encaje del dibujo 1280×720 (cubre sin deformar y conserva el árbol de la izquierda).
+            var k = Math.max(W / ART.w, H / ART.h);
+            L.k = k; L.ox = (W - ART.w * k) * 0.1; L.oy = (H - ART.h * k) / 2;
+            L.X = function (a) { return L.ox + a * k; };
+            L.Y = function (a) { return L.oy + a * k; };
             L.pres = W >= 900 ? { x: W - 88, piso: H - 70, alto: Math.min(165, H * 0.28), giro: 0.35 } : null;
             L.der = L.pres ? W - 168 : W - 16;
-            L.horizonte = Math.round(H * 0.46);
-            L.suelo = Math.round(H * 0.88);
-            
-            L.arbol = { x: Math.round(L.der * 0.36), y: Math.round(H * 0.42), R: Math.round(Math.min(H * 0.3, L.der * 0.27)) };
-            L.tam = Math.max(70, Math.min(126, H * 0.17, L.arbol.R * 0.78));
+            L.horizonte = Math.round(L.Y(400));
+            L.suelo = Math.round(L.Y(640));
+            L.arbol = { x: Math.round(L.X(250)), y: Math.round(L.Y(170)), R: Math.round(150 * k) };
+            L.tam = Math.max(70, Math.min(126, H * 0.15));
             L.canasta = { x: Math.round(Math.min(L.der - 90, L.W * 0.76)), y: Math.round(H * 0.78), w: Math.round(Math.max(130, Math.min(190, L.W * 0.14))) };
             L.bocina = { x: -99, y: -99, r: 1 };
             return L;
@@ -42,67 +56,18 @@
             var L = this.L = this.calcular();
             var keep = this.limpiarEscenario();
             var V = this.montarVida(keep);
-            // Atardecer mágico: cielo que va de violeta a naranja, estrellas que asoman, sol que se pone y colinas oscuras.
-            var clave = 'cielo_ocaso_' + L.W + '_' + L.H;
-            if (!this.textures.exists(clave)) {
-                var tx = this.textures.createCanvas(clave, L.W, L.horizonte + 40);
-                var c = tx.getContext();
-                var gr = c.createLinearGradient(0, 0, 0, L.horizonte + 40);
-                gr.addColorStop(0, '#2b1b5e'); gr.addColorStop(0.45, '#8e3b9e'); gr.addColorStop(0.75, '#ff7b6b'); gr.addColorStop(1, '#ffc16b');
-                c.fillStyle = gr; c.fillRect(0, 0, L.W, L.horizonte + 40);
-                tx.refresh();
+            var k = L.k, X = L.X, Y = L.Y;
+            // Fondo del diseño: el árbol, las colinas y el sol ya vienen dibujados.
+            keep(this.add.image(L.ox, L.oy, 'ar_fondo').setOrigin(0, 0).setDisplaySize(ART.w * k, ART.h * k).setDepth(0));
+            if (!this.textures.exists('ar_halo')) {
+                var ht = this.textures.createCanvas('ar_halo', 256, 256), hc = ht.getContext();
+                var hg = hc.createRadialGradient(128, 128, 0, 128, 128, 128);
+                hg.addColorStop(0, 'rgba(255,243,176,0.9)'); hg.addColorStop(0.45, 'rgba(255,230,120,0.35)'); hg.addColorStop(1, 'rgba(255,230,120,0)');
+                hc.fillStyle = hg; hc.fillRect(0, 0, 256, 256); ht.refresh();
             }
-            keep(this.add.image(0, 0, clave).setOrigin(0, 0).setDepth(0));
-            if (V && V.estrellas) V.estrellas({ x: 0, y: 0, w: L.W, h: L.horizonte * 0.6 }, 26);
-            var solx = L.W * 0.78, soly = L.horizonte - 6;
-            var halo = keep(this.add.graphics().setDepth(0.4));
-            [[2.6, 0.12], [1.9, 0.2], [1.4, 0.3]].forEach(function (h) { halo.fillStyle(0xfff3bf, h[1]); halo.fillCircle(solx, soly, L.H * 0.11 * h[0]); });
-            keep(this.add.circle(solx, soly, L.H * 0.11, 0xffe066).setDepth(0.5));
-            this.solOcaso = { x: solx, y: soly };
-            var col = keep(this.add.graphics().setDepth(0.8));
-            col.fillStyle(0x6b3a8a, 1);
-            col.beginPath(); col.moveTo(0, L.horizonte + 10);
-            for (var i = 0; i <= 12; i++) col.lineTo(L.W * i / 12, L.horizonte - 30 - Math.abs(Math.sin(i * 1.7)) * L.H * 0.08);
-            col.lineTo(L.W, L.horizonte + 10); col.closePath(); col.fillPath();
-            col.fillStyle(0x3b2a6e, 1);
-            col.beginPath(); col.moveTo(0, L.horizonte + 14);
-            for (var j = 0; j <= 16; j++) col.lineTo(L.W * j / 16, L.horizonte - 6 - Math.abs(Math.sin(j * 2.3 + 1)) * L.H * 0.05);
-            col.lineTo(L.W, L.horizonte + 14); col.closePath(); col.fillPath();
-            var pasto = keep(this.add.graphics().setDepth(1.5));
-            pasto.fillStyle(0x2f6b4f, 1); pasto.fillRect(0, L.horizonte, L.W, L.H - L.horizonte);
-            pasto.fillStyle(0x3f8f63, 1); pasto.fillRect(0, L.horizonte, L.W, 8);
-            pasto.fillStyle(0x56b37a, 0.45);
-            for (var k = 0; k < 70; k++) { var gx = (k * 97) % L.W, gy = L.horizonte + 14 + ((k * 53) % Math.max(10, L.H - L.horizonte - 20)); pasto.fillTriangle(gx, gy, gx + 4, gy - 11, gx + 8, gy); }
-            // flores que brillan en el pasto
-            for (var f = 0; f < 14; f++) { var fx = (f * 131 + 40) % L.W, fy = L.horizonte + 30 + ((f * 71) % Math.max(10, L.H - L.horizonte - 50)); pasto.fillStyle([0xffd43b, 0xff8787, 0xda77f2, 0x74c0fc][f % 4], 0.9); pasto.fillCircle(fx, fy, 5); pasto.fillStyle(0xfff3bf, 1); pasto.fillCircle(fx, fy, 2); }
-            // Árbol grande: tronco fijo y copa con ramas que se mece al sacudir.
-            var A = L.arbol;
-            var t = keep(this.add.graphics().setDepth(2));
-            t.fillStyle(0x000000, 0.14); t.fillEllipse(A.x, L.suelo - 6, A.R * 1.4, A.R * 0.22);
-            t.fillStyle(0x8d5a2b, 1);
-            t.fillRoundedRect(A.x - A.R * 0.16, A.y + A.R * 0.5, A.R * 0.32, L.suelo - A.y - A.R * 0.5, 10);
-            t.fillStyle(0x6d4220, 0.5); t.fillRect(A.x + A.R * 0.04, A.y + A.R * 0.7, A.R * 0.06, L.suelo - A.y - A.R * 0.8);
-            var rel = [[-0.74, 0.02], [0.7, -0.2], [-0.2, 0.5], [0.62, 0.46]];
-            var baseY = A.y + A.R * 0.55;
-            var arb = keep(this.add.container(A.x, baseY).setDepth(3));
-            var copa = this.add.graphics();
-            [[0, -0.55, 1.0, 0x37b24d], [-0.55, -0.37, 0.7, 0x2f9e44], [0.55, -0.35, 0.72, 0x2f9e44], [-0.25, -0.9, 0.65, 0x51cf66], [0.3, -0.85, 0.62, 0x51cf66], [0, -0.25, 0.7, 0x40c057]].forEach(function (c) {
-                copa.fillStyle(c[3], 1); copa.fillCircle(c[0] * A.R, c[1] * A.R, c[2] * A.R);
-            });
-            copa.fillStyle(0xffffff, 0.1); copa.fillCircle(-A.R * 0.3, -A.R * 0.95, A.R * 0.45);
-            // ramas: del tronco hasta donde cuelga cada objeto
-            var ramas = this.add.graphics();
-            ramas.lineStyle(Math.max(10, A.R * 0.07), 0x8d5a2b, 1);
-            rel.forEach(function (r) {
-                var ex = r[0] * A.R, ey = (A.y + r[1] * A.R - L.tam * 0.95) - baseY;
-                ramas.lineBetween(0, -A.R * 0.05, ex * 0.5, (ey - A.R * 0.05) * 0.5 - 12);
-                ramas.lineBetween(ex * 0.5, (ey - A.R * 0.05) * 0.5 - 12, ex, ey);
-                ramas.fillStyle(0x6d4220, 1); ramas.fillCircle(ex, ey, Math.max(6, A.R * 0.04));
-            });
-            arb.add([copa, ramas]);
-            this.arbC = arb;
+            this.solHalo = keep(this.add.image(X(631), Y(333), 'ar_halo').setDisplaySize(330 * k, 330 * k).setBlendMode(Phaser.BlendModes.ADD).setDepth(0.5));
             // pájaro posado en la copa: se espanta al sacudir y vuelve después
-            var pj = keep(this.add.container(A.x + A.R * 0.78, A.y - A.R * 0.62).setDepth(4));
+            var pj = keep(this.add.container(X(372), Y(92)).setDepth(4));
             var pg = this.add.graphics();
             pg.fillStyle(0xff6b6b, 1); pg.fillEllipse(0, 0, 38, 28); pg.fillCircle(16, -12, 11);
             pg.fillStyle(0xfcc419, 1); pg.fillTriangle(25, -14, 25, -8, 34, -11);
@@ -110,22 +75,84 @@
             pg.fillStyle(0x212529, 1); pg.fillCircle(19, -14, 2.4);
             pj.add(pg);
             this.pajaro = { c: pj, fuera: false, x: pj.x, y: pj.y, regreso: 0 };
+            // mariposas que pasean por el prado
+            this.mars = [];
+            for (var m = 0; m < 3; m++) this.mars.push({ s: keep(this.add.image(0, 0, 'ar_mar' + ((m * 2) % 5 + 1)).setDepth(6)), f: m * 2.3 + 0.6 });
             // arcoíris que se va completando con los aciertos
             this.arcoG = keep(this.add.graphics().setDepth(1.2));
             this.pintarArco();
             this.tallosG = keep(this.add.graphics().setDepth(19));
-            this.cana = this.canasta(keep, 'vista', L.canasta.x, L.canasta.y, L.canasta.w);
+            this.cana = this.canastaArte(keep, L.canasta.x, L.canasta.y, L.canasta.w);
             this.montarHud(keep);
-            this.sembrarMotes(keep, 26, { x: 0, y: L.horizonte * 0.6, w: L.W, h: L.H - L.horizonte * 0.6, depth: 8 }, 0xfff59d);
-            // Lugares de las frutas dentro de la copa.
-            var self = this;
+            this.sembrarMotes(keep, 22, { x: 0, y: L.horizonte * 0.6, w: L.W, h: L.H - L.horizonte * 0.6, depth: 8 }, 0xfff59d);
+            // Lugares de las frutas: cuelgan de las ramas del árbol del diseño (ancla en el follaje).
+            var anclas = [[185, 95], [330, 120], [150, 480], [330, 455]];
             var viejos = this.slots;
-            this.slots = rel.map(function (r, i) {
+            this.slots = anclas.map(function (r, i) {
                 var s = viejos[i] || { fruta: null, libreDesde: 0 };
-                s.x = A.x + r[0] * A.R; s.y = A.y + r[1] * A.R;
+                s.ax = X(r[0]); s.ay = Y(r[1]);
+                s.x = s.ax; s.y = s.ay + L.tam * 0.95;
                 return s;
             });
             this.slots.forEach(function (s) { if (s.fruta && s.fruta.cont.active && !s.fruta.ocupada) s.fruta.cont.setPosition(s.x, s.y); });
+        },
+
+        /** Canasto del diseño con el ojo (iris que mira al dedo) asomando por el asa. */
+        canastaArte: function (keep, x, y, w) {
+            var self = this, h = w * 0.62, t = (w * 1.1) / 427, yr = y - h * 0.18;
+            keep(this.add.ellipse(x, y + h * 0.52, w * 1.08, h * 0.2, 0x000000, 0.16).setDepth(40));
+            var te = (w * 0.62) / 441;
+            var cont = keep(this.add.container(x, yr - 88 * t).setDepth(41));
+            var base = this.add.image(0, 0, 'ar_ojo').setDisplaySize(500 * te, 500 * te);
+            var iris = this.add.image(0, 0, 'ar_iris').setDisplaySize(500 * te, 500 * te);
+            cont.add([base, iris]);
+            keep(this.add.image(x, yr, 'ar_canasto').setDisplaySize(500 * t, 500 * t).setDepth(42));
+            var o = { id: 'vista', cont: cont, iris: iris, te: te, mira: { x: x, y: yr }, prox: 0 };
+            o.reaccion = function (tipo) {
+                if (!cont.active) return;
+                if (tipo === 'acierto') {
+                    self.tweens.add({ targets: cont, scale: 1.22, duration: 170, yoyo: true, ease: 'Back.easeOut' });
+                    Ut.estallido(self, cont.x, cont.y, { n: 8, tex: 'chispa', tam: 22, dist: 70, depth: 60, colores: [0xfff3bf, 0xffd43b, 0xffffff] });
+                    o.parpadeo(0);
+                } else {
+                    self.tweens.add({ targets: cont, x: cont.x + 7, duration: 55, yoyo: true, repeat: 3 });
+                    o.parpadeo(1);
+                }
+            };
+            o.parpadeo = function (n) {
+                if (!cont.active) return;
+                self.tweens.add({ targets: cont, scaleY: 0.08, duration: 90, yoyo: true, repeat: n || 0, onComplete: function () { if (cont.active) cont.setScale(1); } });
+            };
+            o.actualizar = function () { /* la vida del ojo se mueve en moverArte */ };
+            (this.organos = this.organos || []).push(o);
+            return { x: x, y: y, w: w, h: h, boca: { x: x, y: yr }, organo: o, s: 'vista' };
+        },
+
+        /** Vida del escenario: halo del sol, mariposas, hojitas, y el ojo que mira y parpadea. */
+        moverArte: function (time) {
+            var L = this.L, k = L.k, X = L.X, Y = L.Y, self = this;
+            if (this.solHalo && this.solHalo.active) { var hs = (330 * k / 256) * (1 + 0.08 * Math.sin(time / 800)); this.solHalo.setScale(hs); this.solHalo.setAlpha(0.7 + 0.25 * Math.sin(time / 800 + 1)); }
+            (this.mars || []).forEach(function (mp, i) {
+                if (!mp.s.active) return;
+                var cx = X(560 + i * 230) + Math.sin(time / 1000 * (0.2 + 0.05 * i) + mp.f) * 150 * k;
+                var cy = Y(470 + i * 25) + Math.sin(time / 1000 * (0.33 + 0.04 * i) + mp.f * 1.3) * 60 * k;
+                var base = 38 * k / 160;
+                mp.s.setPosition(cx, cy).setScale(base * (0.35 + 0.65 * Math.abs(Math.sin(time / 75 + mp.f * 3))), base).setRotation(Math.cos(time / 1000 * (0.2 + 0.05 * i) + mp.f) * 0.3);
+            });
+            var o = this.cana && this.cana.organo;
+            if (o && o.cont.active) {
+                var p = this.input.activePointer;
+                var dx = Phaser.Math.Clamp((p.x - o.cont.x) * 0.06, -1, 1), dy = Phaser.Math.Clamp((p.y - o.cont.y) * 0.06, -1, 1);
+                o.iris.x += (dx * 40 * o.te - o.iris.x) * 0.15; o.iris.y += (dy * 22 * o.te - o.iris.y) * 0.15;
+                if (time > o.prox) { o.prox = time + 2800 + Math.random() * 2600; o.parpadeo(Math.random() < 0.3 ? 1 : 0); }
+            }
+            if (time - (this.ultHoja || 0) > 1700) {
+                this.ultHoja = time;
+                var hx = X(120 + Math.random() * 280), hy = Y(80 + Math.random() * 200);
+                var h = this.add.ellipse(hx, hy, 11 * k + 4, 6 * k + 3, [0x8b902b, 0xd9e36a, 0xa4b13a][(Math.random() * 3) | 0]).setDepth(9);
+                this.tweens.add({ targets: h, y: hy + 160 * k + Math.random() * 120 * k, x: hx + (Math.random() - 0.5) * 140 * k, angle: 300, alpha: { from: 1, to: 0.2 }, duration: 3400 + Math.random() * 1200, ease: 'Sine.easeInOut', onComplete: function () { h.destroy(); } });
+            }
+            void self;
         },
 
         pintarArco: function () {
@@ -134,7 +161,7 @@
             g.clear();
             var n = Math.min(7, Math.ceil((this.reunidos || []).length / 2));
             var cols = [0xff6b6b, 0xff922b, 0xfcc419, 0x51cf66, 0x339af0, 0x5c7cfa, 0xcc5de8];
-            var cx = L.der * 0.64, cy = L.horizonte + 14, r0 = L.H * 0.24, w = Math.max(9, L.H * 0.017);
+            var cx = L.X(830), cy = L.Y(262), w = Math.max(7, 11 * L.k), r0 = w * 8.5;
             g.lineStyle(w * 0.5, 0xffffff, 0.35);
             g.beginPath(); g.arc(cx, cy, r0 + w * 0.2, Math.PI, Math.PI * 2); g.strokePath();
             for (var i = 0; i < n; i++) {
@@ -194,6 +221,8 @@
             this.slots.forEach(function (s) { s.fruta = null; s.libreDesde = self.time.now; });
             var n = Math.min(nv.vis, this.slots.length);
             // se acomodan primero las de la derecha (la más lejos del niño al final)
+            // Cada partida las ramas se reparten en otro orden: no siempre cuelga lo mismo del mismo sitio.
+            this.slots = Ut.mezclar(this.slots.slice());
             var orden = [0, 1, 2, 3];
             for (var i = 0; i < n; i++) {
                 var id = this.sacar(this.visibles());
@@ -350,7 +379,7 @@
                 g.lineStyle(5, 0x5c7c2e, 1);
                 this.frutas.forEach(function (a) {
                     if (!a.cont.active || a.ocupada) return;
-                    g.lineBetween(a.slot.x, a.slot.y - self.L.tam * 0.95, a.cont.x, a.cont.y - self.L.tam * 0.45);
+                    g.lineBetween(a.slot.ax, a.slot.ay, a.cont.x, a.cont.y - self.L.tam * 0.45);
                 });
             }
             this.frutas.forEach(function (a) {
@@ -361,7 +390,8 @@
                 a.cont.angle = Math.sin(time / 800 + a.fase2) * 3 + Math.sin(time / 70) * a.vibra * 10;
             });
             this.vibArbol = (this.vibArbol || 0) * 0.94;
-            if (this.arbC && this.arbC.active) this.arbC.angle = Math.sin(time / 55) * this.vibArbol * 1.8 + Math.sin(time / 1600) * 0.35;
+            if (this.vibArbol > 0.4 && Math.random() < 0.25) this.hojasCaen(this.L.X(110 + Math.random() * 290), this.L.Y(40 + Math.random() * 230), 1);
+            this.moverArte(time);
             if (time - (this.ultBrisa || 0) > 2600) { this.ultBrisa = time; this.brisa(); }
             var pj = this.pajaro;
             if (pj && pj.fuera && time > pj.regreso && pj.c.active) {

@@ -5,11 +5,20 @@
 (function (global) {
     'use strict';
 
+    // Cada partida tiñe la pared del laboratorio del diseño con una de estas paletas.
     var PALETAS = [
-        { id: 'lavanda', pared: ['#ece8ff', '#d3c9f7'], panel: '#ffffff', banco: ['#c9d3e6', '#9fb0cc'], frente: '#8fa3c7' },
-        { id: 'turquesa', pared: ['#dcf6f6', '#b8e9ea'], panel: '#ffffff', banco: ['#cfe0e4', '#a4c0c8'], frente: '#7fb2bd' },
-        { id: 'durazno', pared: ['#fff0dc', '#ffdcb5'], panel: '#ffffff', banco: ['#e6d8c8', '#c8b49c'], frente: '#c9a27c' }
+        { id: 'lavanda', tinte: 0xe2dcfb },
+        { id: 'turquesa', tinte: 0xd4efee },
+        { id: 'durazno', tinte: 0xffffff }
     ];
+
+    // Piezas del diseño (SVG en img/diseno).
+    var DIS = 'img/diseno/';
+    var ARCHIVOS = [
+        ['esp_fondo', 'fondo.svg', 1600, 900], ['esp_prisma', 'prisma.svg', 500, 500], ['esp_lamp_base', 'lampara_base.svg', 500, 500],
+        ['esp_lamp_cab', 'lampara_cabeza.svg', 500, 500], ['esp_nube', 'nube.svg', 500, 500], ['esp_boton', 'boton.svg', 500, 500]
+    ];
+    function cargar(scene) { ARCHIVOS.forEach(function (a) { if (!scene.textures.exists(a[0])) scene.load.svg(a[0], DIS + a[1], { width: a[2], height: a[3] }); }); }
 
     // Los siete colores del arcoíris, en orden.
     var ESPECTRO = [
@@ -29,62 +38,21 @@
         return (r << 16) | (g << 8) | b;
     }
 
+    // El fondo del diseño mide 1280×720 y se ajusta «cover»; todo lo demás se mide sobre él.
     function geometria(w, h) {
-        var u = h / 768;
-        var sw = Math.min(w * 0.42, 560 * u * 1.4);
-        return { w: w, h: h, u: u, mesaY: h * 0.69, frenteY: h * 0.69 + h * 0.03, suelo: h * 0.87, pantalla: { x: w / 2 - sw / 2, y: h * 0.09, w: sw, h: h * 0.29 } };
+        var u = h / 768, k = Math.max(w / 1280, h / 720), ox = (w - 1280 * k) / 2, oy = (h - 720 * k) / 2;
+        return {
+            w: w, h: h, u: u, k: k, ox: ox, oy: oy,
+            mesaY: oy + 468 * k, frenteY: oy + 482 * k, suelo: oy + 668 * k,
+            pantalla: { x: ox + 471 * k, y: oy + 85 * k, w: 334 * k, h: 208 * k }
+        };
     }
 
-    /* ── Fondo (textura 2D) ───────────────────────────────────── */
-
+    /** Imagen de fondo del laboratorio; `der` la refleja: el soporte de tubos queda siempre del lado de los colores. */
     function fondo(scene, w, h, v) {
-        var clave = 'pn_esp_fondo_' + v.pal.id + '_' + v.lado + '_' + w + 'x' + h;
-        if (scene.textures.exists(clave)) return clave;
-        var t = scene.textures.createCanvas(clave, w, h), c = t.getContext(), G = geometria(w, h), u = G.u, pal = v.pal, P = G.pantalla;
-        var g = c.createLinearGradient(0, 0, 0, G.mesaY); g.addColorStop(0, pal.pared[0]); g.addColorStop(1, pal.pared[1]);
-        c.fillStyle = g; c.fillRect(0, 0, w, h);
-        // Paneles de pared.
-        c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 3 * u;
-        for (var x = 0; x < w; x += 140 * u) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, G.mesaY); c.stroke(); }
-        c.fillStyle = 'rgba(0,0,0,0.07)'; c.fillRect(0, G.mesaY - 14 * u, w, 14 * u);
-        // Pantalla «cielo del laboratorio».
-        c.fillStyle = '#3a4a6b'; c.fillRect(P.x - 14 * u, P.y - 14 * u, P.w + 28 * u, P.h + 28 * u);
-        var cl = c.createLinearGradient(0, P.y, 0, P.y + P.h); cl.addColorStop(0, '#9ccbff'); cl.addColorStop(1, '#e9f5ff');
-        c.fillStyle = cl; c.fillRect(P.x, P.y, P.w, P.h);
-        c.fillStyle = 'rgba(255,255,255,0.9)';
-        [[0.2, 0.3, 0.07], [0.55, 0.2, 0.06], [0.78, 0.42, 0.08]].forEach(function (n) { var cx = P.x + P.w * n[0], cy = P.y + P.h * n[1], r = P.h * n[2] * 1.6; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.arc(cx + r * 1.1, cy + r * 0.2, r * 0.8, 0, 7); c.arc(cx - r * 1.0, cy + r * 0.25, r * 0.7, 0, 7); c.fill(); });
-        c.fillStyle = 'rgba(255,255,255,0.18)'; c.fillRect(P.x, P.y, P.w * 0.14, P.h);
-        c.fillStyle = '#e03131'; c.beginPath(); c.arc(P.x - 4 * u, P.y - 4 * u, 7 * u, 0, 7); c.fill();
-        // Repisas con frascos a los lados.
-        [0.1, 0.9].forEach(function (f, i) {
-            var ex = f * w, ew = Math.min(w * 0.16, 200 * u), ey = h * (i ? 0.3 : 0.26);
-            c.fillStyle = '#8fa3c7'; c.fillRect(ex - ew / 2, ey, ew, 10 * u);
-            var cols = i ? ['#ffd43b', '#ff922b', '#74c0fc'] : ['#51cf66', '#cc5de8', '#ff8787'];
-            cols.forEach(function (col, k) {
-                var fx = ex - ew * 0.3 + k * ew * 0.3;
-                c.fillStyle = 'rgba(255,255,255,0.7)'; c.fillRect(fx - 12 * u, ey - 52 * u, 24 * u, 52 * u);
-                c.fillStyle = col; c.fillRect(fx - 12 * u, ey - 30 * u, 24 * u, 30 * u);
-                c.fillStyle = '#e9ecef'; c.fillRect(fx - 7 * u, ey - 62 * u, 14 * u, 12 * u);
-            });
-        });
-        // Cartel: espectro.
-        var qx = (v.lado === 'izq' ? 0.2 : 0.8) * w, qy = h * 0.4;
-        c.fillStyle = '#fff'; c.fillRect(qx - 50 * u, qy, 100 * u, 66 * u);
-        ESPECTRO.forEach(function (e, i) { c.fillStyle = '#' + ('000000' + e.color.toString(16)).slice(-6); c.fillRect(qx - 42 * u + i * 12 * u, qy + 8 * u, 11 * u, 50 * u); });
-        // Banco óptico.
-        var m = c.createLinearGradient(0, G.mesaY, 0, G.mesaY + h * 0.03); m.addColorStop(0, pal.banco[0]); m.addColorStop(1, pal.banco[1]);
-        c.fillStyle = m; c.fillRect(0, G.mesaY, w, h * 0.03);
-        c.fillStyle = 'rgba(255,255,255,0.5)'; c.fillRect(0, G.mesaY + 4 * u, w, 3 * u);
-        c.fillStyle = pal.frente; c.fillRect(0, G.frenteY, w, G.suelo - G.frenteY);
-        c.fillStyle = 'rgba(255,255,255,0.22)';
-        for (var s = 0; s < w; s += 110 * u) c.fillRect(s + 10 * u, G.frenteY + 10 * u, 90 * u, G.suelo - G.frenteY - 20 * u);
-        // Riel del banco.
-        c.fillStyle = '#6b7a99'; c.fillRect(w * 0.04, G.mesaY - 6 * u, w * 0.92, 6 * u);
-        // Piso.
-        var cu = 56 * u;
-        for (var r = 0; G.suelo + r * cu < h; r++) for (var k = 0; k * cu < w; k++) { c.fillStyle = (r + k) % 2 ? '#f4f6fb' : '#dde4f2'; c.fillRect(k * cu, G.suelo + r * cu, cu, cu); }
-        t.refresh();
-        return clave;
+        var G = geometria(w, h), im = scene.add.image(G.ox + 640 * G.k, G.oy + 360 * G.k, 'esp_fondo').setDepth(0);
+        im.setDisplaySize(1280 * G.k, 720 * G.k).setFlipX(v.lado === 'der').setTint(v.pal.tinte);
+        return im;
     }
 
     function glow(scene, clave, color) {
@@ -104,44 +72,39 @@
 
     /* ── Equipo del laboratorio ───────────────────────────────── */
 
-    /** Lámpara mirando a la derecha; el rayo sale por x≈+50. */
-    function lampara(g) {
-        g.fillStyle(0x000000, 0.14); g.fillEllipse(0, 56, 110, 12);
-        g.fillStyle(0x7a89a8, 1); g.fillRoundedRect(-52, -30, 78, 60, 12);
-        g.fillStyle(0x9aa9c6, 1); g.fillRoundedRect(-52, -30, 78, 18, 12);
-        g.fillStyle(0x5d6b88, 1); [-44, -34, -24].forEach(function (x) { g.fillRect(x, -38, 5, 12); });
-        g.fillStyle(0xaeb9d3, 1); g.fillTriangle(26, -30, 52, -16, 52, 16); g.fillTriangle(26, -30, 26, 30, 52, 16);
-        g.fillStyle(0xfff3b0, 1); g.fillEllipse(50, 0, 14, 34);
-        g.fillStyle(0xffffff, 0.8); g.fillEllipse(49, -4, 6, 18);
-        g.fillStyle(0x3a4a6b, 1); g.fillCircle(-18, 8, 6);
+    /* Lámpara del diseño: base fija + cabeza que gira sobre su pivote. Origen del contenedor = pivote (177,264 de 500). */
+    var PIV = { x: 177, y: 264 }, LENTE = { x: 281.4, y: 144.5 };
+    function lampara(g, c) {
+        var sc = c.scene, base = sc.add.image(0, 0, 'esp_lamp_base').setOrigin(PIV.x / 500, PIV.y / 500);
+        var cab = sc.add.image(0, 0, 'esp_lamp_cab').setOrigin(PIV.x / 500, PIV.y / 500).setAngle(-9.3);
+        c.add([base, cab]); c.cab = cab;
     }
 
-    /** Prisma de vidrio (triángulo) que se llena de agua: `nivel` 0..1. */
-    function prisma(g, nivel) {
-        g.fillStyle(0x000000, 0.14); g.fillEllipse(0, 78, 150, 12);
-        g.fillStyle(0x7a89a8, 1); g.fillRoundedRect(-52, 64, 104, 14, 5);
-        g.fillStyle(0xdff3ff, 0.32); g.fillTriangle(0, -78, -64, 64, 64, 64);
+    /** Prisma de vidrio del diseño; `nivel` 0..1 es el agua que lo llena (se dibuja en `g`, sobre la imagen). */
+    var PK = 0.45;   // caja de 500 → unidades
+    function prisma(g, nivel, c) {
+        if (c && !c.img) { c.img = c.scene.add.image(0, 4 * PK, 'esp_prisma').setScale(PK); c.addAt(c.img, 0); }
         if (nivel > 0.01) {
-            var yt = 64 - 142 * Math.min(1, nivel), hw = 64 * (yt + 78) / 142;
-            g.fillStyle(0x74c0fc, 0.78); g.beginPath(); g.moveTo(-64, 64); g.lineTo(64, 64); g.lineTo(hw, yt); g.lineTo(-hw, yt); g.closePath(); g.fillPath();
-            g.fillStyle(0xffffff, 0.5); g.fillEllipse(0, yt, hw * 2 - 4, 6);
+            var ay = -66, by = 76, yt = by - (by - ay) * Math.min(1, nivel);
+            var ix = function (y, x0) { return x0 * (y - ay) / (by - ay); };
+            var hl = 74 * (yt - ay) / (by - ay), hr = 78 * (yt - ay) / (by - ay);
+            g.fillStyle(0x4dabf7, 0.6); g.beginPath(); g.moveTo(-74, by); g.lineTo(78, by); g.lineTo(hr + 2, yt); g.lineTo(-hl + 2, yt); g.closePath(); g.fillPath();
+            g.fillStyle(0xffffff, 0.45); g.fillEllipse(2, yt, hl + hr - 4, 5);
+            void ix;
         }
-        g.lineStyle(5, 0xffffff, 0.95); g.strokeTriangle(0, -78, -64, 64, 64, 64);
-        g.lineStyle(2, 0x9ccbff, 0.9); g.strokeTriangle(0, -70, -57, 58, 57, 58);
-        g.fillStyle(0xffffff, 0.6); g.fillTriangle(-10, -40, -20, -10, -14, -38);
     }
 
-    function nube(g, col) {
-        col = col || 0x9aa5b8;
-        g.fillStyle(sombra(col, -0.15), 1); g.fillEllipse(0, 12, 96, 30);
-        g.fillStyle(col, 1); g.fillCircle(-26, 2, 22); g.fillCircle(2, -8, 28); g.fillCircle(28, 4, 20); g.fillEllipse(0, 10, 88, 28);
-        g.fillStyle(0xffffff, 0.3); g.fillEllipse(-8, -16, 26, 10);
+    function nube(g, col, c) {
+        if (c === undefined && col && col.scene) { c = col; col = null; }
+        var im = c.scene.add.image(0, 0, 'esp_nube').setScale(0.25);
+        if (col) im.setTint(col);
+        c.add(im); c.nubeImg = im;
     }
 
-    function nubeLluvia(g) {
-        nube(g, 0x6f8bb5);
+    function nubeLluvia(g, c) {
+        nube(g, 0x8ea8d6, c);
         g.fillStyle(0x74c0fc, 1);
-        [[-22, 36], [0, 44], [22, 36]].forEach(function (p) { g.fillTriangle(p[0] - 5, p[1], p[0] + 5, p[1], p[0], p[1] - 14); g.fillCircle(p[0], p[1] + 2, 5); });
+        [[-22, 30], [0, 38], [22, 30]].forEach(function (p) { g.fillTriangle(p[0] - 5, p[1], p[0] + 5, p[1], p[0], p[1] - 14); g.fillCircle(p[0], p[1] + 2, 5); });
     }
 
     function gotero(g) {
@@ -169,13 +132,10 @@
         g.fillStyle(0xb02525, 1); g.fillCircle(0, 0, 10); g.fillStyle(0xffa8a8, 1); g.fillCircle(-2, -2, 4);
     }
 
-    function perilla(g) {
-        g.fillStyle(0x000000, 0.14); g.fillEllipse(0, 34, 80, 10);
-        g.fillStyle(0x5d6b88, 1); g.fillCircle(0, 0, 40);
-        g.fillStyle(0xaeb9d3, 1); g.fillCircle(0, 0, 33);
-        g.fillStyle(0x7a89a8, 1); g.fillCircle(0, 0, 24);
-        g.fillStyle(0xffd43b, 1); g.fillRoundedRect(-4, -34, 8, 26, 3);
-        g.fillStyle(0xffffff, 0.4); g.fillEllipse(-10, -10, 14, 8);
+    function perilla(g, c) {
+        g.fillStyle(0x000000, 0.14); g.fillEllipse(0, 38, 80, 10);
+        var im = c.scene.add.image(0, 0, 'esp_boton').setOrigin(261.4 / 500, 284.9 / 500).setScale(0.34);
+        c.add(im);
     }
 
     function espejo(g) {
@@ -252,7 +212,7 @@
 
     global.PedniaEspectroArte = {
         PALETAS: PALETAS, ESPECTRO: ESPECTRO, CARTAS: CARTAS,
-        geometria: geometria, fondo: fondo, glow: glow, pieza: pieza, sombra: sombra,
+        geometria: geometria, fondo: fondo, cargar: cargar, PIV: PIV, LENTE: LENTE, PK: PK, glow: glow, pieza: pieza, sombra: sombra,
         lampara: lampara, prisma: prisma, nube: nube, nubeLluvia: nubeLluvia, gotero: gotero, gota: gota, grifo: grifo, llaveRueda: llaveRueda,
         perilla: perilla, espejo: espejo, marca: marca, bloque: bloque, escaner: escaner, tarjeta: tarjeta, icono: icono,
         pistaGotas: pistaGotas, pistaColores: pistaColores, medalla: medalla

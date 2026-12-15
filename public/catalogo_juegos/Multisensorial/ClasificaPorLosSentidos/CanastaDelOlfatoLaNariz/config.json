@@ -2,13 +2,13 @@
   "nombre": "Canasta del Olfato (La Nariz)",
   "textos": {
     "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Mira cómo se juega! Barre con la escoba lo que tiene olor hasta la canasta de la nariz.",
+    "demostracion": "¡Mira cómo se juega! Barre con el cepillo lo que tiene olor hasta la canasta de la nariz.",
     "demostracionAcierto": "¡Así se clasifica por los sentidos!",
     "demostracionFin": "¡Ahora te toca a ti!",
     "conversacion": [
       {
         "personaje": 1,
-        "texto": "¡El gatito tiró todo al piso de la cocina!"
+        "texto": "¡Se cayeron muchas cosas al piso del salón!"
       },
       {
         "personaje": 0,
@@ -277,12 +277,12 @@
     {
       "id": "3",
       "edad": "3-4 años",
-      "titulo": "La escoba de la cocina",
+      "titulo": "El cepillo del salón",
       "escena": "canastas",
       "bienvenida": [
         {
           "personaje": 1,
-          "texto": "¡El gatito tiró todo al piso de la cocina!"
+          "texto": "¡Se cayeron muchas cosas al piso del salón!"
         },
         {
           "personaje": 0,

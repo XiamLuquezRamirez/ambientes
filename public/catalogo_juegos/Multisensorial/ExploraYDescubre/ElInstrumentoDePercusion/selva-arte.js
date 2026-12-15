@@ -1,6 +1,8 @@
 /**
  * PedniaSelvaArte — dibujos de «La banda de la selva» (El instrumento de percusión, 5-6 años).
- * Todo es Canvas 2D / Phaser Graphics (sin archivos). Cada «pieza» se dibuja centrada en (0,0) y mide ≈100 unidades.
+ * Escenario, tambor (completo / abierto / piel / aros), baquetas e instrumentos son los SVG del diseñador (img/diseno/).
+ * Lo dibujado en código: tornillos, llave, mano, animales, escáner, pizarra, cartas sin arte (pelota, perfume, helado, pandereta, platillos)
+ * y todo el arte procedural anterior, que sirve de respaldo si algún SVG no carga.
  */
 (function (global) {
     'use strict';
@@ -16,12 +18,54 @@
     var SOPLO = ['trompeta', 'flauta', 'silbato'];
     var CARTAS = ['tambor', 'pelota', 'perfume', 'helado', 'trompeta'];
 
+    // ── Piezas del diseño (SVG en img/diseno) ──
+    var DIS = 'img/diseno/', VER = '?v=20261216a';
+    // [clave, archivo, ancho, alto de la textura]. 12 archivos (Phaser se cuelga con >32).
+    var ARCHIVOS = [
+        ['sel_fondo', 'fondo.svg', 1920, 1080],
+        ['sel_tambor', 'tambor_completo.svg', 640, 640], ['sel_abierto', 'tambor_abierto.svg', 640, 640],
+        ['sel_piel', 'piel.svg', 512, 512], ['sel_aros', 'aros.svg', 512, 512],
+        ['sel_palillo1', 'palillo1.svg', 384, 384], ['sel_palillo2', 'palillo2.svg', 384, 384],
+        ['sel_xilofono', 'xilofono.svg', 384, 384], ['sel_triangulo', 'triangulo.svg', 384, 384],
+        ['sel_flauta', 'flauta.svg', 384, 384], ['sel_trompeta', 'trompeta.svg', 384, 384], ['sel_silbato', 'silbato.svg', 384, 384]
+    ];
+    function cargar(scene) { ARCHIVOS.forEach(function (a) { if (!scene.textures.exists(a[0])) scene.load.svg(a[0], DIS + a[1] + VER, { width: a[2], height: a[3] }); }); }
+    /** true si el escenario y el tambor del diseño cargaron; si no, todo el juego usa el arte procedural. */
+    function listo(scene) { return ['sel_fondo', 'sel_tambor', 'sel_abierto', 'sel_piel', 'sel_aros'].every(function (k) { return scene.textures.exists(k); }); }
+
+    // Caja visible [x0, y0, x1, y1] de cada dibujo dentro de su lienzo de 500×500.
+    var CAJA = {
+        tambor: [34, 112, 465, 410], xilofono: [47, 73, 452, 426], triangulo: [95, 60, 403, 438],
+        flauta: [221, 28, 274, 457], trompeta: [71, 49, 428, 446], silbato: [40, 70, 440, 408],
+        piel: [59, 222, 474, 297], aros: [34, 175, 465, 276]
+    };
+    // Dónde queda cada pieza del tambor abierto respecto de tambor_completo (calculado comparando píxeles):
+    // abierto (-1,+36), piel (-18,-93), aros (0,-63). El origen del tambor es el centro de su base: (250,410) del lienzo.
+    var TAM = { ox: 250, oy: 410, abierto: [-1, 36], piel: [-18, -93], aros: [0, -63], boca: [0, -254.5], ancho: 431 };
+    // Tornillos sobre la banda frontal del aro (coordenadas del tambor: lienzo − (250,410)).
+    var TORNILLOS_DIS = [[-140, -228], [140, -215], [-65, -218], [65, -211]];
+    var CABEZA = { sel_palillo1: [257, 100], sel_palillo2: [247.5, 91] };   // centro de la bola de cada baqueta
+    var ICONO = {
+        tambor: { k: 'sel_tambor', fit: 86 }, xilofono: { k: 'sel_xilofono', fit: 88 }, triangulo: { k: 'sel_triangulo', fit: 80 },
+        flauta: { k: 'sel_flauta', fit: 108, rot: -45 }, trompeta: { k: 'sel_trompeta', fit: 90 }, silbato: { k: 'sel_silbato', fit: 78 }
+    };
+
     function geometria(w, h) {
-        var u = h / 768;
-        return { w: w, h: h, u: u, escenaY: h * 0.74, suelo: h * 0.92 };
+        var u = h / 768, k = Math.max(w / 1280, h / 720), ox = (w - 1280 * k) / 2, oy = (h - 720 * k) / 2;
+        return { w: w, h: h, u: u, k: k, ox: ox, oy: oy, escenaY: h * 0.74, suelo: h * 0.92, mesaY: oy + 460 * k };
     }
 
-    /* ── Fondo (textura 2D) ───────────────────────────────────── */
+    /** Imagen del escenario del diseño (1280×720, «cover»); no se refleja ni se tiñe. */
+    function fondoDis(scene, w, h) {
+        var G = geometria(w, h);
+        return scene.add.image(G.ox + 640 * G.k, G.oy + 360 * G.k, 'sel_fondo').setDepth(0).setDisplaySize(1280 * G.k, 720 * G.k);
+    }
+    function ubicarFondoDis(im, w, h) {
+        var G = geometria(w, h);
+        im.setPosition(G.ox + 640 * G.k, G.oy + 360 * G.k).setDisplaySize(1280 * G.k, 720 * G.k);
+    }
+
+    /* ── Fondo procedural (respaldo si el SVG no carga) ───────── */
 
     function hoja(c, x, y, len, ang, col) {
         c.save(); c.translate(x, y); c.rotate(ang); c.fillStyle = col;
@@ -31,7 +75,7 @@
     }
 
     function fondo(scene, w, h, v) {
-        var clave = 'pn_selva_fondo_' + v.pal.id + '_' + v.lado + '_' + w + 'x' + h;
+        var clave = 'pn_selva_fondo_' + v.pal.id + '_' + w + 'x' + h;
         if (scene.textures.exists(clave)) return clave;
         var t = scene.textures.createCanvas(clave, w, h), c = t.getContext(), G = geometria(w, h), u = G.u, pal = v.pal;
         var g = c.createLinearGradient(0, 0, 0, G.escenaY); g.addColorStop(0, pal.cielo[0]); g.addColorStop(1, pal.cielo[1]);
@@ -139,6 +183,51 @@
         g.lineStyle(3, 0xffffff, 0.8); g.strokeEllipse(0, -3, 182, 34); g.strokeEllipse(0, -3, 120, 22);
     }
 
+    /* ── Tambor del diseño ────────────────────────────────────── */
+
+    /** Monta las imágenes del tambor en `cont` (origen = centro de la base; 1 unidad = 1 px del lienzo de 500). */
+    function tamborDis(scene, cont) {
+        function img(clave, d) { return scene.add.image(d[0], d[1] - 160, clave).setDisplaySize(500, 500); }
+        var cuerpo = scene.add.container(0, 0), im = {
+            abierto: img('sel_abierto', TAM.abierto), piel: img('sel_piel', TAM.piel), aros: img('sel_aros', TAM.aros), completo: img('sel_tambor', [0, 0])
+        };
+        var gt = scene.add.graphics();
+        cuerpo.add([im.abierto, im.piel, im.aros, im.completo, gt]);
+        cont.add(cuerpo); cont.cuerpo = cuerpo; cont.im = im; cont.gTop = gt;
+    }
+
+    /** Muestra el tambor según T = { piel, aro, tension, tornillos }. Con piel+aro se ve tambor_completo tal cual. */
+    function tamborDibujar(cont, T) {
+        var im = cont.im, gt = cont.gTop, t = T.tension == null ? 1 : T.tension, comp = !!(T.piel && T.aro);
+        im.completo.setVisible(comp); im.abierto.setVisible(!comp); im.piel.setVisible(!comp && !!T.piel); im.aros.setVisible(!comp && !!T.aro);
+        gt.clear();
+        if (T.piel && t < 1) {
+            var cy = TAM.boca[1];
+            gt.fillStyle(0x8a5a2b, 0.3 * (1 - t)); gt.fillEllipse(0, cy, 370, 44);
+            gt.lineStyle(3, 0x8a5a2b, 0.7 * (1 - t));
+            for (var k = 0; k < 9; k++) { var a = k * Math.PI * 2 / 9 + 0.3; gt.lineBetween(Math.cos(a) * 170, cy + Math.sin(a) * 20, Math.cos(a + 0.5) * 50, cy + Math.sin(a + 0.5) * 6); }
+        }
+        if (T.aro && T.tornillos) {
+            TORNILLOS_DIS.forEach(function (p) {
+                gt.fillStyle(0x495057, 1); gt.fillCircle(p[0], p[1], 10); gt.fillStyle(0x868e96, 1); gt.fillCircle(p[0], p[1], 8);
+                gt.fillStyle(0xf1f3f5, 1); gt.fillCircle(p[0], p[1], 5); gt.lineStyle(2, 0x495057, 1); gt.lineBetween(p[0] - 4, p[1], p[0] + 4, p[1]);
+            });
+        }
+    }
+
+    /** Piel o aros sueltos (centro de su dibujo en (0,0)); `c` es el contenedor de la pieza. */
+    function piezaDis(c, clave, id) {
+        var b = CAJA[id], im = c.scene.add.image(0, 0, clave).setOrigin((b[0] + b[2]) / 1000, (b[1] + b[3]) / 1000).setDisplaySize(500, 500);
+        c.add(im); c.im = im;
+        return { x: (b[0] + b[2]) / 2 + TAM[id][0] - TAM.ox, y: (b[1] + b[3]) / 2 + TAM[id][1] - TAM.oy };   // dónde queda sobre el tambor
+    }
+
+    /** Baqueta del diseño con el origen en la bola (el golpe cae donde está el contenedor). */
+    function baquetaDis(c, clave) {
+        var h = CABEZA[clave];
+        c.add(c.scene.add.image(0, 0, clave).setOrigin(h[0] / 500, h[1] / 500).setDisplaySize(500, 500).setAngle(180));   // girada: la bola abajo, lista para golpear
+    }
+
     /* ── Animales de la banda ─────────────────────────────────── */
 
     function animal(g, id, boca) {
@@ -211,11 +300,22 @@
         }
     }
 
-    function tarjeta(g, id) {
+    /** Icono del diseño centrado en la tarjeta; devuelve false si no hay arte (se usa el procedural). */
+    function iconoDis(c, id) {
+        var d = ICONO[id], b = CAJA[id];
+        if (!c || !d || !c.scene.textures.exists(d.k)) return false;
+        var sc = d.fit / Math.max(b[2] - b[0], b[3] - b[1]);
+        var im = c.scene.add.image(-((b[0] + b[2]) / 2 - 250) * sc, -((b[1] + b[3]) / 2 - 250) * sc, d.k).setDisplaySize(500 * sc, 500 * sc);
+        var ic = c.scene.add.container(0, 0, [im]); if (d.rot) ic.setAngle(d.rot);
+        c.add(ic); c.ic = ic; c.im = im;
+        return true;
+    }
+
+    function tarjeta(g, id, c) {
         g.fillStyle(0x000000, 0.16); g.fillRoundedRect(-52, -44, 108, 108, 18);
         g.fillStyle(0xffffff, 1); g.fillRoundedRect(-54, -54, 108, 108, 18);
         g.lineStyle(4, 0xffd43b, 1); g.strokeRoundedRect(-54, -54, 108, 108, 18);
-        icono(g, id);
+        if (!iconoDis(c, id)) icono(g, id);
     }
 
     /** Caja de clasificación: tipo 'golpe' (baquetas) o 'soplo' (aire). */
@@ -253,7 +353,8 @@
     }
 
     global.PedniaSelvaArte = {
-        PALETAS: PALETAS, ANIMALES: ANIMALES, GOLPE: GOLPE, SOPLO: SOPLO, CARTAS: CARTAS, TORNILLOS: TORNILLOS,
+        PALETAS: PALETAS, ARCHIVOS: ARCHIVOS, CAJA: CAJA, TAM: TAM, TORNILLOS_DIS: TORNILLOS_DIS, ANIMALES: ANIMALES, GOLPE: GOLPE, SOPLO: SOPLO, CARTAS: CARTAS, TORNILLOS: TORNILLOS,
+        cargar: cargar, listo: listo, fondoDis: fondoDis, ubicarFondoDis: ubicarFondoDis, tamborDis: tamborDis, tamborDibujar: tamborDibujar, piezaDis: piezaDis, baquetaDis: baquetaDis,
         geometria: geometria, fondo: fondo, glow: glow, pieza: pieza,
         tambor: tambor, piel: piel, aro: aro, baqueta: baqueta, mano: mano, llave: llave, marca: marca, escaner: escaner,
         animal: animal, icono: icono, tarjeta: tarjeta, caja: caja, pistaParche: pistaParche, pistaGolpe: pistaGolpe, medalla: medalla

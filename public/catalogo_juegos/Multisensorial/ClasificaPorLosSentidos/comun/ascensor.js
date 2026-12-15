@@ -12,6 +12,10 @@
     var Ut = global.PedniaParejaBase.util;
     var esperar = Ut.esperar;
     var tw = Ut.tween;
+    var ART = { w: 1280, h: 720 };
+    var CS = 0.62;                                   // escala de la cabina del diseño
+    // Cintas del diseño (arriba y abajo a la derecha; a la izquierda entra la fila): y del borde superior, alto y anillos.
+    var BANDAS = { izq: { y: 344, h: 32 }, arriba: { y: 178, h: 32 }, abajo: { y: 510, h: 31 } };
 
     var escena = {
         iniciar: function () {
@@ -22,20 +26,61 @@
             this.ultimoSpawn = 0;
             this.cab = { y: 0, arr: null };
             this.moviendo = false;
+            this.aros = [];
+        },
+
+        /** Los dos sentidos en un orden al azar por partida: no siempre la nariz arriba. */
+        tubos: function () {
+            if (!this.ordenTubos) { var b = (this.reto.tubos || []).slice(); this.ordenTubos = Math.random() < 0.5 ? b : b.reverse(); }
+            return this.ordenTubos.slice();
+        },
+
+        precargar: function () { this.load.svg('oa_fondo', 'img/diseno/fondo.svg', { width: 1920, height: 1080 }); },
+
+        /** Parte el fondo del diseño: lo que se mueve (cabina, aros de las cintas) sale del dibujo y el resto queda quieto. */
+        prepararArte: function () {
+            if (this.textures.exists('oa_fondo2')) return;
+            var src = this.textures.get('oa_fondo').getSourceImage(), S = src.width / ART.w;
+            var mk = function (w, h) { var c = document.createElement('canvas'); c.width = Math.ceil(w * S); c.height = Math.ceil(h * S); return c; };
+            var base = mk(ART.w, ART.h); base.getContext('2d').drawImage(src, 0, 0, base.width, base.height);
+            var out = mk(ART.w, ART.h), o = out.getContext('2d'); o.drawImage(base, 0, 0);
+            // La cabina (con sus letreros) se recorta para moverla; el pozo queda vacío.
+            var cab = mk(218, 306); cab.getContext('2d').drawImage(base, 382 * S, 316 * S, 218 * S, 306 * S, 0, 0, cab.width, cab.height);
+            o.fillStyle = 'rgb(14,36,73)'; o.fillRect(284 * S, 0, 402 * S, 692 * S);
+            // Cintas sin aros (se repite un tramo liso) + repisas dentro del pozo, a la altura de cada piso.
+            var tile = function (b, sx, sw, x0, x1) {
+                for (var x = x0; x < x1; x += sw) { var w = Math.min(sw, x1 - x); o.drawImage(base, sx * S, b.y * S, w * S, b.h * S, x * S, b.y * S, w * S, b.h * S); }
+            };
+            tile(BANDAS.izq, 2, 40, 0, 250); tile(BANDAS.izq, 2, 40, 282, 428);
+            tile(BANDAS.arriba, 724, 60, 720, 1280); tile(BANDAS.arriba, 724, 60, 556, 688);
+            tile(BANDAS.abajo, 724, 60, 720, 1280); tile(BANDAS.abajo, 724, 60, 556, 688);
+            var aro = mk(27, 26); aro.getContext('2d').drawImage(base, 787 * S, 183 * S, 27 * S, 26 * S, 0, 0, aro.width, aro.height);
+            this.textures.addCanvas('oa_fondo2', out);
+            this.textures.addCanvas('oa_cabina', cab);
+            this.textures.addCanvas('oa_aro', aro);
+            var ht = this.textures.createCanvas('oa_halo', 128, 128), hc = ht.getContext();
+            var hg = hc.createRadialGradient(64, 64, 0, 64, 64, 64);
+            hg.addColorStop(0, 'rgba(255,250,215,0.85)'); hg.addColorStop(0.5, 'rgba(255,245,200,0.25)'); hg.addColorStop(1, 'rgba(255,245,200,0)');
+            hc.fillStyle = hg; hc.fillRect(0, 0, 128, 128); ht.refresh();
         },
 
         calcular: function () {
             var W = this.scale.width, H = this.scale.height;
             var L = { W: W, H: H };
+            var k = Math.max(W / ART.w, H / ART.h);
+            L.k = k; L.ox = (W - ART.w * k) / 2; L.oy = (H - ART.h * k) / 2;
+            L.X = function (a) { return L.ox + a * k; };
+            L.Y = function (a) { return L.oy + a * k; };
             L.pres = W >= 900 ? { x: W - 88, piso: H - 70, alto: Math.min(165, H * 0.28), giro: 0.35 } : null;
             L.der = L.pres ? W - 168 : W - 16;
             L.tam = Math.max(70, Math.min(100, H * 0.135));
-            L.cab = { x: Math.round(L.der * 0.4), w: Math.round(L.tam * 1.55), h: Math.round(L.tam * 1.55) };
-            L.pisos = { arriba: Math.round(H * 0.22), medio: Math.round(H * 0.52), abajo: Math.round(H * 0.82) };
+            L.cab = { x: Math.round(L.X(490.5)), w: Math.round(216 * CS * k), h: Math.round(270 * CS * k) };
+            // Cada piso: la cabina queda con su suelo a la altura de la cinta del diseño.
+            L.pisos = { arriba: Math.round(L.Y(BANDAS.arriba.y) - L.cab.h / 2), medio: Math.round(L.Y(BANDAS.izq.y) - L.cab.h / 2), abajo: Math.round(L.Y(BANDAS.abajo.y) - L.cab.h / 2) };
             var th = Math.round(Math.max(84, Math.min(124, H * 0.16)));
-            var tx = Math.round(L.cab.x + L.cab.w * 0.5 + 40 + Math.min(220, L.der * 0.2));
-            var tww = Math.round(Math.min(380, L.der - tx - 20) * 1);
-            L.tubos = [{ x: tx + tww / 2 - 10, y: L.pisos.arriba, w: tww, h: th }, { x: tx + tww / 2 - 10, y: L.pisos.abajo, w: tww, h: th }];
+            var tx = Math.round(L.X(735) + 8);
+            var tww = Math.round(Math.min(380, L.der - tx - 20));
+            L.tubos = [{ x: tx + tww / 2, y: Math.round(L.Y(BANDAS.arriba.y) - th / 2 + 2), w: tww, h: th }, { x: tx + tww / 2, y: Math.round(L.Y(BANDAS.abajo.y) - th / 2 + 2), w: tww, h: th }];
             L.bocina = { x: -99, y: -99, r: 1 };
             return L;
         },
@@ -44,22 +89,22 @@
             var L = this.L = this.calcular();
             var keep = this.limpiarEscenario();
             this.montarVida(keep);
-            this.fondoLab(keep, Math.round(L.H * 0.9), 0xe3fafc);
-            var g = keep(this.add.graphics().setDepth(2));
-            // Pozo del ascensor y banda del piso medio.
-            g.fillStyle(0x495057, 1); g.fillRect(L.cab.x - L.cab.w * 0.62, L.pisos.arriba - L.cab.h * 0.7, L.cab.w * 1.24, L.pisos.abajo - L.pisos.arriba + L.cab.h * 1.4);
-            g.fillStyle(0x343a40, 1); g.fillRect(L.cab.x - L.cab.w * 0.55, L.pisos.arriba - L.cab.h * 0.65, L.cab.w * 1.1, L.pisos.abajo - L.pisos.arriba + L.cab.h * 1.3);
-            g.fillStyle(0x495057, 1); g.fillRoundedRect(0, L.pisos.medio + L.cab.h * 0.5 - 10, L.cab.x - L.cab.w * 0.55, 22, 10);
-            g.lineStyle(4, 0x868e96, 1);
-            for (var x = 6; x < L.cab.x - L.cab.w * 0.6; x += 30) g.lineBetween(x, L.pisos.medio + L.cab.h * 0.5 - 8, x + 12, L.pisos.medio + L.cab.h * 0.5 + 10);
-            // Pasillos hacia cada piso.
-            var self = this;
-            [L.pisos.arriba, L.pisos.abajo].forEach(function (y) {
-                g.fillStyle(0xadb5bd, 1); g.fillRect(L.cab.x + L.cab.w * 0.55, y + L.cab.h * 0.5 - 8, L.der - L.cab.x, 12);
+            this.prepararArte();
+            var k = L.k, X = L.X, Y = L.Y, self = this;
+            keep(this.add.image(L.ox, L.oy, 'oa_fondo2').setOrigin(0, 0).setDisplaySize(ART.w * k, ART.h * k).setDepth(0));
+            // Aros de las cintas: se desplazan hacia el ascensor y hacia los pisos.
+            this.aros = [];
+            [[BANDAS.izq, 0, 428, 113.5], [BANDAS.arriba, 556, 1280, 114.3], [BANDAS.abajo, 556, 1280, 114.3]].forEach(function (b, bi) {
+                var n = Math.ceil((b[2] - b[1]) / b[3]) + 1;
+                for (var i = 0; i < n; i++) self.aros.push({ s: keep(self.add.image(0, 0, 'oa_aro').setDepth(1)), b: b[0], x0: b[1], x1: b[2], p: b[3], n: n, i: i, bi: bi });
             });
+            // Resplandor de las lámparas.
+            this.lamparas = [111, 1180].map(function (lx) { return keep(self.add.image(X(lx), Y(86), 'oa_halo').setDisplaySize(150 * k, 150 * k).setBlendMode(Phaser.BlendModes.ADD).setDepth(1.5)); });
             this.cableG = keep(this.add.graphics().setDepth(3));
-            this.cabG = keep(this.add.graphics().setDepth(6));
+            this.cabImg = keep(this.add.image(L.cab.x, 0, 'oa_cabina').setDisplaySize(218 * CS * k, 306 * CS * k).setDepth(6));
+            this.cabG = keep(this.add.graphics().setDepth(6.2));
             this.tuboG = keep(this.add.graphics().setDepth(12));
+            this.luzG = keep(this.add.graphics().setDepth(1.6));
             var tubos = this.tubos();
             this.orgTubo = {};
             tubos.forEach(function (s, i) {
@@ -278,26 +323,42 @@
             var L = this.L, self = this;
             var sec = Math.min(0.05, (dt || 16) / 1000);
             var cab = this.cab;
-            // cables y cabina
+            // cables, cabina del diseño y vida del escenario
+            var k = L.k, X = L.X, Y = L.Y;
             var c = this.cableG;
             if (c && c.active) {
                 c.clear();
-                c.lineStyle(4, 0xced4da, 1);
-                c.lineBetween(L.cab.x - 14, L.pisos.arriba - L.cab.h * 0.65, L.cab.x - 14, cab.y - L.cab.h / 2);
-                c.lineBetween(L.cab.x + 14, L.pisos.arriba - L.cab.h * 0.65, L.cab.x + 14, cab.y - L.cab.h / 2);
+                c.fillStyle(0x647688, 1);
+                var cy1 = cab.y - 153 * CS * k + 6 * CS * k;
+                c.fillRect(L.cab.x - 70.5 * CS * k - 3 * k, 0, 6 * k, Math.max(0, cy1));
+                c.fillRect(L.cab.x + 70.5 * CS * k - 3 * k, 0, 6 * k, Math.max(0, cy1));
             }
+            if (this.cabImg && this.cabImg.active) this.cabImg.setPosition(L.cab.x, cab.y + 17 * CS * k);
             var g = this.cabG;
             if (g && g.active) {
                 g.clear();
-                var x = L.cab.x - L.cab.w / 2, y = cab.y - L.cab.h / 2;
-                g.fillStyle(0xe7f5ff, 0.95); g.fillRoundedRect(x, y, L.cab.w, L.cab.h, 12);
-                g.fillStyle(0xa5d8ff, 0.55); g.fillRect(x + 8, y + 8, L.cab.w - 16, L.cab.h - 16);
-                g.lineStyle(7, this.cab.arr ? 0xffd43b : 0x868e96, 1); g.strokeRoundedRect(x, y, L.cab.w, L.cab.h, 12);
-                g.fillStyle(0xffffff, 0.35); g.fillRect(x + 14, y + 12, 10, L.cab.h - 30);
-                g.fillStyle(0xffd43b, 1);
-                var fl = 14;
-                g.fillTriangle(L.cab.x - fl, y - 10, L.cab.x + fl, y - 10, L.cab.x, y - 10 - fl * 1.4);
-                g.fillTriangle(L.cab.x - fl, y + L.cab.h + 10, L.cab.x + fl, y + L.cab.h + 10, L.cab.x, y + L.cab.h + 10 + fl * 1.4);
+                if (this.cab.arr) { g.lineStyle(6, 0xffd43b, 0.95); g.strokeRoundedRect(L.cab.x - L.cab.w / 2 - 4, cab.y - L.cab.h / 2 - 4, L.cab.w + 8, L.cab.h + 8, 12); }
+            }
+            // cintas: los aros avanzan hacia la derecha y se esconden tras los postes del pozo
+            var vel = 38 * (1 + (this.nv ? this.nv.vel - 1 : 0) * 0.5);
+            this.aros.forEach(function (a) {
+                var span = a.n * a.p, x = a.x0 + (((time / 1000) * vel + a.i * a.p) % span);
+                var cy = a.b.y + 18 + 0.5;
+                var d = Math.min(Math.abs(x - 266) - 22, Math.abs(x - 704) - 22, x - a.x0, a.x1 - x);
+                a.s.setPosition(X(x), Y(cy)).setDisplaySize(27 * k, 26 * k).setAlpha(Phaser.Math.Clamp(d / 14 + 0.2, 0, 1)).setVisible(x <= a.x1 && d > -10);
+            });
+            (this.lamparas || []).forEach(function (h, i) { if (h.active) h.setAlpha(0.55 + 0.25 * Math.sin(time / 650 + i * 2) + 0.08 * Math.sin(time / 130 + i)); });
+            var lg = this.luzG;
+            if (lg && lg.active) {
+                lg.clear();
+                [[111, 20, 200], [1180, 1090, 1270]].forEach(function (cn, ci) {
+                    for (var m = 0; m < 9; m++) {
+                        var f = ((time / 9000 + m * 0.113 + ci * 0.31) % 1);
+                        var px = cn[1] + (cn[2] - cn[1]) * (0.5 + Math.sin(m * 3.1 + ci) * 0.4 * (0.35 + f)) , py = 95 + f * 230;
+                        lg.fillStyle(0xfff6d0, 0.12 + 0.3 * Math.abs(Math.sin(time / 900 + m)));
+                        lg.fillCircle(X(px) + Math.sin(time / 1300 + m) * 6, Y(py), (1.2 + (m % 3) * 0.7) * Math.max(1, k));
+                    }
+                });
             }
             // el ocupante viaja con la cabina; los demás avanzan en fila
             var oc = this.ocupante;

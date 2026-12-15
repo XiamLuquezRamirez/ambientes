@@ -1,6 +1,7 @@
 /**
  * PedniaFabricaArte — dibujos de «La fábrica polar de helados» (El alimento congelado, 5-6 años).
- * Todo es Canvas 2D / Phaser Graphics (sin archivos). Cada pieza se dibuja centrada en (0,0) y mide ≈100 unidades.
+ * Arte del diseñador (img/diseno: fondo, tazón, leche, heladera, rueda, abanico, bombillo y termómetros) más piezas
+ * en Phaser Graphics (frutas, helado, botón, tarjetas). Cada pieza se dibuja centrada en (0,0) y mide ≈100 unidades.
  */
 (function (global) {
     'use strict';
@@ -12,6 +13,27 @@
     ];
     var CARTAS = ['helado', 'lija', 'tambor', 'libro', 'hielo'];
     var FRUTAS = ['fresa', 'platano', 'mango', 'mora'];
+    var DIR = 'img/diseno/', VER = '?v=20261216b';
+    /* Recursos del diseñador: [clave, archivo, ancho y alto de rasterizado]. */
+    var ARTE = [
+        ['df:fondo', 'fondo.svg', 1920, 1080], ['df:tazon', 'tazon.svg', 636, 315], ['df:leche', 'leche.svg', 461, 563],
+        ['df:heladera', 'heladera.svg', 528, 612], ['df:rueda', 'rueda.svg', 443, 438], ['df:tallo', 'abanico-tallo.svg', 519, 642],
+        ['df:aspas', 'abanico-aspas.svg', 519, 642], ['df:jaula', 'abanico-jaula.svg', 519, 642], ['df:bombillo', 'bombillo.svg', 318, 525],
+        ['df:calor', 'term-calor.svg', 237, 660], ['df:frio', 'term-frio.svg', 237, 660]
+    ];
+
+    /** Imagen del diseño dentro de la pieza (se crea una sola vez). `atras`: debajo de lo dibujado en `g`. */
+    function capa(g, nombre, clave, w, h, x, y, ox, oy, atras) {
+        var c = g.cont; if (!c || !g.scene.textures.exists(clave)) return null;
+        c.capas = c.capas || {};
+        var im = c.capas[nombre];
+        if (!im) {
+            im = g.scene.add.image(x || 0, y || 0, clave).setOrigin(ox == null ? 0.5 : ox, oy == null ? 0.5 : oy).setDisplaySize(w, h);
+            if (atras) c.addAt(im, 0); else c.add(im);
+            c.capas[nombre] = im;
+        }
+        return im;
+    }
 
     function geometria(w, h) { var u = h / 768; return { w: w, h: h, u: u, escenaY: h * 0.74, suelo: h * 0.92 }; }
 
@@ -25,43 +47,6 @@
         for (var i = 0; i < 3; i++) { var a = i * Math.PI / 3; c.beginPath(); c.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); c.lineTo(x - Math.cos(a) * r, y - Math.sin(a) * r); c.stroke(); }
     }
 
-    function fondo(scene, w, h, v) {
-        var clave = 'pn_fabrica_fondo_' + v.pal.id + '_' + w + 'x' + h;
-        if (scene.textures.exists(clave)) return clave;
-        var t = scene.textures.createCanvas(clave, w, h), c = t.getContext(), G = geometria(w, h), u = G.u, pal = v.pal;
-        var g = c.createLinearGradient(0, 0, 0, G.escenaY); g.addColorStop(0, pal.pared[0]); g.addColorStop(1, pal.pared[1]);
-        c.fillStyle = g; c.fillRect(0, 0, w, h);
-        // Copos de papel pintado.
-        for (var yy = 60 * u; yy < G.escenaY; yy += 110 * u) for (var xx = ((yy / (110 * u)) % 2) * 55 * u + 40 * u; xx < w; xx += 110 * u) copo(c, xx, yy, 9 * u, 'rgba(255,255,255,0.55)');
-        // Ventanas con montañas nevadas.
-        [[0.04, 0.26], [0.74, 0.26]].forEach(function (e) {
-            var x0 = w * e[0], y0 = h * e[1], aw = w * 0.22, ah = h * 0.26;
-            c.fillStyle = '#8fb4cc'; c.fillRect(x0 - 8 * u, y0 - 8 * u, aw + 16 * u, ah + 16 * u);
-            var cl = c.createLinearGradient(0, y0, 0, y0 + ah); cl.addColorStop(0, '#bfe8ff'); cl.addColorStop(1, '#eaf8ff');
-            c.fillStyle = cl; c.fillRect(x0, y0, aw, ah);
-            c.fillStyle = '#9ec3da'; c.beginPath(); c.moveTo(x0, y0 + ah); c.lineTo(x0 + aw * 0.3, y0 + ah * 0.35); c.lineTo(x0 + aw * 0.55, y0 + ah); c.fill();
-            c.beginPath(); c.moveTo(x0 + aw * 0.4, y0 + ah); c.lineTo(x0 + aw * 0.72, y0 + ah * 0.25); c.lineTo(x0 + aw, y0 + ah); c.fill();
-            c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(x0 + aw * 0.22, y0 + ah * 0.5); c.lineTo(x0 + aw * 0.3, y0 + ah * 0.35); c.lineTo(x0 + aw * 0.38, y0 + ah * 0.5); c.fill();
-            c.beginPath(); c.moveTo(x0 + aw * 0.64, y0 + ah * 0.4); c.lineTo(x0 + aw * 0.72, y0 + ah * 0.25); c.lineTo(x0 + aw * 0.8, y0 + ah * 0.4); c.fill();
-            c.strokeStyle = '#8fb4cc'; c.lineWidth = 5 * u; c.beginPath(); c.moveTo(x0 + aw / 2, y0); c.lineTo(x0 + aw / 2, y0 + ah); c.moveTo(x0, y0 + ah / 2); c.lineTo(x0 + aw, y0 + ah / 2); c.stroke();
-        });
-        // Tuberías y carámbanos arriba.
-        c.fillStyle = '#9aa7b4'; c.fillRect(0, 12 * u, w, 14 * u); c.fillStyle = 'rgba(255,255,255,0.4)'; c.fillRect(0, 14 * u, w, 4 * u);
-        [0.1, 0.35, 0.65, 0.9].forEach(function (f) { c.fillStyle = '#7d8a97'; c.fillRect(w * f - 8 * u, 8 * u, 16 * u, 22 * u); });
-        c.fillStyle = 'rgba(255,255,255,0.9)';
-        for (var x = 8 * u; x < w; x += 46 * u) { var L = (18 + ((x / u * 7) % 26)) * u; c.beginPath(); c.moveTo(x - 8 * u, 26 * u); c.lineTo(x + 8 * u, 26 * u); c.lineTo(x, 26 * u + L); c.fill(); }
-        // Suelo de baldosas de acero.
-        var m = c.createLinearGradient(0, G.escenaY, 0, G.suelo); m.addColorStop(0, pal.suelo[0]); m.addColorStop(1, pal.suelo[1]);
-        c.fillStyle = m; c.fillRect(0, G.escenaY, w, G.suelo - G.escenaY);
-        c.strokeStyle = 'rgba(80,120,150,0.25)'; c.lineWidth = 3 * u;
-        for (var p = 0; p < w; p += 120 * u) { c.beginPath(); c.moveTo(p, G.escenaY); c.lineTo(p - 26 * u, G.suelo); c.stroke(); }
-        c.fillStyle = 'rgba(255,255,255,0.5)'; c.fillRect(0, G.escenaY, w, 8 * u);
-        c.fillStyle = '#6b8aa3'; c.fillRect(0, G.suelo, w, h - G.suelo);
-        c.fillStyle = 'rgba(0,0,0,0.18)'; c.fillRect(0, G.suelo, w, 8 * u);
-        t.refresh();
-        return clave;
-    }
-
     function glow(scene, clave, color) {
         if (scene.textures.exists(clave)) return clave;
         var t = scene.textures.createCanvas(clave, 128, 128), c = t.getContext();
@@ -73,6 +58,7 @@
 
     function pieza(scene, fn, depth) {
         var cont = scene.add.container(0, 0).setDepth(depth || 10), g = scene.add.graphics();
+        g.cont = cont; g.scene = scene;
         cont.add(g); fn(g, cont); cont.g = g;
         return cont;
     }
@@ -82,9 +68,7 @@
     function ingrediente(g, id) {
         g.fillStyle(0x000000, 0.12); g.fillEllipse(0, 36, 56, 10);
         if (id === 'leche') {
-            g.fillStyle(0xffffff, 1); g.fillRoundedRect(-24, -20, 48, 56, 6); g.fillStyle(0x74c0fc, 1); g.fillRect(-24, -2, 48, 22);
-            g.fillStyle(0xffffff, 1); g.fillTriangle(-24, -20, 24, -20, 0, -38); g.fillStyle(0xe9ecef, 1); g.fillTriangle(-24, -20, 0, -20, 0, -38);
-            g.fillStyle(0xffffff, 1); g.fillCircle(0, 9, 8); g.fillStyle(0x74c0fc, 1); g.fillCircle(0, 9, 4);
+            capa(g, 'leche', 'df:leche', 72, 88, 0, -2);
         } else if (id === 'fresa') {
             g.fillStyle(0xe03131, 1); g.fillTriangle(-26, -14, 26, -14, 0, 38); g.fillCircle(-14, -8, 14); g.fillCircle(14, -8, 14); g.fillCircle(0, 0, 18);
             g.fillStyle(0xffe066, 1); [[-10, 0], [8, -4], [0, 14], [12, 10], [-12, 12]].forEach(function (p) { g.fillEllipse(p[0], p[1], 3, 5); });
@@ -109,12 +93,7 @@
     function cuba(g, o) {
         o = o || {}; var n = o.nivel || 0, k = o.k || 0, col = lerp(o.color || 0xffb3c7, 0xffffff, k * 0.55);
         g.fillStyle(0x000000, 0.16); g.fillEllipse(0, 112, 240, 16);
-        g.fillStyle(0x868e96, 1); g.fillRoundedRect(-84, 90, 16, 22, 4); g.fillRoundedRect(68, 90, 16, 22, 4);
-        g.fillStyle(0xadb5bd, 1); g.fillRoundedRect(-100, 0, 200, 100, { tl: 8, tr: 8, bl: 70, br: 70 });
-        g.fillStyle(0xffffff, 0.3); g.fillRoundedRect(-84, 14, 22, 62, 11);
-        g.fillStyle(0xdee2e6, 1); g.fillRect(-100, 34, 200, 6);
-        g.fillStyle(0x868e96, 1); g.fillEllipse(0, 2, 200, 46);
-        g.fillStyle(0x495057, 1); g.fillEllipse(0, 4, 176, 34);
+        capa(g, 'tazon', 'df:tazon', 250, 124, 0, -12, 0.5, 0.12, true);
         if (n > 0.01) {
             g.fillStyle(col, 1); g.fillEllipse(0, 6 - 4 * n, 176 * (0.35 + 0.65 * n), 34 * (0.35 + 0.65 * n));
             var sw = o.giro || 0;
@@ -128,28 +107,21 @@
         }
     }
 
+    /** La heladera del diseño enmarca la cuba (la cuba se ve dentro, sobre el interior oscuro). */
     function camara(g, k) {
         k = k || 0;
-        g.fillStyle(0x000000, 0.14); g.fillEllipse(0, 150, 360, 22);
-        g.fillStyle(0xdff3ff, 1); g.fillRoundedRect(-170, -100, 340, 250, 24);
-        g.lineStyle(6, 0x8fb4cc, 1); g.strokeRoundedRect(-170, -100, 340, 250, 24);
-        g.fillStyle(0x2b4a73, 1); g.fillRoundedRect(-148, -78, 296, 206, 14);
-        g.fillStyle(0x3d6aa3, 0.6); g.fillRoundedRect(-148, -78, 296, 70, 14);
+        capa(g, 'heladera', 'df:heladera', 344, 399, 0, 74);
         g.fillStyle(0xffffff, 0.8 * k);
-        [[-140, -70], [-120, -62], [140, -70], [120, -62], [-140, 120], [140, 120], [-100, -72], [100, -72]].forEach(function (p, i) { g.fillCircle(p[0], p[1], 5 + (i % 3) * 3); });
-        g.lineStyle(4, 0xffffff, 0.35); g.lineBetween(-148, -8, 148, -8);
-        g.fillStyle(0x8fb4cc, 1); g.fillRoundedRect(-170, -30, 12, 60, 4);
+        [[-104, -70], [-90, -58], [104, -70], [92, -58], [-104, 150], [104, 150], [-70, -72], [70, -72]].forEach(function (p, i) { g.fillCircle(p[0], p[1], 3 + (i % 3) * 2); });
+        if (k > 0.02) { g.lineStyle(3, 0xdff3ff, 0.5 * k); g.strokeRoundedRect(-112, -90, 224, 290, 6); }
     }
 
+    /** Dos termómetros del diseño (frío y calor) que se funden según `t` (0 frío … 1 calor). */
     function termometro(g, t) {
         t = Math.max(0, Math.min(1, t == null ? 1 : t));
-        g.fillStyle(0x000000, 0.14); g.fillEllipse(2, 82, 56, 10);
-        g.fillStyle(0xffffff, 1); g.fillRoundedRect(-13, -84, 26, 146, 13); g.fillCircle(0, 64, 24);
-        g.lineStyle(4, 0x8fb4cc, 1); g.strokeRoundedRect(-13, -84, 26, 146, 13); g.strokeCircle(0, 64, 24);
-        var col = lerp(0x4dabf7, 0xff6b6b, t), h = 6 + 128 * t;
-        g.fillStyle(col, 1); g.fillCircle(0, 64, 17); g.fillRoundedRect(-6, 56 - h, 12, h + 10, 6);
-        g.lineStyle(3, 0x8fb4cc, 1); [-60, -36, -12, 12, 36].forEach(function (y, i) { g.lineBetween(14, y, i % 2 ? 22 : 28, y); });
-        g.fillStyle(0xffffff, 0.5); g.fillEllipse(-4, 4, 4, 80);
+        g.clear(); g.fillStyle(0x000000, 0.14); g.fillEllipse(2, 88, 56, 10);
+        var f = capa(g, 'frio', 'df:frio', 61, 170, 0, 0), c = capa(g, 'calor', 'df:calor', 61, 170, 0, 0);
+        if (f) f.setAlpha(1); if (c) c.setAlpha(t);
     }
 
     function boton(g, on) {
@@ -160,25 +132,27 @@
     }
 
     function rueda(g) {
-        g.fillStyle(0x000000, 0.14); g.fillEllipse(0, 50, 100, 12);
-        g.lineStyle(10, 0x1971c2, 1); g.strokeCircle(0, 0, 38);
-        g.lineStyle(7, 0x4dabf7, 1); for (var i = 0; i < 4; i++) { var a = i * Math.PI / 2 + 0.4; g.lineBetween(0, 0, Math.cos(a) * 38, Math.sin(a) * 38); }
-        g.fillStyle(0x868e96, 1); g.fillCircle(0, 0, 12); g.fillStyle(0xced4da, 1); g.fillCircle(0, 0, 7);
-        g.fillStyle(0xe03131, 1); g.fillCircle(0, -38, 11); g.fillStyle(0xffa8a8, 1); g.fillCircle(-3, -41, 4);
+        g.fillStyle(0x000000, 0.14); g.fillEllipse(0, 56, 100, 12);
+        capa(g, 'rueda', 'df:rueda', 104, 103, 0, 0);
     }
 
+    /** Abanico: tallo y jaula quietos; `cont.aspas` gira. */
     function ventilador(g) {
-        g.fillStyle(0x000000, 0.14); g.fillEllipse(0, 58, 110, 12);
-        g.fillStyle(0xdff3ff, 1); g.fillCircle(0, 0, 50); g.lineStyle(6, 0x8fb4cc, 1); g.strokeCircle(0, 0, 50);
-        g.fillStyle(0x74c0fc, 1); for (var i = 0; i < 4; i++) { var a = i * Math.PI / 2; g.fillEllipse(Math.cos(a) * 24, Math.sin(a) * 24, 36, 18); }
-        g.fillStyle(0x1971c2, 1); g.fillCircle(0, 0, 10);
+        g.fillStyle(0x000000, 0.14); g.fillEllipse(0, 78, 100, 12);
+        var oy = (209.19 - 36) / 428;
+        capa(g, 'tallo', 'df:tallo', 100, 124, 0, 0, 0.5, oy);
+        var a = capa(g, 'aspas', 'df:aspas', 100, 124, 0, 0, 0.5, oy);
+        capa(g, 'jaula', 'df:jaula', 100, 124, 0, 0, 0.5, oy);
+        if (a) g.cont.aspas = a;
     }
 
     function lampara(g, on) {
+        g.clear();
         g.lineStyle(4, 0x6b7785, 1); g.lineBetween(0, -400, 0, -34);
         g.fillStyle(0x868e96, 1); g.fillEllipse(0, -16, 124, 64); g.fillRoundedRect(-62, -16, 124, 18, 4);
         g.fillStyle(0xadb5bd, 1); g.fillEllipse(0, -20, 100, 44);
-        g.fillStyle(on ? 0xfff3bf : 0xe9ecef, 1); g.fillCircle(0, 8, 24); g.fillStyle(on ? 0xffd43b : 0xced4da, 1); g.fillCircle(0, 8, 14);
+        var b = capa(g, 'bombillo', 'df:bombillo', 64, 106, 0, -6, 0.5, 0);
+        if (b) { b.setFlipY(true); if (on) b.clearTint(); else b.setTint(0xcfd3d8); }
     }
 
     /** o = { d derretido 0..1, color, f escarcha 0..1 } */
@@ -253,8 +227,8 @@
     }
 
     global.PedniaFabricaArte = {
-        PALETAS: PALETAS, CARTAS: CARTAS, FRUTAS: FRUTAS,
-        geometria: geometria, fondo: fondo, glow: glow, pieza: pieza, lerp: lerp,
+        PALETAS: PALETAS, CARTAS: CARTAS, FRUTAS: FRUTAS, ARTE: ARTE, DIR: DIR, VER: VER,
+        geometria: geometria, glow: glow, pieza: pieza, lerp: lerp,
         ingrediente: ingrediente, cuba: cuba, camara: camara, termometro: termometro, boton: boton, rueda: rueda, ventilador: ventilador, lampara: lampara,
         helado: helado, manivela: manivela, escaner: escaner, icono: icono, tarjeta: tarjeta, pistaFrio: pistaFrio, pistaGusto: pistaGusto, medalla: medalla
     };

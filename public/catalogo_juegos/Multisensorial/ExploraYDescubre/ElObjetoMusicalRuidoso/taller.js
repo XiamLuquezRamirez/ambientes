@@ -24,18 +24,16 @@
     function barajar(l) { var o = l.slice(); for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = o[i]; o[i] = o[j]; o[j] = t; } return o; }
 
     var MADERAS = [{ a: '#c98a4a', b: '#8a5326', c: '#5e3714' }, { a: '#d9a05a', b: '#a8702f', c: '#6f4519' }, { a: '#b5703d', b: '#7a4521', c: '#4a2a12' }];
-    var CUEROS = [{ a: '#f7e8c8', b: '#e0c690' }, { a: '#e9b98a', b: '#c98a55' }, { a: '#fff6e6', b: '#e7d7b5' }];
+    var CUEROS = [0xffffff, 0xffe6c9, 0xfff3de];   // tintes suaves del cuero (el arte del tambor es fijo)
     var PINTURAS = [0xe03131, 0xfcc419, 0x228be6, 0x40c057, 0xcc5de8, 0xff922b];
-    var SEMILLAS = [{ n: 'rojas', c: 0xd62828, f: 5200 }, { n: 'negras', c: 0x2a2a35, f: 4300 }, { n: 'blancas', c: 0xf4f1e6, f: 6000 }];
+    var SEMILLAS = [{ n: 'rojas', c: 0xd62828, f: 5200 }, { n: 'negras', c: 0x2a2a35, f: 4300 }, { n: 'blancas', c: 0xf4f1e6, f: 6000 }, { n: 'piedras', c: 0x6b6672, f: 3700 }];
     var BANDERAS = [0xff6b6b, 0xffd43b, 0x4dabf7, 0x69db7c, 0xcc5de8, 0xff922b, 0xf783ac];
     var Mus = global.PedniaTallerMusica, RITMOS = Mus.RITMOS;
 
 
     /* ── Dibujos: viven en taller-arte.js (PedniaTallerArte) ───── */
 
-    var Arte = global.PedniaTallerArte, HORAS_IDS = ['manana', 'tarde', 'noche'];
-    var PIE_TAMBOR = 482;   // y (en la textura del tambor) del centro del pie: es lo que se apoya en el banco
-    var CUERDA_Y0 = 150, CUERDA_Y1 = 360;   // recorrido del asa de las cuerdas del tambor (unidades de textura desde la boca)
+    var Arte = global.PedniaTallerArte, Dis = global.PedniaTallerDiseno, HORAS_IDS = ['manana', 'tarde', 'noche'];
     var BAILE_X = [0.1, 0.885], BAILE_PIE = 0.665;   // bailarines 3D del desfile: x (fracción del ancho) y pies sobre el patio
 
     /* ── Compás de «Toca con la banda» ──────────────────────────────
@@ -94,63 +92,88 @@
         return c;
     }
 
-    /* ── Piezas del tambor (las usan la construcción y el atajo ?prueba=desfile) ──
-     * Coordenadas locales del contenedor del tambor: origen en el centro de la boca, `esc` = escala de la textura. */
+    /* ── Piezas del tambor (arte tambor_completo; unidades del dibujo desde el centro de la boca) ── */
 
-    /** Medio ancho del tronco a `ry` unidades de textura bajo la boca. */
-    function anchoTambor(ry, esc) { return (188 - Math.max(0, ry) * 0.09) * esc; }
+    var TAMB = { pie: 377.25, mitad: 125, parche: 250 };   // distancia boca→pie, medio ancho y ancho del cuero
+    var CUERDA_Y0 = 52, CUERDA_Y1 = 250;                   // recorrido del asa de las cuerdas
+    var GESTOS = {                                          // gestos posibles de cada paso (ver gestoPaso)
+        cuero: ['arrastrar', 'tocar', 'lanzar'], cuerdas: ['tirar', 'tocar', 'mantener'], pintar: ['frotar', 'tocar', 'deslizar'],
+        semillas: ['arrastrar', 'tocar'], mango: ['arrastrar', 'tocar', 'lanzar'], tallar: ['frotar', 'tocar', 'deslizar']
+    };
+
+    function quieto() { return U.reducido() || !!(global.document && global.document.body && global.document.body.classList.contains('sin-animaciones')); }
+    function cssNum(n) { return '#' + ('000000' + n.toString(16)).slice(-6); }
+
+    /** Medio ancho del tronco a `ry` unidades bajo la boca (k = px por unidad). */
+    function anchoTambor(ry, k) { return (TAMB.mitad - Math.max(0, ry) * 0.055) * k; }
 
     /** Las 4 cuerdas, con el asa arriba (`ty` = Y0) y sin tensar. */
-    function cuerdasTambor(Y0) {
-        return [-118, -42, 42, 118].map(function (dx) {
-            return { dx: dx, ay: 46 * Math.sqrt(1 - Math.pow(dx / 194, 2)) + 16, ty: Y0, k: 0, hecho: false };
-        });
-    }
+    function cuerdasTambor(Y0) { return [-78, -28, 28, 78].map(function (dx) { return { dx: dx, ty: Y0, k: 0, hecho: false }; }); }
 
-    /** Las tres franjas de pintura (k = 0 sin pintar … 1 pintada). */
-    function franjasTambor(v) { return [0, 1, 2].map(function (i) { return { col: v.pinturas[i], y: 140 + i * 80, k: 0 }; }); }
+    /** Las tres franjas de pintura (k = 0 sin pintar … 1 pintada). `y` = unidades bajo la boca. */
+    function franjasTambor(v) { return [0, 1, 2].map(function (i) { return { col: v.pinturas[i], y: 40 + i * 82, k: 0 }; }); }
 
-    function dibujaCuerdasTambor(g, cuerdas, esc, s, Y1) {
+    /** Asas de las cuerdas (ayuda para tirar: cuerda crema desde el aro, flecha y aro de meta). */
+    function dibujaCuerdasTambor(g, cuerdas, k, s, Y1) {
         g.clear(); s = s || 0;
         cuerdas.forEach(function (c, i) {
-            var ax = c.dx * esc, ay = c.ay * esc, tx = c.dx * 0.94 * esc, ty = c.ty * esc;
-            var floja = c.hecho ? 0 : 1 - c.k, mx = (ax + tx) / 2 + (c.dx < 0 ? -1 : 1) * 26 * esc * floja, my = (ay + ty) / 2;
-            [[10 * esc + 3, 0x6b4a24], [6 * esc + 2, 0xf3e3bd]].forEach(function (q) {
+            var ax = c.dx * k, ay = 30 * k, tx = c.dx * k, ty = c.ty * k;
+            var floja = c.hecho ? 0 : 1 - c.k, mx = ax + (c.dx < 0 ? -1 : 1) * 18 * k * floja, my = (ay + ty) / 2;
+            [[7 * k + 3, 0x6b4a24], [4 * k + 2, 0xf3e3bd]].forEach(function (q) {
                 g.lineStyle(q[0], q[1], 1); g.beginPath(); g.moveTo(ax, ay);
                 for (var j = 1; j <= 12; j++) { var t = j / 12, a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, d = t * t; g.lineTo(a * ax + b * mx + d * tx, a * ay + b * my + d * ty); }
                 g.strokePath();
             });
             var lat = 0.5 + 0.5 * Math.sin(s * 6 + i);
             if (!c.hecho) {
-                // Flechas hacia el aro de abajo: hasta ahí se tira.
                 g.fillStyle(0xfff3b0, 0.35 + 0.45 * lat);
-                for (var fl = 0; fl < 4; fl++) { var fy = ty + (34 + fl * 30) * esc; if (fy > (Y1 - 10) * esc) break; g.fillTriangle(tx - 13 * esc, fy, tx + 13 * esc, fy, tx, fy + 15 * esc); }
-                g.lineStyle(3, 0xfff3b0, 0.5 + 0.4 * lat); g.strokeCircle(tx, Y1 * esc, 15 * esc);
+                for (var fl = 0; fl < 4; fl++) { var fy = ty + (34 + fl * 30) * k; if (fy > (Y1 - 10) * k) break; g.fillTriangle(tx - 11 * k, fy, tx + 11 * k, fy, tx, fy + 13 * k); }
+                g.lineStyle(3, 0xfff3b0, 0.5 + 0.4 * lat); g.strokeCircle(tx, Y1 * k, 14 * k);
             }
-            g.fillStyle(0x000000, 0.25); g.fillRoundedRect(tx - 17 * esc + 2, ty - 12 * esc + 3, 34 * esc, 28 * esc, 8 * esc);
-            g.fillStyle(c.hecho ? 0x8a5a26 : 0xf2c14e, 1); g.fillRoundedRect(tx - 17 * esc, ty - 12 * esc, 34 * esc, 28 * esc, 8 * esc);
-            g.fillStyle(0xffffff, 0.4); g.fillRect(tx - 12 * esc, ty - 8 * esc, 5 * esc, 18 * esc);
-            if (!c.hecho) { g.lineStyle(4, 0xfff3b0, 0.55 + 0.4 * lat); g.strokeRoundedRect(tx - 21 * esc, ty - 16 * esc, 42 * esc, 36 * esc, 10 * esc); }
+            g.fillStyle(0x000000, 0.25); g.fillRoundedRect(tx - 15 * k + 2, ty - 11 * k + 3, 30 * k, 26 * k, 8 * k);
+            g.fillStyle(c.hecho ? 0x8a5a26 : 0xf2c14e, 1); g.fillRoundedRect(tx - 15 * k, ty - 11 * k, 30 * k, 26 * k, 8 * k);
+            g.fillStyle(0xffffff, 0.4); g.fillRect(tx - 10 * k, ty - 7 * k, 5 * k, 16 * k);
+            if (!c.hecho) { g.lineStyle(4, 0xfff3b0, 0.55 + 0.4 * lat); g.strokeRoundedRect(tx - 19 * k, ty - 15 * k, 38 * k, 34 * k, 10 * k); }
         });
     }
 
-    function pintaFranjasTambor(g, franjas, manchas, esc) {
-        g.clear();
-        franjas.forEach(function (f) {
-            if (f.k <= 0) return;
-            var w2 = (anchoTambor(f.y + 22, esc) - 6 * esc) * f.k, y = f.y * esc;
-            g.fillStyle(f.col, 0.9); g.fillRect(-w2, y, w2 * 2, 44 * esc);
-            g.fillStyle(0xffffff, 0.28); g.fillRect(-w2, y + 5 * esc, w2 * 2, 7 * esc);
-            g.fillStyle(0x000000, 0.12); g.fillRect(-w2, y + 36 * esc, w2 * 2, 8 * esc);
-        });
-        (manchas || []).forEach(function (q) { g.fillStyle(q.col, 0.85); g.fillCircle(q.x, q.y, q.r); });
+    /* ── Frases de voz de cada paso según el gesto (literales: así se pre-generan las voces) ── */
+
+    function fraseCuero(g) {
+        if (g === 'tocar') return { voz: 'zoe', texto: '¡Un tambor! Toca el cuero para ponerlo arriba.' };
+        if (g === 'lanzar') return { voz: 'zoe', texto: '¡Un tambor! Lanza el cuero hacia el tambor.' };
+        return { voz: 'zoe', texto: '¡Un tambor! Pon el cuero arriba.' };
+    }
+    function fraseCuerdas(g) {
+        if (g === 'tocar') return { voz: 'zeus', texto: '¡Toca cada cuerda para templarla!' };
+        if (g === 'mantener') return { voz: 'zeus', texto: '¡Mantén apretada cada cuerda!' };
+        return { voz: 'zeus', texto: '¡Tira las cuerdas hacia abajo!' };
+    }
+    function frasePintar(g) {
+        if (g === 'tocar') return { voz: 'zoe', texto: '¡Toca la madera para pintarla!' };
+        if (g === 'deslizar') return { voz: 'zoe', texto: '¡Desliza el dedo para pintar cada franja!' };
+        return { voz: 'zoe', texto: '¡Frota la madera para pintarla!' };
+    }
+    function fraseSemillas(g, piedras) {
+        if (piedras) return g === 'tocar' ? { voz: 'zoe', texto: '¡Maracas! Toca las piedritas para echarlas en los totumos.' } : { voz: 'zoe', texto: '¡Maracas! Echa piedritas en los totumos.' };
+        return g === 'tocar' ? { voz: 'zoe', texto: '¡Maracas! Toca las semillas para echarlas en los totumos.' } : { voz: 'zoe', texto: '¡Maracas! Echa semillas en los totumos.' };
+    }
+    function fraseMango(g) {
+        if (g === 'tocar') return { voz: 'zeus', texto: '¡Toca el palo para ponérselo!' };
+        if (g === 'lanzar') return { voz: 'zeus', texto: '¡Lanza el palo hacia la maraca!' };
+        return { voz: 'zeus', texto: '¡Ahora ponle el palo!' };
+    }
+    function fraseTallar(g) {
+        if (g === 'tocar') return { voz: 'zoe', texto: '¡Guacharaca! Toca la caña para tallarla.' };
+        if (g === 'deslizar') return { voz: 'zoe', texto: '¡Guacharaca! Desliza el dedo por la caña para tallarla.' };
+        return { voz: 'zoe', texto: '¡Guacharaca! Frota la caña para tallarla.' };
+    }
+    function fraseLijar(g) {
+        if (g === 'tocar') return { voz: 'zoe', texto: '¡Claves! Toca los palitos para lijarlos.' };
+        if (g === 'deslizar') return { voz: 'zoe', texto: '¡Claves! Desliza el dedo por los palitos para lijarlos.' };
+        return { voz: 'zoe', texto: '¡Claves! Frota los palitos para lijarlos.' };
     }
 
-    /** Rayita ya tallada de la guacharaca (en `y`, centrada en `cx`). */
-    function rayaTallada(g, cx, y, ancho, u) {
-        g.lineStyle(Math.max(3, 6 * u), 0x3a4a10, 1); g.lineBetween(cx - ancho / 2, y, cx + ancho / 2, y);
-        g.lineStyle(Math.max(1, 2 * u), 0xfff6c8, 0.5); g.lineBetween(cx - ancho / 2, y + 3 * u, cx + ancho / 2, y + 3 * u);
-    }
 
     /* ── Escena ─────────────────────────────────────────────────── */
 
@@ -158,8 +181,17 @@
         create: function () {
             var scene = this;
             var Q = {};
-            try { var qs = new URLSearchParams(global.location.search); ['orden', 'tercero', 'hora', 'ritmo', 'semilla', 'prueba'].forEach(function (k) { if (qs.get(k) !== null) Q[k] = qs.get(k); }); } catch (e) { /* sin parámetros */ }
+            try { var qs = new URLSearchParams(global.location.search); ['orden', 'tercero', 'hora', 'ritmo', 'semilla', 'prueba', 'cana', 'gcuero', 'gcuerdas', 'gpintar', 'gsemillas', 'gmango', 'gtallar'].forEach(function (k) { if (qs.get(k) !== null) Q[k] = qs.get(k); }); } catch (e) { /* sin parámetros */ }
             this.Q = Q;
+            /* Parámetros de URL (todos opcionales; un valor raro se ignora):
+             *   orden=tambor,maracas,guacha|claves   orden de construcción      tercero=guacha|claves   tercer instrumento
+             *   hora=manana|tarde|noche              hora del patio             ritmo=0..n               cumbia (índice)
+             *   semilla=rojas|negras|blancas|piedras relleno de las maracas      cana=izq|der            lado de las rayitas de la guacharaca
+             *   gcuero=arrastrar|tocar|lanzar        poner el cuero             gcuerdas=tirar|tocar|mantener   templar cuerdas
+             *   gpintar=frotar|tocar|deslizar        pintar el tambor           gsemillas=arrastrar|tocar       echar el relleno
+             *   gmango=arrastrar|tocar|lanzar        poner el palo              gtallar=frotar|tocar|deslizar   tallar guacharaca / lijar claves
+             *   prueba=banda|desfile                 atajos de prueba
+             * Sin parámetro se sortea; cada paso evita repetir el gesto del paso anterior. */
             // Parámetros de prueba validados: un valor raro en la URL nunca cuelga el juego ni enciende otra capa.
             var TERCEROS = ['guacha', 'claves'];
             var tercero = TERCEROS.indexOf(Q.tercero) >= 0 ? Q.tercero
@@ -171,7 +203,7 @@
             this.v = {
                 hora: HORAS_IDS.indexOf(Q.hora) >= 0 ? Q.hora : azar(HORAS_IDS), madera: azar(MADERAS), cuero: azar(CUEROS),
                 semilla: SEMILLAS.filter(function (p) { return p.n === Q.semilla; })[0] || azar(SEMILLAS),
-                tercero: tercero, ritmo: RITMOS[iRitmo],
+                tercero: tercero, ritmo: RITMOS[iRitmo], lado: Q.cana === 'der' ? -1 : (Q.cana === 'izq' ? 1 : azar([1, -1])),
                 banderas: barajar(BANDERAS), pinturas: barajar(PINTURAS)
             };
             this.v.orden = orden || barajar(['tambor', 'maracas', tercero]);
@@ -215,20 +247,22 @@
             this.scale.on('resize', alRedimensionar);
         },
 
+        preload: function () { Dis.cargar(this); },
+
         m: function () {
             var w = this.scale.width, h = this.scale.height, u = h / 768;
-            var G = Arte.geometria(w, h), T = Arte.TAMBOR;
-            var cx = w * 0.5, esc = u * 0.82;
+            var G = Arte.geometria(w, h);
+            var cx = w * 0.5, esc = u * 0.95;
             // Medidor vertical a la izquierda, entre los banderines y el banco.
             var medidor = { x: Math.max(30, 40 * u), ancho: 22 * u, y0: h * 0.24, y1: G.bancoTop - 14 * u };
             // Costado izquierdo del banco (cuero suelto, piezas): entre el medidor y el instrumento, sin solaparse.
-            var izq = medidor.x + medidor.ancho / 2 + 18 * u, der = cx - T.w / 2 * esc - 14 * u;
-            var escLado = lim((der - izq) / 400, esc * 0.45, esc * 0.95);
+            var izq = medidor.x + medidor.ancho / 2 + 18 * u, der = cx - TAMB.mitad * esc - 14 * u;
+            var escLado = lim((der - izq) / TAMB.parche, esc * 0.5, esc * 0.95);
             return {
                 w: w, h: h, u: u, mesaY: G.bancoY, cx: cx, cy: h * 0.5, geo: G,
                 escTambor: esc,
-                tamborY: G.bancoY - (PIE_TAMBOR - T.bocaY) * esc,   // boca del tambor con el pie sobre el banco
-                lado: { x: izq + 200 * escLado, y: G.bancoY - 40 * escLado, esc: escLado },
+                tamborY: G.bancoY - TAMB.pie * esc + 2 * u,   // boca del tambor con el pie sobre el banco
+                lado: { x: izq + TAMB.parche * escLado / 2, y: G.bancoY - 40 * escLado, esc: escLado },
                 medidor: medidor
             };
         },
@@ -482,81 +516,202 @@
             return { x: t.x + t.w * (0.25 + 0.25 * hz.i), y: t.y + t.h - 7 * g.u, esc: esc };
         },
 
+        /* ── Gestos de cada paso de construcción ─────────────────────
+         * Cada paso sortea su gesto (sin repetir el del paso anterior). Se fuerzan por URL con
+         * gcuero, gcuerdas, gpintar, gsemillas, gmango y gtallar (valores en GESTOS). */
+
+        gestoPaso: function (clave) {
+            var lista = GESTOS[clave], q = this.Q && this.Q['g' + clave], previo = this.gestoPrevio || '';
+            function igual(a) { return (a === 'tirar' ? 'arrastrar' : a) === previo; }
+            var g = lista.indexOf(q) >= 0 ? q : null;
+            if (!g) { var op = lista.filter(function (x) { return !igual(x); }); g = azar(op.length ? op : lista); }
+            this.gestoPrevio = g === 'tirar' ? 'arrastrar' : g;
+            return g;
+        },
+
+        /** Onda que se expande desde (x, y): el instrumento suena. */
+        onda: function (x, y, r, col) {
+            if (quieto()) return;
+            var u = this.m().u, scene = this;
+            [0, 120].forEach(function (d) {
+                var o = scene.add.circle(x, y, r, 0xffffff, 0).setStrokeStyle(5 * u, col || 0xfff3b0, 0.85).setDepth(38).setAlpha(0);
+                scene.tweens.add({ targets: o, scale: 2.1, alpha: { from: 0.9, to: 0 }, duration: 520, delay: d, onComplete: function () { o.destroy(); } });
+            });
+        },
+
+        /** Vibración amortiguada (escala Y) de `obj`, cuya escala normal es `s0`. */
+        vibrar: function (obj, s0, amp) {
+            if (!obj || !obj.active) return;
+            if (obj.vib) obj.vib.stop();
+            obj.vib = this.tweens.addCounter({ from: 0, to: 1, duration: 480, onUpdate: function (tw) { var t = tw.getValue(); if (obj.active) obj.scaleY = s0 * (1 + (amp || 0.22) * Math.sin(t * 26) * (1 - t)); }, onComplete: function () { if (obj.active) obj.scaleY = s0; } });
+        },
+
+        /** Mover `obj` a `destino`: arrastrar (el dedo lo lleva), tocar (salta solo) o lanzar (un empujón). */
+        colocar: function (obj, destino, radio, modo) {
+            if (!modo || modo === 'arrastrar') return this.arrastrar(obj, destino, radio);
+            var scene = this, u = this.m().u;
+            return new Promise(function (resolver) {
+                var listo = false, ini = null;
+                var pista = scene.pista(6500, function (cancelado) {
+                    if (modo === 'tocar') return scene.ctx.mano({ punto: { x: obj.x, y: obj.y }, holdMs: 500, cancelado: cancelado });
+                    return scene.ctx.mano({ punto: { x: obj.x, y: obj.y }, holdMs: 200, cancelado: cancelado, arrastre: { dx: (destino.x - obj.x) * 0.4, dy: (destino.y - obj.y) * 0.4, durMs: 420 } });
+                });
+                pista.reiniciar(2500);
+                function quitar() { scene.input.off('pointerdown', abajo); scene.input.off('pointermove', mueve); scene.input.off('pointerup', arriba); scene.input.off('pointerupoutside', arriba); }
+                function vuela() {
+                    if (listo) return; listo = true; quitar(); pista.parar(); scene.ctx.quitarMano();
+                    scene.tweens.killTweensOf(obj); obj.setDepth(40); U.sfx('pop');
+                    var tope = Math.min(obj.y, destino.y) - 70 * u;
+                    scene.tweens.add({ targets: obj, x: destino.x, duration: 400, ease: 'Sine.easeInOut' });
+                    scene.tweens.add({ targets: obj, y: tope, duration: 200, ease: 'Quad.easeOut', onComplete: function () {
+                        scene.tweens.add({ targets: obj, y: destino.y, duration: 200, ease: 'Quad.easeIn', onComplete: function () { obj.setDepth(obj.prof || 12); U.sfx('toc'); resolver(); } });
+                    } });
+                }
+                function abajo(p) {
+                    if (listo) return;
+                    if (Phaser.Math.Distance.Between(p.x, p.y, obj.x, obj.y) > (obj.rad || 70)) { scene.toqueLibre(p); return; }
+                    if (modo === 'tocar') vuela(); else ini = { x: p.x, y: p.y };
+                }
+                function mueve(p) { if (ini && Phaser.Math.Distance.Between(p.x, p.y, ini.x, ini.y) >= 44 * u) vuela(); }
+                function arriba() { ini = null; }
+                scene.input.on('pointerdown', abajo); scene.input.on('pointermove', mueve); scene.input.on('pointerup', arriba); scene.input.on('pointerupoutside', arriba);
+            });
+        },
+
+        /** Trabajo en una zona: frotar (distancia acumulada), tocar (5 toques) o deslizar (3 pasadas). alPaso(k, p, tramo) como en frotar. */
+        trabajar: function (modo, zona, total, alPaso) {
+            if (modo === 'frotar') return this.frotar(zona, total, alPaso);
+            var scene = this, u = this.m().u, f = this.frote = { zona: zona, total: total, hecho: 0 };
+            var N = modo === 'tocar' ? 5 : 3, largo = zona.h > zona.w, need = (largo ? zona.h : zona.w) * 0.55;
+            return new Promise(function (resolver) {
+                var listo = false, arr = null, hechos = 0, acum = 0;
+                var pista = scene.pista(6000, function (cancelado) {
+                    if (modo === 'tocar') return scene.ctx.mano({ punto: { x: zona.x + zona.w / 2, y: zona.y + zona.h / 2 }, holdMs: 500, cancelado: cancelado });
+                    var ini = largo ? { x: zona.x + zona.w / 2, y: zona.y + zona.h * 0.15 } : { x: zona.x + zona.w * 0.15, y: zona.y + zona.h / 2 };
+                    return scene.ctx.mano({ punto: ini, holdMs: 200, cancelado: cancelado, arrastre: largo ? { dx: 0, dy: zona.h * 0.65, durMs: 900 } : { dx: zona.w * 0.65, dy: 0, durMs: 900 } });
+                });
+                pista.reiniciar(2500);
+                function dentro(p) { return p.x >= zona.x && p.x <= zona.x + zona.w && p.y >= zona.y && p.y <= zona.y + zona.h; }
+                function quitar() { scene.input.off('pointerdown', abajo); scene.input.off('pointermove', mueve); scene.input.off('pointerup', arriba); scene.input.off('pointerupoutside', arriba); }
+                function hecho(p) {
+                    hechos += 1; f.hecho = hechos / N * total; pista.reiniciar();
+                    alPaso(hechos / N, p, true);
+                    if (hechos >= N) { listo = true; quitar(); pista.parar(); scene.ctx.quitarMano(); global.setTimeout(resolver, 250); }
+                }
+                function abajo(p) {
+                    if (listo) return;
+                    if (!dentro(p)) { scene.toqueLibre(p); return; }
+                    pista.reiniciar(); scene.ctx.quitarMano();
+                    if (modo === 'tocar') hecho(p); else arr = { x: p.x, y: p.y, d: 0, ok: false };
+                }
+                function mueve(p) {
+                    if (!arr || listo || arr.ok || !dentro(p)) return;
+                    var d = Phaser.Math.Distance.Between(p.x, p.y, arr.x, arr.y); arr.d += d; acum += d; arr.x = p.x; arr.y = p.y;
+                    if (acum >= 28 * u) { acum = 0; Mus.lija(); scene.brillo(p.x, p.y, 26 * u); }
+                    if (arr.d >= need) { arr.ok = true; hecho(p); }
+                }
+                function arriba() { arr = null; }
+                scene.input.on('pointerdown', abajo); scene.input.on('pointermove', mueve); scene.input.on('pointerup', arriba); scene.input.on('pointerupoutside', arriba);
+            });
+        },
+
         /* ── Tambor ─────────────────────────────────────────────────
-         * 1 arrastrar el cuero a la boca → 2 estirar 4 cuerdas tirando hacia abajo (el cuero se templa y suena más agudo)
-         * → 3 pintar frotando la madera (aparecen las franjas) → 4 la banda (golpe). */
+         * 1 poner el cuero en la boca → 2 templar 4 cuerdas (el cuero se tensa y suena más agudo)
+         * → 3 pintar la madera (3 franjas) → 4 la banda (golpe). Arte: tambor_abierto → tambor_completo + cuero encima. */
 
         construirTambor: async function () {
-            var scene = this, m = this.m(), u = m.u, v = this.v, esc = m.escTambor, cx = m.cx;
-            this.decirSuelto({ voz: 'zoe', texto: '¡Un tambor! Pon el cuero arriba.' });
+            var scene = this, m = this.m(), u = m.u, v = this.v, k = m.escTambor, cx = m.cx, s0 = k / Dis.F;
+            var gC = this.gestoPaso('cuero');
+            this.decirSuelto(fraseCuero(gC));
             var tam = this.add.container(cx, m.tamborY).setDepth(10).setAlpha(0);   // el origen es el centro de la boca
-            var cuerpo = this.add.image(0, (Arte.TAMBOR.h / 2 - Arte.TAMBOR.bocaY) * esc, Arte.tambor(this, v)).setScale(esc);
-            var pintura = this.add.graphics(), cuerdasG = this.add.graphics();
-            var parche = this.add.image(0, 0, Arte.parche(this, v.cuero)).setScale(esc).setAlpha(0);
-            tam.add([cuerpo, pintura, parche, cuerdasG]);
+            var abierto = Dis.img(this, 'tambor_abierto', k, { x: 268, y: 88 });
+            var completo = Dis.img(this, 'tambor_completo', k, { x: 283.5, y: 76.25 }).setVisible(false);
+            var pintura = Dis.pintura(this, 'tambor_completo', { x: 283.5, y: 76.25 }, k);
+            var parche = Dis.img(this, 'tambor_parche', k, 'centro').setTint(v.cuero).setAlpha(0);
+            var cuerdasG = this.add.graphics();
+            tam.add([abierto, completo, pintura.img, parche, cuerdasG]);
             this.tweens.add({ targets: tam, alpha: 1, duration: 300 });
             var boca = { x: cx, y: tam.y };
-            function anchoEn(ry) { return anchoTambor(ry, esc); }
-            function enTambor(p) { var ry = (p.y - tam.y) / esc; return ry > -50 && ry < 415 && Math.abs(p.x - cx) < anchoEn(ry) + 8 * esc; }
+            function anchoEn(ry) { return anchoTambor(ry, k); }
+            function enTambor(p) { var ry = (p.y - tam.y) / k; return ry > -30 && ry < 385 && Math.abs(p.x - cx) < anchoEn(ry) + 8 * k; }
+            function golpecito() { scene.tweens.killTweensOf(tam); tam.y = m.tamborY; scene.tweens.add({ targets: tam, y: m.tamborY - 4 * u, duration: 60, yoyo: true }); }
 
             // 1 · El cuero, suelto en el costado del banco.
-            var cuero = this.add.image(m.lado.x, m.lado.y, Arte.parche(this, v.cuero)).setScale(m.lado.esc).setDepth(12); cuero.rad = 100 * u;
-            this.tweens.add({ targets: cuero, y: cuero.y - 8, yoyo: true, repeat: -1, duration: 900 });
-            this.fijarPaso('tambor-cuero', function () { return { gesto: 'arrastrar', desde: { x: cuero.x, y: cuero.y }, hasta: { x: boca.x, y: boca.y } }; });
-            await this.arrastrar(cuero, boca, 90 * u);
+            var cuero = Dis.img(this, 'tambor_parche', m.lado.esc, 'centro').setPosition(m.lado.x, m.lado.y).setDepth(12).setTint(v.cuero); cuero.rad = 100 * u;
+            if (!quieto()) this.tweens.add({ targets: cuero, y: cuero.y - 8, yoyo: true, repeat: -1, duration: 900 });
+            this.fijarPaso('tambor-cuero', function () { return { gesto: gC, desde: { x: cuero.x, y: cuero.y }, hasta: { x: boca.x, y: boca.y } }; });
+            await this.colocar(cuero, boca, 90 * u, gC);
             cuero.destroy();
+            abierto.setVisible(false); if (Dis.hay(this, 'tambor_completo')) completo.setVisible(true);
             var tension = 0;
             function templar(t) {   // 0 = cuero flojo (abombado), 1 = templado
                 tension = lim(t, 0, 1);
-                parche.setScale(esc * (1.03 - 0.06 * tension), esc * (1.14 - 0.24 * tension));
-                parche.y = (1 - tension) * 6 * esc;
+                parche.setScale(s0 * (1.02 - 0.02 * tension), s0 * (1.25 - 0.25 * tension));
+                parche.y = -(1 - tension) * 4 * k;
             }
             parche.setAlpha(1); templar(0);
-            Mus.tambor(0.6, 0, false); this.brillo(boca.x, boca.y, 120 * u);
+            Mus.tambor(0.6, 0, false); this.brillo(boca.x, boca.y, 120 * u); this.onda(boca.x, boca.y, 60 * u);
 
-            // 2 · Estirar las cuerdas: cada asa se tira hacia abajo hasta el aro de abajo.
-            this.decirSuelto({ voz: 'zeus', texto: '¡Tira las cuerdas hacia abajo!' });
+            // 2 · Templar las cuerdas: cada asa baja hasta el aro de abajo.
+            var gQ = this.gestoPaso('cuerdas');
+            this.decirSuelto(fraseCuerdas(gQ));
             var Y0 = CUERDA_Y0, Y1 = CUERDA_Y1, hechas = 0;
             var cuerdas = cuerdasTambor(Y0);
-            function asa(c) { return { x: cx + c.dx * 0.94 * esc, y: tam.y + c.ty * esc }; }
-            function dibujaCuerdas(s) { dibujaCuerdasTambor(cuerdasG, cuerdas, esc, s, Y1); }
+            function asa(c) { return { x: cx + c.dx * k, y: tam.y + c.ty * k }; }
+            function dibujaCuerdas(s) { dibujaCuerdasTambor(cuerdasG, cuerdas, k, s, Y1); }
             dibujaCuerdas(0);
             this.fijarPaso('tambor-cuerdas', function () {
-                return { gesto: 'tirar', cuerdas: cuerdas.map(function (c) { var a = asa(c); return { x: a.x, y: a.y, hasta: { x: a.x, y: tam.y + Y1 * esc }, hecho: c.hecho }; }) };
+                return { gesto: gQ === 'arrastrar' ? 'tirar' : gQ, cuerdas: cuerdas.map(function (c) { var a = asa(c); return { x: a.x, y: a.y, hasta: { x: a.x, y: tam.y + Y1 * k }, hecho: c.hecho }; }) };
             });
-            scene.tick = function (dt, s) { dibujaCuerdas(s); };
+            var sel = null, finCuerdas = null;
+            function cuerdaLista(c) {
+                c.hecho = true; c.k = 1; c.ty = Y1; hechas += 1;
+                templar(hechas / 4); Mus.estirar(1); Mus.tambor(0.8, hechas / 4, false);
+                var a = asa(c); scene.brillo(a.x, a.y, 70 * u); scene.onda(a.x, a.y, 30 * u); U.sfx('toc'); golpecito();
+                if (finCuerdas) { finCuerdas.pista.reiniciar(); if (hechas >= 4) finCuerdas.fin(); }
+            }
+            scene.tick = function (dt, s) {
+                if (sel && gQ === 'mantener' && !sel.hecho) {
+                    sel.k = Math.min(1, sel.k + dt / 1.1); sel.ty = Y0 + sel.k * (Y1 - Y0);
+                    templar((hechas + sel.k * 0.7) / 4);
+                    if (sel.k >= 1) { var c = sel; sel = null; cuerdaLista(c); }
+                }
+                dibujaCuerdas(s);
+            };
             await new Promise(function (resolver) {
-                var sel = null, oy = 0, ultK = 0;
+                var oy = 0, ultK = 0;
                 var pista = scene.pista(6000, function (cancelado) {
                     var c = cuerdas.find(function (q) { return !q.hecho; }); if (!c) return Promise.resolve();
-                    return scene.ctx.mano({ punto: asa(c), holdMs: 300, cancelado: cancelado, arrastre: { dx: 0, dy: (Y1 - c.ty) * esc, durMs: 1100 } });
+                    if (gQ === 'tocar') return scene.ctx.mano({ punto: asa(c), holdMs: 500, cancelado: cancelado });
+                    if (gQ === 'mantener') return scene.ctx.mano({ punto: asa(c), holdMs: 1400, cancelado: cancelado });
+                    return scene.ctx.mano({ punto: asa(c), holdMs: 300, cancelado: cancelado, arrastre: { dx: 0, dy: (Y1 - c.ty) * k, durMs: 1100 } });
                 });
                 pista.reiniciar(2500);
                 function abajo(p) {
                     var c = null, d0 = 64 * u;
                     cuerdas.forEach(function (q) { if (q.hecho) return; var a = asa(q), d = Phaser.Math.Distance.Between(p.x, p.y, a.x, a.y); if (d < d0) { d0 = d; c = q; } });
                     if (!c) {
-                        // Golpe al tambor a medio templar: suena flojo, más agudo cuantas más cuerdas.
-                        if (enTambor(p)) { Mus.tambor(0.45, tension, false); scene.tweens.killTweensOf(tam); tam.setAlpha(1).setScale(1); scene.tweens.add({ targets: tam, scaleY: 0.985, duration: 70, yoyo: true }); }
+                        if (enTambor(p)) { Mus.tambor(0.45, tension, false); golpecito(); scene.vibrar(parche, parche.scaleY, 0.1); }
                         else scene.toqueLibre(p);
                         return;
                     }
-                    scene.tweens.killTweensOf(c);
+                    if (c.animando) return;   // ya está bajando
+                    scene.tweens.killTweensOf(c); pista.reiniciar(); scene.ctx.quitarMano(); Mus.estirar(c.k);
+                    if (gQ === 'tocar') {
+                        c.animando = true;
+                        scene.tweens.add({ targets: c, ty: Y1, k: 1, duration: 380, ease: 'Quad.easeIn', onUpdate: function () { templar((hechas + c.k * 0.7) / 4); }, onComplete: function () { cuerdaLista(c); } });
+                        return;
+                    }
                     sel = c; oy = p.y - asa(c).y; ultK = c.k;
-                    pista.reiniciar(); scene.ctx.quitarMano(); Mus.estirar(c.k);
                 }
                 function mueve(p) {
-                    if (!sel) return;
+                    if (!sel || gQ === 'mantener') return;
                     var c = sel;
-                    c.ty = lim((p.y - oy - tam.y) / esc, Y0, Y1); c.k = (c.ty - Y0) / (Y1 - Y0);
+                    c.ty = lim((p.y - oy - tam.y) / k, Y0, Y1); c.k = (c.ty - Y0) / (Y1 - Y0);
                     templar((hechas + c.k * 0.7) / 4);
                     if (Math.abs(c.k - ultK) >= 0.16) { ultK = c.k; Mus.estirar(c.k); }
                     if (c.k < 0.999) return;
-                    c.hecho = true; c.k = 1; c.ty = Y1; sel = null; hechas += 1;
-                    templar(hechas / 4); Mus.estirar(1); Mus.tambor(0.8, hechas / 4, false);
-                    var a = asa(c); scene.brillo(a.x, a.y, 70 * u); U.sfx('toc');
-                    pista.reiniciar();
-                    if (hechas >= 4) fin();
+                    sel = null; cuerdaLista(c);
                 }
                 function arriba() {
                     if (!sel) return;
@@ -565,85 +720,97 @@
                     scene.tweens.add({ targets: c, ty: Y0, k: 0, duration: 320, ease: 'Back.easeOut' });
                     templar(hechas / 4);
                 }
-                function fin() {
-                    scene.input.off('pointerdown', abajo); scene.input.off('pointermove', mueve); scene.input.off('pointerup', arriba); scene.input.off('pointerupoutside', arriba);
-                    pista.parar(); scene.ctx.quitarMano();
-                    global.setTimeout(resolver, 350);
-                }
+                function quitar() { scene.input.off('pointerdown', abajo); scene.input.off('pointermove', mueve); scene.input.off('pointerup', arriba); scene.input.off('pointerupoutside', arriba); }
+                finCuerdas = { pista: pista, fin: function () { quitar(); pista.parar(); scene.ctx.quitarMano(); global.setTimeout(resolver, 350); } };
                 scene.input.on('pointerdown', abajo); scene.input.on('pointermove', mueve); scene.input.on('pointerup', arriba); scene.input.on('pointerupoutside', arriba);
             });
-            scene.tick = null; dibujaCuerdas(0); templar(1);
+            scene.tick = null; cuerdasG.clear(); templar(1);
             this.brillo(boca.x, boca.y, 140 * u); U.sfx('recompensa');
 
-            // 3 · Pintar frotando la madera: las franjas crecen y quedan manchas de color bajo el dedo.
-            this.decirSuelto({ voz: 'zoe', texto: '¡Frota la madera para pintarla!' });
+            // 3 · Pintar la madera: las franjas crecen y quedan manchas de color bajo el dedo.
+            var gP = this.gestoPaso('pintar');
+            this.decirSuelto(frasePintar(gP));
             var franjas = franjasTambor(v);
             var manchas = [], listas = 0;
-            function pintaFranjas() { pintaFranjasTambor(pintura, franjas, manchas, esc); }
-            var zonaP = { x: cx - 175 * esc, y: tam.y + 110 * esc, w: 350 * esc, h: 290 * esc }, totalP = 900 * u;
-            this.fijarPaso('tambor-pintar', function () { return { gesto: 'frotar', zona: zonaP, total: totalP, hecho: scene.frote ? scene.frote.hecho : 0 }; });
-            await this.frotar(zonaP, totalP, function (k, p, tramo) {
-                franjas.forEach(function (f, i) { f.k = Math.max(f.k, lim(k * 3 - i, 0, 1)); });
+            function pintaFranjas() {
+                pintura.pintar(function (c, F, b) {
+                    var ox = (283.5 - b[0]) * F, oy = (76.25 - b[1]) * F;
+                    franjas.forEach(function (f) {
+                        if (f.k <= 0) return;
+                        var w2 = (anchoTambor(f.y + 36, 1) + 2) * F * f.k, y = oy + f.y * F, h = 72 * F;
+                        c.globalAlpha = 0.5; c.fillStyle = cssNum(f.col); c.fillRect(ox - w2, y, w2 * 2, h);
+                        c.globalAlpha = 0.22; c.fillStyle = '#ffffff'; c.fillRect(ox - w2, y + 6 * F, w2 * 2, 9 * F);
+                        c.globalAlpha = 0.14; c.fillStyle = '#000000'; c.fillRect(ox - w2, y + h - 10 * F, w2 * 2, 10 * F);
+                    });
+                    manchas.forEach(function (q) { c.globalAlpha = 0.6; c.fillStyle = cssNum(q.col); c.beginPath(); c.arc(ox + q.x * F, oy + q.y * F, q.r * F, 0, Math.PI * 2); c.fill(); });
+                    c.globalAlpha = 1;
+                });
+            }
+            var zonaP = { x: cx - 120 * k, y: tam.y + 40 * k, w: 240 * k, h: 240 * k }, totalP = 900 * u;
+            this.fijarPaso('tambor-pintar', function () { return { gesto: gP, zona: zonaP, total: totalP, hecho: scene.frote ? scene.frote.hecho : 0 }; });
+            await this.trabajar(gP, zonaP, totalP, function (kk, p, tramo) {
+                franjas.forEach(function (f, i) { f.k = Math.max(f.k, lim(kk * 3 - i, 0, 1)); });
                 if (tramo) {
-                    var ry = lim((p.y - tam.y) / esc, 130, 370), f = franjas[0];
-                    franjas.forEach(function (q) { if (Math.abs(q.y + 22 - ry) < Math.abs(f.y + 22 - ry)) f = q; });
-                    var hw = anchoEn(ry) - 14 * esc;
-                    manchas.push({ x: lim(p.x - cx, -hw, hw), y: ry * esc, r: (10 + Math.random() * 8) * esc, col: f.col });
+                    var ry = lim((p.y - tam.y) / k, 60, 300), f = franjas[0];
+                    franjas.forEach(function (q) { if (Math.abs(q.y + 36 - ry) < Math.abs(f.y + 36 - ry)) f = q; });
+                    var hw = anchoTambor(ry, 1) - 12;
+                    manchas.push({ x: lim((p.x - cx) / k, -hw, hw), y: ry, r: 9 + Math.random() * 7, col: f.col });
                     if (manchas.length > 80) manchas.shift();
                     Mus.lija(); scene.brillo(p.x, p.y, 30 * u);
                 }
                 pintaFranjas();
                 var n = franjas.filter(function (q) { return q.k >= 1; }).length;
-                if (n > listas) { listas = n; U.sfx('pop'); Mus.tambor(0.5, 1, true); scene.brillo(cx, tam.y + (franjas[n - 1].y + 22) * esc, 90 * u); }
+                if (n > listas) { listas = n; U.sfx('pop'); Mus.tambor(0.5, 1, true); scene.brillo(cx, tam.y + (franjas[n - 1].y + 36) * k, 90 * u); scene.vibrar(parche, s0, 0.2); }
             });
+            pintaFranjas();
 
             // 4 · ¡A tocar con la banda!
             this.decirSuelto({ voz: 'zeus', texto: '¡Golpéalo cuando llegue la luz!' });
             var inst = {
-                x: cx, y: tam.y + 30 * esc, r: 150 * u, gesto: 'golpe', capa: 'tambor',
+                x: cx, y: tam.y + 40 * k, r: 135 * u, gesto: 'golpe', capa: 'tambor',
                 sonar: function (vel) { Mus.tambor(vel, 0.8, false); },
                 animar: function () {
-                    scene.tweens.killTweensOf(parche); templar(1);
-                    scene.tweens.add({ targets: parche, scaleY: parche.scaleY * 0.86, duration: 60, yoyo: true });
-                    scene.tweens.killTweensOf(tam); tam.setAlpha(1).setScale(1);
-                    scene.tweens.add({ targets: tam, scaleY: 0.97, duration: 80, yoyo: true });
+                    templar(1); scene.vibrar(parche, s0, 0.3); golpecito();
+                    scene.onda(cx, tam.y, 70 * u);
                 }
             };
             this.fijarPaso('tambor-banda', function () { return { gesto: 'golpe', x: inst.x, y: inst.y, r: inst.r }; });
             await this.tocarConBanda(inst);   // fin() ya suma la capa a la banda
             this.fijarPaso('', null);
             await U.esperar(this, 300);
-            this.tweens.killTweensOf(parche); templar(1); tam.setScale(1);
-            await this.aLaTarima('tambor', 'tambor', [tam], { x: cx, y: tam.y + 442 * esc }, 488 * esc, 420 * esc);
+            this.tweens.killTweensOf(tam); tam.y = m.tamborY; templar(1);
+            await this.aLaTarima('tambor', 'tambor', [tam], { x: cx, y: tam.y + TAMB.pie * k }, (TAMB.pie + 19.25) * k, TAMB.parche * k);
+            this.enTarima.tambor.vibrar = function () { scene.vibrar(parche, s0, 0.3); };
         },
 
         /* ── Maracas ────────────────────────────────────────────────
-         * 1 arrastrar 3 puñados de semillas de la bolsa a los totumos (tintinean y se ven llenarse)
-         * → 2 arrastrar el mango a cada totumo (se encaja y la maraca da la vuelta) → 3 la banda (sacudir). */
+         * 1 echar 4 puñados de semillas (o piedritas) a los totumos → 2 ponerles el palo (se encaja y la maraca da la vuelta)
+         * → 3 la banda (sacudir). Arte: maraca_abierta + maraca_palo (+ piedras como puñado de piedritas). */
 
         construirMaracas: async function () {
-            var scene = this, m = this.m(), u = m.u, v = this.v, sem = v.semilla, e = 1.3 * u, piso = m.mesaY;
-            var sep = Math.max(m.w * 0.12, 118 * e);
-            this.decirSuelto({ voz: 'zoe', texto: '¡Maracas! Echa semillas en los totumos.' });
+            var scene = this, m = this.m(), u = m.u, v = this.v, sem = v.semilla, km = 0.8 * u, piso = m.mesaY;
+            var sep = Math.max(m.w * 0.12, 120 * km), piedras = sem.n === 'piedras';
+            var gS = this.gestoPaso('semillas');
+            this.decirSuelto(fraseSemillas(gS, piedras));
             // Cada totumo: contenedor `c` (posición, sacudidas) con un contenedor interior `giro` que da la vuelta.
             var tot = [-1, 1].map(function (lado, i) {
-                var c = scene.add.container(m.cx + lado * sep, piso - 74 * e).setDepth(10).setAlpha(0);
+                var c = scene.add.container(m.cx + lado * sep, piso - 92 * km).setDepth(10).setAlpha(0);
                 var giro = scene.add.container(0, 0);
-                var cuerpo = scene.add.image(0, -17 * e, Arte.totumo(scene)).setScale(e);   // el origen es el centro del cuerpo
+                var cuerpo = Dis.img(scene, 'maraca_abierta', km, 'centro');
                 var semG = scene.add.graphics();
                 giro.add([cuerpo, semG]); c.add(giro);
                 c.giro = giro; c.cuerpo = cuerpo; c.semG = semG; c.n = 0; c.nivel = 0; c.i = i; c.casaX = c.x; c.casaY = c.y;
                 scene.tweens.add({ targets: c, alpha: 1, duration: 300, delay: i * 120 });
                 return c;
             });
-            function boca(c) { return { x: c.x, y: c.y - 60 * e }; }
+            function boca(c) { return { x: c.x, y: c.y - 78 * km }; }
             function pintaSem(c) {
                 var g = c.semG; g.clear();
-                for (var k = 0, n = Math.round(c.nivel * 16); k < n; k++) {
-                    var a = rg(k + c.i * 31) * Math.PI * 2, rr = Math.sqrt(rg(k + 7 + c.i * 17));
-                    var sx = Math.cos(a) * 28 * e * rr, sy = -60 * e + Math.sin(a) * 7 * e * rr - (k > 10 ? 3 * e : 0);
-                    g.fillStyle(sem.c, 1); g.fillEllipse(sx, sy, 9 * e, 7 * e);
-                    g.fillStyle(0xffffff, 0.45); g.fillEllipse(sx - 1.5 * e, sy - 1.5 * e, 3 * e, 2 * e);
+                for (var q = 0, n = Math.round(c.nivel * 16); q < n; q++) {
+                    var a = rg(q + c.i * 31) * Math.PI * 2, rr = Math.sqrt(rg(q + 7 + c.i * 17));
+                    var sx = Math.cos(a) * 24 * km * rr, sy = (-78 + Math.sin(a) * 5 * rr - (q > 10 ? 3 : 0)) * km;
+                    g.fillStyle(sem.c, 1); g.fillEllipse(sx, sy, 9 * km, 7 * km);
+                    g.fillStyle(0xffffff, 0.45); g.fillEllipse(sx - 1.5 * km, sy - 1.5 * km, 3 * km, 2 * km);
                 }
             }
             function sacudon(c) { scene.tweens.killTweensOf(c); c.setAlpha(1).setAngle(0).setPosition(c.casaX, c.casaY); }
@@ -651,38 +818,45 @@
             // 1 · Cuatro puñados (2 por totumo) desde la bolsa del banco (pintada en el fondo, en x = 0,2·w).
             var CASA = { x: m.w * 0.2, y: piso - 122 * u }, punado = null, echados = 0;
             function nuevoPunado() {
-                var c = scene.add.container(CASA.x, CASA.y + 18 * u).setDepth(14).setScale(0.2), g = scene.add.graphics();
-                g.fillStyle(0x000000, 0.18); g.fillEllipse(2 * u, 6 * u, 70 * u, 26 * u);
-                for (var k = 0; k < 11; k++) {
-                    var sx = (rg(k + 60) - 0.5) * 52 * u, sy = (rg(k + 80) - 0.5) * 22 * u - (k > 6 ? 8 * u : 0);
-                    g.fillStyle(sem.c, 1); g.fillEllipse(sx, sy, 13 * u, 10 * u);
-                    g.lineStyle(1.5, 0xffffff, 0.5); g.strokeEllipse(sx, sy, 13 * u, 10 * u);
-                    g.fillStyle(0xffffff, 0.5); g.fillEllipse(sx - 2 * u, sy - 2 * u, 4 * u, 3 * u);
+                var c = scene.add.container(CASA.x, CASA.y + 18 * u).setDepth(14).setScale(0.2);
+                if (piedras) c.add(Dis.img(scene, 'piedras', 0.34 * u, 'centro'));
+                else {
+                    var g = scene.add.graphics();
+                    g.fillStyle(0x000000, 0.18); g.fillEllipse(2 * u, 6 * u, 70 * u, 26 * u);
+                    for (var q = 0; q < 11; q++) {
+                        var sx = (rg(q + 60) - 0.5) * 52 * u, sy = (rg(q + 80) - 0.5) * 22 * u - (q > 6 ? 8 * u : 0);
+                        g.fillStyle(sem.c, 1); g.fillEllipse(sx, sy, 13 * u, 10 * u);
+                        g.lineStyle(1.5, 0xffffff, 0.5); g.strokeEllipse(sx, sy, 13 * u, 10 * u);
+                        g.fillStyle(0xffffff, 0.5); g.fillEllipse(sx - 2 * u, sy - 2 * u, 4 * u, 3 * u);
+                    }
+                    c.add(g);
                 }
-                c.add(g); c.rad = 75 * u;
+                c.rad = 75 * u;
                 scene.tweens.add({ targets: c, scale: 1, y: CASA.y, duration: 320, ease: 'Back.easeOut' });
                 Mus.semilla(sem.f);
                 return c;
             }
             function destino() { return tot[0].n <= tot[1].n ? tot[0] : tot[1]; }
             punado = nuevoPunado();
-            this.fijarPaso('maracas-semillas', function () { return { gesto: 'arrastrar', desde: punado ? { x: punado.x, y: punado.y } : { x: CASA.x, y: CASA.y }, hasta: boca(destino()), echados: echados, total: 4 }; });
+            this.fijarPaso('maracas-semillas', function () { return { gesto: gS, desde: punado ? { x: punado.x, y: punado.y } : { x: CASA.x, y: CASA.y }, hasta: boca(destino()), echados: echados, total: 4 }; });
             await new Promise(function (resolver) {
                 var arr = false, dx = 0, dy = 0, mov = 0, lx = 0, ly = 0;
                 var pista = scene.pista(6500, function (cancelado) {
                     if (!punado || arr) return Promise.resolve();
+                    if (gS === 'tocar') return scene.ctx.mano({ punto: { x: punado.x, y: punado.y }, holdMs: 500, cancelado: cancelado });
                     var d = boca(destino());
                     return scene.ctx.mano({ punto: { x: punado.x, y: punado.y }, holdMs: 300, cancelado: cancelado, arrastre: { dx: d.x - punado.x, dy: d.y - punado.y, durMs: 1300 } });
                 });
                 pista.reiniciar(2500);
                 function abajo(p) {
                     if (punado && Phaser.Math.Distance.Between(p.x, p.y, punado.x, punado.y) <= punado.rad) {
+                        pista.reiniciar(); scene.ctx.quitarMano(); Mus.semilla(sem.f);
+                        if (gS === 'tocar') { echar(destino()); return; }
                         arr = true; dx = punado.x - p.x; dy = punado.y - p.y; lx = p.x; ly = p.y; mov = 0;
                         scene.tweens.killTweensOf(punado); punado.setScale(1.1);
-                        pista.reiniciar(); scene.ctx.quitarMano(); Mus.semilla(sem.f);
                         return;
                     }
-                    var t = tot.find(function (q) { return Phaser.Math.Distance.Between(p.x, p.y, q.x, q.y) < 95 * e; });
+                    var t = tot.find(function (q) { return Phaser.Math.Distance.Between(p.x, p.y, q.x, q.y) < 95 * km; });
                     if (t) { Mus.maraca(0.35, sem.f); sacudon(t); scene.tweens.add({ targets: t, angle: 6, duration: 70, yoyo: true, repeat: 1 }); return; }
                     scene.toqueLibre(p);
                 }
@@ -697,72 +871,74 @@
                     var t = null, d0 = 120 * u;
                     tot.forEach(function (q) { var b = boca(q), d = Phaser.Math.Distance.Between(punado.x, punado.y, b.x, b.y); if (d < d0) { d0 = d; t = q; } });
                     if (!t) { Mus.semilla(sem.f); scene.tweens.add({ targets: punado, x: CASA.x, y: CASA.y, scale: 1, duration: 380, ease: 'Back.easeOut' }); return; }
-                    if (t.n >= 2) t = tot[1 - t.i];     // ese ya está lleno: las semillas van al otro totumo
+                    if (t.n >= 2) t = tot[1 - t.i];     // ese ya está lleno: van al otro totumo
                     echar(t);
                 }
                 function echar(t) {
                     var pu = punado, b = boca(t); punado = null; echados += 1; t.n += 1; pista.reiniciar();
-                    scene.tweens.add({ targets: pu, x: b.x, y: b.y - 34 * u, scale: 0.8, duration: 160, onComplete: function () {
+                    scene.tweens.killTweensOf(pu);
+                    scene.tweens.add({ targets: pu, x: b.x, y: b.y - 34 * u, scale: 0.8, duration: 200, onComplete: function () {
                         pu.destroy();
                         for (var j = 0; j < 9; j++) {
                             (function (j) {
                                 var s = scene.add.ellipse(b.x + (Math.random() - 0.5) * 36 * u, b.y - 34 * u, 11 * u, 9 * u, sem.c).setDepth(15);
-                                scene.tweens.add({ targets: s, x: b.x + (Math.random() - 0.5) * 30 * e, y: b.y, duration: 200 + j * 45, ease: 'Quad.easeIn', onComplete: function () { s.destroy(); Mus.semilla(sem.f * (0.85 + Math.random() * 0.3)); } });
+                                scene.tweens.add({ targets: s, x: b.x + (Math.random() - 0.5) * 30 * km, y: b.y, duration: 200 + j * 45, ease: 'Quad.easeIn', onComplete: function () { s.destroy(); Mus.semilla(sem.f * (0.85 + Math.random() * 0.3)); } });
                             })(j);
                         }
                     } });
-                    scene.time.delayedCall(560, function () {
+                    scene.time.delayedCall(600, function () {
                         t.nivel = t.n >= 2 ? 1 : 0.6; pintaSem(t);
                         sacudon(t); scene.tweens.add({ targets: t, y: t.casaY + 6 * u, duration: 90, yoyo: true });
-                        scene.brillo(b.x, b.y, 70 * u);
+                        scene.brillo(b.x, b.y, 70 * u); scene.onda(b.x, b.y, 30 * u);
                     });
                     if (echados >= 4) {
                         scene.input.off('pointerdown', abajo); scene.input.off('pointermove', mueve); scene.input.off('pointerup', arriba); scene.input.off('pointerupoutside', arriba);
                         pista.parar(); scene.ctx.quitarMano();
-                        global.setTimeout(resolver, 900);
-                    } else scene.time.delayedCall(420, function () { punado = nuevoPunado(); });
+                        global.setTimeout(resolver, 950);
+                    } else scene.time.delayedCall(460, function () { punado = nuevoPunado(); });
                 }
                 scene.input.on('pointerdown', abajo); scene.input.on('pointermove', mueve); scene.input.on('pointerup', arriba); scene.input.on('pointerupoutside', arriba);
             });
 
-            // 2 · El mango: se arrastra a la boca de cada totumo, se encaja y la maraca da la vuelta.
-            this.decirSuelto({ voz: 'zeus', texto: '¡Ahora ponle el mango!' });
-            var halfL = 75 * e, xm = Math.min(m.cx + sep + 80 * e + 24 * u + halfL, m.w - halfL - 12 * u);
-            var mangos = tot.map(function (t, i) {
-                var s = scene.add.image(xm, piso - 12 * u + i * 48 * u, Arte.mango(scene, v)).setScale(e).setDepth(12).setAlpha(0); s.rad = 90 * u;
+            // 2 · El palo: se lleva a la boca de cada totumo, se encaja y la maraca da la vuelta.
+            var gM = this.gestoPaso('mango');
+            this.decirSuelto(fraseMango(gM));
+            var mitad = 152.25 * km, xm = Math.min(m.cx + sep + 73 * km + 24 * u + mitad, m.w - mitad - 12 * u);
+            var palos = tot.map(function (t, i) {
+                var s = Dis.img(scene, 'maraca_palo', km, 'centro').setPosition(xm, piso - 12 * u + i * 48 * u).setAngle(-90).setDepth(12).setAlpha(0); s.rad = 120 * u;
                 scene.tweens.add({ targets: s, alpha: 1, duration: 300, delay: i * 120 });
                 return s;
             });
             for (var i = 0; i < 2; i++) {
-                var t = tot[i], mg = mangos[i], b = boca(t), meta = { x: b.x, y: b.y - 40 * u };
-                this.tweens.add({ targets: mg, angle: { from: -4, to: 4 }, yoyo: true, repeat: -1, duration: 500 });
-                this.fijarPaso('maracas-mango', (function (mg, meta, i) { return function () { return { gesto: 'arrastrar', desde: { x: mg.x, y: mg.y }, hasta: meta, mango: i }; }; })(mg, meta, i));
-                await this.arrastrar(mg, meta, 110 * u);
-                this.tweens.killTweensOf(mg);
-                await U.tween(this, { targets: mg, angle: -90, x: t.x, y: t.y - 119 * e, duration: 260, ease: 'Back.easeOut' });
-                t.giro.add(mg); mg.setPosition(0, -119 * e);
+                var t = tot[i], mg = palos[i], b = boca(t), meta = { x: b.x, y: b.y - 40 * u };
+                if (!quieto()) this.tweens.add({ targets: mg, angle: { from: -94, to: -86 }, yoyo: true, repeat: -1, duration: 500 });
+                this.fijarPaso('maracas-mango', (function (mg, meta, i) { return function () { return { gesto: gM, desde: { x: mg.x, y: mg.y }, hasta: meta, mango: i }; }; })(mg, meta, i));
+                await this.colocar(mg, meta, 110 * u, gM);
+                this.tweens.killTweensOf(mg); mg.setAngle(-90);
+                await U.tween(this, { targets: mg, angle: -180, x: t.x, y: t.y - 227.25 * km, duration: 260, ease: 'Back.easeOut' });
+                t.giro.add(mg); mg.setPosition(0, -227.25 * km).setAngle(-180);
                 Mus.tallar(); Mus.maraca(0.8, sem.f); this.brillo(b.x, b.y, 80 * u);
-                t.casaY = piso - 194 * e;
+                t.casaY = piso - 382 * km;
                 this.tweens.add({ targets: t, y: t.casaY, duration: 520, ease: 'Quad.easeOut' });
                 await U.tween(this, { targets: t.giro, angle: 180, duration: 520, ease: 'Back.easeOut' });
-                // Ya de pie: el totumo sin boca (tapada por el anillo del mango) y con el brillo arriba a la izquierda.
-                t.semG.clear(); t.giro.setAngle(0);
-                t.cuerpo.setTexture(Arte.totumo(this, true));
-                mg.setAngle(90).setPosition(0, 119 * e);
-                Mus.maraca(1, sem.f); U.sfx('pop'); this.brillo(t.x, t.y, 110 * u);
+                // Ya de pie: el totumo boca abajo con el palo hacia abajo.
+                t.semG.clear(); t.giro.setAngle(0); t.cuerpo.setAngle(180);
+                mg.setAngle(0).setPosition(0, 227.25 * km);
+                Mus.maraca(1, sem.f); U.sfx('pop'); this.brillo(t.x, t.y, 110 * u); this.onda(t.x, t.y, 50 * u);
             }
 
             // 3 · ¡A sacudir con la banda!
             this.decirSuelto({ voz: 'zoe', texto: '¡Sacúdelas cuando llegue la luz!' });
             var inst = {
-                x: m.cx, y: piso - 194 * e, r: 90 * e, gesto: 'sacudir', capa: 'maraca',
-                aros: tot.map(function (t) { return { x: t.casaX, y: t.casaY, r: 90 * e }; }),   // un aro por totumo (radio ≈ 78e × 1,15)
+                x: m.cx, y: piso - 382 * km, r: 110 * km, gesto: 'sacudir', capa: 'maraca',
+                aros: tot.map(function (t) { return { x: t.casaX, y: t.casaY, r: 110 * km }; }),   // un aro por maraca
                 pistaArrastre: { dx: 80 * u, dy: 0 },
                 sonar: function (vel) { Mus.maraca(vel, sem.f * (0.95 + Math.random() * 0.1)); },
                 animar: function () {
                     tot.forEach(function (t, i) {
                         var x = t.x; sacudon(t); t.x = x;
                         scene.tweens.add({ targets: t, angle: i ? -16 : 16, y: t.casaY - 10 * u, duration: 70, yoyo: true });
+                        scene.virutas(t.x, t.y + 200 * km, 3, sem.c, 8); scene.onda(t.x, t.y, 60 * km);
                     });
                 },
                 seguir: function (p) { tot.forEach(function (t) { t.x = p ? t.casaX + lim((p.x - inst.x) * 0.3, -40 * u, 40 * u) : t.casaX; }); }
@@ -772,55 +948,51 @@
             this.fijarPaso('', null);
             await U.esperar(this, 300);
             tot.forEach(sacudon);
-            await this.aLaTarima('maracas', 'maraca', tot, { x: m.cx, y: piso }, 268 * e, 2 * sep + 160 * e);
+            await this.aLaTarima('maracas', 'maraca', tot, { x: m.cx, y: piso }, 471 * km, 2 * sep + 146 * km);
+            this.enTarima.maracas.sepD = 84 * km;
         },
 
         /* ── Guacharaca ─────────────────────────────────────────────
-         * La caña de pie sobre el banco. 1 frotar a lo largo para tallar las rayitas (aparecen bajo el dedo)
-         * → 2 la banda (raspar: el trinche sigue al dedo). */
+         * La caña de pie sobre el banco, sin tallar. 1 tallar las rayitas (aparecen las del diseño) → 2 la banda
+         * (raspar: el trinche sigue al dedo). `lado` (1 = rayitas a la izquierda, -1 = a la derecha) se sortea. */
 
         construirGuacha: async function () {
-            var scene = this, m = this.m(), u = m.u, cx = m.cx, L = Math.round(m.h * 0.5), T = L * 0.3, top = m.mesaY - L - 4 * u, cy = top + L / 2;
-            this.decirSuelto({ voz: 'zoe', texto: '¡Guacharaca! Frota la caña para tallarla.' });
+            var scene = this, m = this.m(), u = m.u, cx = m.cx, L = Math.round(m.h * 0.5), kg = L / 412, T = 82.5 * kg, lado = this.v.lado;
+            var base = m.mesaY - 4 * u, top = base - L, cy = top + L / 2;
+            var gT = this.gestoPaso('tallar');
+            this.decirSuelto(fraseTallar(gT));
             var sombra = this.add.ellipse(cx + 6 * u, m.mesaY, T * 1.7, 14 * u, 0x28140a, 0.35).setDepth(9).setAlpha(0);
-            var cana = this.add.image(cx, cy, Arte.cana(this)).setDisplaySize(L, T).setAngle(90).setDepth(10).setAlpha(0);   // boca arriba
-            var rayas = this.add.graphics().setDepth(11);
+            var gu = Dis.guacharaca(this, kg, lado); gu.img.setPosition(cx, base).setDepth(10).setAlpha(0);
+            var cana = gu.img;
             this.tweens.add({ targets: [cana, sombra], alpha: 1, duration: 300 });
-            var N = 14, y0 = top + L * 0.14, y1 = top + L * 0.86, ancho = T * 0.62, paso = (y1 - y0) / (N - 1), talladas = 0;
-            var surcos = []; for (var i = 0; i < N; i++) surcos.push({ y: y0 + paso * i, hecho: false });
-            function dibujaRayas() {
-                rayas.clear();
-                surcos.forEach(function (r) {
-                    if (r.hecho) rayaTallada(rayas, cx, r.y, ancho, u);
-                    else {
-                        rayas.lineStyle(Math.max(1, 2 * u), 0x8a7a28, 0.45);
-                        for (var x = -ancho / 2; x < ancho / 2; x += 8 * u) rayas.lineBetween(cx + x, r.y, cx + Math.min(x + 4 * u, ancho / 2), r.y);
-                    }
-                });
-            }
+            var fr = gu.surcos.length >= 4 ? gu.surcos : [0.3, 0.36, 0.42, 0.48, 0.54, 0.6, 0.66, 0.72, 0.78, 0.84];
+            var N = fr.length, talladas = 0, surcos = fr.map(function (f) { return { y: top + f * L, hecho: false }; });
+            var hechos = fr.map(function () { return false; }), xr = cx - 26 * kg * lado;
+            var y0 = top + L * 0.14, y1 = top + L * 0.86;
             function tallar(r) {
-                r.hecho = true; talladas += 1; Mus.tallar(); dibujaRayas();
+                r.hecho = true; hechos[surcos.indexOf(r)] = true; talladas += 1; Mus.tallar(); gu.revelar(hechos);
                 scene.tweens.killTweensOf(cana); cana.setAlpha(1); cana.x = cx;
                 scene.tweens.add({ targets: cana, x: cx + 3 * u, duration: 40, yoyo: true });
-                scene.virutas(cx + (Math.random() - 0.5) * ancho, r.y, 3, 0xe8d690, 10);
+                scene.virutas(xr, r.y, 3, 0xe8c690, 10);
             }
             function masCercano(y) { var o = null, d0 = Infinity; surcos.forEach(function (r) { if (r.hecho) return; var d = Math.abs(r.y - y); if (d < d0) { d0 = d; o = r; } }); return o; }
-            dibujaRayas();
+            var paso = L * 0.72 / N;
             var zona = { x: cx - T / 2 - 34 * u, y: top + L * 0.06, w: T + 68 * u, h: L * 0.88 }, total = L * 2.2;
-            this.fijarPaso('guacha-tallar', function () { return { gesto: 'frotar', zona: zona, total: total, hecho: scene.frote ? scene.frote.hecho : 0, talladas: talladas }; });
-            await this.frotar(zona, total, function (k, p, tramo) {
-                var r = masCercano(p.y), tallo = false;
-                if (r && Math.abs(r.y - p.y) < paso * 0.8) { tallar(r); tallo = true; }
-                while (talladas < Math.floor(k * N)) { var r2 = masCercano(p.y); if (!r2) break; tallar(r2); tallo = true; }
+            this.fijarPaso('guacha-tallar', function () { return { gesto: gT, zona: zona, total: total, hecho: scene.frote ? scene.frote.hecho : 0, talladas: talladas }; });
+            await this.trabajar(gT, zona, total, function (k, p, tramo) {
+                var tallo = false;
+                if (gT === 'frotar') { var r = masCercano(p.y); if (r && Math.abs(r.y - p.y) < paso * 0.8) { tallar(r); tallo = true; } }
+                while (talladas < Math.floor(k * N + 1e-6)) { var r2 = masCercano(p.y); if (!r2) break; tallar(r2); tallo = true; }
                 if (tramo && !tallo) Mus.lija();
             });
             surcos.forEach(function (r) { if (!r.hecho) tallar(r); });
-            this.brillo(cx, cy, L * 0.4); U.sfx('recompensa');
+            this.brillo(cx, cy, L * 0.4); U.sfx('recompensa'); this.onda(cx, cy, L * 0.2);
 
             // 2 · ¡A raspar con la banda! El trinche cruza la caña y sigue al dedo.
             this.decirSuelto({ voz: 'zeus', texto: '¡Ráspala cuando llegue la luz!' });
-            var s = 1.15 * u;
-            var trinche = this.add.image(cx - T * 0.3 + 85 * s, cy, Arte.trinche(this)).setScale(s).setDepth(13).setAlpha(0);
+            var ks = kg * 0.75;
+            var trinche = Dis.img(this, 'guacharaca_palo', ks, { x: 388, y: 132 }).setPosition(xr, cy).setDepth(13).setAlpha(0);
+            trinche.scaleX *= lado;
             this.tweens.add({ targets: trinche, alpha: 1, duration: 300 });
             var inst = {
                 x: cx, y: cy, r: L * 0.5, gesto: 'raspar', capa: 'guacha',
@@ -829,7 +1001,7 @@
                 animar: function () {
                     scene.tweens.killTweensOf(cana); cana.setAlpha(1); cana.x = cx;
                     scene.tweens.add({ targets: cana, x: cx + 4 * u, duration: 35, yoyo: true, repeat: 2 });
-                    scene.virutas(cx, trinche.y, 2, 0xfff3b0, 6);
+                    scene.virutas(xr, trinche.y, 3, 0xfff3b0, 6); scene.onda(xr, trinche.y, 30 * u);
                 },
                 seguir: function (p) { if (p) { trinche.setAlpha(1); trinche.y = lim(p.y, y0, y1); } }
             };
@@ -839,51 +1011,54 @@
             await U.esperar(this, 300);
             scene.tweens.killTweensOf(cana); cana.x = cx;
             scene.tweens.add({ targets: sombra, alpha: 0, duration: 300, onComplete: function () { sombra.destroy(); } });
-            await this.aLaTarima('guacha', 'guacha', [cana, rayas, trinche], { x: cx, y: m.mesaY - 4 * u }, L, T + 120 * u);
+            trinche.y = cy;
+            await this.aLaTarima('guacha', 'guacha', [cana, trinche], { x: cx, y: base }, L, T + 258 * ks);
+            var ext = 26 * kg + 253.5 * ks;   // a qué distancia queda el mango del trinche
+            this.enTarima.guacha.izq = lado === 1 ? -ext : -T / 2; this.enTarima.guacha.der = lado === 1 ? T / 2 : ext;
         },
 
         /* ── Claves ─────────────────────────────────────────────────
-         * Dos palitos de pie con la corteza áspera. 1 frotar para lijarlos (la corteza se va bajo el dedo
-         * y cae el polvo) → 2 la banda (chocar). */
+         * Dos palitos de pie con la corteza áspera. 1 lijarlos (la corteza se va y cae el polvo) → 2 la banda (chocar). */
 
         construirClaves: async function () {
-            var scene = this, m = this.m(), u = m.u, v = this.v, cx = m.cx, L = Math.round(m.h * 0.46), e = L / 230, T = 34 * e;
-            var cy = m.mesaY - L / 2 - 4 * u, gap = T / 2 + 16 * u;
-            this.decirSuelto({ voz: 'zoe', texto: '¡Claves! Frota los palitos para lijarlos.' });
+            var scene = this, m = this.m(), u = m.u, cx = m.cx, L = Math.round(m.h * 0.48), kc = L / 436.5, T = 38 * kc;
+            var base = m.mesaY - 4 * u, gap = T / 2 + 18 * u, cy = base - L / 2;
+            var gL = this.gestoPaso('tallar');
+            this.decirSuelto(fraseLijar(gL));
             var palos = [-1, 1].map(function (lado, i) {
-                var s = scene.add.image(cx + lado * gap, cy, Arte.clave(scene, v)).setScale(e).setAngle(-90 + lado * 4).setDepth(10).setAlpha(0);   // el corte arriba
+                var s = Dis.img(scene, i ? 'clave2' : 'clave1', kc, 'base').setPosition(cx + lado * gap, base).setAngle(lado * 4).setDepth(10).setAlpha(0);
                 s.casaX = s.x; s.casaAng = s.angle; s.lado = lado;
                 scene.tweens.add({ targets: s, alpha: 1, duration: 300, delay: i * 100 });
                 return s;
             });
             var sombra = this.add.ellipse(cx + 6 * u, m.mesaY, gap * 2 + T * 2, 14 * u, 0x28140a, 0.35).setDepth(9);
-            // Corteza: manchas ásperas a lo largo de cada palito.
+            // Corteza: manchas ásperas a lo largo de cada palito (se quitan lijando).
             var corteza = this.add.graphics().setDepth(11), parches = [], quitados = 0;
             palos.forEach(function (s, i) {
                 var a = Phaser.Math.DegToRad(s.angle), ca = Math.cos(a), sa = Math.sin(a);
                 for (var j = 0; j < 10; j++) {
-                    var lx = (-98 + j * 21) * e, ly = (rg(j + i * 20) - 0.5) * 16 * e;
-                    parches.push({ x: s.x + lx * ca - ly * sa, y: s.y + lx * sa + ly * ca, rx: (9 + rg(j + 50 + i * 9) * 6) * e, ry: (6 + rg(j + 70 + i) * 4) * e, fuera: false, palo: s });
+                    var lx = (rg(j + i * 20) - 0.5) * T * 0.3, h = L * (0.07 + j * 0.092);
+                    parches.push({ x: s.x + lx * ca + h * sa, y: base + lx * sa - h * ca, w: T * (0.55 + rg(j + 50 + i * 9) * 0.3), h: (13 + rg(j + 70 + i) * 9) * u, fuera: false, palo: s });
                 }
             });
             function dibujaCorteza() {
                 corteza.clear();
                 parches.forEach(function (q) {
                     if (q.fuera) return;
-                    corteza.fillStyle(0x4a2e14, 0.92); corteza.fillEllipse(q.x, q.y, q.ry * 2, q.rx * 2);
-                    corteza.fillStyle(0x8a6a3a, 0.8); corteza.fillEllipse(q.x - q.ry * 0.3, q.y - q.rx * 0.3, q.ry * 0.8, q.rx * 0.7);
-                    corteza.lineStyle(2, 0x3a2410, 0.9); corteza.lineBetween(q.x + q.ry * 0.6, q.y, q.x + q.ry * 0.6 + 7 * e, q.y - 5 * e);
+                    corteza.fillStyle(0x4a2e14, 0.92); corteza.fillEllipse(q.x, q.y, q.w, q.h);
+                    corteza.fillStyle(0x8a6a3a, 0.8); corteza.fillEllipse(q.x - q.w * 0.12, q.y - q.h * 0.15, q.w * 0.5, q.h * 0.45);
+                    corteza.lineStyle(2, 0x3a2410, 0.9); corteza.lineBetween(q.x + q.w * 0.2, q.y, q.x + q.w * 0.4, q.y - 5 * u);
                 });
             }
             function lijar(q) { q.fuera = true; quitados += 1; scene.virutas(q.x, q.y, 3, 0xf5e6c4, 5); }
             function masCercano(p) { var o = null, d0 = Infinity; parches.forEach(function (q) { if (q.fuera) return; var d = Phaser.Math.Distance.Between(p.x, p.y, q.x, q.y); if (d < d0) { d0 = d; o = q; } }); return o; }
             dibujaCorteza();
-            var zona = { x: cx - gap - T - 30 * u, y: cy - L / 2, w: 2 * (gap + T + 30 * u), h: L }, total = L * 2.4;
-            this.fijarPaso('claves-lijar', function () { return { gesto: 'frotar', zona: zona, total: total, hecho: scene.frote ? scene.frote.hecho : 0, quitados: quitados }; });
-            await this.frotar(zona, total, function (k, p, tramo) {
+            var zona = { x: cx - gap - T - 30 * u, y: base - L, w: 2 * (gap + T + 30 * u), h: L }, total = L * 2.4;
+            this.fijarPaso('claves-lijar', function () { return { gesto: gL, zona: zona, total: total, hecho: scene.frote ? scene.frote.hecho : 0, quitados: quitados }; });
+            await this.trabajar(gL, zona, total, function (k, p, tramo) {
                 var hubo = false;
-                parches.forEach(function (q) { if (!q.fuera && Phaser.Math.Distance.Between(p.x, p.y, q.x, q.y) < 46 * u) { lijar(q); hubo = true; } });
-                while (quitados < Math.floor(k * parches.length)) { var q2 = masCercano(p); if (!q2) break; lijar(q2); hubo = true; }
+                if (gL === 'frotar') parches.forEach(function (q) { if (!q.fuera && Phaser.Math.Distance.Between(p.x, p.y, q.x, q.y) < 46 * u) { lijar(q); hubo = true; } });
+                while (quitados < Math.floor(k * parches.length + 1e-6)) { var q2 = masCercano(p); if (!q2) break; lijar(q2); hubo = true; }
                 if (hubo) dibujaCorteza();
                 if (tramo) {
                     Mus.lija();
@@ -894,7 +1069,7 @@
             });
             parches.forEach(function (q) { if (!q.fuera) lijar(q); });
             dibujaCorteza();
-            palos.forEach(function (s) { scene.brillo(s.x, s.y, L * 0.3); });
+            palos.forEach(function (s) { scene.brillo(s.x, cy, L * 0.3); });
             Mus.clave(0.6, true); U.sfx('recompensa');
 
             // 2 · ¡A chocar con la banda!
@@ -905,10 +1080,11 @@
                 sonar: function (vel) { alta = !alta; Mus.clave(vel, alta); },
                 animar: function () {
                     palos.forEach(function (s) {
-                        scene.tweens.killTweensOf(s); s.setAlpha(1).setPosition(s.casaX, cy).setAngle(s.casaAng);
-                        scene.tweens.add({ targets: s, x: s.casaX - s.lado * (gap - T / 2 - 2 * u), angle: -90 - s.lado * 3, duration: 60, yoyo: true, ease: 'Quad.easeIn' });
+                        scene.tweens.killTweensOf(s); s.setAlpha(1).setPosition(s.casaX, base).setAngle(s.casaAng);
+                        scene.tweens.add({ targets: s, x: s.casaX - s.lado * (gap - T / 2 - 2 * u), angle: -s.lado * 3, duration: 60, yoyo: true, ease: 'Quad.easeIn' });
                     });
-                    scene.brillo(cx, cy - L * 0.3, 60 * u);
+                    scene.brillo(cx, cy - L * 0.3, 60 * u); scene.onda(cx, cy - L * 0.2, 36 * u);
+                    U.estallido(scene, cx, cy - L * 0.2, { n: 6, dist: 60, tex: 'chispa', depth: 40, ms: 500, tam: 22 });
                 }
             };
             this.fijarPaso('claves-banda', function () { return { gesto: 'chocar', x: inst.x, y: inst.y, r: inst.r }; });
@@ -916,8 +1092,8 @@
             this.fijarPaso('', null);
             await U.esperar(this, 300);
             [corteza, sombra].forEach(function (o) { scene.tweens.add({ targets: o, alpha: 0, duration: 300, onComplete: function () { o.destroy(); } }); });
-            palos.forEach(function (s) { scene.tweens.killTweensOf(s); s.setAlpha(1).setPosition(s.casaX, cy).setAngle(s.casaAng); });
-            await this.aLaTarima('claves', 'clave', palos, { x: cx, y: m.mesaY - 4 * u }, L, 2 * gap + 2 * T);
+            palos.forEach(function (s) { scene.tweens.killTweensOf(s); s.setAlpha(1).setPosition(s.casaX, base).setAngle(s.casaAng); });
+            await this.aLaTarima('claves', 'clave', palos, { x: cx, y: base }, L, 2 * gap + 2 * T);
         },
 
         /* ── Desfile final (nivel 4) ──────────────────────────────────
@@ -962,7 +1138,7 @@
                     else cont.setScale(e);
                     cont.x = d.x + (pz.clave === 'guacha' ? Math.sin(s * 90) * 4 * u * g : 0);
                     if (pz.clave === 'maracas') pz.hijos.forEach(function (o, i) { o.angle = (i ? -1 : 1) * 18 * g; });
-                    if (pz.clave === 'claves') pz.hijos.forEach(function (o) { o.x = o.x0 * (1 - 0.4 * g); });
+                    if (pz.clave === 'claves') pz.hijos.forEach(function (o) { o.x = o.x0 * (1 - 0.4 * g); o.angle = o.lado * 4 * (1 - g) - o.lado * 3 * g; });
                 });
             };
 
@@ -1036,15 +1212,13 @@
             var hijos = cont.list.slice();
             hijos.forEach(function (o) { o.x0 = o.x; });
             if (k === 'maracas') {
-                var e = alto / 268;   // la maraca armada mide 268e (totumo de radio 78e + mango)
-                hijos.forEach(function (o) { o.x0 = (o.x < 0 ? -1 : 1) * 82 * e; });
-                izq = -162 * e; der = 162 * e;
-            } else if (k === 'guacha') {
-                var T = alto * 0.3, s = 1.15 * alto / 384;   // caña de grosor T y trinche a la derecha (escala 1,15u, u ≈ L/384)
-                izq = -T / 2; der = -T * 0.3 + 180 * s;
-            }
+                var sd = hz.sepD || alto * 0.18;   // los totumos casi se tocan
+                hijos.forEach(function (o) { o.x0 = (o.x < 0 ? -1 : 1) * sd; });
+                izq = -(sd + 73 * alto / 471); der = -izq;
+            } else if (k === 'guacha' && hz.izq !== undefined) { izq = hz.izq; der = hz.der; }
             var pz = { hz: hz, clave: k, capa: hz.capa, alto: alto, izq: izq, der: der, hijos: hijos, g: 0, x: 0, y: 0, r: 0, d: null };
-            pz.animar = function () { pz.g = 1; };
+            var scene = this;
+            pz.animar = function () { pz.g = 1; scene.onda(pz.x, pz.y, pz.r * 0.6); if (hz.vibrar) hz.vibrar(); };
             pz.sonar = function (vel) {
                 if (k === 'tambor') Mus.tambor(vel, 0.8, false);
                 else if (k === 'maracas') Mus.maraca(vel, v.semilla.f * (0.95 + Math.random() * 0.1));
@@ -1111,35 +1285,36 @@
             var scene = this, m = this.m(), u = m.u, v = this.v, cx = m.cx, piso = m.mesaY;
             var arma = {
                 tambor: function () {
-                    var esc = m.escTambor, tam = scene.add.container(cx, m.tamborY).setDepth(10);
-                    var pintura = scene.add.graphics(), cuerdasG = scene.add.graphics(), franjas = franjasTambor(v), cuerdas = cuerdasTambor(CUERDA_Y1);
-                    franjas.forEach(function (f) { f.k = 1; }); pintaFranjasTambor(pintura, franjas, [], esc);
-                    cuerdas.forEach(function (c) { c.hecho = true; c.k = 1; }); dibujaCuerdasTambor(cuerdasG, cuerdas, esc, 0, CUERDA_Y1);
-                    tam.add([scene.add.image(0, (Arte.TAMBOR.h / 2 - Arte.TAMBOR.bocaY) * esc, Arte.tambor(scene, v)).setScale(esc), pintura,
-                        scene.add.image(0, 0, Arte.parche(scene, v.cuero)).setScale(esc * 0.97, esc * 0.9), cuerdasG]);
-                    return scene.aLaTarima('tambor', 'tambor', [tam], { x: cx, y: tam.y + 442 * esc }, 488 * esc, 420 * esc);
+                    var k = m.escTambor, s0 = k / Dis.F, tam = scene.add.container(cx, m.tamborY).setDepth(10);
+                    var parche = Dis.img(scene, 'tambor_parche', k, 'centro').setTint(v.cuero);
+                    tam.add([Dis.img(scene, 'tambor_completo', k, { x: 283.5, y: 76.25 }), parche]);
+                    return scene.aLaTarima('tambor', 'tambor', [tam], { x: cx, y: tam.y + TAMB.pie * k }, (TAMB.pie + 19.25) * k, TAMB.parche * k)
+                        .then(function () { scene.enTarima.tambor.vibrar = function () { scene.vibrar(parche, s0, 0.3); }; });
                 },
                 maracas: function () {
-                    var e = 1.3 * u, sep = Math.max(m.w * 0.12, 118 * e);
+                    var km = 0.8 * u, sep = Math.max(m.w * 0.12, 120 * km);
                     var tot = [-1, 1].map(function (lado) {
-                        var c = scene.add.container(cx + lado * sep, piso - 194 * e).setDepth(10), giro = scene.add.container(0, 0);
-                        giro.add([scene.add.image(0, -17 * e, Arte.totumo(scene, true)).setScale(e), scene.add.image(0, 119 * e, Arte.mango(scene, v)).setScale(e).setAngle(90)]);
+                        var c = scene.add.container(cx + lado * sep, piso - 382 * km).setDepth(10), giro = scene.add.container(0, 0);
+                        giro.add([Dis.img(scene, 'maraca_abierta', km, 'centro').setAngle(180), Dis.img(scene, 'maraca_palo', km, 'centro').setPosition(0, 227.25 * km)]);
                         c.add(giro);
                         return c;
                     });
-                    return scene.aLaTarima('maracas', 'maraca', tot, { x: cx, y: piso }, 268 * e, 2 * sep + 160 * e);
+                    return scene.aLaTarima('maracas', 'maraca', tot, { x: cx, y: piso }, 471 * km, 2 * sep + 146 * km).then(function () { scene.enTarima.maracas.sepD = 84 * km; });
                 },
                 guacha: function () {
-                    var L = Math.round(m.h * 0.5), T = L * 0.3, top = piso - L - 4 * u, cy = top + L / 2, s = 1.15 * u;
-                    var cana = scene.add.image(cx, cy, Arte.cana(scene)).setDisplaySize(L, T).setAngle(90).setDepth(10), rayas = scene.add.graphics().setDepth(11);
-                    for (var i = 0; i < 14; i++) rayaTallada(rayas, cx, top + L * (0.14 + 0.72 * i / 13), T * 0.62, u);
-                    var trinche = scene.add.image(cx - T * 0.3 + 85 * s, cy, Arte.trinche(scene)).setScale(s).setDepth(13);
-                    return scene.aLaTarima('guacha', 'guacha', [cana, rayas, trinche], { x: cx, y: piso - 4 * u }, L, T + 120 * u);
+                    var L = Math.round(m.h * 0.5), kg = L / 412, T = 82.5 * kg, ks = kg * 0.75, lado = v.lado, base = piso - 4 * u, xr = cx - 26 * kg * lado;
+                    var gu = Dis.guacharaca(scene, kg, lado); gu.img.setPosition(cx, base).setDepth(10);
+                    gu.revelar(gu.surcos.map(function () { return true; }));
+                    var trinche = Dis.img(scene, 'guacharaca_palo', ks, { x: 388, y: 132 }).setPosition(xr, base - L / 2).setDepth(13); trinche.scaleX *= lado;
+                    var ext = 26 * kg + 253.5 * ks;
+                    return scene.aLaTarima('guacha', 'guacha', [gu.img, trinche], { x: cx, y: base }, L, T + 258 * ks).then(function () {
+                        scene.enTarima.guacha.izq = lado === 1 ? -ext : -T / 2; scene.enTarima.guacha.der = lado === 1 ? T / 2 : ext;
+                    });
                 },
                 claves: function () {
-                    var L = Math.round(m.h * 0.46), e = L / 230, T = 34 * e, cy = piso - L / 2 - 4 * u, gap = T / 2 + 16 * u;
-                    var palos = [-1, 1].map(function (lado) { return scene.add.image(cx + lado * gap, cy, Arte.clave(scene, v)).setScale(e).setAngle(-90 + lado * 4).setDepth(10); });
-                    return scene.aLaTarima('claves', 'clave', palos, { x: cx, y: piso - 4 * u }, L, 2 * gap + 2 * T);
+                    var L = Math.round(m.h * 0.48), kc = L / 436.5, T = 38 * kc, base = piso - 4 * u, gap = T / 2 + 18 * u;
+                    var palos = [-1, 1].map(function (lado, i) { var s = Dis.img(scene, i ? 'clave2' : 'clave1', kc, 'base').setPosition(cx + lado * gap, base).setAngle(lado * 4).setDepth(10); s.lado = lado; return s; });
+                    return scene.aLaTarima('claves', 'clave', palos, { x: cx, y: base }, L, 2 * gap + 2 * T);
                 }
             };
             await Promise.all(v.orden.map(function (k) { return arma[k](); }));
@@ -1250,15 +1425,14 @@
 
         /** Atajo de prueba (?prueba=banda): un tambor ya construido sobre el banco y el tramo de la banda. */
         pruebaBanda: async function () {
-            var scene = this, m = this.m(), u = m.u, esc = m.escTambor, v = this.v;
+            var scene = this, m = this.m(), u = m.u, k = m.escTambor, s0 = k / Dis.F, v = this.v;
             var tam = this.add.container(m.cx, m.tamborY).setDepth(10);
-            tam.add(this.add.image(0, (Arte.TAMBOR.h / 2 - Arte.TAMBOR.bocaY) * esc, Arte.tambor(this, v)).setScale(esc));
-            var parche = this.add.image(0, 0, Arte.parche(this, v.cuero)).setScale(esc * 0.97, esc * 0.9);
-            tam.add(parche);
+            var parche = Dis.img(this, 'tambor_parche', k, 'centro').setTint(v.cuero);
+            tam.add([Dis.img(this, 'tambor_completo', k, { x: 283.5, y: 76.25 }), parche]);
             await this.tocarConBanda({
-                x: tam.x, y: tam.y + 30 * esc, r: 150 * u, gesto: 'golpe', capa: 'tambor',
+                x: tam.x, y: tam.y + 40 * k, r: 135 * u, gesto: 'golpe', capa: 'tambor',
                 sonar: function (vel) { Mus.tambor(vel, 0.8, false); },
-                animar: function () { scene.tweens.killTweensOf(parche); parche.setScale(esc * 0.97, esc * 0.9); scene.tweens.add({ targets: parche, scaleY: esc * 0.8, duration: 60, yoyo: true }); }
+                animar: function () { scene.vibrar(parche, s0, 0.3); scene.onda(tam.x, tam.y, 70 * u); }
             });
             this.tweens.add({ targets: tam, alpha: 0, duration: 400, onComplete: function () { tam.destroy(); } });
             await U.esperar(this, 450);
@@ -1321,11 +1495,13 @@
         demo: async function () {
             var scene = this, m = this.m(), ctx = this.ctx, t = ctx.textos || {}, u = m.u;
             this.modo = 'demo';
-            var esc = m.escTambor, v = this.v;
+            var esc = m.escTambor, s0 = esc / Dis.F, v = this.v;
             var tam = this.add.container(m.cx, m.tamborY).setDepth(10).setAlpha(0);
-            tam.add([this.add.image(0, (Arte.TAMBOR.h / 2 - Arte.TAMBOR.bocaY) * esc, Arte.tambor(this, v)).setScale(esc)]);
-            var parche = this.add.image(0, 0, Arte.parche(this, v.cuero)).setScale(esc * 0.95).setAlpha(0); tam.add(parche);
-            var cuero = this.add.image(m.lado.x, m.lado.y, Arte.parche(this, v.cuero)).setScale(m.lado.esc).setDepth(12);
+            var abierto = Dis.img(this, 'tambor_abierto', esc, { x: 268, y: 88 });
+            var completo = Dis.img(this, 'tambor_completo', esc, { x: 283.5, y: 76.25 }).setVisible(false);
+            var parche = Dis.img(this, 'tambor_parche', esc, 'centro').setTint(v.cuero).setAlpha(0);
+            tam.add([abierto, completo, parche]);
+            var cuero = Dis.img(this, 'tambor_parche', m.lado.esc, 'centro').setPosition(m.lado.x, m.lado.y).setDepth(12).setTint(v.cuero);
             var limpiar = function () { ctx.quitarMano(); [tam, cuero].forEach(function (o) { if (!o.active) return; scene.tweens.add({ targets: o, alpha: 0, duration: 300, onComplete: function () { o.destroy(); } }); }); scene.modo = ''; };
             // Demo corta (el primer toque del niño debe llegar en menos de 8 s): poner el cuero y golpear una vez.
             this.tweens.add({ targets: tam, alpha: 1, duration: 300 });
@@ -1333,9 +1509,9 @@
             await U.esperar(this, 350);
             if (!ctx.vivo() || !ctx.enDemo()) return limpiar();
             await ctx.mano({ punto: { x: cuero.x, y: cuero.y }, holdMs: 300, arrastre: { dx: tam.x - cuero.x, dy: tam.y - cuero.y, durMs: 1000, soltarEnDestino: true }, onDuranteArrastre: function () { scene.tweens.add({ targets: cuero, x: tam.x, y: tam.y, duration: 1000, ease: 'Sine.easeInOut' }); } });
-            cuero.destroy(); parche.setAlpha(1); U.sfx('pop'); Mus.tambor(0.6, 0.3, false);
+            cuero.destroy(); abierto.setVisible(false); if (Dis.hay(scene, 'tambor_completo')) completo.setVisible(true); parche.setAlpha(1); U.sfx('pop'); Mus.tambor(0.6, 0.3, false);
             if (!ctx.vivo() || !ctx.enDemo()) return limpiar();
-            await ctx.mano({ punto: { x: tam.x, y: tam.y }, holdMs: 400, onPresionar: function () { Mus.tambor(1, 0.8, false); scene.tweens.add({ targets: parche, scaleY: esc * 0.8, duration: 60, yoyo: true }); scene.notas(tam.x, tam.y, 4); } });
+            await ctx.mano({ punto: { x: tam.x, y: tam.y }, holdMs: 400, onPresionar: function () { Mus.tambor(1, 0.8, false); scene.vibrar(parche, s0, 0.3); scene.onda(tam.x, tam.y, 60 * u); scene.notas(tam.x, tam.y, 4); } });
             if (ctx.vivo() && ctx.enDemo()) await ctx.decir({ voz: 'zoe', texto: t.demostracionFin || '¡Ahora te toca a ti!' }, { minMs: 900 });
             limpiar();
             await U.esperar(this, 350);

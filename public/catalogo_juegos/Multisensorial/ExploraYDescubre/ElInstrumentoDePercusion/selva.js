@@ -6,7 +6,8 @@
  *   2 Golpear  golpea el parche (arrastrar baquetas | tocar con la mano | tocar el tambor y el eco de un animal).
  *   3 Banda    separa los instrumentos que se golpean de los que se soplan (arrastrar a la caja | tocar y elegir caja | tocar solo los que se golpean).
  *   4 Hipótesis dos pistas y cinco tarjetas: escanea la que cumple ambas (arrastrar al escáner | tocar) y aparece el tambor.
- * Cada partida sortea paleta, lado de las herramientas, gesto de cada paso, animales e instrumentos.
+ * Cada partida sortea lado de las herramientas, gesto de cada paso, animales, instrumentos (cuáles y cuántos), orden de tornillos,
+ * golpes, rondas del eco y tarjetas de la hipótesis. El escenario y las piezas son los SVG del diseñador (img/diseno); si no cargan, queda el arte procedural.
  * Sin castigo: todo toque responde. Parámetros de prueba: ?pal=&lado=&v1=&v2=&v3=&v4=
  */
 (function (global) {
@@ -36,11 +37,19 @@
     var COLOR_ANIMAL = { mono: 0x8a5a33, tigre: 0xffa94d, elefante: 0xced4da, loro: 0x40c057 };
 
     var escena = {
+        preload: function () { Arte.cargar(this); },
+
         create: function () {
             var scene = this, Q = {};
+            this.dis = Arte.listo(this);
             try { var qs = new URLSearchParams(global.location.search); ['pal', 'lado', 'v1', 'v2', 'v3', 'v4'].forEach(function (k) { if (qs.get(k) !== null) Q[k] = qs.get(k); }); } catch (e) { /* sin parámetros */ }
             this.Q = Q;
-            var golpe = ['tambor'].concat(barajar(Arte.GOLPE.filter(function (x) { return x !== 'tambor'; })).slice(0, 2));
+            // Instrumentos de golpe: el tambor + 2 o 3 más (con preferencia por los del diseño); de soplo, 3.
+            var otros = Arte.GOLPE.filter(function (x) { return x !== 'tambor'; });
+            var golpe = ['tambor'].concat(barajar(otros).slice(0, 2 + Math.floor(Math.random() * 2)));
+            var palos = barajar(['sel_palillo1', 'sel_palillo2']); palos.push(azar(palos));
+            // Tarjetas de la hipótesis: tambor y trompeta siempre; 2 o 3 de las otras.
+            var cartas = ['tambor', 'trompeta'].concat(barajar(['pelota', 'perfume', 'helado']).slice(0, 2 + Math.floor(Math.random() * 2)));
             this.v = {
                 pal: Arte.PALETAS.filter(function (p) { return p.id === Q.pal; })[0] || azar(Arte.PALETAS),
                 lado: Q.lado === 'der' || Q.lado === 'izq' ? Q.lado : azar(['izq', 'der']),
@@ -49,13 +58,16 @@
                 v3: opcion(Q.v3, ['arrastrar', 'caja', 'soplo']),
                 v4: opcion(Q.v4, ['escaner', 'tocar']),
                 animales: barajar(Arte.ANIMALES).slice(0, 2),
-                cartas: barajar(Arte.CARTAS),
+                cartas: barajar(cartas),
+                palos: palos,
+                cajasInv: Math.random() < 0.5,   // la caja de golpes a la derecha o a la izquierda
                 instr: barajar(golpe.concat(barajar(Arte.SOPLO)))
             };
-            this.T = { piel: true, aro: true, tension: 1 };
+            this.T = { piel: true, aro: true, tension: 1, tornillos: false };
             this.modo = ''; this.paso = ''; this.objetivoFn = null; this.slots = []; this.medallas = []; this.bailarines = []; this.aciertos = 0;
             this.deco = []; this.animales = []; this.luciernagas = [];
-            this.fondo = this.add.image(0, 0, Arte.fondo(this, this.scale.width, this.scale.height, this.v)).setOrigin(0).setDepth(0);
+            this.fondo = this.dis ? Arte.fondoDis(this, this.scale.width, this.scale.height)
+                : this.add.image(0, 0, Arte.fondo(this, this.scale.width, this.scale.height, this.v)).setOrigin(0).setDepth(0);
             this.flash = this.add.rectangle(0, 0, this.scale.width, this.scale.height, 0xffffff, 0).setOrigin(0).setDepth(35);
             for (var q = 0; q < 4; q++) {
                 var sl = this.add.container(0, 0).setDepth(34), sg = this.add.graphics();
@@ -76,20 +88,27 @@
         },
 
         m: function () {
-            var w = this.scale.width, h = this.scale.height, G = Arte.geometria(w, h), u = G.u, izq = this.v.lado === 'izq', ts = u * 1.25, dY = h * 0.66;
-            return {
-                w: w, h: h, u: u, G: G, ts: ts, cx: w * 0.5, dY: dY, dir: izq ? 1 : -1,
-                boca: { x: w * 0.5, y: dY - 30 * ts },
-                tx: (izq ? [0.15, 0.28] : [0.85, 0.72]).map(function (f) { return f * w; }), ty: h * 0.8,
-                ax: (izq ? [0.68, 0.79] : [0.32, 0.21]).map(function (f) { return f * w; }), ay: h * 0.64
+            var w = this.scale.width, h = this.scale.height, G = Arte.geometria(w, h), u = G.u, izq = this.v.lado === 'izq', dis = this.dis, k = G.k;
+            var ts = dis ? 330 * k / Arte.TAM.ancho : u * 1.25, dY = dis ? G.oy + 588 * k : h * 0.66, cx = w * 0.5, dir = izq ? 1 : -1;
+            var boca = { x: cx, y: dis ? dY + Arte.TAM.boca[1] * ts : dY - 30 * ts };
+            var m = {
+                w: w, h: h, u: u, k: k, G: G, ts: ts, cx: cx, dY: dY, dir: dir, dis: dis, boca: boca,
+                tx: (izq ? [0.15, 0.28] : [0.85, 0.72]).map(function (f) { return f * w; }), ty: h * (dis ? 0.83 : 0.8),
+                ax: (dis ? (izq ? [0.73, 0.86] : [0.27, 0.14]) : (izq ? [0.68, 0.79] : [0.32, 0.21])).map(function (f) { return f * w; }), ay: h * 0.64,
+                pw: (dis ? 190 : 95) * ts, pr: (dis ? 200 : 115) * ts, pd: (dis ? 230 : 130) * ts, pp: (dis ? 170 : 140) * ts,
+                ondaW: (dis ? 395 : 190) * ts, ondaH: (dis ? 55 : 54) * ts, bq: 0.5 * k
             };
+            m.torn = (dis ? Arte.TORNILLOS_DIS : Arte.TORNILLOS).map(function (p) { return { x: cx + p[0] * ts, y: dY + p[1] * ts }; });
+            m.llave = { x: cx - dir * (dis ? 250 : 150) * ts, y: dis ? dY - 60 * ts : dY + 20 * ts };
+            return m;
         },
 
         /* ── Escenario: tambor, animales y luciérnagas ─────────── */
 
         crearEscenario: function () {
             var scene = this, m = this.m(), T = this.T;
-            this.tamC = Arte.pieza(this, function (g) { Arte.tambor(g, T); }, 10);
+            this.tamC = Arte.pieza(this, function (g, c) { if (scene.dis) Arte.tamborDis(scene, c); else Arte.tambor(g, T); }, 10);
+            if (this.dis) { Arte.tamborDibujar(this.tamC, T); this.respirar(this.tamC.cuerpo, 0.02, 1700); }
             this.animales = this.v.animales.map(function (id, i) {
                 var a = Arte.pieza(scene, function (g) {
                     g.fillStyle(0x000000, 0.16); g.fillEllipse(0, 92, 90, 14);
@@ -101,16 +120,24 @@
                 return a;
             });
             for (var i = 0; i < 10; i++) {
-                var d = this.add.circle(Math.random() * m.w, m.h * (0.12 + Math.random() * 0.55), 2 + Math.random() * 2, 0xfff3a0, 0.6).setDepth(4);
+                var d;
+                if (this.dis) {   // notas musicales suaves que flotan (no hay luciérnagas en la sala)
+                    var sz = 18 + Math.random() * 14;
+                    d = this.add.image(Math.random() * m.w, m.h * (0.1 + Math.random() * 0.5), A().textura(this, 'nota', 64)).setDisplaySize(sz, sz).setDepth(4).setAlpha(0.4)
+                        .setTint([0xffd8a8, 0xffffff, 0xd0bfff, 0xffc9c9, 0xb2f2bb][i % 5]);
+                } else d = this.add.circle(Math.random() * m.w, m.h * (0.12 + Math.random() * 0.55), 2 + Math.random() * 2, 0xfff3a0, 0.6).setDepth(4);
                 d.fx = Math.random() * 6; d.vy = 4 + Math.random() * 8; this.luciernagas.push(d);
             }
         },
 
         ubicar: function () {
-            var m = this.m(), w = m.w, h = m.h, u = m.u, old = this.fondo.texture.key, scene = this;
-            var nueva = Arte.fondo(this, Math.round(w), Math.round(h), this.v);
-            if (nueva !== old) { this.fondo.setTexture(nueva); if (this.textures.exists(old)) this.textures.remove(old); }
-            this.fondo.setDisplaySize(w, h);
+            var m = this.m(), w = m.w, h = m.h, u = m.u, scene = this;
+            if (this.dis) Arte.ubicarFondoDis(this.fondo, w, h);
+            else {
+                var old = this.fondo.texture.key, nueva = Arte.fondo(this, Math.round(w), Math.round(h), this.v);
+                if (nueva !== old) { this.fondo.setTexture(nueva); if (this.textures.exists(old)) this.textures.remove(old); }
+                this.fondo.setDisplaySize(w, h);
+            }
             this.flash.setSize(w, h);
             var tEst = Math.max(28, Math.min(38, Math.round(h * 0.05))), gap = Math.max(62, 66 * u), sy = 23 + tEst + 12 + 30;
             this.slots.forEach(function (sl, i) { sl.setPosition(w / 2 + (i - 1.5) * gap, sy); });
@@ -120,18 +147,41 @@
             this.animales.forEach(function (a, i) { if (a && a.active) { a.setPosition(m.ax[i], m.ay).setScale(u); a.baseY = m.ay; } });
         },
 
+        /** Respiración suave: escala ±`amp` en bucle (se detiene si el objeto se destruye). */
+        respirar: function (o, amp, ms) {
+            var tw = this.tweens.add({ targets: o, scaleX: 1 + amp, scaleY: 1 + amp, duration: ms * (0.85 + Math.random() * 0.3), yoyo: true, repeat: -1, ease: 'Sine.easeInOut', delay: Math.random() * 600 });
+            o.once('destroy', function () { if (tw && tw.stop) tw.stop(); });
+        },
+
+        /** Un instrumento suena: se aplasta, suelta notas (golpe) o aros de aire (soplo). */
+        reaccionar: function (o) {
+            if (!o || !o.active) return;
+            var scene = this, u = this.m().u, im = o.im, soplo = o.tipo === 'soplo';
+            if (im && im.active) { var b = o.imBase || (o.imBase = im.scaleX); this.tweens.add({ targets: im, scaleX: { from: b * 1.2, to: b }, scaleY: { from: b * 0.8, to: b }, duration: 320, ease: 'Back.easeOut' }); }
+            this.tweens.add({ targets: o, angle: { from: -7, to: 7 }, duration: 80, yoyo: true, repeat: 1, onComplete: function () { o.setAngle(0); } });
+            if (soplo) {
+                for (var k = 0; k < 3; k++) {
+                    var r = this.add.ellipse(o.x + 30 * u, o.y - 10 * u, 26 * u, 40 * u).setStrokeStyle(3 * u, 0x74c0fc, 0.9).setDepth(46);
+                    (function (r, k) { scene.tweens.add({ targets: r, x: r.x + 60 * u, scaleX: 2.4, scaleY: 1.6, alpha: 0, duration: 650, delay: k * 140, onComplete: function () { r.destroy(); } }); })(r, k);
+                }
+            } else U.notas(this, o.x, o.y - 40 * u, 3);
+        },
+
         update: function (time, delta) {
             var dt = Math.min(delta || 16, 50) / 1000, s = time / 1000, m = this.m();
+            var dis = this.dis;
             this.luciernagas.forEach(function (d) {
-                d.y -= d.vy * dt; d.x += Math.sin(s * 0.7 + d.fx) * 8 * dt; d.setAlpha(0.35 + 0.35 * Math.sin(s * 2 + d.fx));
-                if (d.y < m.h * 0.08) { d.y = m.h * 0.7; d.x = Math.random() * m.w; }
+                d.y -= d.vy * dt; d.x += Math.sin(s * 0.7 + d.fx) * 8 * dt; d.setAlpha((dis ? 0.2 : 0.35) + (dis ? 0.25 : 0.35) * Math.sin(s * 2 + d.fx));
+                if (dis) d.setAngle(Math.sin(s + d.fx) * 14);
+                if (d.y < m.h * 0.08) { d.y = m.h * (dis ? 0.6 : 0.7); d.x = Math.random() * m.w; }
             });
             this.bailarines.forEach(function (b) { if (b.pj) b.pj.ubicar(b.x * m.w, b.y * m.h - b.alto / 2); });
         },
 
         dibujarTambor: function () {
             if (!this.tamC || !this.tamC.active) return;
-            this.tamC.g.clear(); Arte.tambor(this.tamC.g, this.T);
+            if (this.dis) Arte.tamborDibujar(this.tamC, this.T);
+            else { this.tamC.g.clear(); Arte.tambor(this.tamC.g, this.T); }
         },
 
         /** Vibración del parche + ondas + notas; los animales bailan. `borde` 0..1: 0 = centro. */
@@ -140,7 +190,7 @@
             S.tambor(this.T.tension, borde || 0, vel == null ? 1 : vel);
             if (!this.tamC.escalando) this.tweens.add({ targets: this.tamC, scaleY: ts * 0.93, scaleX: ts * 1.03, duration: 70, yoyo: true, ease: 'Sine.easeOut', onComplete: function () { if (!scene.tamC.escalando) scene.tamC.setScale(ts); } });
             for (var k = 0; k < 2; k++) {
-                var r = this.add.ellipse(m.boca.x, m.boca.y, 190 * ts, 54 * ts).setStrokeStyle(5 * u, k ? 0xffffff : 0xffd43b, 0.9).setDepth(13);
+                var r = this.add.ellipse(m.boca.x, m.boca.y, m.ondaW, m.ondaH).setStrokeStyle(5 * u, k ? 0xffffff : 0xffd43b, 0.9).setDepth(13);
                 (function (r, k) { scene.tweens.add({ targets: r, scaleX: 1.7, scaleY: 2.2, alpha: 0, duration: 650, delay: k * 120, onComplete: function () { r.destroy(); } }); })(r, k);
             }
             U.estallido(this, m.boca.x, m.boca.y - 20 * ts, { n: 4, dist: 70 * u, tex: 'estrella', depth: 45, sinTinte: true, ms: 800, tam: 20 });
@@ -357,7 +407,7 @@
         parche: async function () {
             var scene = this, m = this.m(), u = m.u, ts = m.ts, T = this.T, modo = this.v.v1, boca = { x: m.boca.x, y: m.boca.y };
             this.modo = 'parche';
-            T.piel = modo !== 'piel'; T.aro = modo !== 'piel'; T.tension = 0.2; this.dibujarTambor();
+            T.piel = modo !== 'piel'; T.aro = modo !== 'piel'; T.tension = 0.2; T.tornillos = true; this.dibujarTambor();
             this.decirSuelto({ voz: 'zoe', texto: 'Este tambor está flojo y no suena bien. ¡Vamos a prepararlo!' });
             await U.esperar(this, 1500);
             if (!this.ctx.vivo()) return;
@@ -365,15 +415,20 @@
                 this.decirSuelto({ voz: 'zeus', texto: '¡Al tambor le faltan la piel y el aro! Llévalos a su boca.' });
                 var marca = this.pieza(function (g) { Arte.marca(g); }, boca.x, boca.y, ts * 2.6, 11); marca.setAlpha(0.7);
                 this.tweens.add({ targets: marca, alpha: 0.3, duration: 700, yoyo: true, repeat: -1 });
-                var piel = this.pieza(function (g) { Arte.piel(g); }, m.tx[0], m.ty, 0.01, 12), aro = this.pieza(function (g) { Arte.aro(g); }, m.tx[1], m.ty, 0.01, 12);
+                var dis = this.dis, lugar = {}, ord = barajar([0, 1]);   // piel y aro cambian de sitio en la bandeja
+                var piel = this.pieza(function (g, c) { if (dis) lugar.piel = Arte.piezaDis(c, 'sel_piel', 'piel'); else Arte.piel(g); }, m.tx[ord[0]], m.ty, 0.01, 12);
+                var aro = this.pieza(function (g, c) { if (dis) lugar.aro = Arte.piezaDis(c, 'sel_aros', 'aros'); else Arte.aro(g); }, m.tx[ord[1]], m.ty, 0.01, 12);
                 piel.tipo = 'piel'; aro.tipo = 'aro';
-                var piezas = [piel, aro];
-                piezas.forEach(function (o, i) { o.rad = 85 * u; o.prof = 12; o.casa = { x: o.x, y: o.y }; scene.aparecer(o, u * 1.1, 120 * i); });
+                var piezas = barajar([piel, aro]), esc = dis ? ts * 0.42 : u * 1.1;
+                piezas.forEach(function (o, i) { o.rad = (dis ? 95 : 85) * u; o.prof = 12; o.casa = { x: o.x, y: o.y }; scene.aparecer(o, esc, 120 * i); });
                 this.fijarPaso('piel', function () { var o = piezas.filter(function (q) { return !q.hecho; })[0]; return o ? { desde: { x: o.x, y: o.y }, hasta: boca } : null; });
                 await U.esperar(this, 500);
-                await this.soltarEn(piezas, boca, 140 * ts, function (o) {
+                await this.soltarEn(piezas, boca, m.pp, function (o) {
                     S.piel();
-                    return U.tween(scene, { targets: o, x: boca.x, y: boca.y, scale: ts * (o.tipo === 'piel' ? 1.3 : 1.35), duration: 380, ease: 'Sine.easeInOut' }).then(function () {
+                    // Con el arte del diseño la pieza viaja a su sitio exacto sobre el tambor abierto (misma escala que el tambor).
+                    var lg = o.tipo === 'piel' ? lugar.piel : lugar.aro;
+                    var meta = dis ? { x: scene.tamC.x + lg.x * ts, y: scene.tamC.y + lg.y * ts, scale: ts } : { x: boca.x, y: boca.y, scale: ts * (o.tipo === 'piel' ? 1.3 : 1.35) };
+                    return U.tween(scene, { targets: o, x: meta.x, y: meta.y, scale: meta.scale, duration: 380, ease: 'Sine.easeInOut' }).then(function () {
                         if (o.tipo === 'piel') T.piel = true; else T.aro = true;
                         scene.dibujarTambor(); o.destroy(); scene.brillo(boca.x, boca.y, 70 * u);
                     });
@@ -383,7 +438,7 @@
             }
             if (modo !== 'llave') {
                 this.decirSuelto({ voz: 'zeus', texto: modo === 'piel' ? '¡Ahora aprieta los cuatro tornillos del aro!' : '¡El parche está flojo! Aprieta los cuatro tornillos del aro.' });
-                var objs = Arte.TORNILLOS.map(function (p) { return { x: m.cx + p[0] * ts, y: m.dY + p[1] * ts, r: 38 * u, uno: true }; });
+                var objs = barajar(m.torn.map(function (p) { return { x: p.x, y: p.y, r: (m.dis ? 44 : 38) * u, uno: true }; }));   // orden de la pista al azar
                 var halos = objs.map(function (o) {
                     var h = scene.pieza(function (g) { Arte.marca(g); }, o.x, o.y, u * 0.55, 14);
                     scene.tweens.add({ targets: h, alpha: 0.3, duration: 600, yoyo: true, repeat: -1 }); return h;
@@ -396,11 +451,11 @@
                 }, 700);
             } else {
                 this.decirSuelto({ voz: 'zeus', texto: '¡El parche está flojo! Gira la llave para estirarlo.' });
-                var lx = m.cx - m.dir * 150 * ts, ly = m.dY + 20 * ts, ll = this.pieza(function (g) { Arte.llave(g); }, lx, ly, 0.01, 12), ult = 0;
+                var lx = m.llave.x, ly = m.llave.y, ll = this.pieza(function (g) { Arte.llave(g); }, lx, ly, 0.01, 12), ult = 0;
                 this.aparecer(ll, u * 1.2, 100);
                 this.fijarPaso('llave', function () { return { desde: { x: lx - 56 * u, y: ly }, hasta: { x: lx + 56 * u, y: ly } }; });
                 await U.esperar(this, 500);
-                await this.girar({ x: lx, y: ly }, 56 * u, Math.PI * 2 * 1.2, function (k, p, tramo) {
+                await this.girar({ x: lx, y: ly }, 56 * u, Math.PI * 2 * (1 + Math.random() * 0.4), function (k, p, tramo) {
                     ll.setAngle(Math.atan2(p.y - ly, p.x - lx) * 180 / Math.PI + 90);
                     if (k - ult > 0.04 || k >= 1) { ult = k; T.tension = 0.2 + 0.8 * k; scene.dibujarTambor(); }
                     if (tramo) { S.tensar(k); scene.brillo(lx, ly, 36 * u); }
@@ -408,7 +463,7 @@
                 this.quitar(ll);
             }
             if (!this.ctx.vivo()) return;
-            T.tension = 1; this.dibujarTambor(); this.golpe(0, 1); this.brillo(boca.x, boca.y, 100 * u);
+            T.tension = 1; T.tornillos = false; this.dibujarTambor(); this.golpe(0, 1); this.brillo(boca.x, boca.y, 100 * u);
             await U.esperar(this, 1100);
         },
 
@@ -416,35 +471,38 @@
 
         golpear: async function () {
             var scene = this, m = this.m(), u = m.u, ts = m.ts, T = this.T, modo = this.v.v2;
-            this.modo = 'golpear'; T.tension = 1; this.dibujarTambor();
-            var parche = { x: m.boca.x, y: m.boca.y, r: 115 * ts };
+            this.modo = 'golpear'; T.tension = 1; T.tornillos = false; this.dibujarTambor();
+            var parche = { x: m.boca.x, y: m.boca.y, r: m.pr };
             this.decirSuelto({ voz: 'zoe', texto: '¡Ahora sí! Vamos a ver qué hace el tambor cuando lo golpeamos.' });
             await U.esperar(this, 1600);
             if (!this.ctx.vivo()) return;
-            function bordeDe(x) { return lim(Math.abs(x - parche.x) / (95 * ts), 0, 1); }
+            function bordeDe(x) { return lim(Math.abs(x - parche.x) / m.pw, 0, 1); }
             if (modo === 'baquetas') {
                 this.decirSuelto({ voz: 'zeus', texto: '¡Toma una baqueta y golpea el parche!' });
-                var xs = [m.tx[0], (m.tx[0] + m.tx[1]) / 2, m.tx[1]], golpes = 0;
+                var xs = barajar([m.tx[0], (m.tx[0] + m.tx[1]) / 2, m.tx[1]]), golpes = 0, meta = 3 + Math.floor(Math.random() * 2), dis = this.dis;
+                var sb = dis ? m.bq : u * 1.3, yb = dis ? m.ty + 10 * m.k : m.ty;   // con el diseño el origen de la baqueta es su bola
                 var bqs = xs.map(function (x, i) {
-                    var b = scene.pieza(function (g) { Arte.baqueta(g); }, x, m.ty, 0.01, 12);
-                    b.rad = 70 * u; b.prof = 12; b.casa = { x: x, y: m.ty }; scene.aparecer(b, u * 1.3, 100 * i); return b;
+                    var b = scene.pieza(function (g, c) { if (dis) Arte.baquetaDis(c, scene.v.palos[i]); else Arte.baqueta(g); }, x, yb, 0.01, 12);
+                    b.rad = 70 * u; b.prof = 12; b.casa = { x: x, y: yb }; b.inc = dis ? (x < m.cx ? -14 : 14) : 0; b.sb = sb;
+                    scene.tweens.add({ targets: b, scale: sb, angle: b.inc, duration: 450, delay: 100 * i, ease: 'Back.easeOut' }); return b;
                 });
                 this.fijarPaso('baquetas', function () { var o = bqs.filter(function (q) { return !q.hecho; })[0]; return o ? { desde: { x: o.x, y: o.y }, hasta: { x: parche.x, y: parche.y } } : null; });
                 await U.esperar(this, 500);
-                await this.arrastrarA(bqs, [{ x: parche.x, y: parche.y, r: 130 * ts }], function (o) {
+                await this.arrastrarA(bqs, [{ x: parche.x, y: parche.y, r: m.pd }], function (o) {
                     golpes += 1;
-                    var b = bordeDe(o.x);
-                    o.setPosition(lim(o.x, parche.x - 90 * ts, parche.x + 90 * ts), parche.y + 30 * ts);
-                    scene.tweens.add({ targets: o, angle: { from: -14, to: 10 }, duration: 90, yoyo: true, onComplete: function () { o.setAngle(0); } });
-                    scene.golpe(b, 1);
-                    return U.esperar(scene, 450).then(function () { return golpes >= 3; });
+                    var b = bordeDe(o.x), hy = parche.y + (dis ? 10 : 30) * ts;
+                    o.setPosition(lim(o.x, parche.x - m.pw * 0.95, parche.x + m.pw * 0.95), hy - (dis ? 26 * m.k : 0));
+                    if (dis) scene.tweens.add({ targets: o, y: hy, angle: o.inc * 0.2, duration: 70, yoyo: true, onComplete: function () { o.setAngle(o.inc); } });
+                    else scene.tweens.add({ targets: o, angle: { from: -14, to: 10 }, duration: 90, yoyo: true, onComplete: function () { o.setAngle(0); } });
+                    scene.time.delayedCall(dis ? 60 : 0, function () { scene.golpe(b, 1); });
+                    return U.esperar(scene, 450).then(function () { return golpes >= meta; });
                 }, 1);
                 bqs.forEach(function (b) { scene.quitar(b); });
             } else if (modo === 'mano') {
                 this.decirSuelto({ voz: 'zeus', texto: '¡Golpea el parche con la mano! Toca el tambor.' });
                 this.fijarPaso('mano', function () { return { desde: { x: parche.x, y: parche.y }, hasta: { x: parche.x, y: parche.y } }; });
                 await U.esperar(this, 500);
-                await this.tocar([parche], 5, function (o, n, p) {
+                await this.tocar([parche], 4 + Math.floor(Math.random() * 3), function (o, n, p) {
                     var h = scene.pieza(function (g) { Arte.mano(g); }, p.x, p.y - 80 * u, u * 1.1, 45); h.setAngle(180).setAlpha(0.95);
                     scene.tweens.add({ targets: h, y: p.y - 18 * u, duration: 90, ease: 'Quad.easeIn', onComplete: function () { scene.tweens.add({ targets: h, alpha: 0, y: p.y - 60 * u, duration: 260, onComplete: function () { h.destroy(); } }); } });
                     scene.time.delayedCall(80, function () { scene.golpe(bordeDe(p.x), 1); });
@@ -454,13 +512,16 @@
                 this.decirSuelto({ voz: 'zeus', texto: '¡Toca el tambor y luego a tu amigo: él repite el sonido!' });
                 this.fijarPaso('eco', function () { return fase === 'tambor' ? { desde: { x: parche.x, y: parche.y }, hasta: { x: parche.x, y: parche.y } } : { desde: { x: animal.x, y: animal.y }, hasta: { x: animal.x, y: animal.y } }; });
                 await U.esperar(this, 500);
-                for (var r = 0; r < 3; r++) {
+                var rondas = 2 + Math.floor(Math.random() * 3);   // 2 a 4 golpes de eco
+                for (var r = 0; r < rondas; r++) {
+                    animal = azar(this.animales); ra.x = animal.x; ra.y = animal.y;   // responde uno de los dos amigos
+                    var vel = 0.5 + Math.random() * 0.5;
                     fase = 'tambor';
-                    await this.tocar([parche], 1, function (o, n, p) { scene.golpe(bordeDe(p.x), 1); }, 600);
+                    await this.tocar([parche], 1, function (o, n, p) { scene.golpe(bordeDe(p.x), vel); }, 600);
                     if (!this.ctx.vivo()) return;
-                    fase = 'animal'; ra.x = animal.x; ra.y = animal.y;
+                    fase = 'animal';
                     await this.tocar([ra], 1, function () {
-                        S.tambor(T.tension, 0.7, 0.6);
+                        S.tambor(T.tension, 0.7, vel * 0.7);
                         scene.tweens.add({ targets: animal, y: animal.baseY - 30 * u, duration: 160, yoyo: true, ease: 'Quad.easeOut' });
                         var e = scene.add.ellipse(animal.x, animal.y + 30 * u, 70 * u, 24 * u).setStrokeStyle(4 * u, 0xffffff, 0.9).setDepth(13);
                         scene.tweens.add({ targets: e, scaleX: 2.2, scaleY: 2.2, alpha: 0, duration: 600, onComplete: function () { e.destroy(); } });
@@ -484,24 +545,28 @@
             await U.esperar(this, 700);
             if (!this.ctx.vivo()) return;
             this.decirSuelto({ voz: 'zoe', texto: '¡Llegaron los instrumentos de la banda! Unos se golpean y otros se soplan.' });
-            var cajaY = m.h * 0.42, cajas = [];
-            var cG = this.pieza(function (g) { Arte.caja(g, 'golpe'); }, modo === 'soplo' ? m.w * 0.5 : m.w * 0.3, cajaY, 0.01, 11); cG.tipo = 'golpe'; cajas.push(cG);
-            if (modo !== 'soplo') { var cS = this.pieza(function (g) { Arte.caja(g, 'soplo'); }, m.w * 0.7, cajaY, 0.01, 11); cS.tipo = 'soplo'; cajas.push(cS); }
+            var cajaY = m.h * (m.dis ? 0.625 : 0.42), cajas = [], inv = v.cajasInv;   // con el diseño las cajas descansan sobre la mesa
+            var cG = this.pieza(function (g) { Arte.caja(g, 'golpe'); }, modo === 'soplo' ? m.w * 0.5 : m.w * (inv ? 0.7 : 0.3), cajaY, 0.01, 11); cG.tipo = 'golpe'; cajas.push(cG);
+            if (modo !== 'soplo') { var cS = this.pieza(function (g) { Arte.caja(g, 'soplo'); }, m.w * (inv ? 0.3 : 0.7), cajaY, 0.01, 11); cS.tipo = 'soplo'; cajas.push(cS); }
             cajas.forEach(function (c, i) { scene.aparecer(c, u * 1.2, 150 * i); deco.push(c); });
-            var ty = m.ty, cartas = v.instr.map(function (id, i) {
-                var x = m.w * (0.5 + (i - 2.5) * 0.14), c = scene.pieza(function (g) { Arte.tarjeta(g, id); }, x, -80, u * 0.95, 12);
+            var ty = m.ty, nTot = v.instr.length, sp = nTot > 6 ? 0.12 : 0.14, cartas = v.instr.map(function (id, i) {
+                var x = m.w * (0.5 + (i - (nTot - 1) / 2) * sp), c = scene.pieza(function (g, cc) { Arte.tarjeta(g, id, cc); }, x, -80, u * 0.95, 12);
+                if (c.ic) scene.respirar(c.ic, 0.02, 1500);
                 c.id = id; c.tipo = tipoDe(id); c.rad = 62 * u; c.prof = 12; c.casa = { x: x, y: ty };
                 scene.tweens.add({ targets: c, y: ty, duration: 600, delay: 150 * i, ease: 'Bounce.easeOut' });
                 deco.push(c); return c;
             });
             await U.esperar(this, 1500);
             if (!this.ctx.vivo()) return;
-            var colocadas = { golpe: 0, soplo: 0 }, total = modo === 'soplo' ? 3 : 6;
+            var colocadas = { golpe: 0, soplo: 0 }, nTipo = { golpe: 0, soplo: 0 };
+            cartas.forEach(function (c) { nTipo[c.tipo] += 1; });
+            var total = modo === 'soplo' ? nTipo.golpe : nTot;
             function meter(o, caja) {
                 var k = colocadas[caja.tipo]; colocadas[caja.tipo] += 1; o.hecho = true; o.dentro = true;
-                S.inst(o.id);
+                S.inst(o.id); scene.reaccionar(o);
                 o.setDepth(13);
-                return U.tween(scene, { targets: o, x: caja.x + (k - 1) * 46 * u, y: caja.y + 12 * u, scale: u * 0.5, duration: 400, ease: 'Sine.easeInOut' });
+                var paso = nTipo[caja.tipo] > 3 ? 36 : 46;
+                return U.tween(scene, { targets: o, x: caja.x + (k - (nTipo[caja.tipo] - 1) / 2) * paso * u, y: caja.y + 12 * u, scale: u * 0.5, duration: 400, ease: 'Sine.easeInOut' });
             }
             function sinCaja(o, caja) {
                 var frase = o.tipo === 'golpe' ? '¡Ese se golpea con baquetas! Va en la caja de los golpes.' : '¡Ese se sopla! Va en la caja del aire.';
@@ -529,7 +594,7 @@
                     if (d.carta) {
                         if (d.carta.hecho) return false;
                         if (sel && sel !== d.carta) scene.tweens.add({ targets: sel, scale: u * 0.95, duration: 120 });
-                        sel = d.carta; S.inst(sel.id); scene.tweens.add({ targets: sel, scale: u * 1.15, duration: 140, ease: 'Back.easeOut' }); marcar(); return false;
+                        sel = d.carta; S.inst(sel.id); scene.reaccionar(sel); scene.tweens.add({ targets: sel, scale: u * 1.15, duration: 140, ease: 'Back.easeOut' }); marcar(); return false;
                     }
                     if (!sel) { S.neutro(); scene.decirSuelto({ voz: 'zeus', texto: '¡Primero toca un instrumento!' }); return false; }
                     if (sel.tipo !== d.caja.tipo) { sinCaja(sel, d.caja); return false; }
@@ -544,7 +609,7 @@
                     var o = d.carta;
                     if (o.hecho) return false;
                     if (o.tipo === 'golpe') { d.bueno = false; return meter(o, cG).then(function () { return colocadas.golpe >= total; }); }
-                    S.inst(o.id); scene.negar(o, '¡Ese se sopla! Busca los que se golpean con baquetas.'); return false;
+                    S.inst(o.id); scene.reaccionar(o); scene.negar(o, '¡Ese se sopla! Busca los que se golpean con baquetas.'); return false;
                 });
             }
             if (!this.ctx.vivo()) return;
@@ -552,7 +617,7 @@
             await U.esperar(this, 400);
             var golpean = cartas.filter(function (c) { return c.tipo === 'golpe'; });
             for (var i = 0; i < golpean.length; i++) {
-                S.inst(golpean[i].id);
+                S.inst(golpean[i].id); this.reaccionar(golpean[i]);
                 this.tweens.add({ targets: golpean[i], y: golpean[i].y - 20 * u, duration: 160, yoyo: true });
                 this.brillo(golpean[i].x, golpean[i].y, 50 * u);
                 await U.esperar(this, 420);
@@ -588,10 +653,11 @@
             await this.ctx.decir({ voz: 'zoe', texto: 'Pista 1: Tiene un parche. Pista 2: Suena cuando lo golpeas con baquetas. ¿Qué instrumento es?' }, { minMs: 600 });
             if (!this.ctx.vivo()) return;
             // El escáner y las cinco tarjetas.
-            var scanY = m.h * 0.58, es = this.pieza(function (g) { Arte.escaner(g); }, m.cx, scanY + 4 * u, 0.01, 11); this.aparecer(es, u * 1.1, 0); deco.push(es);
-            var ty = m.ty, xs = [0.18, 0.34, 0.5, 0.66, 0.82];
+            var scanY = m.h * (m.dis ? 0.7 : 0.58), es = this.pieza(function (g) { Arte.escaner(g); }, m.cx, scanY + 4 * u, 0.01, 11); this.aparecer(es, u * 1.1, 0); deco.push(es);
+            var ty = m.ty, xs = v.cartas.length > 4 ? [0.18, 0.34, 0.5, 0.66, 0.82] : [0.22, 0.41, 0.59, 0.78];
             var cartas = v.cartas.map(function (id, i) {
-                var c = scene.pieza(function (g) { Arte.tarjeta(g, id); }, xs[i] * m.w, -80, u * 1.05, 12);
+                var c = scene.pieza(function (g, cc) { Arte.tarjeta(g, id, cc); }, xs[i] * m.w, -80, u * 1.05, 12);
+                if (c.ic) scene.respirar(c.ic, 0.02, 1500);
                 c.id = id; c.rad = 70 * u; c.prof = 12; c.casa = { x: xs[i] * m.w, y: ty };
                 scene.tweens.add({ targets: c, y: ty, duration: 600, delay: 150 * i, ease: 'Bounce.easeOut' });
                 deco.push(c); return c;
@@ -611,7 +677,7 @@
                 scene.despejar();
                 await U.esperar(scene, 500);
                 // El tambor aparece y suena.
-                T.piel = true; T.aro = true; T.tension = 1; scene.dibujarTambor();
+                T.piel = true; T.aro = true; T.tension = 1; T.tornillos = false; scene.dibujarTambor();
                 scene.tamC.escalando = true; scene.tamC.setAlpha(1).setScale(0.01);
                 S.tada(); scene.presentador('Celebrar', 2000);
                 await U.tween(scene, { targets: scene.tamC, scale: m.ts * 1.1, duration: 600, ease: 'Back.easeOut' });
@@ -694,13 +760,14 @@
         demo: async function () {
             var scene = this, m = this.m(), ctx = this.ctx, t = ctx.textos || {}, u = m.u, T = this.T;
             this.modo = 'demo';
-            T.piel = true; T.aro = true; T.tension = 1; this.dibujarTambor();
-            var bq = this.pieza(function (g) { Arte.baqueta(g); }, m.tx[0], m.ty, u * 1.3, 12);
+            T.piel = true; T.aro = true; T.tension = 1; T.tornillos = false; this.dibujarTambor();
+            var dis = this.dis, bq = this.pieza(function (g, c) { if (dis) Arte.baquetaDis(c, scene.v.palos[0]); else Arte.baqueta(g); }, m.tx[0], dis ? m.ty + 10 * m.k : m.ty, dis ? m.bq : u * 1.3, 12);
+            if (dis) bq.setAngle(-14);
             var limpiar = function () { ctx.quitarMano(); scene.quitar(bq); scene.modo = ''; };
             this.decirSuelto({ voz: 'zoe', texto: t.demostracion || '¡Mira! Golpeo el tambor y suena.' });
             await U.esperar(this, 500);
             if (!ctx.vivo() || !ctx.enDemo()) return limpiar();
-            var dest = { x: m.boca.x - 40 * m.ts, y: m.boca.y + 30 * m.ts };
+            var dest = { x: m.boca.x - 40 * m.ts, y: m.boca.y + (dis ? 10 : 30) * m.ts };
             await ctx.mano({ punto: { x: bq.x, y: bq.y }, holdMs: 300, arrastre: { dx: dest.x - bq.x, dy: dest.y - bq.y, durMs: 1100, soltarEnDestino: true }, onDuranteArrastre: function () { scene.tweens.add({ targets: bq, x: dest.x, y: dest.y, duration: 1100, ease: 'Sine.easeInOut' }); } });
             if (ctx.vivo() && ctx.enDemo()) {
                 scene.tweens.add({ targets: bq, angle: { from: -14, to: 10 }, duration: 90, yoyo: true });

@@ -12,7 +12,7 @@
       },
       {
         "personaje": 0,
-        "texto": "¡Saquemos las que suenan antes de la cascada!"
+        "texto": "¡Saquemos las que suenan antes de que se las lleve la corriente!"
       }
     ]
   },
@@ -37,7 +37,7 @@
     },
     "oido": {
       "nombre": "Oído",
-      "icono": "img/oreja.svg",
+      "icono": "img/diseno/oreja.svg",
       "color": "#fcc419",
       "efecto": "dingDongTam",
       "reaccion": "baila"
@@ -286,7 +286,7 @@
         },
         {
           "personaje": 0,
-          "texto": "¡Saquemos las que suenan antes de la cascada!"
+          "texto": "¡Saquemos las que suenan antes de que se las lleve la corriente!"
         }
       ],
       "retos": [

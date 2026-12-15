@@ -14,8 +14,23 @@
     var esperar = Ut.esperar;
     var tw = Ut.tween;
 
+    var U_mezclar = function (l) { var a = l.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+
     var escena = {
+        /** El paisaje, la piedra flotante y las mariposas son los del diseñador (sin respaldo dibujado). */
+        precargar: function () {
+            var C = this.load, D = 'img/diseno/', V = '?v=20261215a';
+            if (!this.textures.exists('tu_fondo')) C.svg('tu_fondo', D + 'fondo.svg' + V, { width: 1920, height: 1080 });
+            if (!this.textures.exists('tu_piedra')) C.svg('tu_piedra', D + 'piedra.svg' + V, { width: 650, height: 487 });
+            for (var i = 1; i <= 5; i++) if (!this.textures.exists('tu_mar' + i)) C.svg('tu_mar' + i, D + 'mariposa' + i + '.svg' + V, { width: 160, height: 160 });
+        },
+
+        /** Los tubos cambian de orden en cada nivel (y de lado): así el niño no se aprende dónde va cada sentido. */
+        tubos: function () { return (this.ordenT || this.reto.tubos || []).slice(); },
+
         iniciar: function () {
+            this.ordenT = null;
+            this.espejo = false;
             this.puestos = [];
             this.reunidos = [];
             this.llenado = {};
@@ -31,11 +46,14 @@
             L.pres = W >= 900 ? { x: W - 88, piso: H - 70, alto: Math.min(165, H * 0.28), giro: 0.35 } : null;
             L.der = L.pres ? W - 168 : W - 16;
             L.tam = Math.max(70, Math.min(100, H * 0.135));
+            L.k = Math.max(W / 1280, H / 720); L.ox = (W - 1280 * L.k) / 2; L.oy = (H - 720 * L.k) / 2;
             var th = Math.round(Math.max(80, Math.min(120, H * 0.15)));
             var tww = Math.round(Math.min(420, L.der * 0.32));
             var tx = Math.round(L.der - tww / 2 - 14);
-            L.tubos = [0.2, 0.5, 0.8].map(function (f) { return { x: tx, y: Math.round(H * f), w: tww, h: th }; });
-            L.puestos = [0.24, 0.5, 0.76].map(function (f) { return { x: Math.round(Math.max(90, W * 0.11)), y: Math.round(H * f) }; });
+            var px = Math.round(Math.max(90, W * 0.11));
+            if (this.espejo) { tx = Math.round(tww / 2 + 16); px = Math.round(L.der - px); }
+            L.tubos = [0.19, 0.4, 0.61].map(function (f) { return { x: tx, y: Math.round(H * f), w: tww, h: th }; });
+            L.puestos = [0.19, 0.4, 0.61].map(function (f) { return { x: px, y: Math.round(H * f) }; });
             L.bocina = { x: -99, y: -99, r: 1 };
             return L;
         },
@@ -44,14 +62,16 @@
             var L = this.L = this.calcular();
             var keep = this.limpiarEscenario();
             this.montarVida(keep);
-            var fondo = this.fondoLab(keep, Math.round(L.H * 0.9), 0xd0bfff);
-            var g = keep(this.add.graphics().setDepth(2));
-            g.fillStyle(0x7048e8, 0.12); g.fillRoundedRect(L.W * 0.03, L.H * 0.1, L.W * 0.17, L.H * 0.8, 24);
             var self = this;
-            L.puestos.slice(0, 3).forEach(function (p) {
-                g.fillStyle(0xffffff, 0.5); g.fillEllipse(p.x, p.y + L.tam * 0.52, L.tam * 1.5, L.tam * 0.3);
-                g.lineStyle(5, 0x9775fa, 1); g.strokeEllipse(p.x, p.y + L.tam * 0.52, L.tam * 1.5, L.tam * 0.3);
+            this.fondoImg = keep(this.add.image(L.W / 2, L.H / 2, 'tu_fondo').setDepth(0).setScale(L.k * 1280 / 1920));
+            this.aguaG = keep(this.add.graphics().setDepth(1));
+            // Piedras flotantes del diseño: sostienen a los objetos y se mecen con ellos.
+            this.islas = L.puestos.map(function (p) {
+                return keep(self.add.image(p.x, 0, 'tu_piedra').setOrigin(0.5, 0).setDepth(25).setScale(L.tam * 1.85 / 500 * 500 / 650));
             });
+            // Mariposas del diseño que pasean por el paisaje.
+            this.mars = [];
+            for (var m = 0; m < 4; m++) this.mars.push({ s: keep(this.add.image(0, 0, 'tu_mar' + (m % 5 + 1)).setDepth(6)), f: m * 2.1 + 0.5 });
             this.trazoG = keep(this.add.graphics().setDepth(22));
             this.tuboG = keep(this.add.graphics().setDepth(12));
             var tubos = this.tubos();
@@ -63,7 +83,7 @@
             this.pintarTubos();
             this.montarHud(keep);
             this.puestos.forEach(function (pu, i) { if (pu.a && pu.a.cont.active && !pu.a.ocupada) pu.a.cont.setPosition(L.puestos[i].x, L.puestos[i].y); });
-            this.sembrarMotes(keep, 6, { x: 0, y: 0, w: L.W, h: L.H, depth: 8 }, 0xffffff);
+            this.sembrarMotes(keep, 8, { x: 0, y: 0, w: L.W, h: L.H * 0.85, depth: 8 }, 0xffffff);
         },
 
         pintarTubos: function () {
@@ -81,7 +101,7 @@
         poner: function (i, id) {
             var L = this.L;
             var a = this.crearCosa(id, L.puestos[i].x, L.puestos[i].y, L.tam, { depth: 30 });
-            a.fase2 = Math.random() * 6; a.puesto = i;
+            a.fase2 = i * 1.9; a.puesto = i;
             this.puestos[i].a = a;
             a.cont.setScale(0);
             tw(this, { targets: a.cont, scale: 1, duration: 380, ease: 'Back.easeOut' });
@@ -101,9 +121,16 @@
             this.puestosActivos = orden;
         },
 
-        prepararNivel: async function () {
+        prepararNivel: async function (i, nv) {
             var viejos = this.puestos.map(function (p) { return p.a; }).filter(function (a) { return a && a.cont.active; });
             await this.retirar(viejos);
+            if (!(nv && nv.demo)) {
+                // En cada nivel: tubos en otro orden y, a veces, objetos a la derecha y tubos a la izquierda.
+                var base = (this.reto.tubos || []).slice();
+                this.ordenT = U_mezclar(base);
+                this.espejo = Math.random() < 0.5;
+                this.armar(true);
+            }
             this.puestos = [{ a: null, libre: 0 }, { a: null, libre: 0 }, { a: null, libre: 0 }];
             this.trazos = []; this.trazo = null;
             var self = this;
@@ -323,6 +350,32 @@
                 if (!a || !a.cont.active || a.ocupada || self.trazo && self.trazo.a === a) return;
                 a.cont.y = L.puestos[i].y + Math.sin(time / 600 + a.fase2) * 5;
             });
+            // Las piedras flotantes se mecen suavemente (acompasadas con el objeto que sostienen).
+            (this.islas || []).forEach(function (im, i) {
+                if (!im.active) return;
+                var p = L.puestos[i];
+                im.y = p.y + L.tam * 0.4 - 95 * im.scaleX * 650 / 500 + Math.sin(time / 600 + i * 1.9) * 5;
+                im.x = p.x; im.rotation = Math.sin(time / 1900 + i) * 0.012;
+            });
+            // Mariposas paseando.
+            (this.mars || []).forEach(function (mp, i) {
+                if (!mp.s.active) return;
+                var cx = L.W * (0.3 + 0.17 * i) + Math.sin(time / 1000 * (0.2 + 0.05 * i) + mp.f) * 150 * L.k;
+                var cy = L.oy + (330 + 70 * i) * L.k + Math.sin(time / 1000 * (0.33 + 0.04 * i) + mp.f * 1.3) * 60 * L.k;
+                var base = 40 * L.k / 160;
+                mp.s.setPosition(cx, cy).setScale(base * (0.35 + 0.65 * Math.abs(Math.sin(time / 75 + mp.f * 3))), base).setRotation(Math.cos(time / 1000 * (0.2 + 0.05 * i) + mp.f) * 0.3);
+            });
+            // Reflejos que corren por el río.
+            var ag = this.aguaG;
+            if (ag && ag.active) {
+                ag.clear();
+                for (var q = 0; q < 9; q++) {
+                    var wx = ((time / 24 * (0.6 + (q % 3) * 0.25) + q * 170 * L.k) % (L.W + 160)) - 80;
+                    var wy = L.oy + (684 + (q % 3) * 12) * L.k;
+                    ag.fillStyle(0xffffff, 0.35 + 0.2 * Math.sin(time / 500 + q));
+                    ag.fillEllipse(wx, wy, (46 + (q % 4) * 14) * L.k, 4 * L.k);
+                }
+            }
             var nv = this.nv;
             if (nv && !nv.demo && this.fase === 'jugar' && this.puestosActivos) {
                 var libre = null, self2 = this;

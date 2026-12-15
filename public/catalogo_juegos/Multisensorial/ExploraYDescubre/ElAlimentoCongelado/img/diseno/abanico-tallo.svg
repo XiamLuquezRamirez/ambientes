@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="77 36 346 428" width="519" height="642">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #d0c5a6;
+      }
+
+      .cls-2 {
+        fill: #1d1d1b;
+        opacity: .1;
+      }
+
+      .cls-3 {
+        fill: #fdf0e1;
+      }
+
+      .cls-4 {
+        fill: #279398;
+      }
+
+      .cls-5 {
+        fill: #fddab0;
+      }
+
+      .cls-6 {
+        fill: #ee6765;
+      }
+
+      .cls-7 {
+        fill: #9abfaa;
+      }
+    </style>
+  </defs>
+<g>
+    <path class="cls-3" d="M308,441.31h-115.99c39.83-65.38,34.72-138.84,38.25-204.22h39.49c3.53,65.38-1.58,138.84,38.25,204.22Z"/>
+</g>
+  <path class="cls-2" d="M150.81,434.52c-1.9,2.61-3.49,5.48-4.61,8.63l-7.31,20.45h222.24l-7.31-20.45c-.98-2.73-2.35-5.21-3.91-7.55-62.21,22.8-135.32,19.07-199.09-1.08Z"/>
+</svg>

@@ -6,7 +6,8 @@
  *   2 Congelar   baja la temperatura de la cámara fría (botón | rueda | ventilador) y la mezcla se endurece.
  *   3 Calor      acerca el helado a la lámpara y se derrite (arrastrar | tocar la lámpara | girar el dial); luego vuelve el frío.
  *   4 Hipótesis  dos pistas y cinco tarjetas: escanea la que cumple ambas (arrastrar al escáner | tocar).
- * Cada partida sortea paleta, lado de las herramientas, frutas, gesto de cada paso y orden de tarjetas.
+ * Arte del diseñador en img/diseno (fondo de cocina, tazón, leche, heladera, rueda, abanico, bombillo y termómetros).
+ * Cada partida sortea color de la mezcla, lado de las herramientas, frutas, gesto de cada paso y orden de tarjetas.
  * Sin castigo: todo toque responde. Parámetros de prueba: ?pal=&lado=&v1=&v2=&v3=&v4=
  */
 (function (global) {
@@ -17,6 +18,7 @@
     var Arte = global.PedniaFabricaArte;
     var S = global.PedniaFabricaSonido;
     var L = function () { return global.PedniaLab; };
+    var FW = 1280, FH = 720;
 
     function lim(v, a, b) { return Math.max(a, Math.min(b, v)); }
     function azar(l) { return l[Math.floor(Math.random() * l.length)]; }
@@ -49,7 +51,7 @@
             this.E = { nivel: 0, k: 0, t: 1, d: 0, f: 0, giro: 0, color: 0xffffff };
             this.modo = ''; this.paso = ''; this.objetivoFn = null; this.slots = []; this.medallas = []; this.bailarines = []; this.aciertos = 0;
             this.deco = []; this.copos = [];
-            this.fondo = this.add.image(0, 0, Arte.fondo(this, this.scale.width, this.scale.height, this.v)).setOrigin(0).setDepth(0);
+            this.cargarArte();
             this.flash = this.add.rectangle(0, 0, this.scale.width, this.scale.height, 0xffffff, 0).setOrigin(0).setDepth(35);
             for (var q = 0; q < 4; q++) {
                 var sl = this.add.container(0, 0).setDepth(34), sg = this.add.graphics();
@@ -70,13 +72,63 @@
         },
 
         m: function () {
-            var w = this.scale.width, h = this.scale.height, G = Arte.geometria(w, h), u = G.u, izq = this.v.lado === 'izq';
+            var w = this.scale.width, h = this.scale.height, G = Arte.geometria(w, h), u = G.u, izq = this.v.lado === 'izq', F = this.mapa();
             return {
-                w: w, h: h, u: u, G: G, cs: u * 1.3, cx: w * 0.5, dir: izq ? 1 : -1,
-                st: { x: w * 0.5, y: h * 0.6 },
-                fl: (izq ? [0.1, 0.21, 0.32] : [0.9, 0.79, 0.68]).map(function (f) { return f * w; }), ty: h * 0.8,
-                tx: (izq ? 0.23 : 0.77) * w, ly: h * 0.3, lx: (izq ? 0.8 : 0.2) * w
+                w: w, h: h, u: u, G: G, F: F, cs: u * 1.3, cx: w * 0.5, dir: izq ? 1 : -1,
+                // la cuba y el helado se apoyan en la encimera del diseño (y ≈ 415 del fondo)
+                st: { x: F.sx(640), y: F.sy(278) },
+                fl: (izq ? [300, 385, 470] : [980, 895, 810]).map(F.sx), ty: h * 0.8, iy: F.sy(372),
+                tx: F.sx(izq ? 135 : 1210), tyT: F.sy(300), ly: F.sy(48), lx: F.sx(izq ? 800 : 440)
             };
+        },
+
+        /** Fondo 1280×720 a pantalla completa (cover, centrado). */
+        mapa: function () {
+            var w = this.scale.width, h = this.scale.height;
+            var k = Math.max(w / FW, h / FH), dw = FW * k, dh = FH * k, ox = (w - dw) / 2, oy = (h - dh) / 2;
+            return { k: k, ox: ox, oy: oy, dw: dw, dh: dh, sx: function (x) { return ox + x * k; }, sy: function (y) { return oy + y * k; } };
+        },
+
+        cargarArte: function () {
+            var scene = this;
+            var pend = Arte.ARTE.filter(function (a) { return !scene.textures.exists(a[0]); });
+            this.arteLista = new Promise(function (res) {
+                if (!pend.length) { scene.aplicarArte(); res(); return; }
+                pend.forEach(function (a) { scene.load.svg(a[0], Arte.DIR + a[1] + Arte.VER, { width: a[2], height: a[3] }); });
+                scene.load.once('complete', function () { scene.aplicarArte(); res(); });
+                scene.load.start();
+            });
+        },
+
+        esperarArte: function () { return Promise.race([this.arteLista, U.esperar(this, 6000)]); },
+
+        aplicarArte: function () {
+            if (this.fondo || !this.textures.exists('df:fondo')) return;
+            this.fondo = this.add.image(0, 0, 'df:fondo').setOrigin(0).setDepth(0);
+            this.crearVidaFondo();
+            this.ubicar();
+            ['cubaC', 'camC', 'termC', 'helC'].forEach(function (k) { /* piezas creadas antes de cargar: se redibujan */ });
+        },
+
+        /** Vida del fondo: sol de la ventana y destellos sobre la encimera. */
+        crearVidaFondo: function () {
+            var scene = this, chispa = global.PedniaArte ? global.PedniaArte.textura(this, 'chispa', 64) : null;
+            this.solLuz = this.add.image(0, 0, Arte.glow(this, 'pn_glow_sol', 'rgba(255,240,150,A)')).setBlendMode(Phaser.BlendModes.ADD).setDepth(1).setAlpha(0);
+            if (!chispa) return;
+            this.destellos = this.time.addEvent({
+                delay: 1500, loop: true, callback: function () {
+                    if (U.reducido() || !scene.fondo) return;
+                    var F = scene.mapa(), x = F.sx(290 + Math.random() * 700), y = F.sy(392 + Math.random() * 30);
+                    var c = scene.add.image(x, y, chispa).setBlendMode(Phaser.BlendModes.ADD).setDepth(3).setDisplaySize(4, 4);
+                    scene.tweens.add({ targets: c, displayWidth: 24 * F.k, displayHeight: 24 * F.k, alpha: { from: 1, to: 0 }, angle: 90, duration: 800, onComplete: function () { c.destroy(); } });
+                }
+            });
+        },
+
+        vidaFondo: function (time) {
+            if (!this.fondo || !this.solLuz) return;
+            var F = this.mapa(), p = U.reducido() ? 0.5 : 0.5 + 0.5 * Math.sin(time / 900), d = 120 * F.k * (1 + 0.15 * p);
+            this.solLuz.setPosition(F.sx(1075), F.sy(105)).setDisplaySize(d, d).setAlpha(0.3 + 0.25 * p);
         },
 
         /* ── Escenario ────────────────────────────────────────────── */
@@ -91,24 +143,25 @@
         },
 
         ubicar: function () {
-            var m = this.m(), w = m.w, h = m.h, old = this.fondo.texture.key, scene = this;
-            var nueva = Arte.fondo(this, Math.round(w), Math.round(h), this.v);
-            if (nueva !== old) { this.fondo.setTexture(nueva); if (this.textures.exists(old)) this.textures.remove(old); }
-            this.fondo.setDisplaySize(w, h);
+            var m = this.m(), w = m.w, h = m.h, scene = this;
+            if (this.fondo) this.fondo.setPosition(m.F.ox, m.F.oy).setDisplaySize(m.F.dw, m.F.dh);
             this.flash.setSize(w, h);
             var tEst = Math.max(28, Math.min(38, Math.round(h * 0.05))), gap = Math.max(62, 66 * m.u), sy = 23 + tEst + 12 + 30;
             this.slots.forEach(function (sl, i) { sl.setPosition(w / 2 + (i - 1.5) * gap, sy); });
             this.medallas.forEach(function (md, i) { if (md && scene.slots[i].lleno) md.setPosition(scene.slots[i].x, scene.slots[i].y); });
             if (this.cubaC && this.cubaC.active) { this.cubaC.setPosition(m.st.x, m.st.y); this.cubaC.setScale(m.cs); }
             if (this.camC && this.camC.active) { this.camC.setPosition(m.st.x, m.st.y); this.camC.setScale(m.cs); }
-            if (this.termC && this.termC.active) { this.termC.setPosition(m.tx, m.h * 0.47); this.termC.setScale(m.u * 1.1); }
+            if (this.termC && this.termC.active) { this.termC.setPosition(m.tx, m.tyT); this.termC.setScale(m.u * 1.1); }
         },
 
         update: function (time, delta) {
             var dt = Math.min(delta || 16, 50) / 1000, s = time / 1000, m = this.m();
+            var frioK = this.E ? this.E.k : 0;
+            this.vidaFondo(time);
             this.copos.forEach(function (d) {
+                d.setAlpha(0.7 * frioK);
                 d.y += d.vy * dt; d.x += Math.sin(s * 0.8 + d.fx) * 14 * dt;
-                if (d.y > m.h * 0.72) { d.y = -10; d.x = Math.random() * m.w; }
+                if (d.y > m.h * 0.55) { d.y = -10; d.x = Math.random() * m.w; }
             });
             this.bailarines.forEach(function (b) { if (b.pj) b.pj.ubicar(b.x * m.w, b.y * m.h - b.alto / 2); });
         },
@@ -357,7 +410,7 @@
             await U.esperar(this, 1900);
             if (!this.ctx.vivo()) return;
             var items = ing.map(function (id, i) {
-                var c = scene.pieza(function (g) { Arte.ingrediente(g, id); }, m.fl[i], m.ty, 0.01, 12); c.id = id; scene.aparecer(c, u * 1.3, 100 * i); return c;
+                var c = scene.pieza(function (g) { Arte.ingrediente(g, id); }, m.fl[i], m.iy, 0.01, 12); c.id = id; scene.aparecer(c, u * 1.3, 100 * i); return c;
             });
             function entrar(o, ms) {
                 S.chap();
@@ -384,7 +437,7 @@
             } else {
                 for (var i = 0; i < items.length; i++) { await entrar(items[i], 450); items[i].destroy(); sube(i + 1, 3); await U.esperar(this, 150); if (!this.ctx.vivo()) return; }
                 this.decirSuelto({ voz: 'zeus', texto: '¡Gira la manivela para mezclar!' });
-                var lx = m.fl[1], ly = m.ty - 10 * u, ll = this.pieza(function (g) { Arte.manivela(g); }, lx, ly, 0.01, 12), ult = 0;
+                var lx = m.fl[1], ly = m.iy - 10 * u, ll = this.pieza(function (g) { Arte.manivela(g); }, lx, ly, 0.01, 12), ult = 0;
                 this.aparecer(ll, u * 1.2, 100);
                 this.fijarPaso('mezcladora', function () { return { desde: { x: lx - 56 * u, y: ly }, hasta: { x: lx + 56 * u, y: ly } }; });
                 await U.esperar(this, 500);
@@ -412,14 +465,14 @@
             var scene = this, m = this.m(), u = m.u, cs = m.cs, E = this.E, pal = this.v.pal, modo = this.v.v2;
             this.modo = 'congelar';
             this.camC = Arte.pieza(this, function (g) { Arte.camara(g, 0); }, 9); this.camC.setPosition(m.st.x, m.st.y).setScale(0.01);
-            this.termC = Arte.pieza(this, function (g) { Arte.termometro(g, 1); }, 12); this.termC.setPosition(m.tx, m.h * 0.47).setScale(0.01);
+            this.termC = Arte.pieza(this, function (g) { Arte.termometro(g, 1); }, 12); this.termC.setPosition(m.tx, m.tyT).setScale(0.01);
             this.aparecer(this.camC, cs, 0); this.aparecer(this.termC, u * 1.1, 150);
             S.pop();
             this.decirSuelto({ voz: 'zoe', texto: '¡Ahora a la cámara fría! Mira el termómetro: tiene que bajar mucho para congelar la mezcla.' });
             await U.esperar(this, 2600);
             if (!this.ctx.vivo()) return;
             function frio(k) { E.k = k; E.t = 1 - k; scene.dibujarCuba(); scene.dibujarCam(); scene.dibujarTerm(); }
-            var hx = m.fl[1], hy = m.ty - 6 * u, her;
+            var hx = m.fl[1], hy = m.iy - 6 * u, her;
             if (modo === 'boton') {
                 this.decirSuelto({ voz: 'zeus', texto: '¡Toca el botón para enfriar!' });
                 her = this.pieza(function (g) { Arte.boton(g, false); }, hx, hy, 0.01, 12); this.aparecer(her, u * 1.3, 100);
@@ -448,7 +501,7 @@
                 this.fijarPaso('ventilador', function () { return { desde: { x: zona.x + zona.w * 0.25, y: zona.y + zona.h / 2 }, hasta: { x: zona.x + zona.w * 0.75, y: zona.y + zona.h / 2 } }; });
                 await U.esperar(this, 500);
                 await this.frotar(zona, 560 * u, function (k, p, tramo) {
-                    her.angle += 24;
+                    if (her.aspas) her.aspas.angle += 24; else her.angle += 24;
                     if (tramo) { S.ventila(); S.frio(k); frio(k); }
                 });
             }
@@ -470,9 +523,9 @@
         calor: async function () {
             var scene = this, m = this.m(), u = m.u, E = this.E, modo = this.v.v3, hel = this.helC, deco = this.deco;
             this.modo = 'calor';
-            var bajo = { x: m.lx, y: m.h * 0.62 };
+            var bajo = { x: m.lx, y: m.st.y + 22 * u };
             var lam = Arte.pieza(this, function (g) { Arte.lampara(g, false); }, 11); lam.setPosition(m.lx, -300).setScale(u * 1.3);
-            var glo = this.add.image(m.lx, m.h * 0.5, Arte.glow(this, 'pn_glow_calor', 'rgba(255,170,40,A)')).setDisplaySize(380 * u, 380 * u).setDepth(9).setAlpha(0);
+            var glo = this.add.image(m.lx, m.st.y, Arte.glow(this, 'pn_glow_calor', 'rgba(255,170,40,A)')).setDisplaySize(380 * u, 380 * u).setDepth(9).setAlpha(0);
             deco.push(lam, glo, this.termC, hel);
             await U.tween(this, { targets: lam, y: m.ly, duration: 700, ease: 'Bounce.easeOut' });
             this.decirSuelto({ voz: 'zoe', texto: '¿Qué pasa con el helado si le da el calor? ¡Vamos a ver!' });
@@ -504,13 +557,13 @@
                 if (!this.ctx.vivo()) return;
                 if (modo === 'tocar') {
                     this.decirSuelto({ voz: 'zeus', texto: '¡Toca la lámpara para darle calor al helado!' });
-                    var obj = [{ x: m.lx, y: m.ly, r: 100 * u }];
+                    var obj = [{ x: m.lx, y: m.ly + 60 * u, r: 100 * u }];
                     this.fijarPaso('lampara', function () { return { desde: obj[0], hasta: obj[0] }; });
                     await U.esperar(this, 500);
                     await this.tocar(obj, 4, function (o, n) { encender(true); S.calor(n / 4); derretir(n / 4); scene.tweens.add({ targets: lam, angle: { from: -4, to: 4 }, duration: 90, yoyo: true, repeat: 1, onComplete: function () { lam.setAngle(0); } }); }, 900);
                 } else {
                     this.decirSuelto({ voz: 'zeus', texto: '¡Gira el dial para subir el calor!' });
-                    var dx = m.fl[1], dy = m.ty - 6 * u, dial = this.pieza(function (g) { Arte.rueda(g); }, dx, dy, 0.01, 12), ult = 0;
+                    var dx = m.fl[1], dy = m.iy - 6 * u, dial = this.pieza(function (g) { Arte.rueda(g); }, dx, dy, 0.01, 12), ult = 0;
                     this.aparecer(dial, u * 1.3, 100); deco.push(dial); encender(true);
                     this.fijarPaso('dial', function () { return { desde: { x: dx - 56 * u, y: dy }, hasta: { x: dx + 56 * u, y: dy } }; });
                     await U.esperar(this, 500);
@@ -665,8 +718,9 @@
         demo: async function () {
             var scene = this, m = this.m(), ctx = this.ctx, t = ctx.textos || {}, u = m.u, E = this.E;
             this.modo = 'demo';
+            await this.esperarArte();
             E.nivel = 0; E.k = 0; E.t = 1; E.d = 0; E.f = 0; E.giro = 0; E.color = 0xffffff; this.dibujarCuba();
-            var leche = this.pieza(function (g) { Arte.ingrediente(g, 'leche'); }, m.fl[1], m.ty, u * 1.3, 12);
+            var leche = this.pieza(function (g) { Arte.ingrediente(g, 'leche'); }, m.fl[1], m.iy, u * 1.3, 12);
             var limpiar = function () { ctx.quitarMano(); scene.quitar(leche); E.nivel = 0; scene.dibujarCuba(); scene.modo = ''; };
             this.decirSuelto({ voz: 'zoe', texto: t.demostracion || '¡Mira! Echo la leche en la cuba.' });
             await U.esperar(this, 500);
@@ -683,6 +737,7 @@
         },
 
         jugar: async function () {
+            await this.esperarArte();
             var pasos = [
                 { f: 'mezcla', icono: 'mezcla', frase: { voz: 'zeus', texto: '¡Qué mezcla tan cremosa! Leche y frutas juntas.' } },
                 { f: 'congelar', icono: 'frio', frase: { voz: 'zoe', texto: '¡Con mucho frío la mezcla se congeló! Así se hace el helado.' } },

@@ -4,7 +4,7 @@
  * Patio de un taller del Caribe colombiano: cielo según la hora (mañana, tarde o noche), la Sierra al fondo,
  * casas coloniales de colores con tejas, balcones y buganvilla, palmas, una tarima con telón y bombillos,
  * y en primer plano el banco de trabajo (30 % inferior, todo el ancho) con virutas, martillo, tarro de
- * pintura y bolsa de semillas. Además, las texturas grandes de los instrumentos y las capas animadas
+ * pintura y bolsa de semillas. Además, las capas animadas
  * (banderines, nubes, pájaros, farolitos, luciérnagas y luces de la tarima).
  *
  * Medidas en unidades del dibujo: u = alto / 768. `geometria(w, h)` da las coordenadas que usa la escena.
@@ -54,7 +54,6 @@
             astro: 'luna', astroX: 0.16, astroY: 0.11, astroCol: '#fff6d2', nube: '#6670b4', montes: ['#2c3472', '#222a60'], ave: 0x1a1a2e }
     };
     var COLORES_BOMBILLO = ['#ff5a5a', '#ffd43b', '#4dd4ff', '#7cff7c', '#ff9de2', '#ffa94d'];
-    var TAMBOR = { w: 420, h: 520, bocaX: 210, bocaY: 70, bocaRx: 190, bocaRy: 46 };
 
     /* ── Geometría compartida con la escena ─────────────────────── */
 
@@ -713,191 +712,6 @@
         });
     }
 
-    /* ── Instrumentos ───────────────────────────────────────────── */
-
-    /** Cuerpo del tambor (420×520): boca en (210, 70), aros arriba y abajo y cuerdas en zigzag. */
-    function tambor(scene, v) {
-        var M = v.madera;
-        return textura(scene, 'ta_tambor_' + M.a + M.b, TAMBOR.w, TAMBOR.h, function (c) {
-            var cx = TAMBOR.bocaX, bY = TAMBOR.bocaY, rx = TAMBOR.bocaRx, ry = TAMBOR.bocaRy, fY = 482, rxF = 150, ryF = 30, k, y;
-            function silueta() {
-                c.beginPath(); c.moveTo(cx - rx, bY);
-                c.bezierCurveTo(cx - rx - 8, 220, cx - rxF - 16, 380, cx - rxF, fY);
-                c.ellipse(cx, fY, rxF, ryF, 0, Math.PI, 0, true);
-                c.bezierCurveTo(cx + rxF + 16, 380, cx + rx + 8, 220, cx + rx, bY);
-                c.ellipse(cx, bY, rx, ry, 0, 0, Math.PI, true);
-                c.closePath();
-            }
-            c.fillStyle = grad(c, cx - rx, 0, cx + rx, 0, [[0, M.c], [0.12, M.b], [0.3, M.a], [0.42, claro(M.a, 0.2)], [0.58, M.a], [0.84, M.b], [1, M.c]]);
-            silueta(); c.fill();
-            c.save(); silueta(); c.clip();
-            for (k = 0; k < 18; k++) {
-                var xk = cx - rx + (k + 0.5) / 18 * 2 * rx;
-                c.strokeStyle = k % 4 === 0 ? 'rgba(255,230,190,0.16)' : rgba(M.c, 0.32); c.lineWidth = 1.5 + rg(k) * 1.5;
-                c.beginPath();
-                for (y = bY; y <= fY + 30; y += 6) { var t = (y - bY) / (fY - bY), fx = cx + (xk - cx) * (1 - t * (1 - rxF / rx)) + Math.sin(y * 0.05 + k * 1.7) * 2.5; if (y === bY) c.moveTo(fx, y); else c.lineTo(fx, y); }
-                c.stroke();
-            }
-            [[cx - 70, 300, 1], [cx + 85, 210, 0.8]].forEach(function (q) {
-                c.fillStyle = oscuro(M.b, 0.25); elipse(c, q[0], q[1], 5 * q[2], 10 * q[2]); c.fill();
-                c.strokeStyle = rgba(M.c, 0.45); c.lineWidth = 1.6;
-                for (var r = 1; r < 4; r++) { elipse(c, q[0], q[1], (5 + r * 5) * q[2], (10 + r * 9) * q[2]); c.stroke(); }
-            });
-            c.fillStyle = grad(c, cx - 130, 0, cx - 50, 0, [[0, 'rgba(255,255,255,0)'], [0.5, 'rgba(255,255,255,0.32)'], [1, 'rgba(255,255,255,0)']]); c.fillRect(cx - 130, 0, 80, 520);
-            c.fillStyle = grad(c, 0, 360, 0, 520, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.3)']]); c.fillRect(0, 360, 420, 160);
-            c.restore();
-            // Cuerdas en zigzag entre el aro de arriba y el de abajo (solo la mitad visible).
-            var N = 8, arriba = [], abajo = [];
-            for (k = 0; k <= N; k++) {
-                var th = (-78 + k * 156 / N) * Math.PI / 180, th2 = (-78 + (k + 0.5) * 156 / N) * Math.PI / 180;
-                arriba.push({ x: cx + (rx + 2) * Math.sin(th), y: bY + 30 + ry * Math.cos(th) });
-                if (k < N) abajo.push({ x: cx + (rxF + 4) * Math.sin(th2), y: fY - 16 + ryF * Math.cos(th2) });
-            }
-            [[10, '#6b4a24'], [6.5, '#f3e3bd'], [2, 'rgba(255,255,255,0.7)']].forEach(function (q, n) {
-                c.strokeStyle = q[1]; c.lineWidth = q[0]; c.lineJoin = 'round'; c.lineCap = 'round'; c.beginPath();
-                for (var i = 0; i <= N; i++) {
-                    var pa = arriba[i];
-                    if (i === 0) c.moveTo(pa.x - (n === 2 ? 1.5 : 0), pa.y); else c.lineTo(pa.x - (n === 2 ? 1.5 : 0), pa.y);
-                    if (i < N) c.lineTo(abajo[i].x - (n === 2 ? 1.5 : 0), abajo[i].y);
-                }
-                c.stroke();
-            });
-            // Aro de abajo.
-            c.lineCap = 'butt';
-            c.strokeStyle = oscuro(M.c, 0.15); c.lineWidth = 24; c.beginPath(); c.ellipse(cx, fY - 12, rxF + 6, ryF, 0, 0, Math.PI); c.stroke();
-            c.strokeStyle = claro(M.b, 0.15); c.lineWidth = 5; c.beginPath(); c.ellipse(cx, fY - 22, rxF + 6, ryF, 0, 0.15, Math.PI - 0.15); c.stroke();
-            abajo.forEach(function (p) { c.fillStyle = '#e8d3a0'; elipse(c, p.x, p.y + 2, 6, 5); c.fill(); c.strokeStyle = '#6b4a24'; c.lineWidth = 2; c.stroke(); });
-            // Aro de arriba.
-            c.strokeStyle = oscuro(M.c, 0.1); c.lineWidth = 28; c.beginPath(); c.ellipse(cx, bY + 18, rx + 4, ry + 2, 0, 0, Math.PI); c.stroke();
-            c.strokeStyle = M.b; c.lineWidth = 16; c.beginPath(); c.ellipse(cx, bY + 14, rx + 4, ry + 2, 0, 0, Math.PI); c.stroke();
-            c.strokeStyle = 'rgba(255,240,210,0.5)'; c.lineWidth = 3; c.beginPath(); c.ellipse(cx, bY + 9, rx + 4, ry + 2, 0, 0.2, Math.PI - 0.2); c.stroke();
-            arriba.forEach(function (p) { c.fillStyle = '#e8d3a0'; elipse(c, p.x, p.y - 2, 6, 5); c.fill(); c.strokeStyle = '#6b4a24'; c.lineWidth = 2; c.stroke(); });
-            // Boca.
-            c.fillStyle = grad(c, 0, bY - ry, 0, bY + ry, [[0, claro(M.a, 0.2)], [1, M.b]]); elipse(c, cx, bY, rx, ry); c.fill();
-            c.fillStyle = radial(c, cx, bY + 8, 10, rx - 12, [[0, '#4a2c12'], [1, '#1e1006']]); elipse(c, cx, bY, rx - 14, ry - 9); c.fill();
-            c.strokeStyle = '#3a200c'; c.lineWidth = 4; silueta(); c.stroke();
-            elipse(c, cx, bY, rx, ry); c.stroke();
-        });
-    }
-
-    /** Cuero del tambor (400×104): elipse del tamaño de la boca del tambor. */
-    function parche(scene, cu) {
-        return textura(scene, 'ta_parche_' + cu.a + cu.b, 400, 104, function (c) {
-            var cx = 200, cy = 52, rx = 190, ry = 46;
-            c.fillStyle = radial(c, 170, 40, 6, 200, [[0, '#fffaf0'], [0.4, cu.a], [1, cu.b]]); elipse(c, cx, cy, rx, ry); c.fill();
-            c.save(); elipse(c, cx, cy, rx, ry); c.clip();
-            c.strokeStyle = 'rgba(140,100,50,0.13)'; c.lineWidth = 1.4;
-            for (var k = 0; k < 26; k++) { var x = 20 + rg(k + 400) * 360, y = 10 + rg(k + 410) * 84; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 14, y - 4 + rg(k) * 8, x + 30 + rg(k + 3) * 20, y + (rg(k + 5) - 0.5) * 10); c.stroke(); }
-            c.fillStyle = 'rgba(120,80,30,0.13)';
-            [[110, 44, 18, 7], [258, 62, 24, 8], [196, 34, 11, 5], [300, 40, 9, 4]].forEach(function (q) { elipse(c, q[0], q[1], q[2], q[3]); c.fill(); });
-            c.restore();
-            c.strokeStyle = 'rgba(100,60,20,0.35)'; c.lineWidth = 7; elipse(c, cx, cy, rx - 4, ry - 3); c.stroke();
-            c.fillStyle = 'rgba(255,255,255,0.35)'; elipse(c, 150, 36, 64, 12, -0.08); c.fill();
-            c.strokeStyle = '#6b4a24'; c.lineWidth = 3; elipse(c, cx, cy, rx, ry); c.stroke();
-        });
-    }
-
-    /** Totumo de la maraca (200×190): boca en (100, 52), cuerpo centrado en (100, 112).
-     *  Con `cerrado`: sin boca y con el anillo del mango abajo (la maraca ya armada, de pie). */
-    function totumo(scene, cerrado) {
-        return textura(scene, 'ta_totumo2' + (cerrado ? 'c' : ''), 200, 190, function (c) {
-            c.fillStyle = radial(c, 72, 88, 8, 110, [[0, '#f2c27c'], [0.55, '#c0803a'], [1, '#6a3d14']]);
-            elipse(c, 100, 112, 78, 74); c.fill();
-            c.save(); elipse(c, 100, 112, 78, 74); c.clip();
-            c.fillStyle = 'rgba(90,50,15,0.14)';
-            for (var k = 0; k < 18; k++) { elipse(c, 30 + rg(k + 500) * 140, 50 + rg(k + 510) * 130, 4 + rg(k + 520) * 9, 3 + rg(k + 530) * 6, rg(k) * 3); c.fill(); }
-            c.strokeStyle = '#5a3210'; c.lineWidth = 4; c.lineJoin = 'round';
-            c.beginPath(); for (k = 0; k <= 12; k++) { var x = 26 + k * 12.5, y = 118 + (k % 2 ? -9 : 9); if (k === 0) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke();
-            c.strokeStyle = 'rgba(90,50,15,0.45)'; c.lineWidth = 2; c.beginPath(); c.ellipse(100, 104, 80, 12, 0, 0, Math.PI); c.stroke(); c.beginPath(); c.ellipse(100, 132, 80, 12, 0, 0, Math.PI); c.stroke();
-            c.fillStyle = grad(c, 0, 120, 0, 190, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.28)']]); c.fillRect(0, 120, 200, 70);
-            c.restore();
-            c.fillStyle = 'rgba(255,255,255,0.42)'; elipse(c, 64, 94, 14, 28, -0.5); c.fill();
-            c.fillStyle = 'rgba(255,255,255,0.7)'; elipse(c, 58, 82, 4, 8, -0.5); c.fill();
-            c.strokeStyle = '#4a2a0c'; c.lineWidth = 3.5; elipse(c, 100, 112, 78, 74); c.stroke();
-            if (cerrado) {
-                // Anillo donde entra el mango (abajo); la boca queda tapada.
-                c.fillStyle = '#7a4a1e'; elipse(c, 100, 178, 24, 8); c.fill(); c.strokeStyle = '#4a2a0c'; c.lineWidth = 2.5; c.stroke();
-                c.fillStyle = 'rgba(255,235,190,0.5)'; elipse(c, 94, 175, 10, 2.5); c.fill();
-                return;
-            }
-            c.fillStyle = '#c99a5a'; elipse(c, 100, 52, 42, 14); c.fill(); c.strokeStyle = '#6b4218'; c.lineWidth = 3; c.stroke();
-            c.fillStyle = radial(c, 100, 56, 2, 40, [[0, '#4a2c12'], [1, '#1e1006']]); elipse(c, 100, 52, 34, 10); c.fill();
-        });
-    }
-
-    /** Mango torneado de la maraca (150×34, horizontal; la escena lo gira). */
-    function mango(scene, v) {
-        var M = v.madera;
-        return textura(scene, 'ta_mango2_' + M.a, 150, 34, function (c) {
-            var g = grad(c, 0, 4, 0, 30, [[0, claro(M.a, 0.3)], [0.45, M.a], [1, M.c]]);
-            c.fillStyle = g; c.strokeStyle = oscuro(M.c, 0.3); c.lineWidth = 2;
-            caja(c, 4, 10, 18, 14, 4); c.fill(); c.stroke();
-            c.beginPath(); c.moveTo(20, 8); c.lineTo(116, 6); c.quadraticCurveTo(124, 17, 116, 28); c.lineTo(20, 26); c.closePath(); c.fill(); c.stroke();
-            elipse(c, 132, 17, 15, 14); c.fill(); c.stroke();
-            c.fillStyle = oscuro(M.b, 0.1); c.fillRect(26, 8, 5, 18); c.fillRect(104, 7, 5, 20);
-            c.strokeStyle = rgba(M.c, 0.35); c.lineWidth = 1.2;
-            for (var k = 0; k < 3; k++) { c.beginPath(); c.moveTo(34, 12 + k * 5); c.quadraticCurveTo(70, 10 + k * 5 + (k - 1) * 2, 100, 12 + k * 5); c.stroke(); }
-            c.fillStyle = 'rgba(255,255,255,0.45)'; c.fillRect(32, 10, 72, 3); elipse(c, 127, 11, 6, 3); c.fill();
-        });
-    }
-
-    /** Caña de la guacharaca (520×80). */
-    function cana(scene) {
-        return textura(scene, 'ta_cana', 520, 80, function (c) {
-            c.fillStyle = grad(c, 0, 8, 0, 72, [[0, '#f2e39a'], [0.4, '#d4bb55'], [1, '#8a7a28']]);
-            caja(c, 6, 8, 508, 64, 30); c.fill();
-            c.save(); caja(c, 6, 8, 508, 64, 30); c.clip();
-            c.strokeStyle = 'rgba(110,90,20,0.25)'; c.lineWidth = 1.2;
-            for (var k = 0; k < 9; k++) { c.beginPath(); c.moveTo(10, 14 + k * 7); c.lineTo(510, 15 + k * 7 + (k % 2 ? 1 : -1)); c.stroke(); }
-            [0.3, 0.68].forEach(function (f) {
-                var x = 520 * f;
-                c.fillStyle = '#8a7a28'; c.fillRect(x - 5, 8, 10, 64);
-                c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(x - 5, 8, 3, 64);
-                c.fillStyle = 'rgba(60,50,10,0.35)'; c.fillRect(x + 5, 8, 4, 64);
-            });
-            c.fillStyle = 'rgba(255,255,255,0.4)'; c.fillRect(30, 17, 460, 8);
-            c.fillStyle = grad(c, 0, 40, 0, 72, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.22)']]); c.fillRect(0, 40, 520, 32);
-            c.restore();
-            c.strokeStyle = '#5c4f14'; c.lineWidth = 3; caja(c, 6, 8, 508, 64, 30); c.stroke();
-            c.fillStyle = '#c9b04a'; elipse(c, 22, 40, 10, 28); c.fill(); c.stroke();
-            c.fillStyle = '#3a3008'; elipse(c, 22, 40, 6, 21); c.fill();
-        });
-    }
-
-    /** Trinche de la guacharaca (190×50): púas de alambre a la izquierda, mango de madera a la derecha. */
-    function trinche(scene) {
-        return textura(scene, 'ta_trinche', 190, 50, function (c) {
-            [13, 21, 29, 37].forEach(function (y) {
-                c.strokeStyle = '#3c4449'; c.lineWidth = 4.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(106, 25 + (y - 25) * 0.5); c.quadraticCurveTo(60, y, 10, y + 2); c.stroke();
-                c.strokeStyle = '#c9d0d5'; c.lineWidth = 2.6; c.stroke();
-                c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 1; c.beginPath(); c.moveTo(100, 25 + (y - 25) * 0.5 - 1); c.quadraticCurveTo(60, y - 1, 16, y + 1); c.stroke();
-            });
-            c.fillStyle = grad(c, 0, 14, 0, 36, [[0, '#e3e8ec'], [0.5, '#9aa5ae'], [1, '#5c666e']]); caja(c, 100, 14, 14, 22, 3); c.fill();
-            c.strokeStyle = '#30363b'; c.lineWidth = 1.5; c.stroke();
-            c.fillStyle = grad(c, 0, 10, 0, 40, [[0, '#f0b878'], [0.45, '#c98a4a'], [1, '#7a4a1e']]); caja(c, 112, 10, 74, 30, 14); c.fill();
-            c.strokeStyle = '#4a2a10'; c.lineWidth = 2; c.stroke();
-            c.strokeStyle = 'rgba(80,40,10,0.35)'; c.lineWidth = 1.2; for (var k = 0; k < 4; k++) { c.beginPath(); c.moveTo(126 + k * 12, 12); c.lineTo(130 + k * 12, 38); c.stroke(); }
-            c.fillStyle = 'rgba(255,255,255,0.45)'; c.fillRect(120, 14, 56, 3);
-        });
-    }
-
-    /** Palito de clave (230×34): cilindro de madera con la veta y la cara del corte. */
-    function clave(scene, v) {
-        var M = v.madera;
-        return textura(scene, 'ta_clave2_' + M.a, 230, 34, function (c) {
-            c.fillStyle = grad(c, 0, 2, 0, 32, [[0, claro(M.a, 0.3)], [0.4, M.a], [1, M.c]]);
-            caja(c, 2, 2, 226, 30, 15); c.fill();
-            c.save(); caja(c, 2, 2, 226, 30, 15); c.clip();
-            c.strokeStyle = rgba(M.c, 0.35); c.lineWidth = 1.3;
-            for (var k = 0; k < 4; k++) { c.beginPath(); c.moveTo(6, 8 + k * 6); c.bezierCurveTo(70, 6 + k * 6, 130, 12 + k * 6, 210, 8 + k * 6); c.stroke(); }
-            c.fillStyle = 'rgba(255,255,255,0.4)'; c.fillRect(14, 6, 196, 3.5);
-            c.restore();
-            c.strokeStyle = oscuro(M.c, 0.3); c.lineWidth = 2; caja(c, 2, 2, 226, 30, 15); c.stroke();
-            c.fillStyle = claro(M.a, 0.35); elipse(c, 213, 17, 9, 14); c.fill(); c.stroke();
-            c.strokeStyle = rgba(M.b, 0.6); c.lineWidth = 1; elipse(c, 213, 17, 5, 8); c.stroke(); elipse(c, 213, 17, 2, 3.5); c.stroke();
-        });
-    }
-
     /** Halo radial; `color` es 'rgba(r,g,b,A)' y la A se cambia por la opacidad. */
     function glow(scene, claveT, color) {
         return textura(scene, claveT, 128, 128, function (c) {
@@ -1028,18 +842,10 @@
 
     global.PedniaTallerArte = {
         HORAS: HORAS,
-        TAMBOR: TAMBOR,
         geometria: geometria,
         bombillos: bombillos,
         farolitos: farolitos,
         fondo: fondo,
-        tambor: tambor,
-        parche: parche,
-        totumo: totumo,
-        mango: mango,
-        cana: cana,
-        trinche: trinche,
-        clave: clave,
         glow: glow,
         capasVivas: capasVivas
     };

@@ -40,6 +40,8 @@
     }
 
     var escena = {
+        preload: function () { Arte.cargar(this); },
+
         create: function () {
             var scene = this, Q = {};
             try { var qs = new URLSearchParams(global.location.search); ['pal', 'lado', 'v1', 'v2', 'v3', 'v4'].forEach(function (k) { if (qs.get(k) !== null) Q[k] = qs.get(k); }); } catch (e) { /* sin parámetros */ }
@@ -59,7 +61,7 @@
             this.arco = { t: 0 };
             this.modo = ''; this.paso = ''; this.objetivoFn = null; this.slots = []; this.medallas = []; this.bailarines = []; this.aciertos = 0;
             this.puffs = []; this.tick = null; this.nubes = []; this.pos = []; this.motas = [];
-            this.fondo = this.add.image(0, 0, Arte.fondo(this, this.scale.width, this.scale.height, this.v)).setOrigin(0).setDepth(0);
+            this.fondo = Arte.fondo(this, this.scale.width, this.scale.height, this.v);
             this.flash = this.add.rectangle(0, 0, this.scale.width, this.scale.height, 0xffffff, 0).setOrigin(0).setDepth(35);
             for (var q = 0; q < 4; q++) {
                 var sl = this.add.container(0, 0).setDepth(34), sg = this.add.graphics();
@@ -81,10 +83,11 @@
 
         m: function () {
             var w = this.scale.width, h = this.scale.height, G = Arte.geometria(w, h), u = G.u, izq = this.v.lado === 'izq', dir = izq ? 1 : -1;
-            var eh = u * 1.1, pe = u * 0.95, py = h * 0.52;
+            var pe = u * 0.95, py = h * 0.52, esp = this.v.v1 === 'espejo', ks = (G.mesaY - py) / 280.8, lx = (izq ? 0.1 : 0.9) * w;
             return {
-                w: w, h: h, u: u, G: G, cx: w * 0.5, dir: dir, banco: G.mesaY, py: py, eh: eh, pe: pe,
-                lx: (izq ? 0.1 : 0.9) * w, ly: this.v.v1 === 'espejo' ? G.mesaY - 62 * eh : py,
+                w: w, h: h, u: u, G: G, cx: w * 0.5, dir: dir, banco: G.mesaY, py: py, pe: pe, ks: ks,
+                lx: lx, ly: esp ? G.mesaY - 250 * ks : py,
+                piv: { x: esp ? lx + dir * 119.5 * ks : lx - dir * 83.7 * ks, y: G.mesaY - 146 * ks },
                 xc: (izq ? 0.8 : 0.2) * w, bw: 170 * u, bh: h * 0.056, y0: h * 0.165, gap: 5 * u,
                 tools: (izq ? [0.62, 0.74, 0.86] : [0.14, 0.26, 0.38]).map(function (f) { return f * w; }),
                 topY: py - 76 * pe - 76 * u, scan: { x: w * 0.5, y: h * 0.5 }
@@ -100,8 +103,8 @@
             this.postes = this.add.graphics().setDepth(5);
             this.gR = this.add.graphics().setDepth(7);
             this.gArco = this.add.graphics().setDepth(6);
-            this.lampC = Arte.pieza(this, function (g) { Arte.lampara(g); }, 8);
-            this.prismC = Arte.pieza(this, function (g) { Arte.prisma(g, 0); }, 9);
+            this.lampC = Arte.pieza(this, function (g, c) { Arte.lampara(g, c); }, 8);
+            this.prismC = Arte.pieza(this, function (g, c) { Arte.prisma(g, 0, c); }, 9);
             this.halo = this.add.image(0, 0, Arte.glow(this, 'pn_glow_luz', 'rgba(255,245,170,A)')).setDisplaySize(160, 160).setBlendMode(Phaser.BlendModes.ADD).setDepth(8).setAlpha(0);
             this.destellos = [];
             for (var i = 0; i < 10; i++) {
@@ -112,23 +115,20 @@
         },
 
         ubicar: function () {
-            var m = this.m(), w = m.w, h = m.h, u = m.u, old = this.fondo.texture.key;
-            var nueva = Arte.fondo(this, Math.round(w), Math.round(h), this.v);
-            if (nueva !== old) { this.fondo.setTexture(nueva); if (this.textures.exists(old)) this.textures.remove(old); }
-            this.fondo.setDisplaySize(w, h);
+            var m = this.m(), w = m.w, h = m.h, u = m.u;
+            this.fondo.setPosition(m.G.ox + 640 * m.G.k, m.G.oy + 360 * m.G.k).setDisplaySize(1280 * m.G.k, 720 * m.G.k);
             this.flash.setSize(w, h);
             var tEst = Math.max(28, Math.min(38, Math.round(h * 0.05))), gap = Math.max(62, 66 * u), sy = 23 + tEst + 12 + 30, scene = this;
             this.slots.forEach(function (sl, i) { sl.setPosition(w / 2 + (i - 1.5) * gap, sy); });
             this.medallas.forEach(function (md, i) { if (md && scene.slots[i].lleno) md.setPosition(scene.slots[i].x, scene.slots[i].y); });
             // Lámpara y prisma sobre sus postes.
-            this.lampC.setPosition(m.lx, m.ly).setScale(m.dir * m.eh, m.eh).setAngle(this.v.v1 === 'espejo' ? m.dir * -90 : 0);
+            this.lampC.setPosition(m.piv.x, m.piv.y).setScale(m.dir * m.ks, m.ks); this.lampC.cab.setAngle(this.v.v1 === 'espejo' ? -90 : -9.3);
             this.prismC.setPosition(m.cx, m.py).setScale(m.pe);
             var p = this.postes; p.clear();
-            p.fillStyle(0x7a89a8, 1);
-            p.fillRoundedRect(m.lx - 11 * u, m.ly + 50 * m.eh, 22 * u, m.banco - m.ly - 50 * m.eh, 4);
+            p.fillStyle(0x005786, 1);
             p.fillRoundedRect(m.cx - 11 * u, m.py + 78 * m.pe, 22 * u, m.banco - m.py - 78 * m.pe, 4);
-            p.fillStyle(0x5d6b88, 1);
-            p.fillRoundedRect(m.lx - 36 * u, m.banco - 10 * u, 72 * u, 10 * u, 4); p.fillRoundedRect(m.cx - 36 * u, m.banco - 10 * u, 72 * u, 10 * u, 4);
+            p.fillStyle(0x00405c, 1);
+            p.fillRoundedRect(m.cx - 40 * u, m.banco - 12 * u, 80 * u, 12 * u, 5);
             this.pos.forEach(function (b) { if (b && b.active && !b.arrastrando) b.setPosition(m.xc, scene.slotY(b.pi)); });
         },
 
@@ -158,11 +158,11 @@
             if (R.I <= 0.01 && R.abanico <= 0.01) { this.halo.setAlpha(0); return; }
             var espejo = this.v.v1 === 'espejo', fuente;
             if (espejo && !R.espejo) {
-                this.haz(g, m.lx, m.ly - 30 * m.eh, m.lx, m.py - 160 * u, R.I);
-                this.halo.setPosition(m.lx, m.ly - 40 * m.eh).setAlpha(R.I * 0.5); return;
+                this.haz(g, m.lx, m.ly, m.lx, m.py - 160 * u, R.I);
+                this.halo.setPosition(m.lx, m.ly - 6 * u).setAlpha(R.I * 0.5); return;
             }
-            if (espejo) this.haz(g, m.lx, m.ly - 30 * m.eh, m.lx, m.py, R.I);
-            fuente = espejo ? m.lx : m.lx + m.dir * 52 * m.eh;
+            if (espejo) this.haz(g, m.lx, m.ly, m.lx, m.py, R.I);
+            fuente = m.lx;
             this.halo.setPosition(fuente, m.py).setAlpha(R.I * 0.6);
             var entrada = m.cx - m.dir * 50 * m.pe, fin = entrada, cut = this.corte();
             if (cut !== null) fin = m.dir > 0 ? Math.min(entrada, cut) : Math.max(entrada, cut);
@@ -180,7 +180,7 @@
             }
         },
 
-        pintarPrisma: function () { if (!this.prismC || !this.prismC.active) return; this.prismC.g.clear(); Arte.prisma(this.prismC.g, this.R.agua); },
+        pintarPrisma: function () { if (!this.prismC || !this.prismC.active) return; this.prismC.g.clear(); Arte.prisma(this.prismC.g, this.R.agua, this.prismC); },
 
         pintarArco: function () {
             var g = this.gArco, t = this.arco.t; g.clear();
@@ -467,7 +467,7 @@
                 var marca = this.pieza(function (g) { Arte.marca(g); }, destino.x, destino.y, u * 1.7, 4); marca.setAlpha(0.7);
                 this.tweens.add({ targets: marca, alpha: 0.3, duration: 700, yoyo: true, repeat: -1 });
                 this.nubes = xs.map(function (f, i) {
-                    var c = scene.pieza(function (g) { Arte.nube(g); }, m.dir > 0 ? f * m.w : m.w - f * m.w, m.py, 0.01, 12);
+                    var c = scene.pieza(function (g, cc) { Arte.nube(g, null, cc); }, m.dir > 0 ? f * m.w : m.w - f * m.w, m.py, 0.01, 12);
                     c.rad = 78 * u; c.prof = 12; c.casa = { x: c.x, y: c.y }; scene.aparecer(c, u * 1.25, 120 * i);
                     return c;
                 });
@@ -483,14 +483,14 @@
                 this.nubes = [];
             } else if (modo === 'perilla') {
                 this.decirSuelto({ voz: 'zeus', texto: '¡El rayo es muy débil! Gira la perilla para darle más luz.' });
-                var cx = m.lx + m.dir * 0.12 * m.w, cy = m.banco - 52 * u * 1.1, kn = this.pieza(function (g) { Arte.perilla(g); }, cx, cy, 0.01, 12);
+                var cx = m.lx + m.dir * 0.12 * m.w, cy = m.banco - 52 * u * 1.1, kn = this.pieza(function (g, cc) { Arte.perilla(g, cc); }, cx, cy, 0.01, 12);
                 this.aparecer(kn, u * 1.1, 100); var centro = { x: cx, y: cy };
                 R.I = 0.15; S.luz(0.15);
                 this.fijarPaso('perilla', function () { return { desde: { x: cx - 40 * u, y: cy }, hasta: { x: cx + 40 * u, y: cy } }; });
                 await U.esperar(this, 500);
                 await this.girar(centro, 44 * u * 1.1, Math.PI * 2 * 1.2, function (k, p, tramo) {
                     kn.setAngle(Math.atan2(p.y - cy, p.x - cx) * 180 / Math.PI + 90); R.I = 0.15 + 0.85 * k;
-                    if (tramo) { S.luz(k); scene.brillo(m.lx + m.dir * 52 * m.eh, m.py, 40 * u); }
+                    if (tramo) { S.luz(k); scene.brillo(m.lx, m.py, 40 * u); }
                 });
                 this.tweens.add({ targets: kn, alpha: 0, duration: 300, onComplete: function () { kn.destroy(); } });
             } else {
@@ -537,7 +537,7 @@
                 this.tweens.add({ targets: go, alpha: 0, duration: 300, onComplete: function () { go.destroy(); } });
             } else if (modo === 'nube') {
                 this.decirSuelto({ voz: 'zeus', texto: '¡Frota la nube de lluvia sobre el prisma!' });
-                var nu = this.pieza(function (g) { Arte.nubeLluvia(g); }, xs, m.topY, 0.01, 12); this.aparecer(nu, u * 1.2, 100);
+                var nu = this.pieza(function (g, cc) { Arte.nubeLluvia(g, cc); }, xs, m.topY, 0.01, 12); this.aparecer(nu, u * 1.2, 100);
                 var zona = { x: xs - 90 * u, y: m.topY - 36 * u, w: 180 * u, h: 80 * u };
                 this.fijarPaso('nube', function () { return { desde: { x: zona.x + zona.w * 0.25, y: zona.y + zona.h / 2 }, hasta: { x: zona.x + zona.w * 0.75, y: zona.y + zona.h / 2 } }; });
                 await U.esperar(this, 500);
@@ -684,7 +684,7 @@
             await U.esperar(this, 700);
             // Pistas en la pantalla.
             var estilo = { fontFamily: 'Fredoka, Arial, sans-serif', fontSize: Math.round(Math.max(14, m.h * 0.026)) + 'px', color: '#24345a', fontStyle: 'bold' };
-            var px = [P.x + P.w * 0.26, P.x + P.w * 0.74], py = P.y + P.h * 0.5, esc = Math.min(1.5, P.h / 140);
+            var px = [P.x + P.w * 0.26, P.x + P.w * 0.74], py = P.y + P.h * 0.5, esc = Math.min(1.5, P.h / 110, P.w / 270);
             var c1 = this.pieza(function (g) { Arte.pistaGotas(g); }, px[0], py, 0.01, 14), c2 = this.pieza(function (g) { Arte.pistaColores(g); }, px[1], py, 0.01, 14);
             var t1 = this.add.text(px[0], py + 56 * esc, 'Pista 1', estilo).setOrigin(0.5).setDepth(15).setAlpha(0), t2 = this.add.text(px[1], py + 56 * esc, 'Pista 2', estilo).setOrigin(0.5).setDepth(15).setAlpha(0);
             this.aparecer(c1, esc, 0); this.aparecer(c2, esc, 200); this.tweens.add({ targets: [t1, t2], alpha: 1, duration: 400, delay: 300 });
@@ -807,7 +807,7 @@
         demo: async function () {
             var scene = this, m = this.m(), ctx = this.ctx, t = ctx.textos || {}, u = m.u, R = this.R;
             this.modo = 'demo';
-            var nb = this.pieza(function (g) { Arte.nube(g); }, m.dir > 0 ? 0.3 * m.w : 0.7 * m.w, m.py, u * 1.25, 12);
+            var nb = this.pieza(function (g, cc) { Arte.nube(g, null, cc); }, m.dir > 0 ? 0.3 * m.w : 0.7 * m.w, m.py, u * 1.25, 12);
             this.nubes = [nb]; R.I = 1;
             var limpiar = function () { ctx.quitarMano(); scene.nubes = []; if (nb.active) scene.tweens.add({ targets: nb, alpha: 0, duration: 300, onComplete: function () { nb.destroy(); } }); scene.tweens.add({ targets: R, I: 0, duration: 400 }); scene.modo = ''; };
             this.decirSuelto({ voz: 'zoe', texto: t.demostracion || '¡Mira! Aparto la nube para que pase la luz.' });

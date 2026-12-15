@@ -6,8 +6,10 @@
  *   2 Enfriar   el helado se derrite: lo enfría con copos, con el congelador o frotando un cubo de hielo.
  *   3 Probar    un animalito con hambre: ¿qué se come? (helado vs lija, tambor, libro).
  *   4 Repartir  decora el helado (sirope, chispas) y se lo da a tres amigos con calor.
- * Cada partida sortea sabores, paleta, lado del congelador, animalitos y el gesto de cada paso.
- * Sin castigo: todo toque responde. Parámetros de prueba: ?pal=&lado=&v1=&v2=&v3=&v4=&v5=&slot=&sab=&animal=&clientes=
+ * Arte del diseñador (img/diseno): heladería, cono, tres bolas, sirope, chispas y cereza. Las tres tinas y el
+ * congelador ya vienen dibujados en el fondo: el juego los usa tal cual.
+ * Cada partida sortea animalitos, dónde está lo comestible y el gesto de cada paso.
+ * Sin castigo: todo toque responde. Parámetros de prueba: ?v1=&v2=&v3=&v4=&v5=&slot=&sab=&animal=&clientes=
  */
 (function (global) {
     'use strict';
@@ -25,6 +27,15 @@
     function dist(a, b) { return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)); }
     function opcion(v, lista) { return lista.indexOf(v) >= 0 ? v : azar(lista); }
 
+    var DIR = 'img/diseno/';
+    var VER = '?v=20261215';
+    var FW = 1280, FH = 720;
+    /* Recursos del diseñador: [clave, archivo, ancho y alto de rasterizado]. */
+    var ARTE = [
+        ['dh:fondo', 'fondo.svg', 1920, 1080], ['dh:cono', 'cono.svg', 416, 470],
+        ['dh:bola1', 'bola1.svg', 450, 373], ['dh:bola2', 'bola2.svg', 450, 373], ['dh:bola3', 'bola3.svg', 450, 373],
+        ['dh:cereza', 'cereza.svg', 587, 434], ['dh:decoracion', 'decoracion.svg', 534, 342], ['dh:salsa', 'salsa.svg', 293, 656]
+    ];
     var PASO_BOLA = 38;   // separación vertical entre bolas (unidades del dibujo)
     var FRASE_NO = {
         lija: '¡La lija es áspera! No se come. Busca algo dulce y frío.',
@@ -35,14 +46,13 @@
     var escena = {
         create: function () {
             var scene = this, Q = {};
-            try { var qs = new URLSearchParams(global.location.search); ['pal', 'lado', 'v1', 'v2', 'v3', 'v4', 'v5', 'slot', 'sab', 'animal', 'clientes'].forEach(function (k) { if (qs.get(k) !== null) Q[k] = qs.get(k); }); } catch (e) { /* sin parámetros */ }
+            try { var qs = new URLSearchParams(global.location.search); ['v1', 'v2', 'v3', 'v4', 'v5', 'slot', 'sab', 'animal', 'clientes'].forEach(function (k) { if (qs.get(k) !== null) Q[k] = qs.get(k); }); } catch (e) { /* sin parámetros */ }
             this.Q = Q;
             var ids = Arte.ANIMALES.map(function (a) { return a.id; });
             var sab = Q.sab ? Q.sab.split(',').map(function (id) { return Arte.SABORES.filter(function (s) { return s.id === id; })[0]; }).filter(Boolean) : [];
-            if (sab.length !== 3) sab = barajar(Arte.SABORES).slice(0, 3);
+            if (sab.length !== 3) sab = Arte.SABORES.slice();
             this.v = {
-                pal: Arte.PALETAS.filter(function (p) { return p.id === Q.pal; })[0] || azar(Arte.PALETAS),
-                lado: Q.lado === 'der' || Q.lado === 'izq' ? Q.lado : azar(['izq', 'der']),
+                lado: 'izq',
                 v1: opcion(Q.v1, ['tinas', 'tocar', 'manivela']),
                 v2: opcion(Q.v2, ['nieve', 'congelador', 'hielo']),
                 v3: opcion(Q.v3, ['dar', 'cuchara', 'tocar']),
@@ -58,7 +68,7 @@
             this.H = { bolas: [], sirope: null, chispas: false, cereza: false, tibio: false, frio: 0 };
             this.modo = ''; this.paso = ''; this.objetivoFn = null; this.slots = []; this.medallas = []; this.bailarines = []; this.aciertos = 0;
             this.puffs = []; this.copos = []; this.tick = null; this.gotaT = 0;
-            this.fondo = this.add.image(0, 0, Arte.fondo(this, this.scale.width, this.scale.height, this.v)).setOrigin(0).setDepth(0);
+            this.cargarArte();
             this.flash = this.add.rectangle(0, 0, this.scale.width, this.scale.height, 0xffffff, 0).setOrigin(0).setDepth(35);
             for (var q = 0; q < 4; q++) {
                 var sl = this.add.container(0, 0).setDepth(34), sg = this.add.graphics();
@@ -81,65 +91,119 @@
             this.events.once('shutdown', function () { scene.scale.off('resize', alRedimensionar); });
         },
 
+        /** Fondo 1280×720 a pantalla completa (cover, centrado). */
+        mapa: function () {
+            var w = this.scale.width, h = this.scale.height;
+            var k = Math.max(w / FW, h / FH), dw = FW * k, dh = FH * k, ox = (w - dw) / 2, oy = (h - dh) / 2;
+            return { k: k, ox: ox, oy: oy, dw: dw, dh: dh, sx: function (x) { return ox + x * k; }, sy: function (y) { return oy + y * k; } };
+        },
+
+        cargarArte: function () {
+            var scene = this;
+            var pend = ARTE.filter(function (a) { return !scene.textures.exists(a[0]); });
+            this.arteLista = new Promise(function (res) {
+                if (!pend.length) { scene.aplicarArte(); res(); return; }
+                pend.forEach(function (a) { scene.load.svg(a[0], DIR + a[1] + VER, { width: a[2], height: a[3] }); });
+                scene.load.once('complete', function () { scene.aplicarArte(); res(); });
+                scene.load.start();
+            });
+        },
+
+        esperarArte: function () { return Promise.race([this.arteLista, U.esperar(this, 6000)]); },
+
+        aplicarArte: function () {
+            if (this.fondo || !this.textures.exists('dh:fondo')) return;
+            this.fondo = this.add.image(0, 0, 'dh:fondo').setOrigin(0).setDepth(0);
+            this.crearVidaFondo();
+            this.ubicar();
+        },
+
         m: function () {
-            var w = this.scale.width, h = this.scale.height, G = Arte.geometria(w, h), u = G.u, izq = this.v.lado === 'izq';
-            var eh = u, eb = u * 1.45, ei = u * 1.05;
+            var w = this.scale.width, h = this.scale.height, F = this.mapa(), u = h / 768, k = F.k;
+            var mesaY = F.sy(478), eb = u * 1.35, eh = 1.555 * k;
             return {
-                w: w, h: h, u: u, mesaY: G.mesaY, G: G, cx: w * 0.5,
-                eh: eh, ox: (izq ? 0.115 : 0.885) * w, oy: G.mesaY - 116 * eh,
-                eb: eb, hx: w * 0.5, hy: G.mesaY - 72 * eb + 4,
-                ixs: (izq ? [0.64, 0.76, 0.88] : [0.12, 0.24, 0.36]).map(function (f) { return f * w; }),
-                iy: G.mesaY - 44 * ei, ei: ei,
-                tx: (izq ? [0.28, 0.44, 0.6, 0.76] : [0.24, 0.4, 0.56, 0.72]).map(function (f) { return f * w; }),
+                w: w, h: h, u: u, mesaY: mesaY, F: F, cx: w * 0.5,
+                // el congelador del diseño: puerta de cristal centrada en (286, 336) del fondo
+                eh: eh, ox: F.sx(286), oy: F.sy(336) - 24 * eh,
+                eb: eb, hx: w * 0.5, hy: mesaY - 48 * eb,
+                // las tres tinas del diseño (fresa, limón, chocolate) y sus bolas
+                ixs: [848, 944, 1048].map(F.sx), iy: F.sy(428), ei: u * 1.05,
+                // sitios libres del mostrador: ingredientes de decoración y conos para repartir
+                dxs: [450, 530, 800].map(F.sx), rxs: [470, 640, 810].map(F.sx),
+                tx: [422, 550, 678, 806].map(F.sx),
                 cli: [0.2, 0.5, 0.8].map(function (f) { return f * w; }), cliY: h * 0.8
             };
         },
 
         ubicar: function () {
-            var m = this.m(), w = m.w, h = m.h, u = m.u, old = this.fondo.texture.key;
-            var nueva = Arte.fondo(this, Math.round(w), Math.round(h), this.v);
-            if (nueva !== old) { this.fondo.setTexture(nueva); if (this.textures.exists(old)) this.textures.remove(old); }
-            this.fondo.setDisplaySize(w, h);
+            var m = this.m(), w = m.w, h = m.h, F = m.F;
+            if (this.fondo) { this.fondo.setPosition(F.ox, F.oy).setDisplaySize(F.dw, F.dh); }
             this.flash.setSize(w, h);
-            var tEst = Math.max(28, Math.min(38, Math.round(h * 0.05))), gap = Math.max(62, 66 * u), sy = 23 + tEst + 12 + 30, scene = this;
+            var tEst = Math.max(28, Math.min(38, Math.round(h * 0.05))), gap = Math.max(62, 66 * m.u), sy = 23 + tEst + 12 + 30, scene = this;
             this.slots.forEach(function (sl, i) { sl.setPosition(w / 2 + (i - 1.5) * gap, sy); });
             this.medallas.forEach(function (md, i) { if (md && scene.slots[i].lleno) md.setPosition(scene.slots[i].x, scene.slots[i].y); });
             if (this.congelador) this.congelador.setPosition(m.ox, m.oy).setScale(m.eh);
-            if (this.lamparas) this.lamparas.forEach(function (l, i) { l.setPosition(w * (i ? 0.66 : 0.34), 0).setScale(u * 1.1); });
         },
 
-        /* ── Ambiente vivo: lámparas, copitos de nieve y animalito en la ventana ───── */
+        /* ── Ambiente vivo: copitos de nieve, animalito en la ventana y brillos del diseño ───── */
 
         crearAmbiente: function () {
             var scene = this, m = this.m(), v = this.v;
-            this.lamparas = [0, 1].map(function (i) {
-                var c = Arte.pieza(scene, function (g) { Arte.lampara(g); }, 3);
-                scene.tweens.add({ targets: c, angle: { from: -3.5, to: 3.5 }, duration: 2200 + i * 500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-                return c;
-            });
             for (var i = 0; i < 16; i++) {
                 var mo = this.add.circle(Math.random() * m.w, Math.random() * m.mesaY, 2 + Math.random() * 2.5, 0xffffff, 0.7).setDepth(4);
                 mo.fx = Math.random() * 6; mo.vy = 8 + Math.random() * 10;
                 this.copos.push(mo);
             }
-            var vx = (v.lado === 'izq' ? 0.72 : 0.28) * m.w, vy = m.h * 0.22, vh = m.h * 0.27, k = 0;
+            var k = 0;
             var asomar = function () {
                 if (!scene.sys || !scene.sys.isActive()) return;
-                var mm = scene.m(), g = scene.add.container(vx + (Math.random() - 0.5) * mm.w * 0.08, vy + vh * 0.95).setDepth(2).setAlpha(0).setScale(mm.u * 0.9);
+                var mm = scene.m(), F = mm.F, sill = F.sy(350);
+                var g = scene.add.container(F.sx(930 + Math.random() * 120), sill).setDepth(2).setAlpha(0).setScale(mm.u * 0.9);
                 var gg = scene.add.graphics(); Arte.animal(gg, v.asoma[k++ % v.asoma.length], false); g.add(gg);
-                scene.tweens.add({ targets: g, y: vy + vh * 0.62, alpha: 1, duration: 600, ease: 'Back.easeOut', yoyo: true, hold: 2300, onYoyo: function () { scene.tweens.add({ targets: g, alpha: 0, duration: 500 }); }, onComplete: function () { g.destroy(); } });
+                scene.tweens.add({ targets: g, y: sill - 34 * mm.u, alpha: 1, duration: 600, ease: 'Back.easeOut', yoyo: true, hold: 2300, onYoyo: function () { scene.tweens.add({ targets: g, alpha: 0, duration: 500 }); }, onComplete: function () { g.destroy(); } });
                 scene.time.delayedCall(5200 + Math.random() * 2500, asomar);
             };
             this.time.delayedCall(2500, asomar);
         },
 
+        /** Vida del fondo del diseño: sol de la ventana, brillos en las bolas y en el rótulo, frío del congelador. */
+        crearVidaFondo: function () {
+            var scene = this, F = this.mapa();
+            var chispa = A().textura(this, 'chispa', 64);
+            this.solLuz = this.add.image(0, 0, Arte.glow(this, 'pn_glow', 'rgba(255,240,150,A)')).setBlendMode(Phaser.BlendModes.ADD).setDepth(1).setAlpha(0);
+            this.brillosBola = [[848, 400], [944, 400], [1048, 400]].map(function (p, i) {
+                var s = scene.add.image(0, 0, chispa).setBlendMode(Phaser.BlendModes.ADD).setDepth(3).setAlpha(0);
+                s.fx = p[0] - 16; s.fy = p[1] - 14; s.fase = i * 2.1; s.tam = 20; return s;
+            });
+            this.rotulo = this.time.addEvent({
+                delay: 1700, loop: true, callback: function () {
+                    if (U.reducido() || !scene.fondo) return;
+                    var Fm = scene.mapa(), x = Fm.sx(520 + Math.random() * 170), y = Fm.sy(255 + Math.random() * 70);
+                    var c = scene.add.image(x, y, chispa).setBlendMode(Phaser.BlendModes.ADD).setDepth(3).setDisplaySize(4, 4).setAngle(Math.random() * 90);
+                    scene.tweens.add({ targets: c, displayWidth: 26 * Fm.k, displayHeight: 26 * Fm.k, alpha: { from: 1, to: 0 }, angle: c.angle + 90, duration: 800, onComplete: function () { c.destroy(); } });
+                }
+            });
+            void F;
+        },
+
+        vidaFondo: function (time) {
+            if (!this.fondo || !this.solLuz) return;
+            var F = this.mapa(), quieto = U.reducido();
+            var p = quieto ? 0.5 : 0.5 + 0.5 * Math.sin(time / 900);
+            var d = 150 * F.k * (1 + 0.15 * p);
+            this.solLuz.setPosition(F.sx(949), F.sy(155)).setDisplaySize(d, d).setAlpha(0.28 + 0.22 * p);
+            this.brillosBola.forEach(function (s) {
+                s.setPosition(F.sx(s.fx), F.sy(s.fy)).setDisplaySize(s.tam * F.k, s.tam * F.k);
+                s.setAlpha(quieto ? 0 : Math.pow(Math.abs(Math.sin(time / 1100 + s.fase)), 6) * 0.9);
+            });
+        },
+
         crearCongelador: function () {
-            var m = this.m(), pal = this.v.pal;
+            var m = this.m();
             this.congelador = this.add.container(m.ox, m.oy).setDepth(6).setScale(m.eh);
-            var cuerpo = this.add.graphics(); Arte.congelador(cuerpo, pal);
-            this.frioLuz = this.add.image(0, 24, Arte.glow(this, 'pn_glow_frio', 'rgba(170,225,255,A)')).setDisplaySize(250, 250).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0);
+            this.frioLuz = this.add.image(0, 24, Arte.glow(this, 'pn_glow_frio', 'rgba(170,225,255,A)')).setDisplaySize(190, 220).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0);
             this.puerta = this.add.graphics();
-            this.congelador.add([cuerpo, this.puerta, this.frioLuz]);
+            this.congelador.add([this.puerta, this.frioLuz]);
             this.estPuerta = { ab: 0, brillo: 0 };
             Arte.puertaCong(this.puerta, 0, 0);
         },
@@ -159,12 +223,13 @@
                 if (mo.y > m.mesaY) { mo.y = -4; mo.x = Math.random() * m.w; }
             });
             this.pintarPuerta();
+            this.vidaFondo(time);
             this.moverPuffs(dt);
             // Vaho frío que cae del congelador.
             this.gotaT += dt;
             if (this.gotaT > 0.7) {
                 this.gotaT = 0;
-                this.puff(m.ox + (Math.random() - 0.5) * 100 * m.eh, m.oy - 100 * m.eh, 0xcfeeff, { tam: 40, vida: 2.4, vy: -24, depth: 7 });
+                this.puff(m.ox + (Math.random() - 0.5) * 100 * m.eh, m.oy - 44 * m.eh, 0xcfeeff, { tam: 40, vida: 2.4, vy: -24, depth: 7 });
                 if (this.H.tibio && this.helado && this.helado.active && this.helado.enStand && this.H.bolas.length) this.gota();
             }
             if (this.tick) this.tick(dt, s);
@@ -213,11 +278,18 @@
         toqueLibre: function (p) { this.brillo(p.x, p.y, 34 * this.m().u); U.sfx('toc'); },
         corazones: function (x, y, n) { U.estallido(this, x, y, { n: n || 6, dist: 90, tex: 'corazon', depth: 45, ms: 1100, tam: 30 }); },
         frioChispas: function (x, y, n) { U.estallido(this, x, y, { n: n || 8, dist: 80, tex: 'chispa', depth: 45, colores: [0xffffff, 0xbfe6ff, 0x91c9fb], ms: 900, tam: 26 }); },
+        /** Pieza con una imagen del diseño (w×h en unidades del dibujo) y su sombra. */
+        piezaImg: function (clave, w, h, x, y, esc, prof) {
+            var c = this.add.container(x, y).setDepth(prof || 12).setScale(esc);
+            c.add(this.add.ellipse(0, h / 2 - 2, w * 0.9, 9, 0x000000, 0.14));
+            c.add(this.add.image(0, 0, clave).setDisplaySize(w, h));
+            return c;
+        },
         pieza: function (fn, x, y, esc, prof) { var c = Arte.pieza(this, fn, prof || 12); c.setPosition(x, y).setScale(esc); return c; },
         aparecer: function (o, esc, delay) { this.tweens.add({ targets: o, scale: esc, duration: 450, delay: delay || 0, ease: 'Back.easeOut' }); },
 
         /** Redibuja el helado principal con su estado actual. */
-        pintarHelado: function () { if (!this.helado || !this.helado.active) return; this.helado.g.clear(); Arte.helado(this.helado.g, this.H); },
+        pintarHelado: function () { if (!this.helado || !this.helado.active) return; this.helado.g.clear(); Arte.helado(this.helado.g, this.H, this.helado, this); },
 
         construirHelado: function () {
             var m = this.m(), c = this.add.container(m.hx, m.hy).setDepth(10).setScale(m.eb), g = this.add.graphics();
@@ -227,11 +299,11 @@
         },
 
         /** Punto donde cae la próxima bola (parte alta de la pila). */
-        cima: function () { var m = this.m(); return { x: m.hx, y: m.hy + (-34 - (this.H.bolas.length + (this.enVuelo || 0)) * PASO_BOLA) * m.eb }; },
+        cima: function () { var m = this.m(); return { x: m.hx, y: m.hy + (-59 - (this.H.bolas.length + (this.enVuelo || 0)) * PASO_BOLA) * m.eb }; },
 
         /** Una bola de color `col` vuela desde (x,y) a lo alto del cono y se queda en la pila. */
         llegaBola: function (col, x, y) {
-            var scene = this, m = this.m(), b = this.pieza(function (g) { Arte.bola(g, 0, 0, col, 30); }, x, y, m.ei * 0.9, 20), d = this.cima();
+            var scene = this, m = this.m(), b = this.piezaImg(Arte.claveBola(col), 70, 58, x, y, m.ei * 1.15, 20), d = this.cima();
             S.sacar(); this.enVuelo = (this.enVuelo || 0) + 1;
             return U.volarA(this, b, d.x, d.y, 560, m.eb, null, 140).then(function () { scene.enVuelo -= 1; scene.posarBola(b, col); });
         },
@@ -453,8 +525,8 @@
             var cono = this.construirHelado();
             cono.setAlpha(0); this.tweens.add({ targets: cono, alpha: 1, duration: 350 });
             var tinas = v.sab.map(function (s, i) {
-                var c = scene.pieza(function (g) { Arte.tina(g, s.color); }, m.ixs[i], m.iy, m.ei * 0.01, 11);
-                c.col = s.color; scene.aparecer(c, m.ei, 120 * i);
+                var c = scene.add.container(m.ixs[i], m.iy).setDepth(11).setScale(m.ei);   // la tina es la del fondo
+                c.col = s.color;
                 return c;
             });
             this.tinas = tinas;
@@ -462,8 +534,8 @@
             if (modo === 'tinas') {
                 this.decirSuelto({ voz: 'zeus', texto: '¡Lleva cada bola de helado al cono!' });
                 var bolas = tinas.map(function (t, i) {
-                    var b = scene.pieza(function (g) { Arte.bola(g, 0, 0, t.col, 30); }, t.x, t.y - 28 * m.ei, 0.01, 12);
-                    b.col = t.col; b.rad = 62 * u; b.prof = 12; b.casa = { x: t.x, y: t.y - 28 * m.ei }; scene.aparecer(b, m.ei * 0.9, 100 * i);
+                    var b = scene.piezaImg(Arte.claveBola(t.col), 70, 58, t.x, t.y - 28 * m.ei, 0.01, 12);
+                    b.col = t.col; b.rad = 62 * u; b.prof = 12; b.casa = { x: t.x, y: t.y - 28 * m.ei }; scene.aparecer(b, m.ei * 1.15, 100 * i);
                     return b;
                 });
                 var destino = this.cima();
@@ -479,7 +551,7 @@
                 this.fijarPaso('tinas', function () { var o = obj.filter(function (q) { return !q.hecho; })[0]; return o ? { desde: { x: o.x, y: o.y }, hasta: { x: o.x, y: o.y } } : null; });
                 var vuelos = [];
                 await this.tocar(obj, 3, function (o) {
-                    scene.tweens.add({ targets: o.t, scaleY: m.ei * 0.9, scaleX: m.ei * 1.05, duration: 100, yoyo: true });
+                    scene.brillo(o.x, o.y - 28 * m.ei, 44 * u);
                     vuelos.push(scene.llegaBola(o.t.col, o.x, o.y - 28 * m.ei));
                 }, 300);
                 await Promise.all(vuelos);
@@ -572,9 +644,9 @@
                 H.frio = 1; H.tibio = false; this.pintarHelado();
             } else {
                 this.decirSuelto({ voz: 'zeus', texto: '¡Frota el cubo de hielo sobre el helado!' });
-                var cubo = this.pieza(function (g) { Arte.hielo(g); }, m.ixs[0], m.iy, 0.01, 41);
+                var cubo = this.pieza(function (g) { Arte.hielo(g); }, m.dxs[0], m.iy, 0.01, 41);
                 this.aparecer(cubo, m.ei * 1.1, 100);
-                var n = H.bolas.length, top = -34 - (n - 1) * PASO_BOLA - 34;
+                var n = H.bolas.length, top = -59 - (n - 1) * PASO_BOLA - 30;
                 var zona = { x: m.hx - 46 * m.eb, w: 92 * m.eb, y: m.hy + top * m.eb, h: (n - 1) * PASO_BOLA * m.eb + 100 * m.eb };
                 this.fijarPaso('hielo', function () { return { desde: { x: zona.x + zona.w * 0.25, y: zona.y + zona.h / 2 }, hasta: { x: zona.x + zona.w * 0.75, y: zona.y + zona.h / 2 } }; });
                 await U.esperar(this, 500);
@@ -651,7 +723,7 @@
                 this.fijarPaso('dar', function () { return { desde: { x: bueno.x, y: bueno.y }, hasta: boca }; });
                 await this.arrastrarA(items, [boca], function (o) { if (o.id !== 'helado') return no(o); return exito(o); }, 1);
             } else if (modo === 'cuchara') {
-                var cu = this.pieza(function (g) { Arte.cuchara(g); }, m.cx + (v.lado === 'izq' ? 0.3 : -0.3) * m.w, m.mesaY - 60 * u, 0.01, 13);
+                var cu = this.pieza(function (g) { Arte.cuchara(g); }, m.F.sx(1135), m.mesaY - 60 * u, 0.01, 13);
                 cu.rad = 70 * u; cu.prof = 13; cu.casa = { x: cu.x, y: cu.y }; this.aparecer(cu, u * 1.05, 300);
                 var dest = items.map(function (o) { return { x: o.x, y: o.y, r: 90 * u, o: o, bueno: o.id === 'helado' }; });
                 this.fijarPaso('cuchara', function () { return { desde: { x: cu.x, y: cu.y }, hasta: { x: bueno.x, y: bueno.y } }; });
@@ -697,12 +769,12 @@
             });
             this.clientes = clientes;
             // El helado grande se convierte en tres conos para repartir.
-            var sc = m.ei * 0.62, cy = m.mesaY - 66 * sc;
+            var sc = m.ei * 0.75, cy = m.mesaY - 46 * sc;
             var sabs = v.sab.map(function (s) { return s.color; });
             var conos = [0, 1, 2].map(function (i) {
                 var Hc = { bolas: barajar(sabs).slice(0, 2), sirope: H.sirope, chispas: H.chispas, cereza: H.cereza, tibio: false, frio: 1 };
-                var c = scene.pieza(function (g) { Arte.helado(g, Hc); }, m.ixs[i], cy, 0.01, 12);
-                c.rad = 70 * u; c.prof = 12; c.casa = { x: m.ixs[i], y: cy }; scene.aparecer(c, sc, 150 * i);
+                var c = scene.pieza(function (g, cc) { Arte.helado(g, Hc, cc, scene); }, m.rxs[i], cy, 0.01, 12);
+                c.rad = 70 * u; c.prof = 12; c.casa = { x: m.rxs[i], y: cy }; scene.aparecer(c, sc, 150 * i);
                 return c;
             });
             S.cristal(); this.tweens.add({ targets: helado, alpha: 0, scale: m.eb * 0.2, duration: 400 });
@@ -744,13 +816,13 @@
         /** Decoración del helado: se sortea el gesto (sirope frotando | chispas tocando | arrastrar sirope y chispas). */
         decorar: async function () {
             var scene = this, m = this.m(), u = m.u, v = this.v, H = this.H, helado = this.helado, modo = v.v4, col = v.sirope.color;
-            function botella() { var b = scene.pieza(function (g) { Arte.sirope(g, col); }, m.ixs[0], m.iy, 0.01, 12); b.rad = 62 * u; b.prof = 12; b.casa = { x: m.ixs[0], y: m.iy }; scene.aparecer(b, m.ei * 0.95, 100); return b; }
-            function frasco() { var b = scene.pieza(function (g) { Arte.frascoChispas(g); }, m.ixs[1], m.iy, 0.01, 12); b.rad = 62 * u; b.prof = 12; b.casa = { x: m.ixs[1], y: m.iy }; scene.aparecer(b, m.ei * 0.95, 200); return b; }
-            var cima = { x: m.hx, y: m.hy + (-34 - (H.bolas.length - 1) * PASO_BOLA) * m.eb };
+            function botella() { var b = scene.piezaImg('dh:salsa', 44, 98, m.dxs[0], m.iy, 0.01, 12); b.rad = 62 * u; b.prof = 12; b.casa = { x: m.dxs[0], y: m.iy }; scene.aparecer(b, m.ei * 0.95, 100); return b; }
+            function frasco() { var b = scene.piezaImg('dh:decoracion', 100, 64, m.dxs[1], m.iy, 0.01, 12); b.rad = 62 * u; b.prof = 12; b.casa = { x: m.dxs[1], y: m.iy }; scene.aparecer(b, m.ei * 0.95, 200); return b; }
+            var cima = { x: m.hx, y: m.hy + (-59 - (H.bolas.length - 1) * PASO_BOLA) * m.eb };
             if (modo === 'sirope') {
                 this.decirSuelto({ voz: 'zeus', texto: '¡Ponle sirope! Frota la botella sobre el helado.' });
                 var bo = botella(), n = H.bolas.length;
-                var zona = { x: m.hx - 46 * m.eb, w: 92 * m.eb, y: m.hy + (-34 - (n - 1) * PASO_BOLA - 34) * m.eb, h: 80 * m.eb };
+                var zona = { x: m.hx - 46 * m.eb, w: 92 * m.eb, y: m.hy + (-59 - (n - 1) * PASO_BOLA - 30) * m.eb, h: 80 * m.eb };
                 this.fijarPaso('sirope', function () { return { desde: { x: zona.x + zona.w * 0.25, y: zona.y + zona.h / 2 }, hasta: { x: zona.x + zona.w * 0.75, y: zona.y + zona.h / 2 } }; });
                 await U.esperar(this, 500);
                 await this.frotar(zona, 420 * u, function (k, p, tramo) {
@@ -786,8 +858,8 @@
             if (!this.ctx.vivo()) return;
             // La cereza de arriba: siempre al final.
             this.decirSuelto({ voz: 'zoe', texto: '¡Y una cereza para terminar!' });
-            var ce = this.pieza(function (g) { Arte.cerezaPieza(g); }, m.ixs[2], m.iy, 0.01, 12);
-            ce.rad = 60 * u; ce.prof = 12; ce.casa = { x: m.ixs[2], y: m.iy }; this.aparecer(ce, m.ei, 100);
+            var ce = this.piezaImg('dh:cereza', 100, 74, m.dxs[2], m.iy, 0.01, 12);
+            ce.rad = 60 * u; ce.prof = 12; ce.casa = { x: m.dxs[2], y: m.iy }; this.aparecer(ce, m.ei, 100);
             var dc = { x: m.hx, y: cima.y - 20 * u };
             this.fijarPaso('cereza', function () { return ce.hecho ? null : { desde: { x: ce.x, y: ce.y }, hasta: dc }; });
             await U.esperar(this, 500);
@@ -806,13 +878,14 @@
             g.fillStyle(0x000000, 0.28); g.fillCircle(2, 4, 28); g.fillStyle(0xffd43b, 1); g.fillCircle(0, 0, 28); g.fillStyle(0xe7f5ff, 1); g.fillCircle(0, 0, 23);
             g.lineStyle(3, 0xf08c00, 1); g.strokeCircle(0, 0, 28);
             c.add(g);
-            var ic = Arte.pieza(this, function (gg) {
-                if (clave === 'helado') Arte.helado(gg, { bolas: [0xff7aa2, 0xfff0b8], frio: 0 });
+            var scene = this;
+            var ic = Arte.pieza(this, function (gg, cc) {
+                if (clave === 'helado') Arte.helado(gg, { bolas: [0xf74670, 0xf3e45c], frio: 0 }, cc, scene);
                 else if (clave === 'copo') { gg.fillStyle(0x74c0fc, 1); gg.fillCircle(0, 0, 44); Arte.copo(gg, 1.1); }
                 else if (clave === 'cuchara') { Arte.cuchara(gg); }
-                else Arte.helado(gg, { bolas: [0xff7aa2, 0xfff0b8, 0x7fe0b8], sirope: 0xe8365d, chispas: true, cereza: true, frio: 0 });
+                else Arte.helado(gg, { bolas: [0xf74670, 0xf3e45c, 0x8c5337], sirope: 0x5a3320, chispas: true, cereza: true, frio: 0 }, cc, scene);
             }, 1);
-            ic.setScale(clave === 'copo' ? 0.3 : (clave === 'cuchara' ? 0.34 : 0.19)).setPosition(0, clave === 'cuchara' ? 6 : (clave === 'copo' ? 0 : 4)); c.add(ic);
+            ic.setScale(clave === 'copo' ? 0.3 : (clave === 'cuchara' ? 0.34 : 0.19)).setPosition(0, clave === 'cuchara' ? 6 : (clave === 'copo' ? 0 : 11)); c.add(ic);
             if (clave === 'cuchara') ic.setAngle(-30);
             return c;
         },
@@ -866,12 +939,13 @@
         /* ── API ───────────────────────────────────────────────── */
 
         demo: async function () {
+            await this.esperarArte();
             var scene = this, m = this.m(), ctx = this.ctx, t = ctx.textos || {}, u = m.u;
             this.modo = 'demo';
             var col = this.v.sab[0].color;
-            var cono = this.construirHelado(), tina = this.pieza(function (g) { Arte.tina(g, col); }, m.ixs[0], m.iy, m.ei, 11);
-            var bola = this.pieza(function (g) { Arte.bola(g, 0, 0, col, 30); }, tina.x, tina.y - 28 * m.ei, m.ei * 0.9, 12);
-            var limpiar = function () { ctx.quitarMano(); [cono, tina, bola].forEach(function (o) { if (!o.active) return; scene.tweens.add({ targets: o, alpha: 0, duration: 300, onComplete: function () { o.destroy(); } }); }); scene.modo = ''; scene.helado = null; scene.H = { bolas: [], sirope: null, chispas: false, cereza: false, tibio: false, frio: 0 }; };
+            var cono = this.construirHelado();
+            var bola = this.piezaImg(Arte.claveBola(col), 70, 58, m.ixs[0], m.iy - 28 * m.ei, m.ei * 1.15, 12);
+            var limpiar = function () { ctx.quitarMano(); [cono, bola].forEach(function (o) { if (!o.active) return; scene.tweens.add({ targets: o, alpha: 0, duration: 300, onComplete: function () { o.destroy(); } }); }); scene.modo = ''; scene.helado = null; scene.H = { bolas: [], sirope: null, chispas: false, cereza: false, tibio: false, frio: 0 }; };
             this.decirSuelto({ voz: 'zoe', texto: t.demostracion || '¡Mira! Pongo una bola de helado en el cono.' });
             await U.esperar(this, 350);
             if (!ctx.vivo() || !ctx.enDemo()) return limpiar();
@@ -885,6 +959,7 @@
         },
 
         jugar: async function () {
+            await this.esperarArte();
             var pasos = [
                 { f: 'armar', icono: 'helado', frase: { voz: 'zeus', texto: '¡Armaste tu helado! Tiene tres bolas.' } },
                 { f: 'enfriar', icono: 'copo', frase: { voz: 'zoe', texto: '¡Qué frío! Tu helado ya no se derrite.' } },

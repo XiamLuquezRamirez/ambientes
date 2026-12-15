@@ -5,6 +5,9 @@
  * sigue su dedo y empuja con física lo que toca) y lleva lo que huele hasta la canasta de la nariz.
  * Lo que no huele rebota en la canasta, hace lo suyo y vuelve al piso (sin castigo). Un toque sobre
  * un objeto le da un empujón hacia la canasta.
+ *
+ * Arte del diseñador (img/diseno): fondo del salón de juegos, cepillo, canasta y nariz. La canasta cambia
+ * de lado en cada partida para que el niño no se aprenda dónde queda.
  */
 (function (global) {
     'use strict';
@@ -14,8 +17,34 @@
     var esperar = Ut.esperar;
     var tw = Ut.tween;
 
+    var DIR = 'img/diseno/';
+    var VER = '?v=20261215';
+    var FW = 1280, FH = 720;
+    var ARTE = [
+        ['cs:fondo', 'fondo.svg', 1920, 1080], ['cs:cepillo', 'cepillo.svg', 152, 486],
+        ['cs:canasta', 'canasta.svg', 711, 345], ['cs:nariz', 'nariz.svg', 369, 489]
+    ];
+    var CANASTA_H = 230.3 / 473.8;     // alto / ancho del dibujo de la canasta
+    var NARIZ_H = 488.9 / 369.1;
+
     var escena = {
+        precargar: function () {
+            var self = this;
+            ARTE.forEach(function (a) { if (!self.textures.exists(a[0])) self.load.svg(a[0], DIR + a[1] + VER, { width: a[2], height: a[3] }); });
+        },
+
+        /** Fondo 1280×720 a pantalla completa (cover, centrado). */
+        mapa: function () {
+            var w = this.scale.width, h = this.scale.height;
+            var k = Math.max(w / FW, h / FH), dw = FW * k, dh = FH * k;
+            var ox = (w - dw) / 2, oy = (h - dh) / 2;
+            return { k: k, ox: ox, oy: oy, dw: dw, dh: dh, sx: function (x) { return ox + x * k; }, sy: function (y) { return oy + y * k; } };
+        },
+
         iniciar: function () {
+            // En cada partida la canasta queda de un lado distinto y a otra altura.
+            this.lado = Math.random() < 0.5 ? 'izq' : 'der';
+            this.alzado = Math.random();
             this.suelo = [];
             this.reunidos = [];
             this.barriendo = null;
@@ -24,13 +53,21 @@
 
         calcular: function () {
             var W = this.scale.width, H = this.scale.height;
-            var L = { W: W, H: H };
+            var F = this.mapa();
+            var L = { W: W, H: H, F: F };
             L.pres = W >= 900 ? { x: W - 88, piso: H - 70, alto: Math.min(165, H * 0.28), giro: 0.35 } : null;
             L.der = L.pres ? W - 168 : W - 16;
             L.tam = Math.max(74, Math.min(104, H * 0.14));
-            L.yPiso = Math.round(H * 0.5);
-            L.canasta = { x: Math.round(L.der - 92), y: Math.round(H * 0.7), w: Math.round(Math.max(130, Math.min(190, W * 0.14))) };
-            L.area = { x0: L.tam * 0.95, x1: L.canasta.x - L.canasta.w * 0.35, y0: L.yPiso + L.tam * 0.75, y1: H - L.tam * 1.0 };
+            L.yPiso = Math.round(F.sy(468));
+            var cw = Math.round(Math.max(130, Math.min(190, W * 0.14)));
+            var izq = this.lado === 'izq';
+            L.izq = izq;
+            L.canasta = { x: izq ? Math.round(cw * 0.5 + 60) : Math.round(L.der - 92), y: Math.round(F.sy(570 + 40 * (this.alzado || 0))), w: cw };
+            L.area = {
+                x0: izq ? L.canasta.x + cw * 0.15 : L.tam * 0.95,
+                x1: izq ? L.der - L.tam * 0.6 : L.canasta.x - cw * 0.15,
+                y0: F.sy(500), y1: Math.min(H - L.tam * 0.6, F.sy(655))
+            };
             L.bocina = { x: -99, y: -99, r: 1 };
             return L;
         },
@@ -39,37 +76,67 @@
             var L = this.L = this.calcular();
             var keep = this.limpiarEscenario();
             this.montarVida(keep);
-            // Cocina: pared de azulejos, ventana, meson y piso.
-            var g = keep(this.add.graphics().setDepth(0));
-            g.fillStyle(0xfff3bf, 1); g.fillRect(0, 0, L.W, L.yPiso);
-            g.lineStyle(2, 0xffe066, 0.8);
-            for (var x = 0; x < L.W; x += 64) g.lineBetween(x, 0, x, L.yPiso);
-            for (var y = 0; y < L.yPiso; y += 64) g.lineBetween(0, y, L.W, y);
-            for (var i = 0; i < L.W; i += 90) {
-                for (var j = L.yPiso; j < L.H; j += 90) {
-                    g.fillStyle(((i / 90 + j / 90) | 0) % 2 ? 0xffd8a8 : 0xffe8cc, 1);
-                    g.fillRect(i, j, 90, 90);
-                }
-            }
-            g.fillStyle(0xa9743b, 1); g.fillRect(0, L.yPiso - 14, L.W, 14);
-            // meson con ollas y ventana
-            var m = keep(this.add.graphics().setDepth(1));
-            m.fillStyle(0xe8590c, 1); m.fillRect(0, L.yPiso - L.H * 0.17, L.W * 0.55, L.H * 0.17 - 14);
-            m.fillStyle(0xf76707, 1); m.fillRect(0, L.yPiso - L.H * 0.17, L.W * 0.55, 12);
-            m.fillStyle(0x4dabf7, 1); m.fillRoundedRect(L.W * 0.62, L.H * 0.05, L.W * 0.18, L.H * 0.22, 10);
-            m.fillStyle(0xe7f5ff, 1); m.fillRect(L.W * 0.62 + 6, L.H * 0.05 + 6, L.W * 0.09 - 9, L.H * 0.11 - 6);
-            m.fillRect(L.W * 0.71 + 3, L.H * 0.05 + 6, L.W * 0.09 - 9, L.H * 0.11 - 6);
-            m.fillRect(L.W * 0.62 + 6, L.H * 0.16 + 3, L.W * 0.09 - 9, L.H * 0.11 - 9);
-            m.fillRect(L.W * 0.71 + 3, L.H * 0.16 + 3, L.W * 0.09 - 9, L.H * 0.11 - 9);
-            m.fillStyle(0x868e96, 1);
-            m.fillRoundedRect(L.W * 0.08, L.yPiso - L.H * 0.17 - 34, 84, 36, 8);
-            m.fillRoundedRect(L.W * 0.2, L.yPiso - L.H * 0.17 - 46, 70, 48, 8);
-            var V = this.vidaAmb;
-            try { if (V && V.gato) V.gato(L.W * 0.42, L.yPiso - L.H * 0.17 + 4, Math.min(90, L.H * 0.12)); } catch (e) { /* adorno */ }
-            this.escobaG = keep(this.add.graphics().setDepth(66));
+            // Salón de juegos del diseñador.
+            var F = L.F;
+            keep(this.add.image(F.ox, F.oy, 'cs:fondo').setOrigin(0).setDisplaySize(F.dw, F.dh).setDepth(0));
+            this.ambiente(keep, F);
+            this.cepillo = keep(this.add.image(-99, -99, 'cs:cepillo').setOrigin(0.5, 0.94).setDepth(66).setVisible(false));
+            this.cepillo.setDisplaySize(L.tam * 2.0 * 0.314, L.tam * 2.0);
+            this.polvo = [];
             this.cana = this.canasta(keep, 'olfato', L.canasta.x, L.canasta.y, L.canasta.w);
             this.montarHud(keep);
             this.sembrarMotes(keep, 8, { x: 0, y: L.yPiso, w: L.W, h: L.H - L.yPiso, depth: 8 }, 0xfff9db);
+        },
+
+        /** Vida del salón: luz que entra por la ventana y destellos sobre la alfombra. */
+        ambiente: function (keep, F) {
+            var self = this;
+            var luz = keep(this.add.graphics().setDepth(2).setBlendMode(Phaser.BlendModes.ADD));
+            luz.fillStyle(0xfff3bf, 1);
+            luz.fillPoints([{ x: F.sx(420), y: F.sy(224) }, { x: F.sx(840), y: F.sy(224) }, { x: F.sx(1010), y: F.sy(560) }, { x: F.sx(520), y: F.sy(560) }], true);
+            luz.setAlpha(0.035);
+            this.luzVentana = luz;
+            this.brillos = [];
+            for (var i = 0; i < 7; i++) {
+                var b = keep(this.add.image(F.sx(90 + Math.random() * 1100), F.sy(520 + Math.random() * 150), global.PedniaArte.textura(this, 'chispa', 64))
+                    .setDepth(3).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setDisplaySize(22 * F.k, 22 * F.k));
+                b.fase = Math.random() * 20; b.vel = 0.8 + Math.random() * 1.2;
+                this.brillos.push(b);
+            }
+        },
+
+        /** La canasta del diseñador con la nariz asomando por detrás. */
+        canasta: function (keep, s, x, y, w) {
+            var self = this;
+            var h = w * CANASTA_H;
+            keep(this.add.ellipse(x, y + h * 0.54, w * 1.04, h * 0.22, 0x000000, 0.2).setDepth(40));
+            var nw = w * 0.58, nh = nw * NARIZ_H;
+            var nariz = keep(this.add.image(x, y + h * 0.1, 'cs:nariz').setOrigin(0.5, 1).setDepth(41));
+            var bs = nw / this.textures.get('cs:nariz').getSourceImage().width;
+            nariz.setScale(bs);
+            var cesta = keep(this.add.image(x, y, 'cs:canasta').setDepth(42).setDisplaySize(w, h));
+            var o = { id: s, cont: nariz, ocupado: false, fase: 0 };
+            o.actualizar = function (t) {
+                if (o.ocupado || !nariz.active) return;
+                var p = Math.sin(t / 650);
+                nariz.setScale(bs * (1 + 0.025 * p), bs * (1 - 0.03 * p));
+                nariz.angle = Math.sin(t / 1700) * 1.5;
+            };
+            o.reaccion = function (tipo) {
+                if (!nariz.active || o.ocupado) return;
+                o.ocupado = true;
+                var fin = function () { if (nariz.active) { nariz.angle = 0; nariz.setScale(bs); } o.ocupado = false; };
+                if (tipo === 'error') {
+                    self.tweens.add({ targets: nariz, angle: { from: -9, to: 9 }, duration: 90, yoyo: true, repeat: 3, onComplete: fin });
+                } else {
+                    // olfatea y suelta un aroma
+                    self.tweens.add({ targets: nariz, scaleX: bs * 1.16, scaleY: bs * 1.2, duration: 220, yoyo: true, repeat: 1, ease: 'Sine.easeInOut', onComplete: fin });
+                    self.tweens.add({ targets: cesta, scaleY: cesta.scaleY * 0.94, duration: 120, yoyo: true });
+                    Ut.aroma(self, x, y - h * 0.5 - nh * 0.3, { n: 5, color: 0xcc5de8, tam: 26, alto: 90, depth: 80 });
+                }
+            };
+            (this.organos = this.organos || []).push(o);
+            return { x: x, y: y, w: w, h: h, boca: { x: x, y: y - h * 0.42 }, organo: o, s: s };
         },
 
         /* ── Objetos en el piso ── */
@@ -176,12 +243,18 @@
                 return;
             }
             // no huele: la canasta lo rechaza
-            a.vx = -380 - Math.random() * 120; a.vy = (Math.random() - 0.5) * 300;
+            a.vx = (this.L.izq ? 1 : -1) * (380 + Math.random() * 120); a.vy = (Math.random() - 0.5) * 300;
             a.inmune = this.time.now + 900;
             if (c.organo) c.organo.reaccion('error');
             tw(this, { targets: a.cont, angle: 360, duration: 500 }).then(function () { a.cont.angle = 0; });
             await this.clasificar(a.id, 'olfato', { x: a.cont.x - 10, y: a.cont.y - 40 });
             a.dentro = false; a.cae = false;
+        },
+
+        /** Nubecita de polvo detrás del cepillo. */
+        nubecita: function (x, y) {
+            var c = this.add.circle(x + (Math.random() - 0.5) * 30, y + 14, 5 + Math.random() * 6, 0xffffff, 0.55).setDepth(65);
+            this.tweens.add({ targets: c, y: c.y - 24, scale: 2.4, alpha: 0, duration: 520, onComplete: function () { c.destroy(); } });
         },
 
         alAcertar: async function () { this.cameras.main.shake(90, 0.002); },
@@ -195,7 +268,8 @@
             if (!a) return esperar(this, 900);
             this.tweens.add({ targets: a.cont, scale: 1.18, duration: 220, yoyo: true, repeat: 2 });
             if (!this.ayuda) return esperar(this, 900);
-            return this.manoDe(cancelada, { x: a.cont.x - 40, y: a.cont.y }, { x: c.x - c.w * 0.5, y: c.y });
+            var sg = this.L.izq ? -1 : 1;
+            return this.manoDe(cancelada, { x: a.cont.x + 40 * sg, y: a.cont.y }, { x: c.x - sg * c.w * 0.5, y: c.y });
         },
 
         demoPaso: function () {
@@ -203,7 +277,7 @@
             var a = this.suelo.filter(function (f) { return self.sentidoDe(f.id) === 'olfato'; })[0];
             if (!a) return null;
             return {
-                desde: { x: a.cont.x - 50, y: a.cont.y }, hasta: { x: c.x - c.w * 0.3, y: c.y }, durMs: 1100,
+                desde: { x: a.cont.x + (self.L.izq ? -50 : 50), y: a.cont.y }, hasta: { x: c.x - (self.L.izq ? -1 : 1) * c.w * 0.3, y: c.y }, durMs: 1100,
                 hacer: async function () {
                     var dx = c.x - a.cont.x, dy = c.y - a.cont.y, d = Math.hypot(dx, dy) || 1;
                     a.vx = dx / d * 640; a.vy = dy / d * 640;
@@ -246,20 +320,27 @@
         paso: function (time, dt) {
             var L = this.L, A = L.area, self = this;
             var sec = Math.min(0.05, (dt || 16) / 1000);
-            var g = this.escobaG;
-            if (g && g.active) {
-                g.clear();
+            var cp = this.cepillo;
+            if (cp && cp.active) {
                 var b = this.barriendo;
+                cp.setVisible(!!b);
                 if (b) {
-                    // escoba: palo + cerdas, inclinada hacia donde se mueve
-                    var s = L.tam / 90;
-                    g.lineStyle(9 * s, 0x8d5a2b, 1);
-                    g.lineBetween(b.x + 20 * s, b.y - 150 * s, b.x, b.y - 30 * s);
-                    g.fillStyle(0xf59f00, 1);
-                    g.fillTriangle(b.x - 40 * s, b.y + 34 * s, b.x + 40 * s, b.y + 34 * s, b.x, b.y - 34 * s);
-                    g.lineStyle(3 * s, 0xc77700, 1);
-                    for (var q = -3; q <= 3; q++) g.lineBetween(b.x + q * 6 * s, b.y - 10 * s, b.x + q * 13 * s, b.y + 34 * s);
+                    // el cepillo se inclina hacia donde lo mueves y las cerdas ondulan
+                    var vx = (b.x - (b.px == null ? b.x : b.px)) / Math.max(0.001, sec);
+                    b.px = b.x;
+                    b.incl = (b.incl || 0) * 0.85 + Math.max(-28, Math.min(28, vx * 0.03)) * 0.15;
+                    cp.setPosition(b.x, b.y);
+                    cp.angle = b.incl;
+                    cp.scaleX = (L.tam * 2.0 * 0.314) / cp.width * (1 + 0.04 * Math.sin(time / 70));
+                    if (Math.abs(vx) > 160 && time - (b.ultPolvo || 0) > 90) { b.ultPolvo = time; this.nubecita(b.x, b.y + 8); }
                 }
+            }
+            if (this.luzVentana && this.luzVentana.active && !Ut.reducido()) {
+                this.luzVentana.setAlpha(0.03 + 0.02 * Math.sin(time / 1500));
+                var Fm = L.F;
+                this.brillos.forEach(function (s) {
+                    s.setAlpha(Math.pow(Math.abs(Math.sin(time / 1000 * s.vel + s.fase)), 4) * 0.7);
+                });
             }
             this.suelo.forEach(function (a) {
                 if (!a.cont.active || a.cae) return;
@@ -280,7 +361,7 @@
                 }
                 a.cont.angle = Math.max(-25, Math.min(25, a.vx * 0.04));
                 var c = self.cana;
-                if (self.fase === 'jugar' && time > a.inmune && Math.hypot(a.cont.x - c.x, a.cont.y - c.y) < c.w * 0.5) self.entra(a);
+                if (self.fase === 'jugar' && time > a.inmune && Math.hypot(a.cont.x - c.x, (a.cont.y - c.y) * 0.6) < c.w * 0.5) self.entra(a);
 
             });
             // separación suave entre objetos

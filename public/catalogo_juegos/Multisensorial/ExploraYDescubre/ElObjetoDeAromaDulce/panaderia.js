@@ -1,13 +1,13 @@
 /**
  * PedniaPanaderia — «La panadería del aroma» (El objeto de aroma dulce, 3-4 años).
  *
- * El niño hornea un pastel y lo encuentra con la NARIZ:
- *   1 Amasar     arrastra los ingredientes al bol y amasa frotando (rodillo o cuchara).
- *   2 Hornear    mete la bandeja al horno y gira tres perillas: sale el aroma dulce.
- *   3 Aroma      una nariz grande sigue las nubecitas de aroma hasta la campana del pastel (las otras huelen a pan, queso, tomate).
- *   4 Decorar    adorna el pastel y lo reparte a tres animalitos clientes.
- * Cada partida sortea el pastel, los ingredientes, la paleta, el lado del horno, los clientes y las herramientas.
- * Sin castigo: todo toque responde. Parámetros de prueba: ?pastel=&lado=&v1=&clientes=&slot=&pal=
+ * El niño hornea un pastel y lo encuentra con la NARIZ (todo el arte es el del diseñador, en img/diseno/):
+ *   1 Amasar     arrastra la harina, el huevo y la leche al tazón y amasa con la cuchara.
+ *   2 Hornear    lleva el tazón al horno y lo enciende (perillas, fósforo o abanicando): sale el aroma dulce.
+ *   3 Aroma      una nariz grande sigue las nubecitas de aroma hasta el plato tapado del pastel (los otros guardan pan y sándwiches).
+ *   4 Decorar    ponle fresas, arándanos y coco al pastel y repártelo a tres animalitos clientes (o ponle velas).
+ * Cada partida sortea el lado del horno (el fondo se refleja), el orden de los ingredientes, los lugares de los adornos, el plato del pastel,
+ * los clientes y los gestos. Sin castigo: todo toque responde. Parámetros de prueba: ?lado=&v1=&v2=&v3=&v4=&clientes=&slot=
  */
 (function (global) {
     'use strict';
@@ -24,34 +24,55 @@
     function barajar(l) { return U.mezclar(l); }
     function dist(a, b) { return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)); }
 
-    var COLOR_MASA = { harina: 0xfff6dd, huevo: 0xffe9a8, azucar: 0xffffff, mantequilla: 0xffe066, leche: 0xf1f9ff };
-    var HORNO = { sx: [-52, -18, 18, 52], sy: -74, puertaY: 27 };   // perillas y centro de la puerta (unidades del horno)
+    var TINTES = [0xffffff, 0xfff6dc, 0xffeab8];                     // el montón de harina se vuelve masa con cada ingrediente
+    var ALTO = { harina: 160, huevo: 105, leche: 140 };              // alto de cada ingrediente (en unidades del fondo 1280×720)
+    // Medidas del fondo del diseño (1280×720, horno a la izquierda). Con el fondo en espejo se refleja la x.
+    var MARCO = {
+        puerta: { x: 206.5, y: 320.5, w: 187, h: 135 },              // vidrio de la puerta del horno
+        perillas: [133, 180, 227, 274], perillaY: 200, hornoTop: { x: 203, y: 150 },
+        sol: { x: 875, y: 141 }, alfeizar: 382, base: 512            // sol de la ventana, alféizar y línea donde se apoyan las cosas en el mostrador
+    };
+
+    /** Puerta del horno encima del dibujo del fondo: brilla al calentarse y, al abrirse (`ab` 0..1), muestra el interior y se pliega hacia abajo. */
+    function dibujarPuerta(g, ab, brillo) {
+        g.clear();
+        var D = MARCO.puerta, x = -D.w / 2, y = -D.h / 2;
+        if (ab > 0.02) {
+            g.fillStyle(0x2a1810, 1); g.fillRoundedRect(x, y, D.w, D.h, 6);
+            if (brillo > 0) { g.fillStyle(0xff922b, 0.25 + 0.5 * brillo); g.fillRoundedRect(x + 6, y + 6, D.w - 12, D.h - 12, 5); g.fillStyle(0xffe066, 0.35 * brillo); g.fillEllipse(0, y + D.h * 0.62, D.w * 0.7, D.h * 0.4); }
+            var alto = D.h * (1 - ab * 0.82);
+            g.fillStyle(0x0f263f, 1); g.fillRoundedRect(x, y + D.h - alto, D.w, alto, 6);
+            g.fillStyle(0xffffff, 0.14); g.fillRect(x + 40, y + D.h - alto + 4, 16, Math.max(0, alto - 8));
+            g.lineStyle(4, 0xb7c3d6, 1); g.strokeRoundedRect(x, y + D.h - alto, D.w, alto, 6);
+        } else if (brillo > 0) {
+            g.fillStyle(0xff922b, 0.18 + 0.5 * brillo); g.fillRoundedRect(x, y, D.w, D.h, 6);
+            g.fillStyle(0xffe066, 0.35 * brillo); g.fillEllipse(0, y + D.h * 0.65, D.w * 0.7, D.h * 0.4);
+        }
+    }
 
     var escena = {
+        preload: function () { Arte.cargar(this); },
+
         create: function () {
             var scene = this, Q = {};
-            try { var qs = new URLSearchParams(global.location.search); ['pastel', 'lado', 'v1', 'v2', 'v3', 'v4', 'clientes', 'slot', 'pal'].forEach(function (k) { if (qs.get(k) !== null) Q[k] = qs.get(k); }); } catch (e) { /* sin parámetros */ }
+            try { var qs = new URLSearchParams(global.location.search); ['lado', 'v1', 'v2', 'v3', 'v4', 'clientes', 'slot'].forEach(function (k) { if (qs.get(k) !== null) Q[k] = qs.get(k); }); } catch (e) { /* sin parámetros */ }
             this.Q = Q;
-            var tipos = Object.keys(Arte.PASTELES);
             var cli = Q.clientes ? Q.clientes.split(',') : barajar(Arte.ANIMALES.map(function (a) { return a.id; })).slice(0, 3);
-            var nod = barajar(Arte.NO_DULCES);
             this.v = {
-                pal: Arte.PALETAS.filter(function (p) { return p.id === Q.pal; })[0] || azar(Arte.PALETAS),
                 lado: Q.lado === 'der' || Q.lado === 'izq' ? Q.lado : azar(['izq', 'der']),
-                pastel: Arte.PASTELES[Q.pastel] ? Q.pastel : azar(tipos),
-                ing: barajar(Arte.INGREDIENTES).slice(0, 3),
+                ing: barajar(Arte.INGREDIENTES),
                 v1: ['frotar', 'batir', 'pisar'].indexOf(Q.v1) >= 0 ? Q.v1 : azar(['frotar', 'batir', 'pisar']),
                 v2: ['perillas', 'fosforo', 'soplar'].indexOf(Q.v2) >= 0 ? Q.v2 : azar(['perillas', 'fosforo', 'soplar']),
                 v3: ['rastro', 'burbujas', 'campanas'].indexOf(Q.v3) >= 0 ? Q.v3 : azar(['rastro', 'burbujas', 'campanas']),
                 v4: ['rebanadas', 'velas'].indexOf(Q.v4) >= 0 ? Q.v4 : azar(['rebanadas', 'velas']),
-                clientes: cli, noDulces: nod.slice(0, 2),
-                adornos: barajar(['crema', 'fresa', 'chispas', 'cereza', 'estrellas', 'merengue']).slice(0, 3),
+                clientes: cli, noDulces: barajar(Arte.NO_DULCES),
+                lugares: barajar([0, 1, 2]),
                 slot: Q.slot !== undefined ? lim(+Q.slot, 0, 2) : Math.floor(Math.random() * 3),
                 asoma: barajar(Arte.ANIMALES.map(function (a) { return a.id; }))
             };
             this.modo = ''; this.paso = ''; this.objetivoFn = null; this.slots = []; this.medallas = []; this.bailarines = []; this.aciertos = 0;
             this.tick = null; this.puffs = []; this.motas = []; this.luz = 0;
-            this.fondo = this.add.image(0, 0, Arte.fondo(this, this.scale.width, this.scale.height, this.v)).setOrigin(0).setDepth(0);
+            this.fondo = this.add.image(0, 0, 'pn_fondo').setDepth(0);
             this.flash = this.add.rectangle(0, 0, this.scale.width, this.scale.height, 0xffffff, 0).setOrigin(0).setDepth(35);
             for (var q = 0; q < 4; q++) {
                 var sl = this.add.container(0, 0).setDepth(34), sg = this.add.graphics();
@@ -73,77 +94,87 @@
             this.scale.on('resize', function () { scene.ubicar(); });
         },
 
+        /** Medidas de la pantalla: el fondo del diseño (1280×720) se ajusta a cubrir; todo lo demás se mide sobre él. Con `lado: der` el fondo va en espejo. */
         m: function () {
-            var w = this.scale.width, h = this.scale.height, G = Arte.geometria(w, h), u = G.u, izq = this.v.lado === 'izq';
-            var eh = u, eb = u * 1.1, ei = u * 1.05;
+            var w = this.scale.width, h = this.scale.height, k = Math.max(w / 1280, h / 720), ox = (w - 1280 * k) / 2, oy = (h - 720 * k) / 2, izq = this.v.lado === 'izq';
+            var X = function (x) { return ox + (izq ? x : 1280 - x) * k; }, Y = function (y) { return oy + y * k; };
             return {
-                w: w, h: h, u: u, mesaY: G.mesaY, G: G, cx: w * 0.5,
-                eh: eh, ox: (izq ? 0.115 : 0.885) * w, oy: G.mesaY - 112 * eh,
-                bol: { x: w * 0.5, y: G.mesaY - 84 * eb, e: eb },
-                ixs: (izq ? [0.66, 0.77, 0.88] : [0.12, 0.23, 0.34]).map(function (f) { return f * w; }),
-                iy: G.mesaY - 44 * ei, ei: ei,
-                cloches: [0.32, 0.5, 0.68].map(function (f) { return f * w; }), cy: G.mesaY - 56 * u * 1.15, ec: u * 1.15
+                w: w, h: h, k: k, u: k * 0.9375, ei: k * 0.9375 * 1.05, X: X, Y: Y, cx: w / 2, mesaY: Y(MARCO.base),
+                puerta: { x: X(MARCO.puerta.x), y: Y(MARCO.puerta.y) }, hornoTop: { x: X(MARCO.hornoTop.x), y: Y(MARCO.hornoTop.y) },
+                perillas: MARCO.perillas.map(function (px) { return { x: X(px), y: Y(MARCO.perillaY) }; }),
+                bol: { x: X(560), y: Y(MARCO.base) }, ixs: [770, 880, 990].map(X), iy: Y(MARCO.base),
+                cloches: [410, 640, 870].map(X), cy: Y(MARCO.base - 70), sol: { x: X(MARCO.sol.x), y: Y(MARCO.sol.y) }
             };
         },
 
         ubicar: function () {
-            var m = this.m(), w = m.w, h = m.h, u = m.u, old = this.fondo.texture.key;
-            var nueva = Arte.fondo(this, Math.round(w), Math.round(h), this.v);
-            if (nueva !== old) { this.fondo.setTexture(nueva); if (this.textures.exists(old)) this.textures.remove(old); }
-            this.fondo.setDisplaySize(w, h);
+            var m = this.m(), w = m.w, h = m.h, u = m.u;
+            this.fondo.setPosition(w / 2, h / 2).setDisplaySize(1280 * m.k, 720 * m.k).setFlipX(this.v.lado === 'der');
             this.flash.setSize(w, h);
             var tEst = Math.max(28, Math.min(38, Math.round(h * 0.05))), gap = Math.max(62, 66 * u), sy = 23 + tEst + 12 + 30, scene = this;
             this.slots.forEach(function (sl, i) { sl.setPosition(w / 2 + (i - 1.5) * gap, sy); });
             this.medallas.forEach(function (md, i) { if (md && scene.slots[i].lleno) md.setPosition(scene.slots[i].x, scene.slots[i].y); });
-            if (this.horno) this.horno.setPosition(m.ox, m.oy).setScale(m.eh);
-            if (this.lamparas) this.lamparas.forEach(function (l, i) { l.setPosition(w * (i ? 0.64 : 0.36), 0).setScale(u * 1.1); });
+            if (this.horno) this.horno.setPosition(m.puerta.x, m.puerta.y).setScale(m.k);
+            if (this.sol) this.sol.setPosition(m.sol.x, m.sol.y);
         },
 
-        /* ── Ambiente vivo: lámparas, motas de harina y animalito en la ventana ───── */
+        /* ── Ambiente vivo: el sol de la ventana, motas de harina y un animalito que se asoma ───── */
 
         crearAmbiente: function () {
             var scene = this, m = this.m(), v = this.v;
-            this.lamparas = [0, 1].map(function (i) {
-                var c = Arte.pieza(scene, function (g) { Arte.lampara(g); }, 3);
-                scene.tweens.add({ targets: c, angle: { from: -3.5, to: 3.5 }, duration: 2200 + i * 500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-                return c;
-            });
+            // El sol de la ventana late con un brillo suave.
+            var sol = this.sol = this.add.image(m.sol.x, m.sol.y, Arte.glow(this, 'pn_glow_sol', 'rgba(255,214,90,A)')).setDepth(1).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.2);
+            sol.setDisplaySize(200 * m.k, 200 * m.k);
+            var s0 = sol.scaleX;
+            this.tweens.add({ targets: sol, alpha: { from: 0.15, to: 0.55 }, scaleX: { from: s0 * 0.88, to: s0 * 1.14 }, scaleY: { from: s0 * 0.88, to: s0 * 1.14 }, duration: 2600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
             for (var i = 0; i < 14; i++) {
                 var mo = this.add.circle(Math.random() * m.w, Math.random() * m.mesaY, 2 + Math.random() * 2.5, 0xffffff, 0.45).setDepth(4);
                 mo.fx = Math.random() * 6; mo.vy = 4 + Math.random() * 8;
                 this.motas.push(mo);
             }
-            // Un animalito se asoma por la ventana cada tanto (cambia de animal).
-            var vx = (v.lado === 'izq' ? 0.7 : 0.3) * m.w, vy = m.h * 0.16, vh = m.h * 0.27, k = 0;
+            // Un animalito se asoma por la ventana cada tanto (cambia de animal): sube apoyado en el alféizar.
+            var k = 0;
             var asomar = function () {
                 if (!scene.sys || !scene.sys.isActive()) return;
-                var mm = scene.m(), g = scene.add.container(vx + (Math.random() - 0.5) * mm.w * 0.08, vy + vh * 0.95).setDepth(2).setAlpha(0).setScale(mm.u * 0.9);
-                var gg = scene.add.graphics(); Arte.animal(gg, v.asoma[k++ % v.asoma.length], false); g.add(gg);
-                scene.tweens.add({ targets: g, y: vy + vh * 0.62, alpha: 1, duration: 600, ease: 'Back.easeOut', yoyo: true, hold: 2300, onYoyo: function () { scene.tweens.add({ targets: g, alpha: 0, duration: 500 }); }, onComplete: function () { g.destroy(); } });
+                var mm = scene.m(), g = scene.add.container(mm.X(800 + Math.random() * 130), mm.Y(MARCO.alfeizar)).setDepth(2).setScale(0.05).setAlpha(0);
+                var gg = scene.add.graphics().setPosition(0, -40); Arte.animal(gg, v.asoma[k++ % v.asoma.length], false);
+                var manos = scene.add.graphics(); manos.fillStyle(0xffd8a8, 1); manos.fillCircle(-34, -4, 9); manos.fillCircle(34, -4, 9);
+                g.add([gg, manos]);
+                scene.tweens.add({ targets: g, scale: mm.k * 0.8, alpha: 1, duration: 600, ease: 'Back.easeOut', yoyo: true, hold: 2300, onComplete: function () { g.destroy(); } });
                 scene.time.delayedCall(5200 + Math.random() * 2500, asomar);
             };
             this.time.delayedCall(2500, asomar);
         },
 
+        /** El horno ya viene dibujado en el fondo: aquí solo van su puerta (que se abre y brilla), el resplandor y las perillas que se iluminan. */
         crearHorno: function () {
-            var scene = this, m = this.m(), pal = this.v.pal;
-            this.horno = this.add.container(m.ox, m.oy).setDepth(6).setScale(m.eh);
-            var cuerpo = this.add.graphics(); Arte.horno(cuerpo, pal);
-            this.hornoLuz = this.add.image(0, 27, Arte.glow(this, 'pn_glow_horno', 'rgba(255,170,60,A)')).setDisplaySize(260, 260).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0);
+            var scene = this, m = this.m(), izq = this.v.lado === 'izq';
+            this.horno = this.add.container(m.puerta.x, m.puerta.y).setDepth(6).setScale(m.k);
+            this.hornoLuz = this.add.image(0, 20, Arte.glow(this, 'pn_glow_horno', 'rgba(255,170,60,A)')).setDisplaySize(300, 300).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0);
             this.puerta = this.add.graphics();
-            this.horno.add([cuerpo, this.puerta, this.hornoLuz]);
+            this.horno.add([this.puerta, this.hornoLuz]);
             this.estPuerta = { ab: 0, brillo: 0 };
-            Arte.puertaHorno(this.puerta, 0, 0);
-            this.perillas = HORNO.sx.map(function (x) { var c = scene.add.circle(x, HORNO.sy, 8, 0xffe066, 0).setStrokeStyle(0); scene.horno.add(c); return c; });
+            dibujarPuerta(this.puerta, 0, 0);
+            this.perillas = MARCO.perillas.map(function (px) {
+                var c = scene.add.circle((izq ? 1 : -1) * (px - MARCO.puerta.x), MARCO.perillaY - MARCO.puerta.y, 11, 0xffe066, 0);
+                scene.horno.add(c); return c;
+            });
         },
 
         /** Redibuja la puerta del horno si cambió (la abre/cierra y le da brillo). */
         pintarPuerta: function () {
             var e = this.estPuerta;
             if (e.ult && e.ult.ab === e.ab && e.ult.brillo === e.brillo) return;
-            Arte.puertaHorno(this.puerta, e.ab, e.brillo);
+            dibujarPuerta(this.puerta, e.ab, e.brillo);
             this.hornoLuz.setAlpha(e.brillo * 0.6);
             e.ult = { ab: e.ab, brillo: e.brillo };
+        },
+
+        /** Nariz del diseño (centrada). Se escala desde fuera con el contenedor. */
+        crearNariz: function (x, y, prof) {
+            var c = this.add.container(x, y).setDepth(prof || 45), o = Arte.origen('nariz', 'centro');
+            c.add(this.add.image(0, 0, 'pn_nariz').setOrigin(o.x, o.y).setScale(Arte.escalaAlto('nariz', 150)));
+            return c;
         },
 
         update: function (time, delta) {
@@ -301,81 +332,87 @@
         },
 
         /* ── 1 · AMASAR ─────────────────────────────────────────────
-         * Los tres ingredientes (sorteados) se arrastran al bol; después se amasa frotando con rodillo o cuchara. */
+         * Los tres ingredientes (en orden sorteado) se arrastran al tazón; después se amasa con la cuchara (vaivén, círculos o toques). */
 
         construirBol: function () {
-            var m = this.m(), b = m.bol;
-            var cont = this.add.container(b.x, b.y).setDepth(10).setScale(b.e);
-            var g = this.add.graphics(); Arte.bol(g);
-            var ma = this.add.graphics().setPosition(0, -6); ma.setVisible(false);
-            cont.add([g, ma]); cont.masaG = ma; cont.e = b.e; cont.k = 0; cont.masaCol = 0xf7e3b5;
+            var m = this.m(), CT = Arte.CAJA.tazon, e = 210 * m.k / (CT[2] - CT[0]), cx = (CT[0] + CT[2]) / 2, cyc = (Arte.CAJA.monton[1] + CT[3]) / 2;
+            var cont = this.add.container(m.bol.x, m.bol.y - (CT[3] - cyc) * e).setDepth(10).setScale(e);
+            var t = this.add.image(-cx, -cyc, 'pn_tazon').setOrigin(0, 0);
+            var CM = Arte.CAJA.monton, mx = (CM[0] + CM[2]) / 2;
+            var mo = this.add.image(mx - cx, CM[3] - cyc, 'pn_monton').setOrigin(mx / 500, CM[3] / 500).setVisible(false);
+            cont.add([t, mo]); cont.monton = mo; cont.e = e; cont.n = 0;
+            // Cada ingrediente hace crecer el montón y lo vuelve masa (más cremosa).
+            cont.pon = function (n) { cont.n = n; mo.setVisible(true).setTint(TINTES[Math.min(n, 3) - 1]).setScale(0.45 + 0.17 * n); };
+            // Al amasar, el montón se hincha y se dora un poco.
+            cont.crece = function (q) {
+                q = lim(q, 0, 1); mo.setScale(0.96 + 0.2 * q);
+                var a = TINTES[2], b = 0xf0d092, r = Math.round(((a >> 16) & 255) * (1 - q) + ((b >> 16) & 255) * q), g = Math.round(((a >> 8) & 255) * (1 - q) + ((b >> 8) & 255) * q), bl = Math.round((a & 255) * (1 - q) + (b & 255) * q);
+                mo.setTint((r << 16) | (g << 8) | bl);
+            };
             return cont;
         },
 
         amasar: async function () {
             var scene = this, m = this.m(), u = m.u, v = this.v;
-            this.decirSuelto({ voz: 'zoe', texto: '¡Vamos a hacer la masa! Pon todo en el bol.' });
+            this.decirSuelto({ voz: 'zoe', texto: '¡Vamos a hacer la masa! Pon todo en el tazón.' });
             var bol = this.bol = this.construirBol();
             bol.setAlpha(0); this.tweens.add({ targets: bol, alpha: 1, duration: 350 });
             var objs = v.ing.map(function (id, i) {
-                var c = scene.pieza(function (g) { Arte.ingrediente(g, id); }, m.ixs[i], m.iy, m.ei * 0.01, 12);
-                c.id = id; c.rad = 62 * u; c.prof = 12; c.casa = { x: m.ixs[i], y: m.iy };
-                scene.tweens.add({ targets: c, scale: m.ei, duration: 450, delay: 120 * i, ease: 'Back.easeOut' });
+                var alto = ALTO[id] * m.k, c = Arte.imagen(scene, id, m.ixs[i], m.iy - alto / 2, alto, 12, 'centro');
+                c.id = id; c.rad = Math.max(70 * u, alto * 0.62); c.prof = 12; c.casa = { x: c.x, y: c.y };
+                c.setScale(c.e * 0.01);
+                scene.tweens.add({ targets: c, scale: c.e, duration: 450, delay: 120 * i, ease: 'Back.easeOut' });
                 return c;
             });
-            var destino = { x: bol.x, y: bol.y - 20 * u };
+            var destino = { x: bol.x, y: bol.y - 10 * u };
             this.modo = 'amasar'; this.fijarPaso('ingredientes', function () { var o = objs.filter(function (q) { return !q.hecho; })[0]; return o ? { desde: { x: o.x, y: o.y }, hasta: destino } : null; });
             await U.esperar(this, 500);
-            await this.soltarEn(objs, destino, 120 * u, function (o, n) {
-                S.plop(); if (o.id === 'harina' || o.id === 'azucar') S.polvo();
-                scene.polvo(destino.x, destino.y - 10 * u, 5, o.id === 'harina' ? 0xffffff : 0xfff0f6);
-                bol.k = 0.35 + n * 0.22; bol.masaCol = COLOR_MASA[o.id]; bol.masaG.setVisible(true); bol.masaG.clear(); Arte.masa(bol.masaG, bol.k, bol.masaCol);
-                scene.tweens.add({ targets: bol, scaleY: bol.scaleY * 0.92, duration: 90, yoyo: true });
+            await this.soltarEn(objs, destino, 130 * u, function (o, n) {
+                S.plop(); if (o.id === 'harina') S.polvo();
+                scene.polvo(destino.x, destino.y - 20 * u, 5, o.id === 'harina' ? 0xffffff : 0xfff0f6);
+                bol.pon(n);
+                scene.tweens.add({ targets: bol, scaleY: bol.e * 0.92, duration: 90, yoyo: true });
                 scene.decirSuelto({ voz: 'zoe', texto: n >= 3 ? '¡Ya está todo!' : (n === 1 ? '¡Muy bien!' : '¡Sigue así!') });
-                return U.tween(scene, { targets: o, x: destino.x, y: destino.y, scale: m.ei * 0.3, alpha: 0, duration: 260, ease: 'Quad.easeIn' }).then(function () { o.destroy(); });
+                return U.tween(scene, { targets: o, x: destino.x, y: destino.y, scale: o.e * 0.3, alpha: 0, duration: 260, ease: 'Quad.easeIn' }).then(function () { o.destroy(); });
             });
             if (!this.ctx.vivo()) return;
             await this.faseMasa(bol);
-            bol.setScale(bol.e); S.mmm(); this.corazones(bol.x, bol.y - 40 * u, 5);
+            bol.setScale(bol.e); S.mmm(); this.corazones(bol.x, bol.y - 60 * u, 5);
             await U.esperar(this, 500);
         },
 
-        /** Segunda parte de la masa: se sortea el gesto (rodillo | cuchara en círculos | aplastar con los dedos). */
+        /** Segunda parte de la masa: se sortea el gesto (cuchara de lado a lado | cuchara en círculos | aplastar con los dedos). */
         faseMasa: async function (bol) {
-            var scene = this, u = this.m().u, modo = this.v.v1;
-            function crece(k) { bol.k = 0.9 + k * 0.7; bol.masaG.clear(); Arte.masa(bol.masaG, bol.k, bol.masaCol); }
+            var scene = this, u = this.m().u, k = this.m().k, modo = this.v.v1;
             if (modo === 'pisar') {
                 this.decirSuelto({ voz: 'zeus', texto: '¡Ahora aplasta la masa con tus dedos!' });
-                var obj = [{ x: bol.x, y: bol.y - 20 * u, r: 130 * u }];
+                var obj = [{ x: bol.x, y: bol.y, r: 135 * u }];
                 this.fijarPaso('amasar', function () { return { desde: obj[0], hasta: obj[0] }; });
                 await this.tocar(obj, 8, function (o, n, p) {
-                    S.amasar(); scene.polvo(p.x, p.y, 2, 0xffffff); crece(n / 8); scene.brillo(p.x, p.y, 36 * u);
+                    S.amasar(); scene.polvo(p.x, p.y, 2, 0xffffff); bol.crece(n / 8); scene.brillo(p.x, p.y, 36 * u);
                     scene.tweens.add({ targets: bol, scaleY: bol.e * 0.86, scaleX: bol.e * 1.06, duration: 90, yoyo: true });
                 }, 500);
                 return;
             }
-            var cuchara = modo === 'batir';
-            if (cuchara) this.decirSuelto({ voz: 'zeus', texto: '¡Ahora bate la masa en círculos con la cuchara!' });
-            else this.decirSuelto({ voz: 'zeus', texto: '¡Ahora amasa con el rodillo!' });
-            var herr = Arte.pieza(this, function (g) {
-                if (cuchara) { g.fillStyle(0xc98a4a, 1); g.fillRoundedRect(-6, -10, 12, 90, 5); g.fillEllipse(0, -22, 40, 52); g.fillStyle(0xe0a965, 1); g.fillEllipse(-4, -26, 18, 30); }
-                else { g.fillStyle(0xc98a4a, 1); g.fillRoundedRect(-62, -14, 124, 28, 12); g.fillStyle(0xe0a965, 1); g.fillRoundedRect(-60, -12, 120, 9, 6); g.fillStyle(0x8a5326, 1); g.fillRoundedRect(-78, -7, 26, 14, 6); g.fillRoundedRect(52, -7, 26, 14, 6); }
-            }, 41);
-            herr.setPosition(bol.x, bol.y - 70 * u).setScale(u * 1.1).setAlpha(0);
+            var circulos = modo === 'batir';
+            if (circulos) this.decirSuelto({ voz: 'zeus', texto: '¡Ahora bate la masa en círculos con la cuchara!' });
+            else this.decirSuelto({ voz: 'zeus', texto: '¡Ahora mezcla la masa de un lado a otro con la cuchara!' });
+            // La cuchara se agarra por el mango: la parte ancha queda en la masa, en la posición del dedo.
+            var herr = Arte.imagen(this, 'cuchara', bol.x, bol.y - 70 * u, 190 * k, 41).setOrigin(0.5, 0.182).setAngle(180).setAlpha(0);
             this.tweens.add({ targets: herr, alpha: 1, y: bol.y - 40 * u, duration: 350 });
-            if (cuchara) {
-                var c = { x: bol.x, y: bol.y - 22 * bol.e }, radio = 75 * bol.e;
+            if (circulos) {
+                var c = { x: bol.x, y: bol.y - 8 * u }, radio = 72 * u;
                 this.fijarPaso('amasar', function () { return { desde: { x: c.x - radio, y: c.y }, hasta: { x: c.x + radio, y: c.y } }; });
-                await this.girar(c, radio, 5 * Math.PI * 2 * 0.7, function (k, p, tramo) {
-                    herr.setPosition(p.x, p.y - 14 * u).setAngle(Math.sin(k * 30) * 14); crece(k);
+                await this.girar(c, radio, 5 * Math.PI * 2 * 0.7, function (q, p, tramo) {
+                    herr.setPosition(p.x, p.y - 14 * u).setAngle(180 + Math.sin(q * 30) * 14); bol.crece(q);
                     if (tramo) { S.amasar(); scene.polvo(p.x, p.y, 1, 0xffffff); }
                 });
             } else {
-                var zona = { x: bol.x - 110 * bol.e, y: bol.y - 60 * bol.e, w: 220 * bol.e, h: 90 * bol.e };
+                var zona = { x: bol.x - 115 * u, y: bol.y - 62 * u, w: 230 * u, h: 100 * u };
                 this.fijarPaso('amasar', function () { return { desde: { x: zona.x + zona.w * 0.25, y: zona.y + zona.h / 2 }, hasta: { x: zona.x + zona.w * 0.75, y: zona.y + zona.h / 2 } }; });
-                await this.frotar(zona, 760 * u, function (k, p, tramo) {
-                    herr.setPosition(p.x, p.y - 14 * u); crece(k);
-                    if (tramo) { S.amasar(); scene.polvo(p.x, p.y, 1, 0xffffff); bol.setScale(bol.e * (1 + 0.02 * Math.sin(k * 40)), bol.e * (1 - 0.03 * Math.abs(Math.sin(k * 40)))); }
+                await this.frotar(zona, 760 * u, function (q, p, tramo) {
+                    herr.setPosition(p.x, p.y - 14 * u).setAngle(180 + Math.sin(q * 40) * 8); bol.crece(q);
+                    if (tramo) { S.amasar(); scene.polvo(p.x, p.y, 1, 0xffffff); bol.setScale(bol.e * (1 + 0.02 * Math.sin(q * 40)), bol.e * (1 - 0.03 * Math.abs(Math.sin(q * 40)))); }
                 });
             }
             this.tweens.add({ targets: herr, alpha: 0, duration: 250, onComplete: function () { herr.destroy(); } });
@@ -423,23 +460,17 @@
         hornear: async function () {
             var scene = this, m = this.m(), u = m.u, v = this.v, bol = this.bol, e = this.estPuerta;
             this.modo = 'hornear';
-            this.decirSuelto({ voz: 'zeus', texto: '¡A hornear! Lleva la bandeja al horno.' });
-            // La masa se vuelve pastel crudo sobre la bandeja.
-            var et = u * 1.15, ty = m.mesaY - 18 * et;
-            var bandeja = this.pieza(function (g) { Arte.bandeja(g); }, m.cx, ty, 0.01, 12);
-            var pastel = Arte.pieza(this, function (g) { Arte.pastel(g, v.pastel); }, 12); pastel.setPosition(0, -34).setScale(0.9);
-            bandeja.add(pastel); bandeja.rad = 95 * u; bandeja.prof = 12; bandeja.casa = { x: m.cx, y: ty };
-            bandeja.setAlpha(0);
-            S.polvo();
-            this.tweens.add({ targets: bol, alpha: 0, scale: bol.e * 0.4, duration: 400, onComplete: function () { bol.destroy(); } });
-            this.tweens.add({ targets: bandeja, scale: et, alpha: 1, duration: 500, ease: 'Back.easeOut' });
+            this.decirSuelto({ voz: 'zeus', texto: '¡A hornear! Lleva el tazón al horno.' });
+            // La masa está lista: el tazón se lleva al horno.
+            bol.prof = 10; bol.rad = 125 * u; bol.casa = { x: bol.x, y: bol.y };
+            S.polvo(); this.tweens.add({ targets: bol, scaleX: bol.e * 1.08, scaleY: bol.e * 1.08, duration: 160, yoyo: true });
             await U.esperar(this, 500);
             // Se abre la puerta del horno.
             S.perilla(); await U.tween(this, { targets: e, ab: 1, duration: 500, ease: 'Sine.easeOut' });
-            var destino = { x: m.ox, y: m.oy + HORNO.puertaY * m.eh };
-            this.fijarPaso('bandeja', function () { return bandeja.hecho ? null : { desde: { x: bandeja.x, y: bandeja.y }, hasta: destino }; });
-            await this.soltarEn([bandeja], destino, 130 * u, function () {
-                scene.tweens.add({ targets: bandeja, x: destino.x, y: destino.y, scale: et * 0.3, alpha: 0, duration: 380, ease: 'Quad.easeIn' });
+            var destino = { x: m.puerta.x, y: m.puerta.y };
+            this.fijarPaso('tazon', function () { return bol.hecho ? null : { desde: { x: bol.x, y: bol.y }, hasta: destino }; });
+            await this.soltarEn([bol], destino, 140 * u, function () {
+                scene.tweens.add({ targets: bol, x: destino.x, y: destino.y, scale: bol.e * 0.3, alpha: 0, duration: 380, ease: 'Quad.easeIn' });
                 S.plop();
                 return U.tween(scene, { targets: e, ab: 0, duration: 450, ease: 'Sine.easeIn' }).then(function () { S.perilla(); });
             });
@@ -448,31 +479,32 @@
             if (!this.ctx.vivo()) return;
             // El horno trabaja: vapor, campanita y sale el aroma.
             this.decirSuelto({ voz: 'zeus', texto: '¡Mmm! ¿Qué rico huele?' });
-            var chim = { x: m.ox - 19 * m.eh, y: m.oy - 128 * m.eh };
-            for (var i = 0; i < 10; i++) { (function (i) { scene.time.delayedCall(i * 220, function () { scene.puff(chim.x, chim.y, i % 2 ? 0xffffff : Arte.PASTELES[v.pastel].aroma, { tam: 40, vida: 2.4, vy: 70, depth: 20 }); }); })(i); }
+            var chim = m.hornoTop;
+            for (var i = 0; i < 10; i++) { (function (i) { scene.time.delayedCall(i * 220, function () { scene.puff(chim.x, chim.y, i % 2 ? 0xffffff : Arte.AROMA, { tam: 40, vida: 2.4, vy: 70, depth: 20 }); }); })(i); }
             S.campanita(); this.presentador('Celebrar', 1800);
             await U.esperar(this, 1500);
             await U.tween(this, { targets: e, ab: 1, brillo: 0.4, duration: 500 });
-            this.corazones(m.ox, m.oy - 40 * m.eh, 6);
+            this.corazones(m.puerta.x, m.puerta.y - 40 * m.k, 6);
         },
 
-        /** Encender el horno: se sortea el gesto (3 perillas | arrastrar el fósforo | soplar las brasas con toques). */
+        /** Encender el horno: se sortea el gesto (3 perillas | arrastrar el fósforo | abanicar con toques). */
         encender: async function () {
-            var scene = this, m = this.m(), u = m.u, e = this.estPuerta, modo = this.v.v2;
-            var puerta = { x: m.ox, y: m.oy + HORNO.puertaY * m.eh };
+            var scene = this, m = this.m(), u = m.u, k = m.k, e = this.estPuerta, modo = this.v.v2;
+            var puerta = { x: m.puerta.x, y: m.puerta.y };
             if (modo === 'fosforo') {
                 this.decirSuelto({ voz: 'zoe', texto: '¡Enciende el horno! Lleva el fósforo a la puerta.' });
-                var fo = this.pieza(function (g) {
-                    g.fillStyle(0xc98a4a, 1); g.fillRoundedRect(-4, -10, 8, 70, 3); g.fillStyle(0xe03131, 1); g.fillCircle(0, -14, 10); g.fillStyle(0xffffff, 0.5); g.fillCircle(-3, -17, 3);
-                }, m.ixs[0], m.iy, 0.01, 12);
-                fo.rad = 70 * u; fo.prof = 12; fo.casa = { x: m.ixs[0], y: m.iy };
-                this.tweens.add({ targets: fo, scale: m.ei * 1.1, duration: 400, ease: 'Back.easeOut' });
+                var alto = 150 * k, fo = Arte.imagen(this, 'fosforo', m.ixs[0], m.iy - alto / 2, alto, 12, 'centro');
+                fo.rad = 70 * u; fo.prof = 12; fo.casa = { x: fo.x, y: fo.y };
+                fo.setScale(fo.e * 0.01); this.tweens.add({ targets: fo, scale: fo.e, duration: 400, ease: 'Back.easeOut' });
                 this.fijarPaso('fosforo', function () { return fo.hecho ? null : { desde: { x: fo.x, y: fo.y }, hasta: puerta }; });
                 await U.esperar(this, 450);
                 await this.soltarEn([fo], puerta, 110 * u, function (o) {
                     S.perilla(); scene.brillo(puerta.x, puerta.y, 70 * u);
+                    // El fósforo se enciende y le da fuego al horno.
+                    var oc = Arte.origen('fosforoOn', 'centro');
+                    o.setTexture('pn_fosforoOn').setOrigin(oc.x, oc.y).setScale(Arte.escalaAlto('fosforoOn', 170 * k)).setPosition(puerta.x + 20 * k, puerta.y - 10 * k);
                     for (var q = 0; q < 4; q++) scene.puff(puerta.x, puerta.y, 0xffb347, { tam: 30, vida: 1.2, vy: 60, depth: 44 });
-                    scene.tweens.add({ targets: o, alpha: 0, scale: 0.01, duration: 300, onComplete: function () { o.destroy(); } });
+                    scene.tweens.add({ targets: o, alpha: 0, duration: 450, delay: 700, onComplete: function () { o.destroy(); } });
                     return U.tween(scene, { targets: e, brillo: 1, duration: 700 });
                 });
                 return;
@@ -490,9 +522,9 @@
                 }, 600);
                 return;
             }
-            // Perillas.
+            // Perillas (están dibujadas en el horno del fondo).
             this.decirSuelto({ voz: 'zoe', texto: '¡Toca las perillas para encender el horno!' });
-            var obj = HORNO.sx.map(function (x, i) { return { x: m.ox + x * m.eh, y: m.oy + HORNO.sy * m.eh, r: Math.max(36, 30 * u), uno: true, i: i }; });
+            var obj = m.perillas.map(function (p, i) { return { x: p.x, y: p.y, r: Math.max(34, 30 * u), uno: true, i: i }; });
             this.fijarPaso('perillas', function () { var o = obj.filter(function (q) { return !q.hecho; })[0]; return o ? { desde: { x: o.x, y: o.y }, hasta: { x: o.x, y: o.y } } : null; });
             await this.tocar(obj, 3, function (o, n) {
                 S.perilla(); var pr = scene.perillas[o.i]; pr.setFillStyle(0xffe066, 0.95);
@@ -505,31 +537,29 @@
         /* ── 3 · SEGUIR EL AROMA ────────────────────────────────── */
 
         oler: async function () {
-            var scene = this, m = this.m(), u = m.u, v = this.v, e = this.estPuerta;
+            var scene = this, m = this.m(), u = m.u, v = this.v, e = this.estPuerta, col = Arte.AROMA, k = m.k;
             this.modo = 'aroma';
-            var col = Arte.PASTELES[v.pastel].aroma;
-            // Tres campanas caen sobre la mesa; una guarda el pastel, las otras guardan algo que no es dulce.
+            // Tres platos tapados caen sobre la mesa; uno guarda el pastel, los otros guardan algo que no es dulce.
             var items = [null, null, null], nd = v.noDulces.slice();
-            for (var i = 0; i < 3; i++) items[i] = i === v.slot ? 'pastel' : nd.pop();
+            for (var i = 0; i < 3; i++) items[i] = i === v.slot ? 'tapPastel' : nd.pop();
             var cl = items.map(function (it, i) {
-                var c = scene.add.container(m.cloches[i], -120).setDepth(14).setScale(m.ec);
-                var item = scene.add.container(0, 22).setScale(it === 'pastel' ? 0.6 : 0.75);
-                var gi = scene.add.graphics(); if (it === 'pastel') Arte.pastel(gi, v.pastel); else Arte.noDulce(gi, it); item.add(gi);
-                var gc = scene.add.graphics(); Arte.campana(gc);
-                c.add([item, gc]); c.item = item; c.gc = gc; c.tipo = it; c.dulce = it === 'pastel'; c.px = m.cloches[i]; c.py = m.cy; c.acum = 0; c.rueda = 0;
-                scene.tweens.add({ targets: c, y: m.cy, duration: 600, delay: 150 * i, ease: 'Bounce.easeOut' });
+                var c = Arte.imagen(scene, it, m.cloches[i], -150, 190 * k, 14, 'centro', true);
+                c.px = m.cloches[i]; c.py = m.cy; c.tipo = it; c.dulce = it === 'tapPastel'; c.acum = 0;
+                if (c.dulce) c.setAlpha(0).setY(c.py);
+                else scene.tweens.add({ targets: c, y: m.cy, duration: 600, delay: 150 * i, ease: 'Bounce.easeOut' });
                 return c;
             });
             this.cloches = cl;
-            // El pastel horneado sale del horno y se esconde bajo su campana.
-            var dulce = cl[v.slot];
-            dulce.item.setAlpha(0);
-            var salida = Arte.pieza(this, function (g) { Arte.pastel(g, v.pastel); }, 16); salida.setPosition(m.ox, m.oy + 30 * m.eh).setScale(0.3);
+            // El pastel horneado sale del horno y se esconde bajo su campana de cristal.
+            var dulce = cl[v.slot], base = m.Y(MARCO.base), sCl = 190 * k / (Arte.CAJA.liso[2] - Arte.CAJA.liso[0]);
+            var salida = Arte.pastel(this, m.puerta.x, m.puerta.y + 40 * k, 60 * k, 16);
             await U.esperar(this, 900);
             S.polvo();
-            await U.tween(this, { targets: salida, scale: m.ec * 0.6, duration: 300 });
-            await U.volarA(this, salida, dulce.px, m.cy + 22 * m.ec, 700, m.ec * 0.6, null, 160);
-            salida.destroy(); dulce.item.setAlpha(1); S.plop();
+            await U.tween(this, { targets: salida, scale: salida.scale * 1.6, duration: 300 });
+            await U.volarA(this, salida, dulce.px, base, 700, sCl, null, 160);
+            salida.destroy(); S.plop();
+            dulce.setAlpha(1).setY(dulce.py - 46 * k);
+            await U.tween(this, { targets: dulce, y: dulce.py, duration: 380, ease: 'Bounce.easeOut' });
             await U.tween(this, { targets: e, ab: 0, brillo: 0, duration: 400 });
             if (!this.ctx.vivo()) return;
             var modo = v.v3;
@@ -540,8 +570,9 @@
             // ¡Encontrado! La campana sube y se ve el pastel.
             var nar = this.nariz;
             S.mmm(); S.campanita();
+            var rev = this.pastelC = Arte.pastel(this, dulce.px, base, 190 * k, 13); rev.setAlpha(0);
             this.tweens.add({ targets: dulce, y: dulce.py - 70 * u, alpha: 0, angle: 12, duration: 700, ease: 'Back.easeIn' });
-            this.tweens.add({ targets: dulce.item, scale: dulce.item.scale * 1.35, y: dulce.item.y + 8, duration: 500, ease: 'Back.easeOut' });
+            this.tweens.add({ targets: rev, alpha: 1, scale: sCl * 1.12, duration: 500, delay: 250, ease: 'Back.easeOut' });
             for (var j = 0; j < 8; j++) this.puff(dulce.px + (Math.random() - 0.5) * 60 * u, m.cy - 10 * u, col, { tam: 46, vida: 1.8, vy: 90, depth: 44 });
             this.corazones(dulce.px, m.cy - 30 * u, 8);
             if (nar && nar.cont && nar.cont.active) {
@@ -557,7 +588,7 @@
         olerRastro: async function (cl, dulce, col) {
             var scene = this, m = this.m(), u = m.u;
             this.decirSuelto({ voz: 'zoe', texto: '¡Mira! Hay un aroma dulce. ¡Sigue el aroma con la nariz!' });
-            var cn = Arte.pieza(this, function (g) { Arte.nariz(g); }, 45).setPosition(m.w * 0.5, m.h * 0.3).setScale(0.01);
+            var cn = this.crearNariz(m.w * 0.5, m.h * 0.3).setScale(0.01);
             var halo = this.add.image(0, 0, Arte.glow(this, 'pn_glow_nariz', 'rgba(255,150,190,A)')).setDisplaySize(240, 240).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.2);
             cn.addAt(halo, 0);
             var nar = this.nariz = { cont: cn, halo: halo, visible: true, tx: m.w * 0.5, ty: m.h * 0.3, k: 0, sniff: 0, siguiendo: false, dentro: 0, ultimoNeutro: -9 };
@@ -612,7 +643,7 @@
 
         /** Nariz pequeña que asoma sobre una campana al olerla. */
         nasito: function (x, y, k) {
-            var u = this.m().u, c = Arte.pieza(this, function (g) { Arte.nariz(g); }, 46).setPosition(x, y).setScale(0.01);
+            var u = this.m().u, c = this.crearNariz(x, y, 46).setScale(0.01);
             S.olfato(k);
             this.tweens.add({ targets: c, scale: u * 0.42, y: y - 14 * u, duration: 220, ease: 'Back.easeOut', yoyo: true, hold: 450, onComplete: function () { c.destroy(); } });
         },
@@ -657,7 +688,7 @@
             var scene = this, m = this.m(), u = m.u;
             this.decirSuelto({ voz: 'zoe', texto: '¡Hay aromas en el aire! Toca las burbujas rosadas.' });
             var nx = m.cx, ny = m.h * 0.27;
-            var cn = Arte.pieza(this, function (g) { Arte.nariz(g); }, 45).setPosition(nx, ny).setScale(0.01);
+            var cn = this.crearNariz(nx, ny).setScale(0.01);
             var halo = this.add.image(0, 0, Arte.glow(this, 'pn_glow_nariz', 'rgba(255,150,190,A)')).setDisplaySize(220, 220).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.25);
             cn.addAt(halo, 0);
             this.nariz = { cont: cn, halo: halo, visible: true, k: 0 };
@@ -716,36 +747,32 @@
         /* ── 4 · DECORAR Y REPARTIR ─────────────────────────────── */
 
         decorar: async function () {
-            var scene = this, m = this.m(), u = m.u, v = this.v, dulce = this.cloches[v.slot];
+            var scene = this, m = this.m(), u = m.u, v = this.v, k = m.k, textos = ['¡Pon las fresas con crema!', '¡Ahora los arándanos!', '¡Y el coco encima!'];
             this.modo = 'decorar';
-            // El pastel va al centro y crece.
-            var ep = u * 1.9, py = m.mesaY - 34 * ep;
-            var pastel = Arte.pieza(this, function (g) { Arte.pastel(g, v.pastel); }, 12);
-            pastel.setPosition(dulce.px, m.cy + 10).setScale(m.ec * 0.8);
-            dulce.item.setAlpha(0);
+            // El pastel destapado va al centro y crece.
+            var pastel = this.pastelC, ep = 300 * k / (Arte.CAJA.liso[2] - Arte.CAJA.liso[0]), py = m.Y(MARCO.base);
             await U.tween(this, { targets: pastel, x: m.cx, y: py, scale: ep, duration: 700, ease: 'Back.easeOut' });
             this.cloches.forEach(function (c) { c.destroy(); });
             this.decirSuelto({ voz: 'zoe', texto: '¡Qué lindo pastel! Vamos a decorarlo.' });
-            var plato = v.adornos.map(function (id, i) {
-                var c = scene.pieza(function (g) { Arte.platoAdorno(g, id); }, m.ixs[i], m.iy, m.ei * 0.01, 12);
-                c.id = id; c.rad = 58 * u; c.prof = 12; c.casa = { x: m.ixs[i], y: m.iy };
-                scene.tweens.add({ targets: c, scale: m.ei * 1.05, duration: 450, delay: 120 * i, ease: 'Back.easeOut' });
-                return c;
-            });
-            var destino = { x: m.cx, y: py - 20 * ep };
-            var lugar = [[-24, -34], [0, -38], [24, -34]];
-            this.fijarPaso('adornos', function () { var o = plato.filter(function (q) { return !q.hecho; })[0]; return o ? { desde: { x: o.x, y: o.y }, hasta: destino } : null; });
+            var destino = { x: m.cx, y: py - 80 * k };
             await U.esperar(this, 500);
-            await this.soltarEn(plato, destino, 130 * u, function (o, n) {
-                var ad = Arte.pieza(scene, function (g) { Arte.platoAdorno(g, o.id, true); }, 13);
-                ad.setPosition(0, -60).setScale(0.01).setAlpha(0); pastel.add(ad);
-                S.polvo(); S.plop();
-                scene.tweens.add({ targets: ad, x: lugar[n - 1][0], y: lugar[n - 1][1], scale: 0.5, alpha: 1, duration: 450, ease: 'Back.easeOut' });
-                scene.corazones(destino.x, destino.y, 4);
-                scene.tweens.add({ targets: pastel, scale: ep * 1.06, duration: 120, yoyo: true });
-                return U.esperar(scene, 350);
-            }, { volver: true });
-            plato.forEach(function (p) { scene.tweens.add({ targets: p, alpha: 0, scale: 0.01, duration: 350, onComplete: function () { p.destroy(); } }); });
+            // Cada adorno aparece en un lugar distinto de la mesa; el pastel cambia de aspecto con cada uno.
+            var poner = async function (n) {
+                var ad = Arte.ADORNOS[n], it = Arte.imagen(scene, ad.id, m.ixs[v.lugares[n]], m.iy - 30 * k, 150 * k, 12, 'centro', true);
+                it.id = ad.id; it.rad = 80 * u; it.prof = 12; it.casa = { x: it.x, y: it.y };
+                it.setScale(it.e * 0.01); scene.tweens.add({ targets: it, scale: it.e, duration: 450, ease: 'Back.easeOut' });
+                scene.fijarPaso('adornos', function () { return it.hecho ? null : { desde: { x: it.x, y: it.y }, hasta: destino }; });
+                scene.decirSuelto({ voz: 'zoe', texto: textos[n] });
+                await U.esperar(scene, 500);
+                await scene.soltarEn([it], destino, 140 * u, function (o) {
+                    S.polvo(); S.plop();
+                    pastel.poner(n + 1);
+                    scene.tweens.add({ targets: pastel, scale: ep * 1.06, duration: 120, yoyo: true });
+                    scene.corazones(destino.x, destino.y - 20 * k, 4); scene.brillo(destino.x, destino.y - 20 * k, 70 * u);
+                    return U.tween(scene, { targets: o, x: destino.x, y: destino.y - 40 * k, scale: o.e * 0.35, alpha: 0, duration: 320, ease: 'Quad.easeIn' }).then(function () { o.destroy(); return U.esperar(scene, 250); });
+                });
+            };
+            for (var n = 0; n < Arte.ADORNOS.length; n++) { if (!this.ctx.vivo()) return; await poner(n); }
             if (!this.ctx.vivo()) return;
             if (this.v.v4 === 'velas') await this.velas(pastel, ep, py);
             else await this.reparto(pastel, ep);
@@ -756,7 +783,7 @@
         /** Tres animalitos clientes que asoman delante del mostrador. */
         crearClientes: async function () {
             var scene = this, m = this.m(), u = m.u, v = this.v;
-            var G = m.G, ya = G.suelo - 12 * u, ec = u * 1.35, xs = [0.3, 0.5, 0.7].map(function (f) { return f * m.w; });
+            var ya = m.Y(640), ec = u * 1.35, xs = [400, 640, 880].map(m.X);
             var cli = v.clientes.map(function (id, i) {
                 var c = scene.add.container(xs[i], ya + 120 * u).setDepth(20).setScale(ec);
                 var g = scene.add.graphics(); Arte.animal(g, id, false);
@@ -778,8 +805,8 @@
             var objetivos = cli.map(function (c) { return { x: c.x0, y: c.y0, r: c.r, uno: true, c: c }; });
             this.fijarPaso('reparto', function () { var o = objetivos.filter(function (q) { return !q.hecho; })[0]; return o ? { desde: { x: o.x, y: o.y }, hasta: { x: o.x, y: o.y } } : null; });
             await this.tocar(objetivos, 3, function (o, n) {
-                var c = o.c, sl = Arte.pieza(scene, function (g) { Arte.rebanada(g, v.pastel); }, 44);
-                sl.setPosition(pastel.x, pastel.y).setScale(u * 1.3);
+                var c = o.c, sl = Arte.pieza(scene, function (g) { Arte.rebanada(g); }, 44);
+                sl.setPosition(pastel.x, pastel.y - 70 * m.k).setScale(u * 1.3);
                 U.volarA(scene, sl, c.x, c.y - 20 * u, 600, u * 0.9, null, 130).then(function () {
                     sl.destroy(); S.ñam();
                     c.g.clear(); Arte.animal(c.g, c.id, true);
@@ -802,28 +829,28 @@
                 g.fillStyle(0x3a2412, 1); g.fillRect(-1, -42, 2, 10);
             }
             var velas = cols.map(function (col, i) {
-                var c = scene.pieza(function (g) { dibujaVela(g, col); }, m.ixs[i], m.iy, 0.01, 12);
-                c.rad = 50 * u; c.prof = 12; c.casa = { x: m.ixs[i], y: m.iy }; c.col = col;
+                var c = scene.pieza(function (g) { dibujaVela(g, col); }, m.ixs[i], m.iy - 36 * m.ei, 0.01, 12);
+                c.rad = 50 * u; c.prof = 12; c.casa = { x: m.ixs[i], y: m.iy - 36 * m.ei }; c.col = col;
                 scene.tweens.add({ targets: c, scale: m.ei, duration: 450, delay: 120 * i, ease: 'Back.easeOut' });
                 return c;
             });
-            var destino = { x: m.cx, y: py - 20 * ep }, lugar = [[-24, -50], [0, -56], [24, -50]], puestas = [];
+            var destino = { x: m.cx, y: py - 120 * m.k }, lugar = [[-90, -258], [0, -266], [90, -258]], puestas = [];   // lugar: sobre el pastel, en unidades del lienzo de 500
             this.fijarPaso('velas', function () { var o = velas.filter(function (q) { return !q.hecho; })[0]; return o ? { desde: { x: o.x, y: o.y }, hasta: destino } : null; });
             await U.esperar(this, 500);
             await this.soltarEn(velas, destino, 130 * u, function (o, n) {
                 var vg = Arte.pieza(scene, function (g) { dibujaVela(g, o.col); }, 13);
-                vg.setPosition(0, -70).setScale(0.01).setAlpha(0); pastel.add(vg);
+                vg.setPosition(0, -420).setScale(0.01).setAlpha(0); pastel.add(vg);
                 S.plop(); scene.corazones(destino.x, destino.y, 3);
-                scene.tweens.add({ targets: vg, x: lugar[n - 1][0], y: lugar[n - 1][1], scale: 0.5, alpha: 1, duration: 450, ease: 'Back.easeOut' });
+                scene.tweens.add({ targets: vg, x: lugar[n - 1][0], y: lugar[n - 1][1], scale: 2, alpha: 1, duration: 450, ease: 'Back.easeOut' });
                 scene.tweens.add({ targets: o, alpha: 0, scale: 0.01, duration: 250, onComplete: function () { o.destroy(); } });
-                puestas.push({ lx: lugar[n - 1][0], ly: lugar[n - 1][1] - 34 * 0.5 - 8 });
+                puestas.push({ lx: lugar[n - 1][0], ly: lugar[n - 1][1] - 44 * 2 - 12 });
                 return U.esperar(scene, 350);
             });
             if (!this.ctx.vivo()) return;
             // Encender: tocar cada vela.
             this.decirSuelto({ voz: 'zoe', texto: '¡Ahora enciende las velas! Tócalas.' });
             var llamas = puestas.map(function (q) {
-                var f = scene.add.ellipse(q.lx, q.ly, 12, 20, 0xffa94d, 1).setScale(0.01).setVisible(false); pastel.add(f);
+                var f = scene.add.ellipse(q.lx, q.ly, 26, 44, 0xffa94d, 1).setScale(0.01).setVisible(false); pastel.add(f);
                 return { f: f, x: pastel.x + q.lx * pastel.scaleX, y: pastel.y + q.ly * pastel.scaleY, r: 55 * u, uno: true };
             });
             this.fijarPaso('encender', function () { var o = llamas.filter(function (q) { return !q.hecho; })[0]; return o ? { desde: { x: o.x, y: o.y }, hasta: { x: o.x, y: o.y } } : null; });
@@ -836,7 +863,7 @@
             if (!this.ctx.vivo()) return;
             // Soplar: tocar el pastel.
             this.decirSuelto({ voz: 'zeus', texto: '¡Pide un deseo y sopla! Toca el pastel.' });
-            var soplo = [{ x: pastel.x, y: pastel.y - 20 * ep, r: 150 * u }];
+            var soplo = [{ x: pastel.x, y: pastel.y - 90 * m.k, r: 150 * u }];
             this.fijarPaso('soplar', function () { return { desde: soplo[0], hasta: soplo[0] }; });
             await this.tocar(soplo, 1, function () {
                 S.polvo();
@@ -862,13 +889,10 @@
             g.fillStyle(0x000000, 0.28); g.fillCircle(2, 4, 28); g.fillStyle(0xffd43b, 1); g.fillCircle(0, 0, 28); g.fillStyle(0xfff3b0, 1); g.fillCircle(0, 0, 23);
             g.lineStyle(3, 0xf08c00, 1); g.strokeCircle(0, 0, 28);
             c.add(g);
-            var v = this.v, ic = Arte.pieza(this, function (gg) {
-                if (clave === 'harina') Arte.ingrediente(gg, 'harina');
-                else if (clave === 'horno') Arte.horno(gg, v.pal);
-                else if (clave === 'nariz') Arte.nariz(gg);
-                else Arte.pastel(gg, v.pastel);
-            }, 1);
-            ic.setScale(clave === 'horno' ? 0.2 : 0.33).setPosition(0, clave === 'horno' ? 2 : 0); c.add(ic);
+            var k = clave === 'harina' ? 'harina' : (clave === 'horno' ? 'fosforoOn' : (clave === 'nariz' ? 'nariz' : 'todo'));
+            var o = Arte.origen(k, 'centro'), ic = this.add.image(0, 0, 'pn_' + k).setOrigin(o.x, o.y);
+            ic.setScale(k === 'todo' ? Arte.escalaAncho(k, 40) : Arte.escalaAlto(k, 40));
+            c.add(ic);
             return c;
         },
 
@@ -924,14 +948,14 @@
         demo: async function () {
             var scene = this, m = this.m(), ctx = this.ctx, t = ctx.textos || {}, u = m.u;
             this.modo = 'demo';
-            var bol = this.construirBol(), id = this.v.ing[0];
-            var ing = this.pieza(function (g) { Arte.ingrediente(g, id); }, m.ixs[0], m.iy, m.ei, 12);
+            var bol = this.construirBol(), id = this.v.ing[0], alto = ALTO[id] * m.k;
+            var ing = Arte.imagen(this, id, m.ixs[0], m.iy - alto / 2, alto, 12, 'centro');
             var limpiar = function () { ctx.quitarMano(); [bol, ing].forEach(function (o) { if (!o.active) return; scene.tweens.add({ targets: o, alpha: 0, duration: 300, onComplete: function () { o.destroy(); } }); }); scene.modo = ''; };
             this.decirSuelto({ voz: 'zoe', texto: t.demostracion || '¡Mira! Pongo un ingrediente en el bol.' });
             await U.esperar(this, 350);
             if (!ctx.vivo() || !ctx.enDemo()) return limpiar();
-            await ctx.mano({ punto: { x: ing.x, y: ing.y }, holdMs: 300, arrastre: { dx: bol.x - ing.x, dy: bol.y - 20 * u - ing.y, durMs: 1000, soltarEnDestino: true }, onDuranteArrastre: function () { scene.tweens.add({ targets: ing, x: bol.x, y: bol.y - 20 * u, duration: 1000, ease: 'Sine.easeInOut' }); } });
-            S.plop(); S.polvo(); ing.destroy(); bol.masaG.setVisible(true); bol.masaG.clear(); Arte.masa(bol.masaG, 0.6, COLOR_MASA[id]);
+            await ctx.mano({ punto: { x: ing.x, y: ing.y }, holdMs: 300, arrastre: { dx: bol.x - ing.x, dy: bol.y - 10 * u - ing.y, durMs: 1000, soltarEnDestino: true }, onDuranteArrastre: function () { scene.tweens.add({ targets: ing, x: bol.x, y: bol.y - 10 * u, duration: 1000, ease: 'Sine.easeInOut' }); } });
+            S.plop(); S.polvo(); ing.destroy(); bol.pon(1);
             this.polvo(bol.x, bol.y - 20 * u, 5);
             if (ctx.vivo() && ctx.enDemo()) await ctx.decir({ voz: 'zoe', texto: t.demostracionFin || '¡Ahora te toca a ti!' }, { minMs: 900 });
             limpiar();
@@ -984,7 +1008,7 @@
         estado: function () {
             var obj = null;
             try { obj = this.objetivoFn ? this.objetivoFn() : null; } catch (e) { obj = null; }
-            return { modo: this.modo, paso: this.paso || '', objetivo: obj, entrada: this.diagEntrada, pastel: this.v.pastel, lado: this.v.lado, v1: this.v.v1, v2: this.v.v2, v3: this.v.v3, v4: this.v.v4, ing: this.v.ing, slot: this.v.slot, aciertos: this.aciertos, nariz: this.nariz && this.nariz.cont && this.nariz.cont.active ? { x: this.nariz.cont.x, y: this.nariz.cont.y, k: this.nariz.k } : null };
+            return { modo: this.modo, paso: this.paso || '', objetivo: obj, entrada: this.diagEntrada, lado: this.v.lado, v1: this.v.v1, v2: this.v.v2, v3: this.v.v3, v4: this.v.v4, ing: this.v.ing, slot: this.v.slot, aciertos: this.aciertos, nariz: this.nariz && this.nariz.cont && this.nariz.cont.active ? { x: this.nariz.cont.x, y: this.nariz.cont.y, k: this.nariz.k } : null };
         }
     };
 
