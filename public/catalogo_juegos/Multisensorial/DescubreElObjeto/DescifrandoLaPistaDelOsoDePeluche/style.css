@@ -112,11 +112,11 @@ body.esperando-inicio .pj, body.intro3d-activa .pj { visibility: hidden !importa
   position: fixed; left: 50%; top: 24%; z-index: 60; transform: translateX(-50%);
   min-width: min(560px, 86vw); padding: 18px 34px 20px; box-sizing: border-box; text-align: center;
   border-radius: 34px; border: 6px solid #ffffff;
-  background: linear-gradient(#9775fa, #7048e8);
+  background: #805aef;
   box-shadow: 0 10px 0 rgba(76, 42, 133, 0.45), inset 0 0 0 4px rgba(255, 255, 255, 0.25);
   pointer-events: none;
 }
-.letrero.roca { background: linear-gradient(#a8a294, #6f6a5e); box-shadow: 0 10px 0 rgba(0, 0, 0, 0.4), inset 0 0 0 4px rgba(255, 255, 255, 0.2); }
+.letrero.roca { background: #868074; box-shadow: 0 10px 0 rgba(0, 0, 0, 0.4), inset 0 0 0 4px rgba(255, 255, 255, 0.2); }
 .letrero::before, .letrero::after { content: ""; position: absolute; top: -24px; width: 76px; height: 40px; border-radius: 40px; background: #ffffff; z-index: -1; box-shadow: 30px 8px 0 -6px #f3f0ff; }
 .letrero::before { left: 10%; } .letrero::after { right: 22%; }
 .letrero.roca::before, .letrero.roca::after { background: #868e96; border-radius: 40% 55% 30% 50%; box-shadow: 30px 8px 0 -6px #adb5bd; }
@@ -198,7 +198,7 @@ html, body { background: #08141f; }
 .globo.es-zeus b { background: #b45309; color: #fff4d6; }
 
 /* Letrero de nivel: placa de detective con tornillos. */
-.letrero { --color-reto: #3ddc84; background: linear-gradient(var(--color-reto), #0d1f1a); border: 6px solid #ffd966; border-radius: 22px; box-shadow: 0 10px 0 rgba(4, 12, 20, 0.7), 0 0 30px rgba(61, 220, 132, 0.5), inset 0 0 0 4px rgba(255, 255, 255, 0.2); }
+.letrero { --color-reto: #3ddc84; background: var(--color-reto); background: color-mix(in srgb, var(--color-reto) 78%, #000000); border: 6px solid #ffd966; border-radius: 22px; box-shadow: 0 10px 0 rgba(4, 12, 20, 0.7), 0 0 30px rgba(61, 220, 132, 0.5), inset 0 0 0 4px rgba(255, 255, 255, 0.2); }
 .letrero::before, .letrero::after { background: #ffd966; border: 3px solid #fff3bf; border-radius: 50%; width: 22px; height: 22px; top: -14px; transform: none; box-shadow: 0 0 10px rgba(255, 217, 102, 0.8); }
 .letrero::before { left: 12%; } .letrero::after { right: 12%; }
 .letrero-etq { background: #fbf3dc; color: #12663f; font-family: 'Courier New', monospace; letter-spacing: 2px; }

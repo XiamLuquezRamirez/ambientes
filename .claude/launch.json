@@ -668,6 +668,19 @@
       ],
       "port": 8079,
       "autoPort": false
+    },
+    {
+      "name": "juegos-caminito",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8081",
+        "--directory",
+        "public"
+      ],
+      "port": 8081,
+      "autoPort": false
     }
   ]
 }

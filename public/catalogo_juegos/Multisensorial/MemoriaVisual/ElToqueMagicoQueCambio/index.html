@@ -3,27 +3,35 @@
 <head>
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-	<title>El Toque Mágico (¿Qué Cambió?)</title>
+	<title>El Toque Mágico 3D — ¿Qué Cambió?</title>
 	<meta name="viewport" content="width=device-width,initial-scale=1">
 	<link rel="stylesheet" href="../../../../assets/css/bootstrap/css/bootstrap.min.css">
 	<link rel="stylesheet" href="../../../../assets/css/fontawesome/css/all.min.css">
-	<link rel="stylesheet" href="../../../../assets/css/fonts.css">
 	<link rel="stylesheet" href="../../../../assets/css/sweetalert2.min.css">
 	<script src="../../../../assets/js/jquery-4.0.0.min.js"></script>
 	<script src="../../../../assets/js/sweetalert.js"></script>
-	<link rel="stylesheet" href="style.css?v=20261014a">
 	<link rel="stylesheet" href="../../../Polimotor/comun/inicio-fondo.css?v=20261030d">
 	<script src="../../../Polimotor/comun/inicio-fondo.js?v=20261030d"></script>
-	<link rel="stylesheet" href="../../../shared/menu-accesibilidad.css?v=20261120acc5">
-	<link rel="stylesheet" href="../../../final/final.css">
+	<script src="../../../Polimotor/comun/inicio-puertas.js?v=20261125h" data-transicion="acercamiento"></script>
+	<script src="../../../Polimotor/comun/volumen.js?v=20261123vol6"></script>
+	<script src="../../../Polimotor/comun/omitir-demo.js?v=20261127c"></script>
 	<link rel="stylesheet" href="../../../intro3d/css/intro.css">
-	<link rel="stylesheet" href="../../../tutorial/tutorial.css?v=20261019e">
+	<link rel="stylesheet" href="../../../tutorial/tutorial.css?v=20261005a">
+	<link rel="stylesheet" href="../../../final/final.css">
+	<link rel="stylesheet" href="style.css?v=20261210c">
+	<link rel="stylesheet" href="../../../Polimotor/comun/interfaz.css?v=20261022o">
+	<link rel="stylesheet" href="../../../Polimotor/comun/inicio-puertas.css?v=20261125h">
 </head>
 <body class="esperando-inicio">
+
 	<div id="pantalla-inicio" class="pantalla-inicio">
+		<button type="button" id="btn-inicio-volver" class="inicio-volver" hidden>
+			<img src="../../../../assets/images/selector-aula/volver.png" alt="Volver">
+		</button>
 		<div class="inicio-mancha" aria-hidden="true"></div>
 		<div class="inicio-contenido">
-			<p class="inicio-kicker">El Toque Mágico (¿Qué Cambió?)</p>
+			<img class="inicio-icono" src="toque-magico-3d.svg" alt="" aria-hidden="true">
+			<p class="inicio-kicker">El Toque Mágico 3D</p>
 			<button type="button" id="btn-empecemos" class="btn-empecemos">
 				<span class="btn-empecemos-anillo" aria-hidden="true"></span>
 				<span class="btn-empecemos-anillo btn-empecemos-anillo-2" aria-hidden="true"></span>
@@ -65,17 +73,54 @@
 		</div>
 	</div>
 
-	<div style="display: none; background-color: rgba(255, 255, 255, 0.664); width: 100%; height: 100%; position: fixed; z-index: 100;" id="fondo_blanco"></div>
+	<div id="principal">
+		<!-- Escena three.js (escena3d.js monta aquí su único canvas): parque, jardín, bosque y taller, con Zoe y Zeus dentro. -->
+		<div id="escenario" class="escenario" role="application" aria-label="Observa los objetos, la magia los tapa y uno cambia: encuentra el que cambió, en cuatro niveles"></div>
 
+		<!-- Progreso (arriba a la izquierda): varita, NIVEL n y cuatro insignias (una por nivel) con cuatro puntitos por ítem. -->
+		<div id="progreso" class="progreso" aria-live="polite">
+			<span class="progreso-avatar" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+			<div class="progreso-texto"><span id="progreso-etq">NIVEL 1</span><span id="progreso-puntos" class="progreso-puntos"></span></div>
+			<div id="progreso-insignias" class="progreso-insignias"></div>
+		</div>
+
+		<!-- Globo de diálogo: sobre la cabeza de quien habla o, si no está en escena, abajo al centro. -->
+		<div id="globo" class="globo" hidden><b id="globo-nombre">Zoe</b><span id="globo-texto"></span></div>
+
+		<!-- Letrero de cada nivel. -->
+		<div id="letrero" class="letrero" hidden>
+			<span id="letrero-etq" class="letrero-etq"></span>
+			<strong id="letrero-titulo"></strong>
+			<span id="letrero-sub" class="letrero-sub"></span>
+		</div>
+	</div>
+
+	<!-- Abajo a la izquierda: repetir la instrucción y ayuda. -->
+	<div class="zona-ayuda">
+		<button type="button" id="btn-repetir" class="btn-repetir apagado" aria-disabled="true" title="Repetir la instrucción" aria-label="Repetir la instrucción">
+			<i class="fa-solid fa-ear-listen" aria-hidden="true"></i>
+		</button>
+		<button type="button" id="btn-ayuda" class="btn-repetir btn-ayuda apagado" aria-disabled="true" title="Ayuda" aria-label="Ayuda visual">
+			<i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+		</button>
+	</div>
+
+	<!-- Arriba a la derecha: reiniciar y salir (los mismos botones e íconos de los demás juegos, comun/interfaz.css). -->
+	<div class="controles-arriba hud-nav">
+		<button type="button" onclick="location.reload()" class="btn btn-warning btn-round" title="Reiniciar"><i class="fa-solid fa-rotate"></i></button>
+		<button type="button" onclick="history.back()" class="btn btn-danger btn-round" title="Salir"><i class="fa-solid fa-arrow-left"></i></button>
+	</div>
+
+	<!-- Cortinilla final compartida (final/final.js), después de la escena breve de celebración. -->
 	<div id="final" class="final" hidden>
 		<div id="victoria">
 			<img src="../../../img/fondo.png" class="fondo" alt="">
 			<div class="contenido">
 				<img src="../../../img/excelente.png" class="excelente" alt="¡Excelente!">
 				<p class="texto-final" id="texto_final"></p>
-				<img src="../../../img/trofeo.png" class="trofeo" alt="Trofeo">
-				<img src="../../../img/zeus_normal.gif" class="personaje zeus" alt="Zeus">
-				<img src="../../../img/zoe_normal.gif" class="personaje zoe" alt="Zoe">
+				<img src="../../../img/trofeo.png" class="trofeo" alt="">
+				<img src="../../../img/zeus_normal.gif" class="personaje zeus" alt="">
+				<img src="../../../img/zoe_normal.gif" class="personaje zoe" alt="">
 				<div class="destello destello-1"></div>
 				<div class="destello destello-2"></div>
 				<div class="destello destello-3"></div>
@@ -93,73 +138,33 @@
 		</div>
 	</div>
 
-	<div id="principal">
-		<div id="escena" class="escena" aria-hidden="true"></div>
-		<div class="hud-top">
-			<div class="hud-guias" aria-hidden="true">
-				<img id="guia-zeus" class="guia" src="../../../img/zeus_normal.gif" alt="">
-				<img id="guia-zoe" class="guia" src="../../../img/zoe_normal.gif" alt="">
-			</div>
-			<div id="insignias" class="hud-insignias" hidden></div>
-			<div class="hud-nav">
-				<button type="button" onclick="location.reload()" class="btn btn-warning btn-round" title="Reiniciar" aria-label="Reiniciar"><i class="fa-solid fa-rotate"></i></button>
-				<button type="button" onclick="history.back()" class="btn btn-danger btn-round" title="Volver" aria-label="Volver"><i class="fa-solid fa-arrow-left"></i></button>
-			</div>
-		</div>
-
-		<div class="escenario escenario-memoria demo-lock" id="escenario">
-			<div class="memoria-bloque">
-				<p class="reto-titulo" id="reto-titulo"></p>
-				<p class="enunciado borde" id="enunciado" aria-live="polite"></p>
-				<div id="barra-tiempo" class="barra-tiempo" aria-hidden="true"><span></span></div>
-				<div class="tablero-wrap" id="tablero-wrap">
-					<div id="tablero" class="tablero"></div>
-					<div id="utileria" class="utileria"></div>
-					<div id="cubierta" class="cubierta" hidden aria-hidden="true"></div>
-				</div>
-			</div>
-		</div>
-
-		<div id="zona-inferior" class="zona-inferior">
-			<div class="zona-botones">
-				<button type="button" id="btn-repetir" class="btn btn-info btn-round" title="Escuchar otra vez" disabled hidden><i class="fa-solid fa-ear-listen"></i></button>
-				<button type="button" id="btn-lupa" class="btn btn-round btn-lupa" title="Lupa de pista" disabled hidden><i class="fa-solid fa-magnifying-glass"></i></button>
-			</div>
-			<div id="opciones" class="opciones" hidden></div>
-		</div>
-	</div>
-
-	<div id="tutorial-3d" class="tutorial-3d" hidden aria-hidden="true"></div>
-
-	<div id="menu-acc" class="menu-acc">
+	<!-- Abajo a la derecha: accesibilidad y volumen. -->
+	<div id="menu-acc" class="control-flotante">
 		<button type="button" id="btn-menu-acc" class="menu-acc-fab" aria-expanded="false" aria-controls="menu-acc-panel" title="Accesibilidad">
 			<i class="fa-solid fa-universal-access"></i>
 		</button>
-		<div id="menu-acc-panel" class="menu-acc-panel" hidden>
-			<div class="menu-acc-cab">
+		<div id="menu-acc-panel" class="panel-flotante" hidden>
+			<div class="panel-cab">
 				<strong>Accesibilidad</strong>
-				<button type="button" id="btn-cerrar-acc" class="menu-acc-cerrar" aria-label="Cerrar">&times;</button>
+				<button type="button" id="btn-cerrar-menu-acc" class="panel-cerrar" aria-label="Cerrar">&times;</button>
 			</div>
-			<div id="menu-acc-ops" class="menu-acc-ops"></div>
+			<div id="menu-acc-ops" class="panel-ops"></div>
 		</div>
 	</div>
 
-	<div id="menu-vol" class="menu-acc">
-		<button type="button" id="btn-menu-vol" class="menu-acc-fab" aria-expanded="false" aria-controls="menu-vol-panel" title="Volumen de fondo">
+	<div id="menu-vol" class="control-flotante">
+		<button type="button" id="btn-menu-vol" class="menu-acc-fab" aria-expanded="false" aria-controls="menu-vol-panel" title="Sonido">
 			<i class="fa-solid fa-volume-high"></i>
 		</button>
-		<div id="menu-vol-panel" class="menu-acc-panel" hidden>
-			<div class="menu-acc-cab">
-				<strong>Volumen de fondo</strong>
-				<button type="button" id="btn-cerrar-vol" class="menu-acc-cerrar" aria-label="Cerrar">×</button>
+		<div id="menu-vol-panel" class="panel-flotante" hidden>
+			<div class="panel-cab">
+				<strong>Sonido</strong>
+				<button type="button" id="btn-cerrar-menu-vol" class="panel-cerrar" aria-label="Cerrar">&times;</button>
 			</div>
-			<label class="menu-acc-op menu-acc-rango">
-				<span>Volumen <strong id="vol-val">20</strong></span>
-				<input type="range" id="rango-volumen" min="0" max="100" step="1" value="20">
-			</label>
 		</div>
 	</div>
-	<script src="../../../texto_voz.js"></script>
+
+	<script src="../../../texto_voz.js?v=20261119vol"></script>
 	<script src="../../../shared/edad-nivel.js"></script>
 	<script src="../../../../assets/vendor/phaser/phaser.min.js"></script>
 	<script src="../../../intro3d/js/config.js?v=20261007a"></script>
@@ -174,16 +179,14 @@
 	</script>
 	<script type="module" src="../../../intro3d/js/three-scene.js?v=20261105a"></script>
 	<script type="module" src="../../../intro3d/js/final-scene.js?v=20261105a"></script>
-	<script src="../../../tutorial/tutorial.js?v=20261019b"></script>
-	<script type="module" src="../../../intro3d/js/tutorial-3d.js?v=20261105a"></script>
-	<script type="module" src="../../../intro3d/js/personajes-juego.js?v=20261105a"></script>
+	<script type="module" src="escena3d.js?v=20261210e"></script>
+	<script src="../../../tutorial/tutorial.js?v=20261019c"></script>
 	<script src="../../../intro3d/js/intro.js?v=20261028p4"></script>
-	<script src="../../../final/final.js"></script>
-	<script src="retos.js?v=20261009a"></script>
-	<script src="sfx.js?v=20261014a"></script>
 	<script src="../../../shared/aplicar-perfil-juego.js?v=20261013a"></script>
 	<script src="../../../shared/pin-accesibilidad.js?v=20261019c"></script>
-	<script src="../../../shared/menu-accesibilidad.js?v=20261120acc5"></script>
-	<script src="script.js?v=20261014a"></script>
+	<script src="reglas.js?v=20261210a"></script>
+	<script src="sonidos.js?v=20261210a"></script>
+	<script src="../../../final/final.js?v=20261120h"></script>
+	<script src="script.js?v=20261210a"></script>
 </body>
 </html>

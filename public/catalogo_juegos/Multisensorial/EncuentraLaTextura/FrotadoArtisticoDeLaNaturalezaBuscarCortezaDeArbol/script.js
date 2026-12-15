@@ -965,7 +965,7 @@ function mostrarVictoria() {
 // ------------------------------------------------------------------ arranque
 
 document.addEventListener("DOMContentLoaded", function () {
-    gameConfig = JSON.parse(readText("config.json?v=20261130h"));
+    gameConfig = JSON.parse(readText("config.json?v=20261210n"));
     var introCrudo = readText("../../../intro.json");
     introConfig = introCrudo ? JSON.parse(introCrudo) : { personajes: [] };
     introConfig.conversacion = textos().conversacion || [];
