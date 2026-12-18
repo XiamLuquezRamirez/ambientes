@@ -1,12 +1,506 @@
 {
   "nombre": "La Desaparición de la Campana",
+  "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
+    "letterSpacing": 2,
+    "volumenFondo": 20,
+    "rate": 5
+  },
+  "audios": {
+    "tema": "polimotor",
+    "cierre": "../../../sounds/victory.mp3",
+    "fondo": "../../../sounds/fondo_multisensorial.wav",
+    "efectos": {}
+  },
+  "juego": {
+    "escena": {
+      "ancho": 1600,
+      "alto": 900
+    },
+    "area": {
+      "x": 260,
+      "y": 250,
+      "w": 1080,
+      "h": 430
+    },
+    "tamano": 140,
+    "jitter": 18,
+    "vaiven": {
+      "amp": 14,
+      "periodoMs": [
+        2600,
+        4200
+      ],
+      "patrones": [
+        "flota",
+        "mece",
+        "orbita"
+      ]
+    },
+    "destellos": [
+      {
+        "id": "flash",
+        "ms": 900
+      },
+      {
+        "id": "estrellas",
+        "ms": 1400
+      },
+      {
+        "id": "humo",
+        "ms": 1600
+      }
+    ],
+    "desaparecidoMs": 1200,
+    "lados": [
+      "izq",
+      "der"
+    ],
+    "probCampana": 0.3,
+    "casiFactor": 1.8,
+    "fotoAutoMs": 2200,
+    "ayudaMs": 11000,
+    "ayudaRepetirMs": 13000,
+    "erroresParaPista": 2,
+    "ayudaFactorRadio": 1.5,
+    "voces": {
+      "errorMinMs": 6500,
+      "ayudaMinMs": 15000,
+      "aciertoCompletoCada": 3
+    },
+    "estudios": [
+      {
+        "id": "rosa",
+        "nombre": "Estudio rosa",
+        "pared": [
+          "#f6b8cf",
+          "#e48aae"
+        ],
+        "piso": [
+          "#b46a8a",
+          "#cf86a5"
+        ],
+        "acento": "#ff6fa5",
+        "luz": "#fff0f6",
+        "sombra": "#6b2a45"
+      },
+      {
+        "id": "azul",
+        "nombre": "Estudio celeste",
+        "pared": [
+          "#9fd8f2",
+          "#5db1dc"
+        ],
+        "piso": [
+          "#3d6f93",
+          "#5588ad"
+        ],
+        "acento": "#2fa8e6",
+        "luz": "#eaf8ff",
+        "sombra": "#173d57"
+      },
+      {
+        "id": "verde",
+        "nombre": "Estudio menta",
+        "pared": [
+          "#b8e8c1",
+          "#7fcf93"
+        ],
+        "piso": [
+          "#5a8b4f",
+          "#76a869"
+        ],
+        "acento": "#37b66a",
+        "luz": "#f1ffe8",
+        "sombra": "#254a2c"
+      }
+    ]
+  },
+  "catalogo": {
+    "manzana": {
+      "nombre": "manzana",
+      "art": "la",
+      "img": "img/manzana.svg",
+      "cat": "fruta",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "banano": {
+      "nombre": "banano",
+      "art": "el",
+      "img": "img/banano.svg",
+      "cat": "fruta",
+      "color": "amarillo",
+      "forma": "curva"
+    },
+    "helado": {
+      "nombre": "helado",
+      "art": "el",
+      "img": "img/helado.svg",
+      "cat": "comida",
+      "color": "rosado",
+      "forma": "cono"
+    },
+    "campana": {
+      "nombre": "campana",
+      "art": "la",
+      "img": "img/campana.svg",
+      "cat": "musica",
+      "color": "amarillo",
+      "forma": "cono"
+    },
+    "tambor": {
+      "nombre": "tambor",
+      "art": "el",
+      "img": "img/tambor.svg",
+      "cat": "musica",
+      "color": "naranja",
+      "forma": "cilindro"
+    },
+    "flor": {
+      "nombre": "flor",
+      "art": "la",
+      "img": "img/flor.png",
+      "cat": "naturaleza",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "sol": {
+      "nombre": "sol",
+      "art": "el",
+      "img": "img/sol.svg",
+      "cat": "cielo",
+      "color": "amarillo",
+      "forma": "redonda"
+    },
+    "estrella": {
+      "nombre": "estrella",
+      "art": "la",
+      "img": "img/estrella.svg",
+      "cat": "cielo",
+      "color": "amarillo",
+      "forma": "estrella"
+    },
+    "pelota": {
+      "nombre": "pelota",
+      "art": "la",
+      "img": "img/pelota.svg",
+      "cat": "juguete",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "regalo": {
+      "nombre": "regalo",
+      "art": "el",
+      "img": "img/regalo.svg",
+      "cat": "fiesta",
+      "color": "morado",
+      "forma": "caja"
+    },
+    "lija": {
+      "nombre": "lija",
+      "art": "la",
+      "img": "img/lija.svg",
+      "cat": "material",
+      "color": "marron",
+      "forma": "plana"
+    },
+    "vidrio": {
+      "nombre": "vidrio",
+      "art": "el",
+      "img": "img/vidrio.svg",
+      "cat": "material",
+      "color": "azul",
+      "forma": "plana"
+    },
+    "baul": {
+      "nombre": "baúl",
+      "art": "el",
+      "img": "img/baul.svg",
+      "cat": "tesoro",
+      "color": "marron",
+      "forma": "caja",
+      "ar": 1.43
+    },
+    "corona": {
+      "nombre": "corona",
+      "art": "la",
+      "img": "img/corona.svg",
+      "cat": "tesoro",
+      "color": "amarillo",
+      "forma": "corona"
+    },
+    "libro": {
+      "nombre": "libro",
+      "art": "el",
+      "img": "img/libro.svg",
+      "cat": "escuela",
+      "color": "rojo",
+      "forma": "plana"
+    },
+    "llave": {
+      "nombre": "llave",
+      "art": "la",
+      "img": "img/llave.svg",
+      "cat": "herramienta",
+      "color": "amarillo",
+      "forma": "alargada"
+    },
+    "lupa": {
+      "nombre": "lupa",
+      "art": "la",
+      "img": "img/lupa.svg",
+      "cat": "herramienta",
+      "color": "azul",
+      "forma": "redonda"
+    },
+    "paraguas": {
+      "nombre": "paraguas",
+      "art": "el",
+      "img": "img/paraguas.svg",
+      "cat": "ropa",
+      "color": "rojo",
+      "forma": "cono"
+    },
+    "pez": {
+      "nombre": "pez",
+      "art": "el",
+      "img": "img/pez.png","ar": 1.235,
+      "cat": "animal",
+      "color": "naranja",
+      "forma": "ovalada"
+    },
+    "reloj": {
+      "nombre": "reloj",
+      "art": "el",
+      "img": "img/reloj.svg",
+      "cat": "hogar",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "sombrero": {
+      "nombre": "sombrero",
+      "art": "el",
+      "img": "img/sombrero.svg",
+      "cat": "ropa",
+      "color": "rojo",
+      "forma": "cono"
+    },
+    "taza": {
+      "nombre": "taza",
+      "art": "la",
+      "img": "img/taza.svg",
+      "cat": "hogar",
+      "color": "azul",
+      "forma": "cilindro"
+    },
+    "vela": {
+      "nombre": "vela",
+      "art": "la",
+      "img": "img/vela.svg",
+      "cat": "hogar",
+      "color": "amarillo",
+      "forma": "alargada"
+    },
+    "zapato": {
+      "nombre": "zapato",
+      "art": "el",
+      "img": "img/zapato.svg",
+      "cat": "ropa",
+      "color": "azul",
+      "forma": "ovalada"
+    },
+    "carro": {
+      "nombre": "carro",
+      "art": "el",
+      "img": "img/carro.svg",
+      "cat": "vehiculo",
+      "color": "rojo",
+      "forma": "caja"
+    },
+    "oso": {
+      "nombre": "oso",
+      "art": "el",
+      "img": "img/oso.svg",
+      "cat": "animal",
+      "color": "marron",
+      "forma": "redonda"
+    }
+  },
+  "rondas": [
+    {
+      "id": 1,
+      "objetos": 3,
+      "desaparecen": 1,
+      "observacionMs": 7000,
+      "cuadricula": [
+        3,
+        2
+      ],
+      "radioHueco": 130,
+      "vaiven": false,
+      "parecidos": false,
+      "fotoAuto": true
+    },
+    {
+      "id": 2,
+      "objetos": 3,
+      "desaparecen": 1,
+      "observacionMs": 6000,
+      "cuadricula": [
+        3,
+        2
+      ],
+      "radioHueco": 120,
+      "vaiven": false,
+      "parecidos": false,
+      "fotoAuto": false
+    },
+    {
+      "id": 3,
+      "objetos": 4,
+      "desaparecen": 1,
+      "observacionMs": 5500,
+      "cuadricula": [
+        4,
+        2
+      ],
+      "radioHueco": 110,
+      "vaiven": true,
+      "parecidos": false,
+      "fotoAuto": false
+    },
+    {
+      "id": 4,
+      "objetos": 5,
+      "desaparecen": 2,
+      "observacionMs": 5000,
+      "cuadricula": [
+        5,
+        2
+      ],
+      "radioHueco": 100,
+      "vaiven": true,
+      "parecidos": true,
+      "fotoAuto": false
+    }
+  ],
+  "demo": {
+    "objetos": [
+      "manzana",
+      "campana",
+      "pelota"
+    ],
+    "posiciones": [
+      [
+        420,
+        430
+      ],
+      [
+        800,
+        430
+      ],
+      [
+        1180,
+        430
+      ]
+    ],
+    "desaparecen": [
+      "campana"
+    ],
+    "observacionMs": 3200,
+    "destello": "flash",
+    "estudio": 0,
+    "lado": "der"
+  },
+  "voces": {
+    "presentacion": "zeus",
+    "pregunta": "zoe",
+    "acierto": "zoe",
+    "error": "zeus",
+    "ayuda": "zoe",
+    "demo": "zoe",
+    "demoPregunta": "zeus",
+    "cierre": "zoe",
+    "insignia": "zeus"
+  },
   "textos": {
+    "titulo": "La Desaparición de la Campana",
     "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Mira cómo se juega! Primero observa la foto.",
-    "demostracionEstudio": "¡Mira cómo se juega! Primero observa la foto.",
-    "demostracionDetective": "¡Mira cómo se juega! Primero observa la repisa.",
-    "demostracionAcierto": "¡Así se descubre lo que cambió!",
-    "demostracionFin": "¡Ahora te toca a ti! Observa qué cambió.",
+    "presentacion": "¡Hola, fotógrafo! Soy Zoe. Hoy tu cámara mágica va a descubrir qué objeto desaparece de la foto.",
+    "presentaZeus": "¡Foto en 3, 2, 1... Click! Mira bien todos los objetos del estudio.",
+    "demoTexto": "¡Mira cómo se juega! Primero observa los objetos del estudio.",
+    "demoFoto": "¡Click! La cámara guarda la foto de antes.",
+    "demoDestello": "Ahora un destello mágico cubre todo.",
+    "demoDesaparece": "¡Uno de los objetos desapareció! Queda un lugar vacío que brilla.",
+    "demoRevision": "Apunta tu cámara al lugar vacío y dispara. ¡Así se descubre lo que cambió!",
+    "demoFin": "¡Ahora te toca a ti! Eres el fotógrafo.",
+    "botonComenzar": "¡Comenzar a jugar!",
+    "fotoGuiada": "¡Mira la cámara! Toma la foto de los objetos.",
+    "fotoLibre": "Apunta tu cámara a los objetos y dispara la foto.",
+    "memoriza": "¡Foto en 3, 2, 1... Click! Tienes {s} segundos para recordar los {n} objetos.",
+    "memorizaGuiada": "¡Qué linda foto! Tienes {s} segundos para recordar los {n} objetos.",
+    "memorizaCorto": [
+      "¡Foto en 3, 2, 1... Click! Recuerda los {n} objetos.",
+      "¡Mira bien! Son {n} objetos. Toma la foto.",
+      "¡Cámara lista! Recuerda los {n} objetos."
+    ],
+    "fotoTomada": "¡Click! Foto guardada.",
+    "destelloAviso": [
+      "¡Flash mágico! Cierra los ojitos.",
+      "¡Pum! Un destello cubre el estudio."
+    ],
+    "preguntaUno": "¡Un objeto desapareció de la foto! Apunta tu cámara al lugar vacío y dispara.",
+    "preguntaVarias": "¡{c} objetos desaparecieron de la foto! Apunta tu cámara a cada lugar vacío y dispara.",
+    "preguntaCorta": [
+      "¿Qué objeto desapareció?",
+      "¡Mucho ojo! Algo se esfumó.",
+      "¡Otra desaparición! Busca el lugar vacío."
+    ],
+    "acierto": "¡Muy bien! Faltaba {obj}.",
+    "aciertoCorto": [
+      "¡Click! Ahí estaba {obj}.",
+      "¡Excelente ojo! {Obj} vuelve a la foto.",
+      "¡Muy bien! Recordaste {obj}."
+    ],
+    "faltan": [
+      "¡Va uno! Todavía falta {f}.",
+      "¡Bien! Aún falta {f}."
+    ],
+    "faltaUna": "un objeto",
+    "faltanVarias": "{f} objetos",
+    "aciertoCompleto": [
+      "¡Fantástico! Descubriste qué desapareció.",
+      "¡Qué buena memoria! Todos vuelven a la foto."
+    ],
+    "errorBorrosa": [
+      "¡Uy, la foto salió borrosa! Apunta al lugar vacío. ¡Inténtalo otra vez!",
+      "Casi. Mueve la cámara al hueco que brilla.",
+      "¡Sin problema! Otra foto."
+    ],
+    "errorCasi": [
+      "¡Casi! Un poquito más cerca del lugar vacío."
+    ],
+    "ayudaBrillo": "¡Mira! El lugar vacío brilla.",
+    "ayudaIman": "¡Tu cámara te ayuda! Suéltala cerca del brillo.",
+    "rondaTitulo": "¡RONDA {n}!",
+    "rondaListaTitulo": "¡RONDA {n} LISTA!",
+    "rondaLista": "¡Ronda {n} lista! ¡Qué buen fotógrafo eres!",
+    "rondaSub": "{o} objetos · {i} por descubrir",
+    "progreso": "RONDA {n} / {t}",
+    "foto1": "FOTO 1",
+    "foto2": "FOTO 2",
+    "errorEscena": "No pudimos abrir el estudio en este dispositivo. Toca el botón para volver.",
+    "ayudaAutomaticaOpcion": "Ayuda automática",
+    "finalTitulo": "¡LO LOGRASTE!",
+    "finalSub": "Álbum Mágico de Fotos",
+    "finalZoe": "¡Excelente! Observaste y descubriste todos los cambios.",
+    "finalZeus": "¡Has ganado la medalla de Fotógrafo Detective!",
+    "victoria": "¡EXCELENTE!",
+    "otraVez": "¿Quieres jugar nuevamente?",
     "conversacion": [
       {
         "personaje": 1,
@@ -14,174 +508,19 @@
       },
       {
         "personaje": 0,
-        "texto": "¡Descubre qué cambió en la foto!"
+        "texto": "¡Descubre qué desapareció de la foto!"
       }
     ]
-  },
-  "accesibilidad": {
-    "letterSpacing": 2,
-    "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
-  },
-  "audios": {
-    "cierre": "../../../sounds/victory.mp3",
-    "fondo": "../../../sounds/fondo_multisensorial.wav",
-    "efectos": {}
-  },
-  "demo": {
-    "mecanica": "falta",
-    "mostrar": [
-      "sol",
-      "carro"
-    ],
-    "faltante": "sol",
-    "opciones": [
-      "sol",
-      "flor"
-    ],
-    "observacionMs": 2200,
-    "ocultamiento": "flash",
-    "ocultamientoMs": 900,
-    "ocultamientoEfecto": "flashSnap",
-    "presentacion": {
-      "voz": "zoe",
-      "texto": "¡Mira cómo se juega! Primero observa la foto."
-    },
-    "pregunta": {
-      "voz": "zeus",
-      "texto": "¡Mira la nueva foto! Algo cambió."
-    },
-    "detective": {
-      "ocultamiento": "apagon",
-      "ocultamientoEfecto": "clickShhh",
-      "presentacion": {
-        "voz": "zoe",
-        "texto": "¡Mira cómo se juega! Primero observa la repisa."
-      },
-      "pregunta": {
-        "voz": "zeus",
-        "texto": "¡Luces encendidas! Algo cambió."
-      }
-    }
-  },
-  "elementos": {
-    "manzana": {
-      "img": "img/manzana.svg",
-      "nombre": "Manzana"
-    },
-    "pelota": {
-      "img": "img/pelota_azul.svg",
-      "nombre": "Pelota",
-      "variantes": {
-        "azul": "img/pelota_azul.svg",
-        "amarilla": "img/pelota_amarilla.svg",
-        "roja": "img/pelota_roja.svg",
-        "multi": "img/pelota_multi.svg"
-      }
-    },
-    "flor": {
-      "img": "img/flor.svg",
-      "nombre": "Flor"
-    },
-    "campana": {
-      "img": "img/campana.svg",
-      "nombre": "Campana"
-    },
-    "carro": {
-      "img": "img/carro.svg",
-      "nombre": "Carro"
-    },
-    "sol": {
-      "img": "img/sol.svg",
-      "nombre": "Sol"
-    },
-    "oso": {
-      "img": "img/oso.svg",
-      "nombre": "Oso"
-    },
-    "helado": {
-      "img": "img/helado.svg",
-      "nombre": "Helado"
-    },
-    "estrella": {
-      "img": "img/estrella.svg",
-      "nombre": "Estrella"
-    },
-    "tambor": {
-      "img": "img/tambor.svg",
-      "nombre": "Tambor"
-    }
   },
   "niveles": [
     {
       "id": "3",
       "edad": "3-4 años",
-      "titulo": "El fotógrafo mágico",
-      "escena": "estudio",
-      "bienvenida": [
-        {
-          "personaje": 1,
-          "texto": "¡Bienvenido al estudio de fotos!"
-        },
-        {
-          "personaje": 0,
-          "texto": "¡Descubre qué cambió en la foto!"
-        }
-      ],
-      "retos": [
-        {
-          "id": "falta-campana",
-          "titulo": "La desaparición de la campana",
-          "mecanica": "falta",
-          "mostrar": [
-            "campana",
-            "carro",
-            "sol"
-          ],
-          "faltante": "campana",
-          "opciones": [
-            "campana",
-            "flor"
-          ],
-          "aceptaHueco": true,
-          "observacionMs": 7000,
-          "ocultamiento": "flash",
-          "ocultamientoMs": 3000,
-          "ocultamientoEfecto": "flashChick",
-          "presentacion": {
-            "voz": "zeus",
-            "texto": "¡Foto en 3, 2, 1... Click! Recuerda la campana, el carro y el sol."
-          },
-          "pregunta": {
-            "voz": "zoe",
-            "texto": "¡Un objeto desapareció de la foto! Observa con atención. ¿Qué cambió?"
-          },
-          "acierto": {
-            "voz": "zoe",
-            "texto": "¡Muy bien! Falta la campana.",
-            "efecto": "dingDing",
-            "animacion": "aparece"
-          },
-          "errorOtro": {
-            "voz": "zeus",
-            "texto": "La flor no estaba en nuestra foto original. Revisa cuál de los objetos desapareció. ¡Inténtalo otra vez!",
-            "efecto": "boing"
-          },
-          "iOrigen": 1
-        }
-      ],
-      "cierre": [
-        {
-          "voz": "zoe",
-          "texto": "¡Excelente! Observaste y descubriste todos los cambios."
-        }
-      ],
-      "cierreEscena": "album",
-      "insignia": {
-        "img": "img/insignia_fotografo.svg",
-        "nombre": "Fotógrafo Detective"
-      }
+      "titulo": "El fotógrafo mágico"
     }
-  ]
+  ],
+  "insignia": {
+    "img": "img/insignia_fotografo.svg",
+    "nombre": "Fotógrafo Detective"
+  }
 }

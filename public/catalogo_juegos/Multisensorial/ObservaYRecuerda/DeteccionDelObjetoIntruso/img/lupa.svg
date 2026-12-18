@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Lupa">
+  <ellipse cx="120" cy="228" rx="60" ry="7" fill="#000" opacity="0.1"/>
+  <path d="M146 146 L206 206" stroke="#8d5524" stroke-width="30" stroke-linecap="round"/>
+  <path d="M150 150 L202 202" stroke="#c68642" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="98" cy="98" r="72" fill="#d0ebff" fill-opacity=".75" stroke="#f59f00" stroke-width="14"/>
+  <circle cx="98" cy="98" r="72" fill="none" stroke="#b36b00" stroke-width="3" opacity=".6"/>
+  <path d="M52 84 A52 52 0 0 1 90 48" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+  <circle cx="64" cy="118" r="6" fill="#fff" opacity=".7"/>
+  <path d="M138 148 L156 166" stroke="#f59f00" stroke-width="22" stroke-linecap="round"/>
+</svg>

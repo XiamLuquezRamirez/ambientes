@@ -290,6 +290,8 @@
     var escena = {
         preload: function () {
             var self = this;
+            // Animalitos del proyecto (SVG ya diseñados); conejo y erizo no tienen y siguen dibujados en texBicho.
+            ['caracol', 'buho', 'mariquita', 'rana', 'pato', 'conejo'].forEach(function (n) { if (!self.textures.exists('cl_b_' + n)) self.load.svg('cl_b_' + n, 'img/diseno/an_' + n + '.svg', { width: 200, height: 200 }); });
             for (var i = 1; i <= 5; i++) if (!this.textures.exists('cl_mar' + i)) this.load.svg('cl_mar' + i, 'img/mariposa' + i + '.svg', { width: 160, height: 160 });
             CLAVES.forEach(function (n) {
                 if (!self.textures.exists('cl_cielo_' + n)) self.load.svg('cl_cielo_' + n, 'img/diseno/cielo_' + n + '.svg', { width: 1280, height: 720 });
@@ -417,7 +419,7 @@
             Object.keys(this.tierras).forEach(function (n) { poner(this.tierras[n]); }, this);
             this.ventanas.forEach(function (v) { var p = scene2.pa(v.ax, v.ay); v.setPosition(p.x, p.y).setDisplaySize(v.aw * k, v.ah * k); });
             var gd = m.discoD;
-            this.solGlow.setDisplaySize(gd * 3.2, gd * 3.2); this.solDisco.setDisplaySize(gd * 1.9, gd * 1.9); this.solApag.setDisplaySize(gd * 1.9, gd * 1.9);
+            this.solGlow.setDisplaySize(gd * 3.2, gd * 3.2); this.solDisco.setDisplaySize(gd * 1.9, gd * 1.9); this.solApag.setDisplaySize(gd * 1.9 * 0.84, gd * 1.9 * 0.84);   // el dibujo del sol apagado trae el disco ~16 % más grande
             this.luna.setDisplaySize(gd * 1.8, gd * 1.8);
             this.flores.forEach(function (f) { if (f.active) f.setPosition(f.fx * w, f.fy * h); });
             var gap = Math.min(h * 0.1, 70);
@@ -455,7 +457,7 @@
             var enc = lim((sa - 0.3) / 0.7, 0, 1) * (1 - 0.85 * Cd.tarde);
             this.solGlow.setPosition(sx, sy).setAlpha(sa * enc * 0.5 * (0.75 + 0.25 * Math.sin(s * 2)));
             this.solDisco.setPosition(sx, sy).setAlpha(sa * enc).setAngle(s * 9);
-            this.solApag.setPosition(sx, sy).setAlpha(sa * (1 - enc)).setAngle(-s * 5);
+            this.solApag.setPosition(sx, sy).setAlpha(sa * (1 - enc)).setAngle(s * 9);   // mismo giro que el disco: si no, al fundirse se ven dos soles
             // Luna y estrellas de fondo.
             this.luna.setAlpha(this.lunaA || 0);
             var eg = this.estrG; eg.clear();

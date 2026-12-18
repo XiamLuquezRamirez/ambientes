@@ -577,11 +577,12 @@
                 var b = scene.organos.lengua.cont;
                 if (scene.gesto() === 'mantener') return scene.ctx.mano({ punto: { x: b.x, y: b.y }, holdMs: 1400, cancelado: cancelado, onPresionar: function () { scene.organos.lengua.reaccion('toca'); } });
                 var cc = scene.enMano;
+                if (!cc) return Promise.resolve();
                 return scene.ctx.mano({ punto: { x: cc.x, y: cc.y }, holdMs: 300, cancelado: cancelado, arrastre: { dx: b.x - cc.x, dy: b.y - cc.y, durMs: 1100 } });
             });
             this.pista.reiniciar();
             await this.esperarEleccion();
-            this.pista.parar();
+            this.pista.parar(); this.pista = null;
             this.goteo.remove();
             this.ctx.quitarMano();
             await this.saborear(c, this.sorteo.s1);
@@ -627,7 +628,7 @@
             this.esperando = true;
             this.ocupado = false;
             await new Promise(function (r) { scene.finSabores = r; });
-            this.pista.parar();
+            this.pista.parar(); this.pista = null;
         },
 
         servir: async function (tina) {
@@ -686,8 +687,8 @@
                 var otras = U.mezclar(['campana', 'flor', 'sol']).slice(0, 2);
                 var lista = U.mezclar([comida[ronda]].concat(otras));
                 this.cosas = lista.map(function (id, i) {
-                    var x = m.cx + (i - 1) * m.kw * 0.32;
-                    var tamC = m.obj * 0.7;
+                    var x = m.cx + (i - 1) * m.kw * 0.25;   // las tres cosas caben sobre el mostrador de la ventanilla
+                    var tamC = m.obj * 0.64;
                     var yC = scene.mostrador - tamC * m.dyCosa;
                     var c = scene.crearCosa(id, x, yC, tamC);
                     c.alpha = 0;
@@ -706,7 +707,7 @@
                 this.esperando = true;
                 this.ocupado = false;
                 await new Promise(function (r) { scene.resolverQue = r; });
-                this.pista.parar();
+                this.pista.parar(); this.pista = null;
                 this.cosas.forEach(function (c) { scene.tweens.add({ targets: c, alpha: 0, y: c.y - 30, duration: 300, onComplete: function () { c.destroy(); } }); });
                 this.cosas = [];
                 await U.esperar(this, 500);
@@ -777,8 +778,9 @@
             this.gotas = [];
             this.lamidas = 0;
             this.tinas.forEach(function (tn) { scene.tweens.add({ targets: tn, alpha: 0, duration: 300, onComplete: function () { tn.setVisible(false); } }); });
-            var tam = m.obj * 1.4;
-            this.conoL = this.crearHelado(m.cx, this.mostrador - tam * 1.0, tam, this.sorteo.s4);
+            // El cono se asoma por la ventanilla (no sube al techo: ahí está el helado grande del camión y se confundirían).
+            var tam = m.obj * 1.0;
+            this.conoL = this.crearHelado(m.cx, this.mostrador - tam * 0.6, tam, this.sorteo.s4);
             this.conoL.setScale(0.2).setAlpha(0);
             this.tweens.add({ targets: this.conoL, scale: 1, alpha: 1, duration: 500, ease: 'Back.easeOut' });
             this.vida(this.conoL, 450);
@@ -795,7 +797,7 @@
             });
             this.pista.reiniciar();
             await new Promise(function (r) { scene.finLengua = r; });
-            this.pista.parar();
+            this.pista.parar(); this.pista = null;
             this.ctx.quitarMano();
             this.gotas.forEach(function (g) { if (g.cae) g.cae.stop(); g.destroy(); });
             this.gotas = [];

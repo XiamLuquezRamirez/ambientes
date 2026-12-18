@@ -1,23 +1,6 @@
 {
   "nombre": "¿Cuál Objeto se Escondió y Falta?",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Mira cómo se juega! Primero observa los objetos.",
-    "demostracionBaul": "¡Mira cómo se juega! Primero observa los objetos del baúl.",
-    "demostracionMuseo": "¡Mira cómo se juega! Primero observa las obras del museo.",
-    "demostracionAcierto": "¡Así se encuentra el objeto nuevo!",
-    "demostracionFin": "¡Ahora te toca a ti! Observa con mucha atención.",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Abre bien tus ojos!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Observa y recuerda qué hay!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
     "letterSpacing": 2,
     "volumenFondo": 20,
@@ -30,63 +13,468 @@
     "fondo": "../../../sounds/fondo_multisensorial.wav",
     "efectos": {}
   },
-  "demo": {
-    "mecanica": "intruso",
-    "mostrar": [
-      "manzana",
-      "campana"
+  "juego": {
+    "aspecto": 1.7778,
+    "ayudaMs": 14000,
+    "ayudaRepetirMs": 12000,
+    "erroresParaPista": 3,
+    "radioHueco": 190,
+    "ocultamientos": [
+      "cortina",
+      "humo",
+      "niebla"
     ],
-    "intruso": "lija",
-    "conservarOrden": false,
-    "observacionMs": 3500,
-    "ocultamiento": "baul",
-    "ocultamientoMs": 1600,
-    "ocultamientoEfecto": "clackMagic"
+    "disposiciones": [
+      "fila",
+      "arco",
+      "zigzag"
+    ],
+    "entradas": [
+      "lados",
+      "arriba"
+    ],
+    "escenarios": [
+      {
+        "id": "jardin",
+        "nombre": "El jardín",
+        "tema": "jardin",
+        "escondites": [
+          "arbusto",
+          "maceta",
+          "caseta",
+          "canasta"
+        ]
+      },
+      {
+        "id": "desvan",
+        "nombre": "El desván de los juguetes",
+        "tema": "desvan",
+        "escondites": [
+          "baul",
+          "caja",
+          "biombo",
+          "sombrero"
+        ]
+      },
+      {
+        "id": "playa",
+        "nombre": "La playa",
+        "tema": "playa",
+        "escondites": [
+          "cubo",
+          "concha",
+          "toalla",
+          "barca"
+        ]
+      }
+    ],
+    "porNivel": {
+      "3": {
+        "ayudaMs": 10000,
+        "ayudaRepetirMs": 9000,
+        "erroresParaPista": 2,
+        "radioHueco": 230
+      },
+      "5": {
+        "ayudaMs": 14000,
+        "ayudaRepetirMs": 12000,
+        "erroresParaPista": 3,
+        "radioHueco": 190
+      }
+    },
+    "rondas": {
+      "3": [
+        {
+          "id": 1,
+          "titulo": "RONDA 1",
+          "obras": 3,
+          "faltantes": 1,
+          "escondites": 3,
+          "vacios": 0,
+          "observacionMs": 8000,
+          "parecidos": false
+        },
+        {
+          "id": 2,
+          "titulo": "RONDA 2",
+          "obras": 4,
+          "faltantes": 1,
+          "escondites": 4,
+          "vacios": 0,
+          "observacionMs": 8000,
+          "parecidos": false
+        },
+        {
+          "id": 3,
+          "titulo": "RONDA 3",
+          "obras": 4,
+          "faltantes": 1,
+          "escondites": 4,
+          "vacios": 1,
+          "observacionMs": 7000,
+          "parecidos": false
+        },
+        {
+          "id": 4,
+          "titulo": "RONDA 4",
+          "obras": 4,
+          "faltantes": 2,
+          "escondites": 5,
+          "vacios": 0,
+          "observacionMs": 7000,
+          "parecidos": false
+        }
+      ],
+      "5": [
+        {
+          "id": 1,
+          "titulo": "RONDA 1",
+          "obras": 4,
+          "faltantes": 1,
+          "escondites": 4,
+          "vacios": 0,
+          "observacionMs": 6000,
+          "parecidos": false
+        },
+        {
+          "id": 2,
+          "titulo": "RONDA 2",
+          "obras": 5,
+          "faltantes": 1,
+          "escondites": 5,
+          "vacios": 0,
+          "observacionMs": 5000,
+          "parecidos": false
+        },
+        {
+          "id": 3,
+          "titulo": "RONDA 3",
+          "obras": 5,
+          "faltantes": 1,
+          "escondites": 5,
+          "vacios": 1,
+          "observacionMs": 4500,
+          "parecidos": true
+        },
+        {
+          "id": 4,
+          "titulo": "RONDA 4",
+          "obras": 6,
+          "faltantes": 2,
+          "escondites": 6,
+          "vacios": 0,
+          "observacionMs": 5000,
+          "parecidos": true
+        }
+      ]
+    }
   },
-  "elementos": {
+  "catalogo": {
     "manzana": {
+      "nombre": "manzana",
+      "art": "la",
       "img": "img/manzana.svg",
-      "nombre": "Manzana"
+      "cat": "fruta",
+      "color": "rojo",
+      "forma": "redonda"
     },
-    "campana": {
-      "img": "img/campana.svg",
-      "nombre": "Campana"
-    },
-    "flor": {
-      "img": "img/flor.svg",
-      "nombre": "Flor"
-    },
-    "sol": {
-      "img": "img/sol.svg",
-      "nombre": "Sol"
-    },
-    "pelota": {
-      "img": "img/pelota.svg",
-      "nombre": "Pelota"
+    "banano": {
+      "nombre": "banano",
+      "art": "el",
+      "img": "img/banano.svg",
+      "cat": "fruta",
+      "color": "amarillo",
+      "forma": "curva"
     },
     "helado": {
+      "nombre": "helado",
+      "art": "el",
       "img": "img/helado.svg",
-      "nombre": "Helado"
+      "cat": "comida",
+      "color": "rosado",
+      "forma": "cono"
     },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija"
+    "campana": {
+      "nombre": "campana",
+      "art": "la",
+      "img": "img/campana.svg",
+      "cat": "musica",
+      "color": "amarillo",
+      "forma": "cono"
     },
     "tambor": {
+      "nombre": "tambor",
+      "art": "el",
       "img": "img/tambor.svg",
-      "nombre": "Tambor"
+      "cat": "musica",
+      "color": "naranja",
+      "forma": "cilindro"
+    },
+    "flor": {
+      "nombre": "flor",
+      "art": "la",
+      "img": "img/flor.png",
+      "cat": "naturaleza",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "sol": {
+      "nombre": "sol",
+      "art": "el",
+      "img": "img/sol.svg",
+      "cat": "cielo",
+      "color": "amarillo",
+      "forma": "redonda"
+    },
+    "estrella": {
+      "nombre": "estrella",
+      "art": "la",
+      "img": "img/estrella.svg",
+      "cat": "cielo",
+      "color": "amarillo",
+      "forma": "estrella"
+    },
+    "pelota": {
+      "nombre": "pelota",
+      "art": "la",
+      "img": "img/pelota.svg",
+      "cat": "juguete",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "regalo": {
+      "nombre": "regalo",
+      "art": "el",
+      "img": "img/regalo.svg",
+      "cat": "fiesta",
+      "color": "morado",
+      "forma": "caja"
+    },
+    "lija": {
+      "nombre": "lija",
+      "art": "la",
+      "img": "img/lija.svg",
+      "cat": "material",
+      "color": "marron",
+      "forma": "plana"
     },
     "vidrio": {
+      "nombre": "vidrio",
+      "art": "el",
       "img": "img/vidrio.svg",
-      "nombre": "Vidrio"
+      "cat": "material",
+      "color": "azul",
+      "forma": "plana"
+    },
+    "baul": {
+      "nombre": "baúl",
+      "art": "el",
+      "img": "img/baul.svg",
+      "cat": "tesoro",
+      "color": "marron",
+      "forma": "caja",
+      "ar": 1.43
+    },
+    "corona": {
+      "nombre": "corona",
+      "art": "la",
+      "img": "img/corona.svg",
+      "cat": "tesoro",
+      "color": "amarillo",
+      "forma": "corona"
+    },
+    "libro": {
+      "nombre": "libro",
+      "art": "el",
+      "img": "img/libro.svg",
+      "cat": "escuela",
+      "color": "rojo",
+      "forma": "plana"
+    },
+    "llave": {
+      "nombre": "llave",
+      "art": "la",
+      "img": "img/llave.svg",
+      "cat": "herramienta",
+      "color": "amarillo",
+      "forma": "alargada"
+    },
+    "lupa": {
+      "nombre": "lupa",
+      "art": "la",
+      "img": "img/lupa.svg",
+      "cat": "herramienta",
+      "color": "azul",
+      "forma": "redonda"
+    },
+    "paraguas": {
+      "nombre": "paraguas",
+      "art": "el",
+      "img": "img/paraguas.svg",
+      "cat": "ropa",
+      "color": "rojo",
+      "forma": "cono"
+    },
+    "pez": {
+      "nombre": "pez",
+      "art": "el",
+      "img": "img/pez.png","ar": 1.235,
+      "cat": "animal",
+      "color": "naranja",
+      "forma": "ovalada"
+    },
+    "reloj": {
+      "nombre": "reloj",
+      "art": "el",
+      "img": "img/reloj.svg",
+      "cat": "hogar",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "sombrero": {
+      "nombre": "sombrero",
+      "art": "el",
+      "img": "img/sombrero.svg",
+      "cat": "ropa",
+      "color": "rojo",
+      "forma": "cono"
+    },
+    "taza": {
+      "nombre": "taza",
+      "art": "la",
+      "img": "img/taza.svg",
+      "cat": "hogar",
+      "color": "azul",
+      "forma": "cilindro"
+    },
+    "vela": {
+      "nombre": "vela",
+      "art": "la",
+      "img": "img/vela.svg",
+      "cat": "hogar",
+      "color": "amarillo",
+      "forma": "alargada"
+    },
+    "zapato": {
+      "nombre": "zapato",
+      "art": "el",
+      "img": "img/zapato.svg",
+      "cat": "ropa",
+      "color": "azul",
+      "forma": "ovalada"
     }
+  },
+  "demo": {
+    "escenario": 0,
+    "obras": [
+      "manzana",
+      "campana",
+      "flor"
+    ],
+    "faltantes": [
+      "campana"
+    ],
+    "senuelos": [
+      "tambor",
+      "helado"
+    ],
+    "tipos": [
+      "arbusto",
+      "maceta",
+      "caseta"
+    ],
+    "observacionMs": 3200,
+    "oculta": "cortina",
+    "semilla": 7
+  },
+  "textos": {
+    "tituloIntro": "¿Cuál Objeto se Escondió y Falta?",
+    "titulo": "¿Cuál Objeto se Escondió y Falta?",
+    "eligeNivel": "Elige tu edad",
+    "saludoCorto": "¡Hola, Buscador! Hoy encontraremos objetos escondidos.",
+    "presentacion": "¡Hola, Buscador! Soy Zoe. Observa bien los objetos del estante y recuérdalos.",
+    "presentaZeus": "Cuando todo se cubra, un objeto se escapará a esconderse. ¡Búscalo y devuélvelo a su lugar!",
+    "demoTexto": "¡Mira cómo se juega! Primero observa los objetos del estante.",
+    "demoOculta": "Ahora todo se cubre. ¡Un objeto se escapó a esconderse!",
+    "demoAbre": "Toca un escondite para abrirlo. ¿Es el objeto que falta?",
+    "demoNo": "Este no estaba en el estante. ¡Sigue buscando!",
+    "demoLleva": "¡Ese sí estaba! Arrástralo hasta su lugar vacío.",
+    "demoFin": "¡Excelente! Ahora te toca a ti. ¡Observa con mucha atención!",
+    "botonComenzar": "¡Comenzar a jugar!",
+    "memoriza": "¡Abre bien tus ojos! Mira con atención los {n} objetos. Tienes {s} segundos.",
+    "memorizaZeus": [
+      "¡Atención de nuevo! Recuerda dónde está cada uno...",
+      "¡Fotografía los {n} objetos con tu mente!",
+      "¡Mucho ojo! Memoriza qué hay en el estante."
+    ],
+    "tapa": "¡Se cubrió todo! Algo se está escapando.",
+    "pregunta": "¡Oh no, un objeto se escapó y se escondió! ¿Cuál objeto falta? Búscalo en los escondites.",
+    "preguntaDos": "¡Oh no, se escaparon {f} objetos! ¿Cuáles faltan? Búscalos en los escondites.",
+    "preguntaCorta": [
+      "¿Cuál objeto falta?",
+      "¡Abre los escondites! ¿Cuál se escapó?",
+      "¡Recuerda qué había en el estante!",
+      "¡Búscalo! ¿Quién se escondió?"
+    ],
+    "vacio": [
+      "¡Aquí no hay nada! Prueba en otro escondite.",
+      "¡Vacío! Abre otro escondite.",
+      "Este escondite está vacío. ¡Sigue buscando!"
+    ],
+    "acierto": "¡Excelente! Recordaste el objeto que faltaba. {Obj} volvió a su lugar.",
+    "aciertoCorto": [
+      "¡Muy bien! {Obj} faltaba.",
+      "¡Eso es! {Obj} estaba en el estante.",
+      "¡Qué buena memoria! {Obj} volvió a casa.",
+      "¡Lo encontraste! {Obj} era el que faltaba."
+    ],
+    "errorZeus": [
+      "Ese objeto no estaba en el estante. Recuerda qué había junto a {a} y {b}. ¡Inténtalo otra vez!",
+      "Ese objeto no estaba antes. ¡Sigue buscando!",
+      "¡Ese no es! Piensa qué había en el estante.",
+      "Casi. Ese objeto no estaba. ¡Prueba con otro escondite!"
+    ],
+    "errorZeusUno": "Ese objeto no estaba en el estante. Recuerda qué había junto a {a}. ¡Inténtalo otra vez!",
+    "ayudaPista": [
+      "¡Mira cómo se mueve ese escondite!",
+      "Ese escondite se está moviendo. ¡Ábrelo!"
+    ],
+    "ayudaInactividad": [
+      "Toca los escondites para abrirlos.",
+      "¡Recuerda qué había en el estante! Busca lo que falta."
+    ],
+    "rondaTitulo": "¡RONDA {n}!",
+    "rondaListaTitulo": "¡RONDA {n} LISTA!",
+    "rondaLista": "¡Ronda {n} lista! ¡Qué buena memoria tienes!",
+    "rondaSub": "{o} objetos · {f} por encontrar",
+    "progreso": "Escondidos",
+    "finalTitulo": "¡LO LOGRASTE!",
+    "finalSub": "Buscador de recuerdos",
+    "finalZoe": "¡Excelente! Observaste y recordaste con mucha atención.",
+    "finalZeus": "¡Encontraste todos los objetos escondidos!",
+    "victoria": "¡EXCELENTE!",
+    "otraVez": "¿Quieres jugar nuevamente?",
+    "conversacion": [
+      {
+        "personaje": 1,
+        "texto": "¡Abre bien tus ojos!"
+      },
+      {
+        "personaje": 0,
+        "texto": "¡Observa y recuerda qué hay!"
+      }
+    ],
+    "barra": "¡Observa y recuerda!"
   },
   "niveles": [
     {
       "id": "3",
       "edad": "3-4 años",
-      "titulo": "El baúl de los recuerdos",
-      "escena": "baul",
+      "titulo": "El gran escondite",
+      "insignia": {
+        "img": "img/insignia_superobservador.svg",
+        "nombre": "Superobservador Sensorial"
+      },
       "bienvenida": [
         {
           "personaje": 1,
@@ -96,61 +484,26 @@
           "personaje": 0,
           "texto": "¡Observa y recuerda qué hay!"
         }
-      ],
-      "retos": [
-        {
-          "id": "faltante-baul",
-          "titulo": "¿Cuál objeto se escondió y FALTA?",
-          "mecanica": "faltante",
-          "mostrar": [
-            "manzana",
-            "campana",
-            "flor",
-            "pelota"
-          ],
-          "faltante": "flor",
-          "opciones": [
-            "flor",
-            "helado",
-            "lija"
-          ],
-          "observacionMs": 8000,
-          "ocultamiento": "cortina",
-          "ocultamientoMs": 2000,
-          "ocultamientoEfecto": "shhhZip",
-          "presentacion": {
-            "voz": "zeus",
-            "texto": "¡Atención de nuevo! Recuerda dónde está cada uno..."
-          },
-          "pregunta": {
-            "voz": "zoe",
-            "texto": "¡Oh no, un objeto se escapó del baúl! ¿Cuál objeto falta?"
-          },
-          "acierto": {
-            "voz": "zoe",
-            "texto": "¡Excelente! Recordaste el objeto que faltaba.",
-            "efecto": "bloomChime",
-            "animacion": "encaja"
-          },
-          "errorOtro": {
-            "voz": "zeus",
-            "texto": "Ese objeto no estaba en nuestro baúl. Recuerda qué había junto a la campana y la manzana. ¡Inténtalo otra vez!",
-            "efecto": "boing"
-          },
-          "iOrigen": 1
-        }
-      ],
-      "cierre": [
-        {
-          "voz": "zoe",
-          "texto": "¡Excelente! Observaste y recordaste con mucha atención."
-        }
-      ],
-      "cierreEscena": "galeria",
+      ]
+    },
+    {
+      "id": "5",
+      "edad": "5-6 años",
+      "titulo": "El gran escondite",
       "insignia": {
-        "img": "img/insignia_superobservador.svg",
-        "nombre": "Superobservador Sensorial"
-      }
+        "img": "img/insignia_conservador.svg",
+        "nombre": "Conservador Máster del Museo"
+      },
+      "bienvenida": [
+        {
+          "personaje": 1,
+          "texto": "¡Abre bien tus ojos!"
+        },
+        {
+          "personaje": 0,
+          "texto": "¡Observa y recuerda qué hay!"
+        }
+      ]
     }
   ]
 }

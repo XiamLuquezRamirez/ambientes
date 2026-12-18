@@ -137,7 +137,7 @@
             var asomar = function () {
                 if (!scene.sys || !scene.sys.isActive()) return;
                 var mm = scene.m(), g = scene.add.container(mm.X(800 + Math.random() * 130), mm.Y(MARCO.alfeizar)).setDepth(2).setScale(0.05).setAlpha(0);
-                var gg = scene.add.graphics().setPosition(0, -40); Arte.animal(gg, v.asoma[k++ % v.asoma.length], false);
+                var gg = Arte.animalImagen(scene, v.asoma[k++ % v.asoma.length]).setPosition(0, -40);
                 var manos = scene.add.graphics(); manos.fillStyle(0xffd8a8, 1); manos.fillCircle(-34, -4, 9); manos.fillCircle(34, -4, 9);
                 g.add([gg, manos]);
                 scene.tweens.add({ targets: g, scale: mm.k * 0.8, alpha: 1, duration: 600, ease: 'Back.easeOut', yoyo: true, hold: 2300, onComplete: function () { g.destroy(); } });
@@ -786,7 +786,7 @@
             var ya = m.Y(640), ec = u * 1.35, xs = [400, 640, 880].map(m.X);
             var cli = v.clientes.map(function (id, i) {
                 var c = scene.add.container(xs[i], ya + 120 * u).setDepth(20).setScale(ec);
-                var g = scene.add.graphics(); Arte.animal(g, id, false);
+                var g = Arte.animalImagen(scene, id);
                 var manos = scene.add.graphics(); manos.fillStyle(0xffd8a8, 1); manos.fillCircle(-58, 4, 12); manos.fillCircle(58, 4, 12);
                 c.add([g, manos]); c.g = g; c.id = id; c.manos = manos; c.x0 = xs[i]; c.y0 = ya; c.r = 66 * ec; c.uno = true;
                 scene.tweens.add({ targets: c, y: ya, duration: 500, delay: 180 * i, ease: 'Back.easeOut', onStart: function () { S.campanita(); } });

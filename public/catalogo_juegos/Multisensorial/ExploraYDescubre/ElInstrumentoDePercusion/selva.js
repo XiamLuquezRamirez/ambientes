@@ -34,7 +34,7 @@
         trompeta: '¡La trompeta suena, pero se sopla: no tiene parche ni se golpea con baquetas! Revisa las pistas.'
     };
 
-    var COLOR_ANIMAL = { mono: 0x8a5a33, tigre: 0xffa94d, elefante: 0xced4da, loro: 0x40c057 };
+    var COLOR_ANIMAL = { elefante: 0xced4da, leon: 0xffa94d, pajaro: 0x40c057, rana: 0x69db7c };
 
     var escena = {
         preload: function () { Arte.cargar(this); },
@@ -110,8 +110,9 @@
             this.tamC = Arte.pieza(this, function (g, c) { if (scene.dis) Arte.tamborDis(scene, c); else Arte.tambor(g, T); }, 10);
             if (this.dis) { Arte.tamborDibujar(this.tamC, T); this.respirar(this.tamC.cuerpo, 0.02, 1700); }
             this.animales = this.v.animales.map(function (id, i) {
-                var a = Arte.pieza(scene, function (g) {
+                var a = Arte.pieza(scene, function (g, c) {
                     g.fillStyle(0x000000, 0.16); g.fillEllipse(0, 92, 90, 14);
+                    if (Arte.animalListo(scene, id)) { c.add(Arte.animalImagen(scene, id).setPosition(0, 0)); return; }   // animalito del proyecto
                     g.fillStyle(COLOR_ANIMAL[id], 1); g.fillEllipse(0, 62, 72, 56);
                     g.fillStyle(0xffffff, 0.18); g.fillEllipse(-14, 56, 22, 30);
                     Arte.animal(g, id, false);

@@ -681,6 +681,19 @@
       ],
       "port": 8081,
       "autoPort": false
+    },
+    {
+      "name": "juegos-escondite",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8082",
+        "--directory",
+        "public"
+      ],
+      "port": 8082,
+      "autoPort": false
     }
   ]
 }

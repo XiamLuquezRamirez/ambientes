@@ -209,8 +209,12 @@
             this.v.orden = orden || barajar(['tambor', 'maracas', tercero]);
             this.modo = ''; this.paso = ''; this.objetivoFn = null; this.frote = null; this.enTarima = {}; this.tick = null; this.slots = []; this.medallas = []; this.bailarines = []; this.fila = null; this.pulso = 0;
             this.banda = null; this.aciertos = 0; this.medidor = 0; this.medMeta = 8; this.medVis = 0; this.medAlfa = 0; this.luces = 0; this.salto = 0;
+            Arte.usarDiseno(Dis.fondoImg(this));   // fondo del diseñador (si no cargó, se pinta el patio a mano)
             this.fondo = this.add.image(0, 0, Arte.fondo(this, this.scale.width, this.scale.height, this.v)).setOrigin(0).setDepth(0);
             this.capas = Arte.capasVivas(this, this.v);
+            // Recipiente de barro con piedras (diseñador): de ahí salen los puñados de las maracas. Si el relleno
+            // sorteado son semillas de color, un montón encima de la boca tapa las piedras.
+            this.pote = Dis.hay(this, 'recipiente_piedras') ? { img: Dis.img(this, 'recipiente_piedras', 1, 'base').setDepth(3), g: this.add.graphics().setDepth(3.1) } : null;
             this.medG = this.add.graphics().setDepth(33);    // medidor vertical (izquierda)
             this.aroG = this.add.graphics().setDepth(33);    // aro de luz que se cierra al compás
             this.fxG = this.add.graphics().setDepth(36);
@@ -274,6 +278,7 @@
             if (nueva !== old) { this.fondo.setTexture(nueva); if (this.textures.exists(old)) this.textures.remove(old); }
             this.fondo.setDisplaySize(w, h);
             this.flash.setSize(w, h);
+            this.colocarPote(m);
             // Álbum: fila horizontal arriba al centro, a la altura de debajo de la barra de estrellas
             // (lejos de la tarima, del presentador 3D abajo a la derecha y del globo de diálogo).
             var tEst = Math.max(28, Math.min(38, Math.round(h * 0.05)));   // tamaño de estrella de extras.js
@@ -283,6 +288,24 @@
             Object.keys(this.enTarima || {}).forEach(function (k) { var hz = scene.enTarima[k]; if (!hz.listo || hz.desfile || !hz.obj.active) return; var d = scene.huecoTarima(hz); hz.obj.setPosition(d.x, d.y).setScale(d.esc); });
             if (this.fila && this.fila.lista) this.colocarFila();   // desfile: la fila de instrumentos sobre el banco
             this.medallas.forEach(function (md, i) { if (md && scene.slots[i].lleno) md.setPosition(scene.slots[i].x, scene.slots[i].y); });
+        },
+
+        /** Recipiente de piedras sobre el suelo, a la izquierda (≈ 125·u de alto); montón de semillas si no son piedras. */
+        colocarPote: function (m) {
+            var p = this.pote;
+            if (!p || !p.img.active) return;
+            var u = m.u, k = 0.355 * u, x = m.w * 0.2, y = m.mesaY + 8 * u, B = Dis.PIEZAS.recipiente_piedras, bo = B.boca;
+            p.img.setPosition(x, y).setScale(k / Dis.F);
+            var g = p.g; g.clear();
+            var sem = this.v.semilla;
+            if (!sem || sem.n === 'piedras') return;
+            var cx = x + (bo[0] - (B.bb[0] + B.bb[2]) / 2) * k, cy = y - (B.bb[3] - bo[1]) * k, rx = bo[2] * k, ry = bo[3] * k;
+            g.fillStyle(0x2a1a10, 1); g.fillEllipse(cx, cy, rx * 2 * 0.98, ry * 2 * 1.02);
+            for (var q = 0; q < 34; q++) {
+                var a = rg(q + 5) * Math.PI * 2, rr = Math.sqrt(rg(q + 70)) * 0.88, sx = cx + Math.cos(a) * rx * rr, sy = cy + Math.sin(a) * ry * rr - 3 * u * (1 - rr);
+                g.fillStyle(sem.c, 1); g.fillEllipse(sx, sy, 11 * u, 8 * u);
+                g.fillStyle(0xffffff, 0.45); g.fillEllipse(sx - 2 * u, sy - 2 * u, 3.5 * u, 2.5 * u);
+            }
         },
 
         /** Medidor vertical (izquierda) y aro de luz del tramo «Toca con la banda». */
@@ -815,8 +838,8 @@
             }
             function sacudon(c) { scene.tweens.killTweensOf(c); c.setAlpha(1).setAngle(0).setPosition(c.casaX, c.casaY); }
 
-            // 1 · Cuatro puñados (2 por totumo) desde la bolsa del banco (pintada en el fondo, en x = 0,2·w).
-            var CASA = { x: m.w * 0.2, y: piso - 122 * u }, punado = null, echados = 0;
+            // 1 · Cuatro puñados (2 por totumo) desde el recipiente del suelo (scene.pote, o la bolsa pintada en el fondo si no hay arte), en x = 0,2·w.
+            var CASA = { x: m.w * 0.2, y: piso - (scene.pote ? 112 : 122) * u }, punado = null, echados = 0;
             function nuevoPunado() {
                 var c = scene.add.container(CASA.x, CASA.y + 18 * u).setDepth(14).setScale(0.2);
                 if (piedras) c.add(Dis.img(scene, 'piedras', 0.34 * u, 'centro'));

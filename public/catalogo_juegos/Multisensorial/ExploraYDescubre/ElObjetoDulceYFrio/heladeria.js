@@ -100,7 +100,7 @@
 
         cargarArte: function () {
             var scene = this;
-            var pend = ARTE.filter(function (a) { return !scene.textures.exists(a[0]); });
+            var pend = ARTE.concat(Arte.AN_ARCHIVOS).filter(function (a) { return !scene.textures.exists(a[0]); });
             this.arteLista = new Promise(function (res) {
                 if (!pend.length) { scene.aplicarArte(); res(); return; }
                 pend.forEach(function (a) { scene.load.svg(a[0], DIR + a[1] + VER, { width: a[2], height: a[3] }); });
@@ -159,7 +159,7 @@
                 if (!scene.sys || !scene.sys.isActive()) return;
                 var mm = scene.m(), F = mm.F, sill = F.sy(350);
                 var g = scene.add.container(F.sx(930 + Math.random() * 120), sill).setDepth(2).setAlpha(0).setScale(mm.u * 0.9);
-                var gg = scene.add.graphics(); Arte.animal(gg, v.asoma[k++ % v.asoma.length], false); g.add(gg);
+                var gg = Arte.animalImagen(scene, v.asoma[k++ % v.asoma.length]); g.add(gg);
                 scene.tweens.add({ targets: g, y: sill - 34 * mm.u, alpha: 1, duration: 600, ease: 'Back.easeOut', yoyo: true, hold: 2300, onYoyo: function () { scene.tweens.add({ targets: g, alpha: 0, duration: 500 }); }, onComplete: function () { g.destroy(); } });
                 scene.time.delayedCall(5200 + Math.random() * 2500, asomar);
             };
@@ -691,7 +691,7 @@
             this.items = items;
             // Llega un animalito con hambre.
             var ax = m.cx, ay = m.h * 0.34, ae = u * 1.7;
-            var ham = this.add.container(ax, m.h + 140).setDepth(8).setScale(ae), hg = this.add.graphics(); Arte.animal(hg, v.hambre, false); ham.add(hg); ham.g = hg;
+            var ham = this.add.container(ax, m.h + 140).setDepth(8).setScale(ae), hg = Arte.animalImagen(this, v.hambre); ham.add(hg); ham.g = hg;
             this.hambre = ham;
             this.tweens.add({ targets: ham, y: ay, duration: 700, delay: 300, ease: 'Back.easeOut' });
             await U.esperar(this, 1300);
@@ -760,7 +760,7 @@
             this.modo = 'repartir';
             this.decirSuelto({ voz: 'zoe', texto: '¡Llegaron tres amigos con calor! Dales su helado.' });
             var clientes = v.clientes.map(function (id, i) {
-                var c = scene.add.container(m.cli[i], m.h + 120).setDepth(9).setScale(u * 1.15), g = scene.add.graphics(); Arte.animal(g, id, false);
+                var c = scene.add.container(m.cli[i], m.h + 120).setDepth(9).setScale(u * 1.15), g = Arte.animalImagen(scene, id);
                 var sg = scene.add.graphics(); sg.fillStyle(0x74c0fc, 1); sg.fillEllipse(-40, -34, 8, 13); sg.fillEllipse(42, -26, 7, 11); sg.fillEllipse(-46, 4, 6, 10);
                 c.add([g, sg]); c.g = g; c.sg = sg; c.id = id; c.y0 = m.cliY; c.e = u * 1.15;
                 scene.tweens.add({ targets: c, y: m.cliY, duration: 700, delay: 200 * i, ease: 'Back.easeOut' });

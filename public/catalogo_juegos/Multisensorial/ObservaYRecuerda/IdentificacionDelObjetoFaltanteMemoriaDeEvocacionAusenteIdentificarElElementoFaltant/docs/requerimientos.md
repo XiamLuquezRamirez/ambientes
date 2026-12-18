@@ -1,95 +1,93 @@
-EDAD: 3-4 AÑOS.
-•	Escenario Principal (El Baúl Abierto): Un baúl de madera con detalles dorados sobre un tapete ilustrado.
-•	Tiempo de Memorización (6 a 7 Segundos): Aparece un reloj de arena animado o un contador de estrellas para indicar que es momento de "mirar bien antes de que se cierre el baúl".
-•	Efecto de Transición: Una cortina de terciopelo o una ráfaga de humo mágico cubre el baúl durante 2 segundos mientras se realiza el cambio de objetos.
+# ¿Qué objeto falta? (Identificación del objeto faltante) — 5 a 6 años
 
-Reto 1: ¿Cuál objeto es el intruso que NO estaba antes?:Memoria de trabajo: Reconocimiento del intruso / elemento nuevo.
-1. Fase de Memorización
-•	Dentro del baúl abierto aparecen 3 objetos: Manzana, Campana, Flor.
-•	Audio de Zoe: "¡Abre bien tus ojos! Mira con atención los 3 objetos dentro del baúl antes de que se cierre."
-•	(El baúl se cierra con una animación mágica y sonido de cerradura: ¡Clack-magic!)
-2. Fase de Desafío (Presentación con el intruso):
-•	El baúl se abre de nuevo y ahora contiene 4 objetos: Manzana, Campana, Flor, Sol (elemento nuevo).
-•	Audio de Zeus: "¡El baúl se abrió! Apareció un objeto intruso. ¿Cuál objeto NO estaba antes?"
-3. Mecánica e Interacción:
-•	Al tocar el Sol: El sol emite un destello brillante y vuela en un globo con sonido de victoria (¡Tadaa-zip!).
-•	Audio de Zoe: "¡Muy bien! Recordaste lo que observaste. El sol es el objeto nuevo."
-•	Al tocar Manzana, Campana, Flor: El objeto hace un leve tambaleo. Audio de Zeus: "¡Ese objeto ya estaba dentro del baúl! Mira bien cuál es el visitante nuevo. ¡Inténtalo otra vez!"
+Temática **Observa y recuerda** · Memoria de trabajo visual: evocación del elemento ausente.
+Rediseño (2026-12): el cuestionario de «elige el faltante entre 4 tarjetas» pasó a ser un juego con **verbo físico
+(arrastrar y encajar)**, **mundo propio**, **4 niveles** y **contenido sorteado en cada partida**.
 
-Reto 2: ¿Cuál objeto se escondió y FALTA?: Memoria de trabajo: Evocación del elemento ausente.
-1. Fase de Memorización: 8seg.
-•	Se muestran nuevamente los 4 elementos originales dentro del baúl: Manzana, Campana, Flor y Pelota.
-•	Audio de Zeus: "¡Atención de nuevo! Recuerda dónde está cada uno..."
-•	(La cortina mágica tapiza la pantalla por 2 segundos con sonido de varita: ¡Shhh-zip!)
-2. Fase de Desafío (Presentación con la falta):
-•	La cortina se abre y dentro del baúl solo quedan 3 objetos (Manzana, Campana, Pelota). En el lugar de la Flor hay un signo de interrogación brillante (❓).
-•	Debajo del baúl aparecen 3 opciones en tarjetas: Flor, Helado, Lija.
-•	Audio de Zoe: "¡Oh no, un objeto se escapó del baúl! ¿Cuál objeto falta?"
-3. Mecánica e Interacción:
-•	Al arrastrar la Flor al signo ? : La flor encaja perfectamente, vuelve a oler bien y suelta mariposas (¡Bloom-chime!).
-•	Audio de Zoe: "¡Excelente! Recordaste el objeto que faltaba."
-•	Al elegir Helado o Lija: Audio de Zeus: "Ese objeto no estaba en nuestro baúl. Recuerda qué había junto a la campana y la manzana. ¡Inténtalo otra vez!"
+## Idea del juego
 
-Cierre del Juego y Premiación
-La Galería de los Recuerdos: El baúl permanece abierto y los 4 objetos originales giran juntos en una repisa brillante.
-1.	Mensaje Final del Sistema: "¡Excelente! Observaste y recordaste con mucha atención."
-2.	Premio Interactivo: Zoe y Zeus otorgan al niño la medalla de "Superobservador Sensorial".
+El niño es el **guardián de un lugar** (museo, tienda, cocina o jardín: se sortea). Observa los objetos de la repisa;
+se apaga la luz y un **travieso** (fantasma, ratón, cuervo o viento) se lleva uno o dos objetos. Al volver la luz
+aparecen huecos con un «?» brillante y, abajo, un **montón de piezas** (8 a 12) entre las que está lo que se llevaron.
+El niño **arrastra la pieza que faltaba hasta su hueco**: encaja, el hueco brilla y se enciende una bombilla de la
+guirnalda. No hay modal de pregunta ni opciones A/B/C/D.
 
+- **Un error no reinicia nada**: la pieza rebota a su sitio con un «boing», el hueco tiembla y se puede intentar otra
+  vez. Tras 3 fallos seguidos, o 11 s sin tocar, el hueco brilla y la pieza correcta salta; la ayuda siguiente muestra
+  una mano que lleva la pieza hasta el hueco. Nunca se resuelve sola.
+- **El azar no decide la victoria**: lo que falta sale de lo que el niño vio; se gana por atención.
+- En la primera ronda, si «Mostrar intro (demostración)» está activo, una mano enseña el gesto (no consume la ronda).
 
------------------------------------------------------------------------------------------------------------------------------------------------------
+## Niveles (todos en el mismo mundo)
 
+| Nivel | Objetos | Qué pasa | Montón | Parecidos | Rondas |
+|---|---|---|---|---|---|
+| 1 · Pequeño recuerdo | 3 | falta 1 | 8 | — | 2 |
+| 2 · Cuidado con los parecidos | 5 | falta 1 | 10 | 3 (comparten forma, color o uso con lo que falta) | 2 |
+| 3 · Se llevó dos | 5 | faltan 2 | 10 | 3 | 2 |
+| 4 · Todo cambió | 6 | faltan 2 **y** un cambio: dos objetos intercambian lugar (se arrastran para devolverlos) o uno cambia de color (se pone encima la pieza de su color original) | 12 | 4 | 2 |
 
-EDAD: 5-6 AÑOS.
-"EL MUSEO SENSORIAL DE RECUERDOS"
-•	Escenario Principal (La Galería con Pedestales): 5 pedestales iluminados numerados o alineados de izquierda a derecha.
-•	Cronómetro Visual de Exposición: Un haz de luz de linterna que ilumina las esculturas durante 4 segundos (con un temporizador circular elegante).
-•	Mecánica de Interacción: Manipulación interactiva mediante arrastrar y soltar (drag and drop), toques de precisión y reordenamiento directo sobre las peanas del museo.
+Los parámetros viven en `config.json` → `niveles[0].etapas` (id de nivel `"5"`, resoluble por `PedniaEdad`).
 
-Reto 1: Detección del Objeto Intruso: Memoria de trabajo (5 elementos): Detección del intruso entre 6 objetos.
-1. Fase de Memorización (5 segundos):
-•	En los 5 pedestales del museo aparecen: Manzana, Campana, Flor, Pelota y Helado.
-•	Audio de Zoe: "¡Memoriza con atención, Guardián! Tienes 4 segundos para observar las 5 obras de arte del museo."
-•	(Las luces de la galería se apagan brevemente con sonido de apagador: ¡Click-shhh!)
-2. Fase de Desafío (Presentación con el intruso):
-•	Las luces se encienden y aparecen 6 pedestales con: Manzana, Campana, Flor, Pelota, Helado y un Tambor (elemento nuevo).
-•	Audio de Zeus: "¡Alguien agregó una escultura sin permiso! ¿Cuál objeto NO estaba antes?"
-3. Mecánica e Interacción:
-•	Al tocar el Tambor: El tambor suena un redoble alegre y es transportado fuera del museo por un dron volador (¡Ratataplan-fly!).
-•	Audio de Zoe: "¡Muy bien! Recordaste lo que observaste. El tambor no estaba antes."
-•	Al elegir otro objeto (ej. Helado o Pelota): El objeto vibra con un tono amarillo. Audio de Zeus: "¡Esa escultura ya pertenecía a la exposición! Mira bien cuál de todas es la recién llegada. ¡Inténtalo otra vez!"
+**Recompensa visible**: cada ronda ganada enciende una bombilla de la guirnalda (8 en total) y los objetos celebran;
+cada nivel completado hace «despertar» el lugar (baja la penumbra inicial, llegan mariposas del diseño, más brillo,
+más animación de fondo: globos, vapor, nubes, focos). Al final hay una **gran inauguración** con las 12 piezas
+recuperadas en sus peanas, foco, confeti, fuegos artificiales y cartel («¡MUSEO ABIERTO!», «¡TIENDA ABIERTA!»,
+«¡A LA MESA!», «¡JARDÍN EN FLOR!»). Luego la victoria compartida con la insignia «Conservador Máster».
 
-Reto 2: Identificación del Objeto Faltante: Memoria de evocación ausente: Identificar el elemento faltante entre 4 distractores.
-1. Fase de Memorización (5 segundos):
-•	Las luces iluminan nuevamente los 5 elementos originales: Manzana, Campana, Flor, Pelota y Helado.
-•	Audio de Zeus: "¡Fotografía los 5 objetos con tu mente en 3, 2, 1...!"
-•	(Una cortina de niebla nocturna cubre la pantalla durante 2 segundos).
-2. Fase de Desafío (Presentación con pedestal vacío):
-•	La niebla se disipa y en el 3.er pedestal solo queda un haz de luz flotando con un signo de pregunta (❓).
-•	En una bandeja inferior aparecen 4 opciones en tarjetas: Flor, Sol, Vidrio, Lija.
-•	Audio de Zoe: "¡Una obra de arte ha desaparecido del pedestal! ¿Cuál objeto falta?"
-3. Mecánica e Interacción:
-•	Al arrastrar la Flor al pedestal vacío: La flor aterriza sobre el pedestal, se enciende un foco de luz dorado y brotan pétalos (¡Shine-bloom!).
-•	Audio de Zoe: "¡Excelente! Recordaste el objeto que faltaba."
-•	Al arrastrar un distractor (Sol, Vidrio o Lija): El pedestal emite un tono grave y rechaza la pieza. Audio de Zeus: "Ese objeto no estaba en nuestra exposición original. Recuerda qué había entre la campana y la pelota. ¡Inténtalo otra vez!"
+## Qué se sortea en cada partida
 
-Reto 3: Detección de Cambio de Posición (Novedad): Memoria de posición y orden espacial: Detección y corrección de permuta.
-1. Fase de Memorización de Posiciones (4 segundos):
-•	Los 5 elementos se alinean en estricto orden de izquierda a derecha en los pedestales 1, 2, 3, 4 y 5:
-1.	Manzana | 2. Campana | 3. Flor | 4. Pelota | 5. Helado
-•	Audio de Zoe: "¡Atención especial a las posiciones! Fíjate muy bien en qué pedestal está colocado cada objeto."
-•	(Una ráfaga de estrellas cubre la pantalla y reordena dos objetos con sonido de movimiento: ¡Swoosh-switch!)
-2. Fase de Desafío (Intercambio de peanas):
-•	Al reaparecer, la Campana (estaba en la pos. 2) y la Pelota (estaba en la pos. 4) han intercambiado sus posiciones:
-1.	Manzana | 2. Pelota (Cambiado) | 3. Flor | 4. Campana (Cambiado) | 5. Helado
-•	Audio de Zeus: "¡Oh no, la travesura del museo! Dos objetos cambiaron de lugar. Toca los dos objetos que no están en su lugar correcto."
-3. Mecánica e Interacción:
-•	Acción del Niño: Toca la Pelota y la Campana (o las arrastra para devolverlas a su pedestal original).
-•	Feedback Exitoso: Ambos objetos vuelan trazando una parábola luminosa hasta sus posiciones originales con un sonido de encaje perfecto (¡Click-chime!).
-•	Audio de Zeus: "¡Fantástico! Recordaste dónde estaba cada objeto."
-•	Si selecciona un objeto que no cambió (ej. Manzana o Flor): El pedestal seleccionado parpadea en naranja. Audio de Zoe: "Ese objeto sigue en su lugar correcto desde el principio. Revisa cuáles dos cambiaron de sitio. ¡Inténtalo otra vez!"
+Todo sale de una **semilla** (`logica.js`, `crearRng`), así que se puede repetir una partida exacta.
 
-Cierre del Juego y Sala de Trofeos
-1.	Iluminación Final del Museo: Los 5 pedestales se encienden al mismo tiempo con fuegos artificiales de luz y las obras realizan una animación coordinada.
-2.	Mensaje Final del Sistema:
-"¡Excelente! Observaste y recordaste con mucha atención."
-3.	Premio Interactivo: Zoe y Zeus entregan la insignia de "Conservador Máster del Museo".
+| Elemento | Opciones |
+|---|---|
+| Escenario (fondo, paleta, peanas, bandeja, vida del fondo) | museo, tienda, cocina, jardín (nunca el mismo dos partidas seguidas) |
+| Objetos | pool de 24 (22 reconocibles + 2 solo de relleno: lija y vaso de vidrio); se prefiere lo que no estaba en la ronda anterior |
+| Cantidad y posiciones | según el nivel; disposición `fila`, `escalera`, `arco` o `dosFilas` (distinta a la ronda anterior) |
+| Cuál(es) falta(n) | nunca el de la ronda anterior; en lo posible ninguno repetido en toda la partida ni de la partida anterior (el primero faltante jamás coincide con los de la partida anterior) |
+| Travieso y cómo actúa | fantasma (flota), ratón (corre y salta), cuervo (pica en picada), viento (ráfaga); distinto al de la ronda anterior |
+| Observación | `foco` (un foco recorre los objetos y muestra su nombre), `reloj` (aro que se vacía), `estrellas` (3 estrellas que se apagan); duración 3,4 s + 0,75 s por objeto + 0–1,2 s |
+| Cambio del nivel 4 | `lugar` o `color`, alternando dentro del nivel |
+| Montón | orden y posición de las piezas, e inclinación |
+
+### Parámetros por URL (para probar)
+
+`index.html?edad=5&escenario=museo|tienda|cocina|jardin&nivel=1..4&semilla=<texto o número>`
+
+`nivel` es el nivel desde el que se empieza (continúa hasta el 4). Sin `semilla` se sortea una.
+
+## Voces (Zoe y Zeus) y accesibilidad
+
+- Las frases salen de `config.json` → `textos` y `traviesos`. Subtítulo siempre visible arriba (se oculta con «Mostrar feedback» apagado).
+- Menú de accesibilidad estándar: **Animar objetos** (tweens reducidos), **Efectos de sonido**, **Mostrar nombres**
+  (etiqueta al agarrar y durante el foco), **Mostrar progreso** (escalera de niveles), **Barra de tiempo** (reloj y estrellas
+  de observación), alto contraste, demostración, espaciado y velocidad de voz.
+- Pantalla horizontal; la escena se escala a cualquier tamaño (referencia 1280 × 720).
+
+## Archivos
+
+| Archivo | Rol |
+|---|---|
+| `index.html` | Inicio, intro 3D compartida, contenedor Phaser, subtítulo, menús, victoria compartida |
+| `script.js` | Cáscara: arranque, intro, edad/nivel, voz, parámetros de URL, cierre e insignia |
+| `logica.js` | Reglas puras: azar con semilla, generación de partidas y rondas, validación de intentos, `validarConfig` |
+| `museo.js` | Motor Phaser: repisa, travieso, montón, arrastrar y soltar, ayudas, premios y escena final |
+| `escenarios.js` | Arte por código: 4 fondos animados, peanas, bandejas y los 4 traviesos |
+| `sfx.js` | Efectos sintetizados (sin archivos) |
+| `img/*.svg` | 24 objetos (10 originales + 14 nuevos), 2 insignias, mariposas del diseño (`mariposa1-5.svg`, de QueSuena) |
+| `config.json` | Etapas, textos, escenarios, traviesos, elementos, audios |
+
+Prueba de lógica: `node scripts/probar-observa-faltante.js` (600 partidas: rondas válidas, resolubles, sin repetir
+faltante entre rondas ni con la partida anterior, escenario distinto, todos los traviesos y cambios).
+
+## Cambios respecto del requerimiento original
+
+- El documento original (Reto 2 de 5-6 años, «Identificación del Objeto Faltante») pedía **4 opciones en tarjetas**
+  y, en el título, «entre 4 distractores»: eran 4 opciones en total (1 correcta + **3** distractores), no 4 distractores.
+  Ahora no hay tarjetas de opción: es un montón de 8 a 12 piezas (de ellas 1 a 2 correctas).
+- Ya no hay «cortina de niebla» fija ni pedestal con «?» único: el apagón y el travieso son sorteados.
+- La frase de error «Ese objeto no estaba en nuestra exposición original…» pasó a frases cortas según el motivo
+  (objeto ajeno / objeto que iba en otro hueco), siempre con tono amable y sin reiniciar.
+- Los retos de intruso y de cambio de posición de este documento original viven en sus propios juegos hermanos
+  (`DeteccionDelObjetoIntruso`, `DeteccionDeCambioDePosicionNovedad`); aquí el cambio de lugar/color aparece solo como
+  complicación del nivel 4.

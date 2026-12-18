@@ -1,23 +1,6 @@
 {
   "nombre": "La Aparición de la Estrella",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Mira cómo se juega! Primero observa la foto.",
-    "demostracionEstudio": "¡Mira cómo se juega! Primero observa la foto.",
-    "demostracionDetective": "¡Mira cómo se juega! Primero observa la repisa.",
-    "demostracionAcierto": "¡Así se descubre lo que cambió!",
-    "demostracionFin": "¡Ahora te toca a ti! Observa qué cambió.",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Bienvenido al estudio de fotos!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Descubre qué cambió en la foto!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
     "letterSpacing": 2,
     "volumenFondo": 20,
@@ -29,96 +12,406 @@
     "fondo": "../../../sounds/fondo_multisensorial.wav",
     "efectos": {}
   },
-  "demo": {
-    "mecanica": "falta",
-    "mostrar": [
-      "sol",
-      "carro"
-    ],
-    "faltante": "sol",
-    "opciones": [
-      "sol",
-      "flor"
-    ],
-    "observacionMs": 2200,
-    "ocultamiento": "flash",
-    "ocultamientoMs": 900,
-    "ocultamientoEfecto": "flashSnap",
-    "presentacion": {
-      "voz": "zoe",
-      "texto": "¡Mira cómo se juega! Primero observa la foto."
+  "juego": {
+    "estrellaId": "estrella",
+    "ventana": {
+      "w": 1000,
+      "h": 520
     },
-    "pregunta": {
-      "voz": "zeus",
-      "texto": "¡Mira la nueva foto! Algo cambió."
-    },
-    "detective": {
-      "ocultamiento": "apagon",
-      "ocultamientoEfecto": "clickShhh",
-      "presentacion": {
-        "voz": "zoe",
-        "texto": "¡Mira cómo se juega! Primero observa la repisa."
+    "escenarios": [
+      {
+        "id": "estudio",
+        "nombre": "El estudio de fotos"
       },
-      "pregunta": {
-        "voz": "zeus",
-        "texto": "¡Luces encendidas! Algo cambió."
+      {
+        "id": "cielo",
+        "nombre": "El estudio del cielo"
+      },
+      {
+        "id": "detective",
+        "nombre": "La habitación del detective"
+      }
+    ],
+    "marcos": [
+      "polaroid",
+      "dorado",
+      "madera",
+      "pelicula"
+    ],
+    "revelados": [
+      "vapor",
+      "escarcha",
+      "papel",
+      "purpurina"
+    ],
+    "sellos": [
+      "rojo",
+      "azul",
+      "verde"
+    ],
+    "rondas": {
+      "3": [
+        {
+          "obras": 3,
+          "vacios": 2,
+          "parecido": false,
+          "estrellaSenuelo": 0.4
+        },
+        {
+          "obras": 3,
+          "vacios": 2,
+          "parecido": false,
+          "estrellaSenuelo": 0.4
+        },
+        {
+          "obras": 4,
+          "vacios": 2,
+          "parecido": false,
+          "estrellaSenuelo": 0.4
+        },
+        {
+          "obras": 4,
+          "vacios": 3,
+          "parecido": false,
+          "estrellaSenuelo": 0.4
+        }
+      ]
+    },
+    "porNivel": {
+      "3": {
+        "observacionMs": [
+          8000,
+          8000,
+          7000,
+          7000
+        ],
+        "miniatura": true,
+        "camara": "flash",
+        "camaraOtra": 0.2,
+        "umbral": 0.5,
+        "radioSello": 230,
+        "ayudaMs": 10000,
+        "ayudaRepetirMs": 9000,
+        "erroresParaPista": 2
       }
     }
   },
-  "elementos": {
+  "catalogo": {
     "manzana": {
+      "nombre": "manzana",
+      "art": "la",
       "img": "img/manzana.svg",
-      "nombre": "Manzana"
+      "cat": "fruta",
+      "color": "rojo",
+      "forma": "redonda"
     },
-    "pelota": {
-      "img": "img/pelota_azul.svg",
-      "nombre": "Pelota",
-      "variantes": {
-        "azul": "img/pelota_azul.svg",
-        "amarilla": "img/pelota_amarilla.svg",
-        "roja": "img/pelota_roja.svg",
-        "multi": "img/pelota_multi.svg"
-      }
-    },
-    "flor": {
-      "img": "img/flor.svg",
-      "nombre": "Flor"
-    },
-    "campana": {
-      "img": "img/campana.svg",
-      "nombre": "Campana"
-    },
-    "carro": {
-      "img": "img/carro.svg",
-      "nombre": "Carro"
-    },
-    "sol": {
-      "img": "img/sol.svg",
-      "nombre": "Sol"
-    },
-    "oso": {
-      "img": "img/oso.svg",
-      "nombre": "Oso"
+    "banano": {
+      "nombre": "banano",
+      "art": "el",
+      "img": "img/banano.svg",
+      "cat": "fruta",
+      "color": "amarillo",
+      "forma": "curva"
     },
     "helado": {
+      "nombre": "helado",
+      "art": "el",
       "img": "img/helado.svg",
-      "nombre": "Helado"
+      "cat": "comida",
+      "color": "rosado",
+      "forma": "cono"
     },
-    "estrella": {
-      "img": "img/estrella.svg",
-      "nombre": "Estrella"
+    "campana": {
+      "nombre": "campana",
+      "art": "la",
+      "img": "img/campana.svg",
+      "cat": "musica",
+      "color": "amarillo",
+      "forma": "cono"
     },
     "tambor": {
+      "nombre": "tambor",
+      "art": "el",
       "img": "img/tambor.svg",
-      "nombre": "Tambor"
+      "cat": "musica",
+      "color": "naranja",
+      "forma": "cilindro"
+    },
+    "flor": {
+      "nombre": "flor",
+      "art": "la",
+      "img": "img/flor.png",
+      "cat": "naturaleza",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "sol": {
+      "nombre": "sol",
+      "art": "el",
+      "img": "img/sol.svg",
+      "cat": "cielo",
+      "color": "amarillo",
+      "forma": "redonda"
+    },
+    "estrella": {
+      "nombre": "estrella",
+      "art": "la",
+      "img": "img/estrella.svg",
+      "cat": "cielo",
+      "color": "amarillo",
+      "forma": "estrella"
+    },
+    "pelota": {
+      "nombre": "pelota",
+      "art": "la",
+      "img": "img/pelota.svg",
+      "cat": "juguete",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "regalo": {
+      "nombre": "regalo",
+      "art": "el",
+      "img": "img/regalo.svg",
+      "cat": "fiesta",
+      "color": "morado",
+      "forma": "caja"
+    },
+    "lija": {
+      "nombre": "lija",
+      "art": "la",
+      "img": "img/lija.svg",
+      "cat": "material",
+      "color": "marron",
+      "forma": "plana"
+    },
+    "vidrio": {
+      "nombre": "vidrio",
+      "art": "el",
+      "img": "img/vidrio.svg",
+      "cat": "material",
+      "color": "azul",
+      "forma": "plana"
+    },
+    "baul": {
+      "nombre": "baúl",
+      "art": "el",
+      "img": "img/baul.svg",
+      "cat": "tesoro",
+      "color": "marron",
+      "forma": "caja",
+      "ar": 1.43
+    },
+    "corona": {
+      "nombre": "corona",
+      "art": "la",
+      "img": "img/corona.svg",
+      "cat": "tesoro",
+      "color": "amarillo",
+      "forma": "corona"
+    },
+    "libro": {
+      "nombre": "libro",
+      "art": "el",
+      "img": "img/libro.svg",
+      "cat": "escuela",
+      "color": "rojo",
+      "forma": "plana"
+    },
+    "llave": {
+      "nombre": "llave",
+      "art": "la",
+      "img": "img/llave.svg",
+      "cat": "herramienta",
+      "color": "amarillo",
+      "forma": "alargada"
+    },
+    "lupa": {
+      "nombre": "lupa",
+      "art": "la",
+      "img": "img/lupa.svg",
+      "cat": "herramienta",
+      "color": "azul",
+      "forma": "redonda"
+    },
+    "paraguas": {
+      "nombre": "paraguas",
+      "art": "el",
+      "img": "img/paraguas.svg",
+      "cat": "ropa",
+      "color": "rojo",
+      "forma": "cono"
+    },
+    "pez": {
+      "nombre": "pez",
+      "art": "el",
+      "img": "img/pez.png","ar": 1.235,
+      "cat": "animal",
+      "color": "naranja",
+      "forma": "ovalada"
+    },
+    "reloj": {
+      "nombre": "reloj",
+      "art": "el",
+      "img": "img/reloj.svg",
+      "cat": "hogar",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "sombrero": {
+      "nombre": "sombrero",
+      "art": "el",
+      "img": "img/sombrero.svg",
+      "cat": "ropa",
+      "color": "rojo",
+      "forma": "cono"
+    },
+    "taza": {
+      "nombre": "taza",
+      "art": "la",
+      "img": "img/taza.svg",
+      "cat": "hogar",
+      "color": "azul",
+      "forma": "cilindro"
+    },
+    "vela": {
+      "nombre": "vela",
+      "art": "la",
+      "img": "img/vela.svg",
+      "cat": "hogar",
+      "color": "amarillo",
+      "forma": "alargada"
+    },
+    "zapato": {
+      "nombre": "zapato",
+      "art": "el",
+      "img": "img/zapato.svg",
+      "cat": "ropa",
+      "color": "azul",
+      "forma": "ovalada"
     }
+  },
+  "demo": {
+    "obras": [
+      "manzana",
+      "flor",
+      "pelota"
+    ],
+    "visitante": "estrella",
+    "vacios": [
+      1,
+      3
+    ],
+    "puestoVisitante": 1,
+    "marco": "polaroid",
+    "revelado": "vapor",
+    "camara": "flash",
+    "lado": "der",
+    "sello": "rojo",
+    "observacionMs": 3200
+  },
+  "textos": {
+    "tituloIntro": "La Aparición de la Estrella",
+    "titulo": "La Aparición de la Estrella",
+    "eligeNivel": "Elige tu edad",
+    "saludoCorto": "¡Hola, Fotógrafo! Hoy descubriremos quién llegó a la foto.",
+    "presentacion": "¡Hola, Fotógrafo! Soy Zoe. Observa con atención todo lo que hay en la foto.",
+    "presentaZeus": "Cuando la cámara dispare, un visitante sorpresa llegará. ¡Revela la foto y sella al recién llegado!",
+    "demoTexto": "¡Mira cómo se juega! Primero observa la foto.",
+    "demoFlash": "¡Click! La cámara tomó la foto y ahora se está revelando.",
+    "demoFrota": "Frota la niebla con el dedo para ver la foto nueva.",
+    "demoSella": "¡Alguien llegó de visita! Arrastra el sello hasta lo que no estaba antes.",
+    "demoNo": "Ese ya estaba en la foto. ¡Sigue mirando!",
+    "demoFin": "¡Excelente! Ahora te toca a ti. ¡Observa con mucha atención!",
+    "botonComenzar": "¡Comenzar a jugar!",
+    "memoriza": "¡Abre bien los ojos! Mira con atención los {n} objetos de la foto. Tienes {s} segundos.",
+    "memorizaZeus": [
+      "¡Foto nueva! Mira bien dónde está cada objeto.",
+      "¡Última mirada antes del disparo! Recuerda la foto.",
+      "¡Mucho ojo! Memoriza qué hay en la foto."
+    ],
+    "tapaFlash": "¡Flash! La cámara tomó la foto.",
+    "tapaApagon": "¡Se apagaron las luces! Alguien se acerca a la foto...",
+    "revela": "La foto nueva se está revelando. ¡Frota la niebla con tu dedo!",
+    "revelaCorta": [
+      "¡Frota la niebla para ver la foto!",
+      "Pasa tu dedo sobre la niebla.",
+      "¡Sigue frotando! Ya casi se ve."
+    ],
+    "pregunta": "¡Uy, llegó un visitante sorpresa a la foto! Observa con atención. ¿Qué cambió? Arrastra el sello hasta lo nuevo.",
+    "preguntaCorta": [
+      "¿Qué cambió en la foto?",
+      "¡Busca al visitante sorpresa! Sella lo nuevo.",
+      "Recuerda la foto de antes. ¿Quién llegó?",
+      "¿Quién es el nuevo amigo de la foto?"
+    ],
+    "acierto": "¡Muy bien! Aparece {obj}. Antes no estaba en la foto.",
+    "aciertoEstrella": "¡Muy bien! Aparece una estrella.",
+    "aciertoCorto": [
+      "¡Eso es! {Obj} es el visitante.",
+      "¡Qué buena memoria! {Obj} llegó a la foto.",
+      "¡Lo descubriste! {Obj} no estaba antes.",
+      "¡Muy bien! {Obj} es el nuevo."
+    ],
+    "errorZeus": [
+      "Ese ya estaba en la foto. Mira bien junto a {a} y {b}. ¡Inténtalo otra vez!",
+      "Ellos ya estaban en la foto desde el principio. Busca al nuevo amigo que acaba de llegar. ¡Inténtalo otra vez!",
+      "¡Ese no es! Ya estaba en la foto. Piensa qué había antes.",
+      "Casi. Ese objeto ya estaba allí. ¡Prueba con otro!"
+    ],
+    "errorZeusUno": "Ese ya estaba en la foto. Mira bien junto a {a}. ¡Inténtalo otra vez!",
+    "yaMarcado": [
+      "Ese ya lo revisaste. ¡Prueba con otro!",
+      "Ese ya estaba. ¡Busca al nuevo amigo!"
+    ],
+    "ayudaPista": [
+      "¡Mira cómo brilla la foto pequeña! Compárala con la nueva.",
+      "Compara con la foto de antes. ¿Quién llegó?"
+    ],
+    "ayudaPistaDetective": [
+      "Recuerda dónde estaba cada objeto. ¡Alguien nuevo llegó!",
+      "Mira los huecos de la foto. ¿Quién ocupa uno que antes estaba libre?"
+    ],
+    "ayudaInactividad": [
+      "Arrastra el sello hasta el objeto que no estaba antes.",
+      "¡Observa bien! Alguien llegó a la foto."
+    ],
+    "ayudaFrotar": [
+      "Pasa tu dedo por la niebla para revelar la foto.",
+      "¡Frota con el dedo!"
+    ],
+    "rondaTitulo": "¡FOTO {n}!",
+    "rondaListaTitulo": "¡FOTO {n} LISTA!",
+    "rondaLista": "¡Foto {n} lista! ¡Qué buen ojo tienes!",
+    "rondaSub": "{o} objetos y un visitante sorpresa",
+    "progreso": "Fotos",
+    "finalTitulo": "¡LO LOGRASTE!",
+    "finalSub": "Fotógrafo Detective",
+    "finalZoe": "¡Excelente! Observaste y descubriste todos los cambios.",
+    "finalZeus": "¡Aquí están todos tus visitantes sorpresa en el álbum!",
+    "victoria": "¡EXCELENTE!",
+    "otraVez": "¿Quieres jugar nuevamente?",
+    "conversacion": [
+      {
+        "personaje": 1,
+        "texto": "¡Bienvenido al estudio de fotos!"
+      },
+      {
+        "personaje": 0,
+        "texto": "¡Descubre qué cambió en la foto!"
+      }
+    ],
+    "barra": "¡Observa y recuerda!"
   },
   "niveles": [
     {
       "id": "3",
       "edad": "3-4 años",
       "titulo": "El fotógrafo mágico",
-      "escena": "estudio",
+      "insignia": {
+        "img": "img/insignia_fotografo.svg",
+        "nombre": "Fotógrafo Detective"
+      },
       "bienvenida": [
         {
           "personaje": 1,
@@ -128,56 +421,7 @@
           "personaje": 0,
           "texto": "¡Descubre qué cambió en la foto!"
         }
-      ],
-      "retos": [
-        {
-          "id": "aparece-estrella",
-          "titulo": "La aparición de la estrella",
-          "mecanica": "aparece",
-          "mostrar": [
-            "oso",
-            "flor",
-            "helado"
-          ],
-          "intruso": "estrella",
-          "indiceIntruso": 1,
-          "observacionMs": 5000,
-          "ocultamiento": "flash",
-          "ocultamientoMs": 3000,
-          "ocultamientoEfecto": "flashSnap",
-          "presentacion": {
-            "voz": "zoe",
-            "texto": "¡Última foto del estudio! Mira con atención al oso, la flor y el helado."
-          },
-          "pregunta": {
-            "voz": "zeus",
-            "texto": "¡Uy, llegó un visitante sorpresa a la foto! Observa con atención. ¿Qué cambió?"
-          },
-          "acierto": {
-            "voz": "zeus",
-            "texto": "¡Muy bien! Aparece una estrella.",
-            "efecto": "tadaaSparkle",
-            "animacion": "chispas"
-          },
-          "errorOtro": {
-            "voz": "zoe",
-            "texto": "Ellos ya estaban en la foto desde el principio. Busca al nuevo amigo que acaba de llegar. ¡Inténtalo otra vez!",
-            "efecto": "boing"
-          },
-          "iOrigen": 2
-        }
-      ],
-      "cierre": [
-        {
-          "voz": "zoe",
-          "texto": "¡Excelente! Observaste y descubriste todos los cambios."
-        }
-      ],
-      "cierreEscena": "album",
-      "insignia": {
-        "img": "img/insignia_fotografo.svg",
-        "nombre": "Fotógrafo Detective"
-      }
+      ]
     }
   ]
 }

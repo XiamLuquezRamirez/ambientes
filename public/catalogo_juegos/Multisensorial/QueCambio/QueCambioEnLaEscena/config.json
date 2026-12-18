@@ -1,12 +1,414 @@
 {
   "nombre": "¿Qué Cambió en la Escena?",
+  "mostrarFeedBack": true,
+  "accesibilidad": {
+    "letterSpacing": 2,
+    "volumenFondo": 20,
+    "rate": 5,
+    "mostrarIntro": true,
+    "barraTiempo": true
+  },
+  "audios": {
+    "cierre": "../../../sounds/victory.mp3",
+    "fondo": "../../../sounds/fondo_multisensorial.wav",
+    "efectos": {}
+  },
+  "juego": {
+    "aspecto": 1.7778,
+    "ayudaMs": 14000,
+    "ayudaRepetirMs": 12000,
+    "erroresParaPista": 3,
+    "radioObjeto": 96,
+    "ocultamientos": [
+      "apagon",
+      "cortina",
+      "humo"
+    ],
+    "patrones": [
+      "libre",
+      "dos",
+      "arco",
+      "escalera"
+    ],
+    "escenarios": [
+      {
+        "id": "cuarto",
+        "nombre": "El cuarto de juegos",
+        "tema": "cuarto"
+      },
+      {
+        "id": "jardin",
+        "nombre": "El jardín",
+        "tema": "jardin"
+      },
+      {
+        "id": "playa",
+        "nombre": "La playa",
+        "tema": "playa"
+      }
+    ],
+    "porNivel": {
+      "5": {
+        "ayudaMs": 14000,
+        "ayudaRepetirMs": 12000,
+        "erroresParaPista": 3,
+        "radioObjeto": 96,
+        "factoresTamano": [
+          1.4,
+          0.72
+        ],
+        "gradosGiro": [
+          90,
+          -90,
+          180
+        ],
+        "ventanaTamano": [
+          0.9,
+          1.12
+        ],
+        "ventanaGiro": 26,
+        "coloresCiclo": 5,
+        "bandeja": 4,
+        "parecidos": true,
+        "esperaColorMs": 1200
+      }
+    },
+    "rondas": {
+      "5": [
+        {
+          "id": 1,
+          "titulo": "RONDA 1",
+          "obras": 5,
+          "cambian": 1,
+          "tipos": [
+            "color",
+            "tamano",
+            "giro",
+            "nuevo",
+            "falta",
+            "lugar"
+          ],
+          "observacionMs": 7000
+        },
+        {
+          "id": 2,
+          "titulo": "RONDA 2",
+          "obras": 6,
+          "cambian": 1,
+          "tipos": [
+            "color",
+            "tamano",
+            "giro",
+            "nuevo",
+            "falta",
+            "lugar"
+          ],
+          "observacionMs": 6500
+        },
+        {
+          "id": 3,
+          "titulo": "RONDA 3",
+          "obras": 6,
+          "cambian": 2,
+          "tipos": [
+            "color",
+            "tamano",
+            "giro",
+            "nuevo",
+            "falta",
+            "lugar"
+          ],
+          "observacionMs": 6500
+        },
+        {
+          "id": 4,
+          "titulo": "RONDA 4",
+          "obras": 7,
+          "cambian": 2,
+          "tipos": [
+            "color",
+            "tamano",
+            "giro",
+            "nuevo",
+            "falta",
+            "lugar"
+          ],
+          "observacionMs": 6500
+        }
+      ]
+    }
+  },
+  "colores": {
+    "rojo": {
+      "m": "rojo",
+      "f": "roja",
+      "hex": "#e5303b",
+      "parecidos": [
+        "naranja",
+        "rosado"
+      ]
+    },
+    "naranja": {
+      "m": "naranja",
+      "f": "naranja",
+      "hex": "#ff8a1c",
+      "parecidos": [
+        "rojo",
+        "amarillo"
+      ]
+    },
+    "amarillo": {
+      "m": "amarillo",
+      "f": "amarilla",
+      "hex": "#ffd21f",
+      "parecidos": [
+        "naranja"
+      ]
+    },
+    "verde": {
+      "m": "verde",
+      "f": "verde",
+      "hex": "#35b44a",
+      "parecidos": []
+    },
+    "celeste": {
+      "m": "celeste",
+      "f": "celeste",
+      "hex": "#5cc8f5",
+      "parecidos": [
+        "azul"
+      ]
+    },
+    "azul": {
+      "m": "azul",
+      "f": "azul",
+      "hex": "#2f6fe0",
+      "parecidos": [
+        "celeste",
+        "morado"
+      ]
+    },
+    "morado": {
+      "m": "morado",
+      "f": "morada",
+      "hex": "#8d4fd8",
+      "parecidos": [
+        "azul",
+        "rosado"
+      ]
+    },
+    "rosado": {
+      "m": "rosado",
+      "f": "rosada",
+      "hex": "#ff7eb8",
+      "parecidos": [
+        "rojo",
+        "morado"
+      ]
+    }
+  },
+  "objetos": {
+    "pelota": {
+      "nombre": "pelota",
+      "art": "la",
+      "gen": "f"
+    },
+    "manzana": {
+      "nombre": "manzana",
+      "art": "la",
+      "gen": "f"
+    },
+    "flor": {
+      "nombre": "flor",
+      "art": "la",
+      "gen": "f"
+    },
+    "carro": {
+      "nombre": "carro",
+      "art": "el",
+      "gen": "m"
+    },
+    "globo": {
+      "nombre": "globo",
+      "art": "el",
+      "gen": "m"
+    },
+    "sombrero": {
+      "nombre": "sombrero",
+      "art": "el",
+      "gen": "m"
+    },
+    "taza": {
+      "nombre": "taza",
+      "art": "la",
+      "gen": "f"
+    },
+    "paraguas": {
+      "nombre": "paraguas",
+      "art": "el",
+      "gen": "m"
+    },
+    "cometa": {
+      "nombre": "cometa",
+      "art": "la",
+      "gen": "f"
+    },
+    "casita": {
+      "nombre": "casita",
+      "art": "la",
+      "gen": "f"
+    },
+    "regalo": {
+      "nombre": "regalo",
+      "art": "el",
+      "gen": "m"
+    },
+    "barquito": {
+      "nombre": "barquito",
+      "art": "el",
+      "gen": "m"
+    }
+  },
+  "demo": {
+    "escenario": 0,
+    "obras": [
+      "pelota",
+      "manzana",
+      "flor",
+      "carro"
+    ],
+    "antes": {
+      "pelota": "azul",
+      "manzana": "rojo",
+      "flor": "rosado",
+      "carro": "verde"
+    },
+    "cambia": "pelota",
+    "tipo": "tamano",
+    "factor": 1.75,
+    "observacionMs": 3200,
+    "oculta": "apagon",
+    "puestos": [
+      [
+        0.3,
+        0.42
+      ],
+      [
+        0.48,
+        0.6
+      ],
+      [
+        0.66,
+        0.42
+      ],
+      [
+        0.84,
+        0.6
+      ]
+    ]
+  },
   "textos": {
+    "tituloIntro": "¿Qué Cambió en la Escena?",
+    "titulo": "¿Qué Cambió en la Escena?",
     "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Mira cómo se juega! Primero observa la foto.",
-    "demostracionEstudio": "¡Mira cómo se juega! Primero observa la foto.",
-    "demostracionDetective": "¡Mira cómo se juega! Primero observa la repisa.",
-    "demostracionAcierto": "¡Así se descubre lo que cambió!",
-    "demostracionFin": "¡Ahora te toca a ti! Observa qué cambió.",
+    "saludoCorto": "¡Hola, Detective! Hoy descubriremos qué cambió en la escena.",
+    "presentacion": "¡Hola, Detective! Soy Zoe. Observa bien todo lo que hay en la escena.",
+    "presentaZeus": "Cuando se oculte, un duende travieso cambiará algo. ¡Descubre qué fue y déjalo como estaba!",
+    "demoTexto": "¡Mira cómo se juega! Primero observa bien los objetos.",
+    "demoOculta": "Ahora todo se oculta. ¡El duende travieso cambia algo!",
+    "demoToca": "Toca un objeto para ver si cambió.",
+    "demoNo": "Este objeto no ha cambiado, sigue igual. ¡Prueba con otro!",
+    "demoGesto": "¡Este cambió de tamaño! Estíralo o encógelo con el dedo y suéltalo.",
+    "demoFin": "¡Excelente! Ahora te toca a ti. ¡Observa con mucha atención!",
+    "botonComenzar": "¡Comenzar a jugar!",
+    "memoriza": "¡Abre bien los ojos! Mira {lista}. Tienes {s} segundos.",
+    "memorizaZeus": [
+      "¡Atención de nuevo! Recuerda cómo es todo: {lista}.",
+      "¡Fotografía con tu mente {lista}!",
+      "¡Mucho ojo! Mira bien los {n} objetos."
+    ],
+    "tapaApagon": "¡Se apagaron las luces! Click.",
+    "tapaCortina": "¡Se cierra el telón!",
+    "tapaHumo": "¡Cuidado, llega una nube mágica!",
+    "pregunta": "¡Mira la escena! Algo cambió. Toca los objetos y descubre qué fue. ¿Qué cambió?",
+    "preguntaDos": "¡Mira la escena! Cambiaron dos cosas. Descúbrelas y déjalas como estaban.",
+    "preguntaCorta": [
+      "¿Qué cambió en la escena?",
+      "¡Observa con atención! ¿Qué es diferente?",
+      "¡Recuerda cómo estaba todo!",
+      "¡Descubre lo que cambió!"
+    ],
+    "gesto": {
+      "color": "Este cambió de color. Toca el objeto para cambiar su color y espera cuando sea el de antes.",
+      "tamano": "Este cambió de tamaño. Estíralo o encógelo con el dedo y suéltalo cuando esté como antes.",
+      "giro": "Este está torcido. Gíralo con el dedo y suéltalo cuando esté derecho.",
+      "lugar": "Este cambió de lugar. Arrástralo hasta el objeto con el que se cambió.",
+      "nuevo": "Este no estaba antes. ¡Sácalo de la escena arrastrándolo hacia afuera!",
+      "falta": "Falta un objeto. Arrastra desde el baúl el que se fue y ponlo en su lugar."
+    },
+    "acierto": {
+      "color": "¡Muy bien! {Obj} había cambiado de color. ¡Era {color}!",
+      "tamano": "¡Eso es! {Obj} había cambiado de tamaño.",
+      "giro": "¡Muy bien! {Obj} estaba torcido. ¡Ya está derecho!",
+      "lugar": "¡Genial! Esos dos objetos se habían cambiado de lugar.",
+      "nuevo": "¡Lo descubriste! {Obj} no estaba antes en la escena.",
+      "falta": "¡Muy bien! Faltaba {obj}. ¡Ya volvió!"
+    },
+    "aciertoCorto": [
+      "¡Muy bien!",
+      "¡Eso es! ¡Qué buena memoria!",
+      "¡Lo descubriste!",
+      "¡Excelente observación!"
+    ],
+    "errorIgual": [
+      "Ese objeto no ha cambiado, sigue igual. ¡Inténtalo otra vez!",
+      "Ese objeto está igual que antes. Busca el que cambió.",
+      "¡Ese no cambió! Mira bien los otros."
+    ],
+    "error": {
+      "color": [
+        "Ese no era su color. ¡Recuerda cómo era!",
+        "¡Casi! Piensa de qué color era antes.",
+        "Ese color no era. ¡Prueba otro!"
+      ],
+      "tamano": [
+        "Todavía no tiene su tamaño de antes. ¡Inténtalo otra vez!",
+        "¡Casi! Recuerda qué tan grande era."
+      ],
+      "giro": [
+        "Todavía no está como antes. ¡Gíralo otra vez!",
+        "¡Casi! Déjalo derechito."
+      ],
+      "lugar": [
+        "Ese no es con el que se cambió. ¡Prueba con otro!"
+      ],
+      "nuevo": [
+        "Ese objeto está muy cerca. ¡Sácalo más lejos!"
+      ],
+      "falta": [
+        "Ese no era el que faltaba. ¡Piensa cuál había!",
+        "Ese objeto no estaba en la escena. ¡Prueba otro!"
+      ]
+    },
+    "ayudaPista": [
+      "¡Mira cómo se mueve ese objeto!",
+      "Ese objeto se está moviendo. ¡Algo le pasó!"
+    ],
+    "ayudaInactividad": [
+      "Toca los objetos uno por uno para ver cuál cambió.",
+      "¡Recuerda cómo estaba la escena! Busca lo que cambió."
+    ],
+    "rondaTitulo": "¡RONDA {n}!",
+    "rondaListaTitulo": "¡RONDA {n} LISTA!",
+    "rondaLista": "¡Ronda {n} lista! ¡Qué buena memoria tienes!",
+    "rondaSub": "{o} objetos · {f} por descubrir",
+    "progreso": "Fotos",
+    "finalTitulo": "¡LO LOGRASTE!",
+    "finalSub": "Detective de la escena",
+    "finalZoe": "¡Excelente! Observaste y descubriste todos los cambios.",
+    "finalZeus": "¡El duende travieso ya no puede engañarte!",
+    "victoria": "¡EXCELENTE!",
+    "otraVez": "¿Quieres jugar nuevamente?",
     "conversacion": [
       {
         "personaje": 1,
@@ -14,111 +416,22 @@
       },
       {
         "personaje": 0,
-        "texto": "¡La linterna te ayuda a ver qué cambió!"
+        "texto": "¡Descubre qué cambió en la escena!"
       }
-    ]
-  },
-  "accesibilidad": {
-    "letterSpacing": 2,
-    "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true
-  },
-  "audios": {
-    "cierre": "../../../sounds/victory.mp3",
-    "fondo": "../../../sounds/fondo_multisensorial.wav",
-    "efectos": {}
-  },
-  "demo": {
-    "mecanica": "falta",
-    "mostrar": [
-      "sol",
-      "carro"
     ],
-    "faltante": "sol",
-    "opciones": [
-      "sol",
-      "flor"
-    ],
-    "observacionMs": 2200,
-    "ocultamiento": "flash",
-    "ocultamientoMs": 900,
-    "ocultamientoEfecto": "flashSnap",
-    "presentacion": {
-      "voz": "zoe",
-      "texto": "¡Mira cómo se juega! Primero observa la foto."
-    },
-    "pregunta": {
-      "voz": "zeus",
-      "texto": "¡Mira la nueva foto! Algo cambió."
-    },
-    "detective": {
-      "ocultamiento": "apagon",
-      "ocultamientoEfecto": "clickShhh",
-      "presentacion": {
-        "voz": "zoe",
-        "texto": "¡Mira cómo se juega! Primero observa la repisa."
-      },
-      "pregunta": {
-        "voz": "zeus",
-        "texto": "¡Luces encendidas! Algo cambió."
-      }
-    }
-  },
-  "elementos": {
-    "manzana": {
-      "img": "img/manzana.svg",
-      "nombre": "Manzana"
-    },
-    "pelota": {
-      "img": "img/pelota_azul.svg",
-      "nombre": "Pelota",
-      "variantes": {
-        "azul": "img/pelota_azul.svg",
-        "amarilla": "img/pelota_amarilla.svg",
-        "roja": "img/pelota_roja.svg",
-        "multi": "img/pelota_multi.svg"
-      }
-    },
-    "flor": {
-      "img": "img/flor.svg",
-      "nombre": "Flor"
-    },
-    "campana": {
-      "img": "img/campana.svg",
-      "nombre": "Campana"
-    },
-    "carro": {
-      "img": "img/carro.svg",
-      "nombre": "Carro"
-    },
-    "sol": {
-      "img": "img/sol.svg",
-      "nombre": "Sol"
-    },
-    "oso": {
-      "img": "img/oso.svg",
-      "nombre": "Oso"
-    },
-    "helado": {
-      "img": "img/helado.svg",
-      "nombre": "Helado"
-    },
-    "estrella": {
-      "img": "img/estrella.svg",
-      "nombre": "Estrella"
-    },
-    "tambor": {
-      "img": "img/tambor.svg",
-      "nombre": "Tambor"
-    }
+    "barra": "¡Observa bien la escena!",
+    "sinHerramienta": "Toca un objeto para ver si cambió.",
+    "bandeja": "El baúl del duende"
   },
   "niveles": [
     {
       "id": "5",
       "edad": "5-6 años",
       "titulo": "El detective de cambios",
-      "escena": "detective",
+      "insignia": {
+        "img": "img/insignia_detective.svg",
+        "nombre": "Detective de Mirada Veloz"
+      },
       "bienvenida": [
         {
           "personaje": 1,
@@ -126,64 +439,9 @@
         },
         {
           "personaje": 0,
-          "texto": "¡La linterna te ayuda a ver qué cambió!"
+          "texto": "¡Descubre qué cambió!"
         }
-      ],
-      "retos": [
-        {
-          "id": "color-pelota",
-          "titulo": "¿Qué cambió en la escena?",
-          "mecanica": "color",
-          "mostrar": [
-            "manzana",
-            "pelota",
-            "flor",
-            "campana"
-          ],
-          "aspecto": {
-            "pelota": "azul"
-          },
-          "cambio": {
-            "id": "pelota",
-            "a": "roja"
-          },
-          "observacionMs": 7000,
-          "ocultamiento": "apagon",
-          "ocultamientoMs": 3000,
-          "ocultamientoEfecto": "clickShhh",
-          "presentacion": {
-            "voz": "zoe",
-            "texto": "¡Abre bien tus ojos, Detective! Mira atentamente los 4 objetos en la repisa antes de que apaguemos la luz."
-          },
-          "pregunta": {
-            "voz": "zeus",
-            "texto": "¡Luces encendidas! Observa con atención. ¿Qué cambió?"
-          },
-          "acierto": {
-            "voz": "zoe",
-            "texto": "¡Muy bien! La pelota cambia de color.",
-            "efecto": "boingShine",
-            "animacion": "rebota"
-          },
-          "errorOtro": {
-            "voz": "zeus",
-            "texto": "Ese objeto no ha cambiado, sigue exactamente igual. Busca cuál tiene un color o tamaño diferente. ¡Inténtalo otra vez!",
-            "efecto": "boing"
-          },
-          "iOrigen": 0
-        }
-      ],
-      "cierre": [
-        {
-          "voz": "zoe",
-          "texto": "¡Excelente! Observaste y descubriste todos los cambios."
-        }
-      ],
-      "cierreEscena": "vitrina",
-      "insignia": {
-        "img": "img/insignia_detective.svg",
-        "nombre": "Detective de Mirada Veloz"
-      }
+      ]
     }
   ]
 }

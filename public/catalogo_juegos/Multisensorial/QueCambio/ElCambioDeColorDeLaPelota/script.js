@@ -1,704 +1,801 @@
-/* ¿Qué cambió? — estudio fotográfico (3-4) y detective (5-6) */
-(function () {
-    "use strict";
+/**
+ * El Cambio de Color de la Pelota — Multisensorial, ¿Qué cambió?: «El pintor travieso».
+ *
+ * Cada ronda: OBSERVA (la «foto» con objetos de colores y una barra de tiempo) → SE CUBRE (flash de cámara, apagón o cortina de pintura: el pintor
+ * travieso cambia el color de 1-2 objetos y aparecen los botes de pintura) → PINTA (el niño lleva el bote del color que tenía el objeto que cambió;
+ * si no era, la pintura resbala sin castigo). 4 rondas sorteadas en cada partida por ReglasPintor.
+ *
+ * Aquí no se dibuja (EscenaPintor, escena.js) ni se decide (ReglasPintor): se enlazan voces, Zoe y Zeus 3D, el flujo, los carteles y el cierre.
+ * Pruebas por URL: ?obras=a,b,c&cambian=x&escenario=0|1|2&oculta=flash|apagon|pintura&disp=fila|arco|zigzag&trueque=1&semilla=7&n=1..4&final=1&sindemo=1&edad=3|5
+ * y window.__pintor.
+ */"use strict";
 
-    const L = window.QueCambioLogica;
-    let introConfig = null;
-    let gameConfig = null;
-    let cerrado = false;
-    let introTimers = [];
-    let audioFondo = null;
-    let nivelElegido = null;
-    let indiceReto = 0;
-    let reto = null;
-    let ctx = null;
-    let juegoTerminado = false;
-    let fase = "";
-    let rondaGen = 0;
-    let tokenDialogo = 0;
-    let demoActiva = false;
-    let entradaActiva = false;
-    let imagenesPromise = Promise.resolve();
-    const pista = { timer: null, gen: 0 };
+var cfg = null;
+var introCfg = null;
+var turno = 0;
+var jugando = false;
+var vozEnCurso = null, vozBaja = false, cola = Promise.resolve(), enCola = 0;
+var audioFondo = null;
+var audioListo = false;
+var volumenIniciado = false;
+var escenaLista = null;
+var finalizando = false;
+var fase = "nada";           // nada | presentacion | demo | memoria | ocultar | pintar | rondaLista | final
+var partida = null, rondaI = 0, ronda = null, nivel = null, escenarioFijo = 0;
+var encontrados = 0;
+var esperarRonda = null;
+var preguntaActual = null;
+var ultimoError = 0, ultimoDelata = 0, aciertosDichos = 0, erroresRonda = 0, halladosRonda = [];
 
-    function readText(ruta) {
-        const x = new XMLHttpRequest();
-        x.open("GET", ruta, false);
-        x.send(null);
-        return x.responseText;
-    }
-    function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-    function $id(id) { return document.getElementById(id); }
-    function textos() { return (gameConfig && gameConfig.textos) || {}; }
-    function acc() { return (gameConfig && gameConfig.accesibilidad) || {}; }
-    function vivo(gen) { return gen === rondaGen && !juegoTerminado; }
-    function esLab() { return !!nivelElegido && String(nivelElegido.id) === "5"; }
-    function elemento(id) { return (gameConfig.elementos || {})[id] || { img: "", nombre: id }; }
-    function imgDe(id, aspecto) {
-        const e = elemento(id);
-        if (aspecto && e.variantes && e.variantes[aspecto]) return e.variantes[aspecto];
-        return e.img;
-    }
-    function linea(l) {
-        if (!l) return null;
-        return typeof l === "string" ? { voz: "zoe", texto: l } : l;
-    }
-    function efecto(nombre) {
-        if (window.QueCambioSfx) QueCambioSfx.sonar(nombre);
-    }
-    function avatarDe(voz, hablando) {
-        const base = voz === "zeus" ? "zeus" : "zoe";
-        return "../../../images/" + base + (hablando ? "_hablando" : "_normal") + ".gif";
-    }
-    function pintarDialogo(voz, texto, estado) {
-        const d = $id("dialogo");
-        d.dataset.voz = voz === "zeus" ? "zeus" : "zoe";
-        d.classList.toggle("es-acierto", estado === "acierto");
-        $id("dialogo-avatar").src = avatarDe(voz, true);
-        $id("enunciado").textContent = texto || "";
-    }
-    function decir(l, opts) {
-        opts = opts || {};
-        l = linea(l);
-        if (!l || !l.texto) return Promise.resolve();
-        const token = ++tokenDialogo;
-        const voz = l.voz === "zeus" ? "zeus" : "zoe";
-        pintarDialogo(voz, l.texto, opts.estado);
-        let p;
-        try { p = TextoVoz.hablar(l.texto, voz); } catch (e) { p = null; }
-        return Promise.race([
-            Promise.all([Promise.resolve(p).catch(function () {}), sleep(opts.minMs || 800)]),
-            sleep(16000)
-        ]).then(function () {
-            if (token === tokenDialogo) $id("dialogo-avatar").src = avatarDe(voz, false);
-        });
-    }
-    function reproducirAudio(ruta, volumen, loop) {
-        if (!ruta) return null;
-        const audio = new Audio(ruta);
-        audio.loop = !!loop;
-        audio.volume = typeof volumen === "number" ? volumen : 0.2;
-        const p = audio.play();
-        if (p && p.catch) p.catch(function () {});
-        if (loop) audioFondo = audio;
-        return audio;
-    }
-    function asegurarAudioFondo() {
-        if (audioFondo) {
-            const p = audioFondo.play();
-            if (p && p.catch) p.catch(function () {});
-            return audioFondo;
-        }
-        const v = (window.TextoVoz && TextoVoz.VOLUMEN_FONDO != null) ? TextoVoz.VOLUMEN_FONDO : volumenFondoPct() / 100;
-        return reproducirAudio(gameConfig.audios && gameConfig.audios.fondo, v, true);
-    }
-    function aplicarLetterSpacing() {
-        const n = Number(acc().letterSpacing);
-        document.documentElement.style.setProperty("--mc-letter-spacing", (isFinite(n) && n >= 0 ? n : 2) + "px");
-    }
-    function volumenFondoPct() {
-        const n = Number(acc().volumenFondo);
-        return isFinite(n) ? Math.max(0, Math.min(100, n)) : 20;
-    }
-    function aplicarVolumenCalibrado(pct) {
-        const n = Math.max(0, Math.min(100, Number(pct) || 0));
-        if (!gameConfig.accesibilidad) gameConfig.accesibilidad = {};
-        gameConfig.accesibilidad.volumenFondo = n;
-        const vol = n / 100;
-        if (typeof TextoVoz !== "undefined" && typeof TextoVoz.definirVolumenFondo === "function") {
-            TextoVoz.definirVolumenFondo(vol);
-        } else if (audioFondo) {
-            audioFondo.volume = vol;
-        }
-        const icono = document.querySelector("#btn-menu-vol i");
-        if (icono) {
-            icono.className = n <= 0
-                ? "fa-solid fa-volume-xmark"
-                : (n < 40 ? "fa-solid fa-volume-low" : "fa-solid fa-volume-high");
-        }
-    }
-    function setMenuVol(abierto) {
-        const panel = $id("menu-vol-panel");
-        const btn = $id("btn-menu-vol");
-        if (!panel || !btn) return;
-        panel.hidden = !abierto;
-        btn.setAttribute("aria-expanded", abierto ? "true" : "false");
-    }
-    function pintarMenuVol() {
-        const pct = volumenFondoPct();
-        const slider = $id("rango-volumen");
-        const val = $id("vol-val");
-        if (slider) slider.value = String(pct);
-        if (val) val.textContent = String(pct);
-        aplicarVolumenCalibrado(pct);
-    }
-    function enlazarMenuVol() {
-        const btn = $id("btn-menu-vol");
-        const cerrar = $id("btn-cerrar-vol");
-        const slider = $id("rango-volumen");
-        if (btn) {
-            btn.addEventListener("click", function (ev) {
-                ev.stopPropagation();
-                const panel = $id("menu-vol-panel");
-                setMenuVol(panel && panel.hidden);
-            });
-        }
-        if (cerrar) cerrar.addEventListener("click", function () { setMenuVol(false); });
-        if (slider) {
-            slider.addEventListener("input", function () {
-                const n = Number(slider.value);
-                const val = $id("vol-val");
-                if (val) val.textContent = String(n);
-                aplicarVolumenCalibrado(n);
-            });
-        }
-        document.addEventListener("pointerdown", function (ev) {
-            const menu = $id("menu-vol");
-            if (!menu || menu.contains(ev.target)) return;
-            setMenuVol(false);
-        });
-        pintarMenuVol();
-    }
-    function frasesFijasTts() {
-        const t = textos();
-        return [t.eligeNivel, t.demostracion, t.demostracionEstudio, t.demostracionDetective, t.demostracionAcierto, t.demostracionFin].filter(Boolean);
-    }
+function leer(ruta) {
+    var x = new XMLHttpRequest();
+    x.open("GET", ruta, false);
+    x.send(null);
+    return x.status >= 200 && x.status < 300 ? x.responseText : "";
+}
+function pausa(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function E() { return window.EscenaPintor && window.EscenaPintor.listo && window.EscenaPintor.listo() ? window.EscenaPintor : null; }
+function txt() { return cfg.textos || {}; }
+function acc() { return cfg.accesibilidad || {}; }
+function ajustes() { return cfg.juego || {}; }
+function sigue(tk) { return tk === turno; }
+function $(id) { return document.getElementById(id); }
+function snd() { return window.SonidosPintor || null; }
+function elegirUno(a) { return a[Math.floor(Math.random() * a.length)]; }
+function opcionesUrl() { try { return window.ReglasPintor.leerOpciones(location.search); } catch (e) { return {}; } }
 
-    function nivelDeSesion() {
-        if (!window.PedniaEdad || PedniaEdad.esPreviewCatalogo()) return null;
-        const edad = PedniaEdad.edadSesion();
-        return edad != null ? PedniaEdad.resolverNivel(gameConfig.niveles || [], edad) : null;
+// ------------------------------------------------------------------ música
+
+function volMusica() { var n = Number(acc().volumenFondo); return isFinite(n) ? Math.max(0, Math.min(100, n)) / 100 : 0.2; }
+function musica(on) {
+    if (!audioFondo) {
+        var ruta = cfg.audios && cfg.audios.fondo;
+        if (!ruta) return;
+        audioFondo = new Audio(ruta);
+        audioFondo.loop = true;
+        audioFondo.volume = volMusica();
     }
-    function conversacionInicial() {
-        const nivel = nivelDeSesion();
-        return (nivel && nivel.bienvenida) || textos().conversacion || [];
+    if (!on) { audioFondo.pause(); return; }
+    var p = audioFondo.play();
+    if (p && p.catch) p.catch(function () { /* sin gesto todavía */ });
+}
+
+// ------------------------------------------------------------------ Zoe y Zeus sobre el mundo (solo presentación y final)
+
+var MUNDO_W = 1600, MUNDO_H = 900;
+var ALTO_PJ = 330, ANCHO_PJ = 204, SUELO_PJ = 884;
+var LUGAR = { fuera: { zoe: -170, zeus: 1770 }, presenta: { zoe: 180, zeus: 1420 }, final: { zoe: 1130, zeus: 1380 } };
+var MIRA = { izq: 0.4, der: -0.4 };
+var PJ = { zoe: { x: LUGAR.fuera.zoe, mira: MIRA.izq }, zeus: { x: LUGAR.fuera.zeus, mira: MIRA.der } };
+var quienHabla = "zoe";
+
+function colocarEnMundo() {
+    var e = E();
+    if (e) {
+        var a = e.aPantalla(0, 0), b = e.aPantalla(MUNDO_W, MUNDO_H);
+        var k = (b.x - a.x) / MUNDO_W;
+        colocarPersonajes(e, a, k);
     }
-    function cancelarIntroPendiente() {
-        introTimers.forEach(function (id) { clearTimeout(id); clearInterval(id); });
-        introTimers = [];
+    requestAnimationFrame(colocarEnMundo);
+}
+
+function pj3d(quien) {
+    var g = window.PjPintor && window.PjPintor[quien];
+    return g && g.listo && g.listo() ? g : null;
+}
+
+function colocarPersonajes(e, a, k) {
+    ["zoe", "zeus"].forEach(function (n) {
+        var el = $("pj-" + n), p = PJ[n];
+        if (!el) return;
+        var izq = Math.round(a.x + (p.x - ANCHO_PJ / 2) * k), arr = Math.round(a.y + (SUELO_PJ - ALTO_PJ) * k);
+        var w = Math.round(ANCHO_PJ * k) + "px", h = Math.round(ALTO_PJ * k) + "px";
+        if (el.style.width !== w || el.style.height !== h) { el.style.width = w; el.style.height = h; }
+        var tr = "translate(" + izq + "px," + arr + "px)";
+        if (el.style.transform !== tr) el.style.transform = tr;
+        var vis = p.x > -90 && p.x < MUNDO_W + 90 ? "visible" : "hidden";
+        if (el.style.visibility !== vis) el.style.visibility = vis;
+    });
+}
+
+/** Camina en el mundo hasta x (con respaldo por tiempo si la pestaña va lenta) y termina mirando a `mira`. */
+function caminarA(quien, x, ms, mira) {
+    var p = PJ[quien], x0 = p.x, dur = ms || 1600;
+    if (mira != null) p.mira = mira;
+    if (Math.abs(x - x0) < 2) { p.x = x; if (pj3d(quien)) pj3d(quien).mirar(p.mira); return Promise.resolve(); }
+    var g = window.PjPintor && window.PjPintor[quien];
+    if (g) { g.mirar(x > x0 ? 1 : -1); g.caminar(true, Math.abs(x - x0) / (dur / 1000)); }
+    var t0 = performance.now();
+    return new Promise(function (resolve) {
+        var hecho = false;
+        var fin = function () {
+            if (hecho) return;
+            hecho = true;
+            p.x = x;
+            var gg = window.PjPintor && window.PjPintor[quien];
+            if (gg) { gg.caminar(false); gg.mirar(p.mira); }
+            resolve();
+        };
+        (function paso() {
+            if (hecho) return;
+            var t = Math.min(1, (performance.now() - t0) / dur);
+            p.x = x0 + (x - x0) * t;
+            if (t >= 1) fin(); else requestAnimationFrame(paso);
+        })();
+        setTimeout(fin, dur + 600);
+    });
+}
+function irA(lugar, ms) {
+    var L = LUGAR[lugar];
+    return Promise.all([caminarA("zoe", L.zoe, ms, MIRA.izq), caminarA("zeus", L.zeus, ms, MIRA.der)]);
+}
+function salirPjs(tk) {
+    if (PJ.zoe.x < -90 && PJ.zeus.x > MUNDO_W + 90) return Promise.resolve();
+    gestoPj("zoe", "saluda"); gestoPj("zeus", "saluda");
+    return pausa(500).then(function () { return sigue(tk) ? irA("fuera", 1500) : null; });
+}
+function gestoPj(quien, nombre) { var g = pj3d(quien); if (g) g.gesto(nombre); }
+// Presentador único de la partida (como Encuentra la pareja): Zeus abajo a la derecha, 3D, con reacciones.
+var presentador = null, presTimer = null, presFin = false;
+function ubicarPres() {
+    if (!presentador) return;
+    var w = window.innerWidth, h = window.innerHeight;
+    var alto = Math.max(110, Math.min(150, Math.round(h * 0.19)));
+    presentador.alto = alto;
+    presentador.visible(w >= 900 && !presFin && presVisible);
+    presentador.ubicar(w - 190, h - 14 - alto / 2);
+}
+var presVisible = false;
+function montarPres() {
+    if (presentador) return Promise.resolve();
+    return new Promise(function (res) {
+        var listo = function () {
+            if (!window.AsociaPj3D || presentador) return res();
+            presentador = window.AsociaPj3D.crear("nino", { alto: 140, clip: "Quieto", giro: 0.35 });
+            ubicarPres(); res();
+        };
+        if (window.AsociaPj3D) listo();
+        else { window.addEventListener("asocia-pj3d-listo", listo, { once: true }); setTimeout(res, 4000); }
+    });
+}
+function mostrarPres(si) { presVisible = !!si; ubicarPres(); }
+function reaccion(clip, ms) {
+    if (!presentador) return;
+    presentador.clip(clip);
+    if (presTimer) clearTimeout(presTimer);
+    presTimer = setTimeout(function () { if (presentador) presentador.clip("Quieto"); }, ms || 1800);
+}
+window.addEventListener("resize", ubicarPres);
+function celebrarPjs() { gestoPj("zoe", "celebra"); gestoPj("zeus", "celebra"); }
+
+// ------------------------------------------------------------------ voces
+
+function plano(t) { return window.TextoVoz && TextoVoz.textoPlano ? TextoVoz.textoPlano(t) : t; }
+
+/** Globo del diálogo (familia Aroma Dulce): arriba a la izquierda; Zoe rosa, Zeus amarillo, verde en aciertos. */
+function avatarDe(voz, hablando) { return "../../../images/" + voz + (hablando ? "_hablando.gif" : "_normal.gif"); }
+function globo(texto, quien, estado) {
+    var d = $("dialogo"), av = $("dialogo-avatar"), en = $("enunciado");
+    if (!d || !en) return;
+    if (!texto) { en.textContent = ""; if (av) av.src = avatarDe(d.dataset.voz === "zeus" ? "zeus" : "zoe", false); return; }
+    quienHabla = quien === "zeus" ? "zeus" : "zoe";
+    d.dataset.voz = quienHabla;
+    d.classList.remove("es-acierto");
+    if (estado) d.classList.add("es-" + estado);
+    if (av) { av.src = avatarDe(quienHabla, true); av.alt = quienHabla === "zeus" ? "Zeus" : "Zoe"; }
+    en.textContent = plano(texto);
+    d.classList.remove("pop"); void d.offsetWidth; d.classList.add("pop");
+}
+function globoCalla(texto, quien) {
+    var d = $("dialogo"), av = $("dialogo-avatar");
+    if (av && d) av.src = avatarDe(d.dataset.voz === "zeus" ? "zeus" : "zoe", false);
+    setTimeout(function () { if ($("enunciado") && $("enunciado").textContent === plano(texto)) globo(""); }, 1400);
+}
+
+function hablar(texto, quien, baja, estado) {
+    quien = quien === "zeus" ? "zeus" : "zoe";
+    if (!texto) return Promise.resolve();
+    globo(texto, quien, estado);
+    var limpiar = function () {
+        var g = pj3d(quien);
+        if (g) g.hablar(false);
+        if (snd()) snd().agachar(false);
+        globoCalla(texto, quien);
+    };
+    if (cfg.mostrarFeedBack === false || !window.TextoVoz || !TextoVoz.hablar) { setTimeout(limpiar, 2400); return pausa(Math.min(3200, 700 + plano(texto).length * 45)); }
+    var g = pj3d(quien);
+    if (g) g.hablar(true);
+    if (snd()) snd().agachar(true);
+    var p = Promise.resolve(TextoVoz.hablar(texto, quien)).then(limpiar, limpiar);
+    vozEnCurso = p; vozBaja = !!baja;
+    p.then(function () { if (vozEnCurso === p) { vozEnCurso = null; vozBaja = false; } });
+    return p;
+}
+/** Espera a que termine la voz en curso (y la cola), con tope; no bloquea el juego, solo el flujo que la espera. */
+function esperarVoz(ms) {
+    var p = vozEnCurso ? vozEnCurso : Promise.resolve();
+    return Promise.race([Promise.all([p, cola]), pausa(ms || 9000)]);
+}
+/**
+ * Habla cuando termine la voz anterior: las frases no se pisan jamas (cola, con tope de 9 s por frase).
+ * `baja` marca las frases de poca prioridad (pregunta/error de Zeus, ayudas): solo estas pueden cortarse.
+ */
+function decir(texto, quien, tope, baja, estado) {
+    var tk = turno;
+    enCola++;
+    var p = cola.then(function () { return vozEnCurso ? Promise.race([vozEnCurso, pausa(9000)]) : null; }).then(function () {
+        enCola--;
+        if (!sigue(tk)) return;
+        return Promise.race([hablar(texto, quien, baja, estado), pausa(9000)]);
+    });
+    cola = p.then(function () {}, function () {});
+    return Promise.race([p, pausa(tope || 9000)]);
+}
+/** Respuesta al toque: corta SOLO una frase de baja prioridad; si la actual es importante, espera a que acabe. */
+function decirYa(texto, quien, baja, estado) {
+    if (vozEnCurso && vozBaja) callarBaja();
+    return decir(texto, quien, 9000, baja, estado);
+}
+function callarBaja() {
+    cola = Promise.resolve(); vozEnCurso = null; vozBaja = false;
+    if (window.TextoVoz) { if (TextoVoz.vaciar) TextoVoz.vaciar(); if (TextoVoz.detener) TextoVoz.detener(); }
+    if (snd()) snd().agachar(false);
+}
+/** Habla solo si nadie esta hablando (las frases de la partida no se pisan ni se acumulan). */
+function decirLibre(texto, quien, baja) { if (vozEnCurso || enCola > 0) return Promise.resolve(); return hablar(texto, quien, baja); }
+/** Solo al salir, omitir o apagar las voces. */
+function callar() {
+    cola = Promise.resolve(); enCola = 0; vozBaja = false;
+    vozEnCurso = null;
+    if (window.TextoVoz) { if (TextoVoz.vaciar) TextoVoz.vaciar(); if (TextoVoz.detener) TextoVoz.detener(); }
+    if (snd()) snd().agachar(false);
+}
+
+// ------------------------------------------------------------------ intro 3D y edad
+
+function dialogoIntro() {
+    if (!window.INTRO_CONFIG) return;
+    if (!window.INTRO_CONFIG.dialogo) window.INTRO_CONFIG.dialogo = {};
+    var pjs = window.INTRO_CONFIG.personajes || [], cols = window.INTRO_CONFIG.dialogo.colores || {};
+    window.INTRO_CONFIG.dialogo.lineas = (txt().conversacion || []).map(function (l) {
+        var i = Number(l.personaje), def = pjs[isFinite(i) ? i : 0] || {};
+        var id = def.id || (i === 1 ? "zoe" : "zeus");
+        return { personaje: id, nombre: id === "zoe" ? "Zoe" : "Zeus", color: cols[id] || (id === "zoe" ? "#8ec5ff" : "#f0c14d"), texto: plano(l.texto) };
+    });
+}
+
+function cerrarIntro3d() {
+    document.body.classList.remove("intro3d-activa");
+    var root = $("intro3d-root");
+    if (!root) return;
+    root.hidden = true;
+    if (window.__introPhaser) { try { window.__introPhaser.destroy(true); } catch (e) { /* nada */ } window.__introPhaser = null; }
+    if (typeof window.__intro3dDispose === "function") window.__intro3dDispose();
+}
+
+var introHecha = false;
+function trasIntro() {
+    if (introHecha) return;
+    introHecha = true;
+    if (window.TextoVoz && TextoVoz.detener) TextoVoz.detener();
+    cerrarIntro3d();
+    if (E()) E().reacomodar();
+    if (window.PedniaEdad) PedniaEdad.iniciarNivel({ niveles: cfg.niveles || [], elegirManual: elegirEdad, onElegido: function (n) { arrancar(n); } });
+    else arrancar();
+}
+
+function elegirEdad() {
+    var html = "";
+    (cfg.niveles || []).forEach(function (n) {
+        html += '<div class="col-12 text-center mb-2"><button type="button" class="btn btn-success btn-eleccion" onclick="confirmarEdad(\'' + n.id + '\')"><strong>' + n.edad + "</strong><br><small>" + n.titulo + "</small></button></div>";
+    });
+    var t = txt().eligeNivel || "Elige tu edad";
+    if (window.TextoVoz) TextoVoz.hablar(t, "zoe");
+    if (window.Swal) Swal.fire({ title: t, html: '<hr><div class="row justify-content-center">' + html + "</div><hr>", showConfirmButton: false, allowOutsideClick: false, allowEscapeKey: false, heightAuto: false, scrollbarPadding: false, width: 420 });
+    else arrancar();
+}
+window.confirmarEdad = function (id) { if (window.Swal) Swal.close(); arrancar((cfg.niveles || []).filter(function (n) { return String(n.id) === String(id); })[0]); };
+
+function empecemos() {
+    var pantalla = $("pantalla-inicio");
+    if (!pantalla || pantalla.hidden) return;
+    if (window.TextoVoz && TextoVoz.desbloquear) TextoVoz.desbloquear();
+    if (snd()) snd().desbloquear();
+    audioListo = true;
+    musica(true);
+    if (!volumenIniciado && window.VolumenPolimotor && VolumenPolimotor.iniciar) {
+        volumenIniciado = true;
+        VolumenPolimotor.iniciar({ sonidos: window.SonidosPintor, fondoPorDefecto: acc().volumenFondo || 20, efectosPorDefecto: 85 });
     }
-    function sincronizarDialogoIntro3d() {
-        if (introConfig) introConfig.conversacion = conversacionInicial();
-        if (!window.INTRO_CONFIG) return;
-        if (!window.INTRO_CONFIG.dialogo) window.INTRO_CONFIG.dialogo = {};
-        const conversacion = conversacionInicial();
-        const personajesCfg = window.INTRO_CONFIG.personajes || [];
-        const colores = (window.INTRO_CONFIG.dialogo.colores) || {};
-        window.INTRO_CONFIG.dialogo.lineas = conversacion.map(function (l) {
-            const indice = Number(l.personaje);
-            const def = personajesCfg[isFinite(indice) ? indice : 0] || personajesCfg[0] || {};
-            const id = def.id || (indice === 1 ? "zoe" : "zeus");
-            const nombre = (introConfig && introConfig.personajes && introConfig.personajes[indice] && introConfig.personajes[indice].nombre)
-                || (id === "zoe" ? "Zoe" : "Zeus");
-            return {
-                personaje: id,
-                nombre: nombre,
-                color: colores[id] || (id === "zoe" ? "#8ec5ff" : "#f0c14d"),
-                texto: String(l.texto || "").replace(/\s+/g, " ").trim()
-            };
-        });
-    }
-    function mostrarIntro3d() {
-        const root = $id("intro3d-root");
-        if (root) root.hidden = false;
+    dialogoIntro();
+    if (window.TextoVoz && TextoVoz.precargar) TextoVoz.precargar();
+    pantalla.classList.add("is-out");
+    var root = $("intro3d-root");
+    if (root && acc().mostrarIntro !== false) {
+        root.hidden = false;
         document.body.classList.add("intro3d-activa");
         window.dispatchEvent(new CustomEvent("intro3d-start"));
-    }
-    function destruirIntro3d() {
-        document.body.classList.remove("intro3d-activa");
-        const root = $id("intro3d-root");
-        if (!root) return;
-        root.classList.add("is-closing");
-        setTimeout(function () {
-            root.hidden = true;
-            if (window.__introPhaser) {
-                try { window.__introPhaser.destroy(true); } catch (e) { /* noop */ }
-                window.__introPhaser = null;
-            }
-            if (typeof window.__intro3dDispose === "function") window.__intro3dDispose();
-            root.remove();
-        }, 450);
-    }
-    function omitirIntro3d() {
-        if (cerrado) return;
-        const root = $id("intro3d-root");
-        if (!root || root.hidden) {
-            empezarJuegoTrasIntro();
-            return;
-        }
-        window.dispatchEvent(new CustomEvent("intro3d-omitir"));
-    }
-    function empezarJuegoTrasIntro() {
-        if (cerrado) return;
-        cerrado = true;
-        cancelarIntroPendiente();
-        TextoVoz.detener();
-        asegurarAudioFondo();
-        if (TextoVoz.volumenFondo && TextoVoz.VOLUMEN_FONDO != null) TextoVoz.volumenFondo(TextoVoz.VOLUMEN_FONDO);
-        $("#fondo_blanco").stop(true, true).hide();
-        destruirIntro3d();
-        document.body.classList.remove("esperando-inicio");
-        $("#principal").css("display", "flex").hide().fadeIn(500);
-        PedniaEdad.iniciarNivel({
-            niveles: (gameConfig && gameConfig.niveles) || [],
-            elegirManual: elegirNivel,
-            onElegido: function (nivel) { if (nivel) window.confirmarNivel(nivel.id); }
-        });
-    }
-    function empecemosJuego() {
-        const pantalla = $id("pantalla-inicio");
-        const btn = $id("btn-empecemos");
-        if (!pantalla || pantalla.classList.contains("is-out")) return;
-        if (btn) btn.disabled = true;
-        if (TextoVoz.desbloquear) TextoVoz.desbloquear();
-        asegurarAudioFondo();
-        sincronizarDialogoIntro3d();
-        if (TextoVoz.precargar) TextoVoz.precargar();
-        pantalla.classList.add("is-out");
-        mostrarIntro3d();
-        setTimeout(function () { pantalla.hidden = true; }, 1100);
-    }
-    window.cerrar_anuncio = function () { empezarJuegoTrasIntro(); };
+    } else setTimeout(trasIntro, 400);
+    setTimeout(function () { pantalla.hidden = true; document.body.classList.remove("esperando-inicio"); }, 1250);
+}
 
-    function elegirNivel() {
-        let botones = "";
-        gameConfig.niveles.forEach(function (nivel, i) {
-            botones += '<div class="col-12 text-center mb-2"><button type="button" class="btn btn-' + (i ? "primary" : "success") +
-                '" onclick="confirmarNivel(\'' + nivel.id + '\')"><strong>' + nivel.edad + "</strong><br><small>" +
-                nivel.titulo + "</small></button></div>";
-        });
-        TextoVoz.hablar(textos().eligeNivel || "Elige tu edad", "zoe");
-        Swal.fire({
-            title: textos().eligeNivel || "Elige tu edad",
-            html: '<div class="row justify-content-center">' + botones + "</div>",
-            showConfirmButton: false, allowOutsideClick: false, allowEscapeKey: false, heightAuto: false, width: 420
-        });
-    }
-    function lineasDelNivel(nivel) {
-        const out = [];
-        const sumar = function (l) {
-            l = linea(l);
-            if (l && l.texto) out.push({ texto: l.texto, personaje: l.voz || "zoe" });
-        };
-        (nivel.retos || []).forEach(function (r) {
-            sumar(r.presentacion); sumar(r.pregunta); sumar(r.acierto); sumar(r.errorOtro);
-        });
-        (nivel.cierre || []).forEach(sumar);
-        return out;
-    }
-    function mostrarIntroActiva() {
-        return window.PedniaTutorial ? PedniaTutorial.mostrarIntroActiva(acc()) : !!acc().mostrarIntro;
-    }
-    window.confirmarNivel = function confirmarNivel(id) {
-        nivelElegido = gameConfig.niveles.find(function (n) { return String(n.id) === String(id); });
-        if (window.Swal) Swal.close();
-        if (!nivelElegido) return;
-        rondaGen += 1;
-        const gen = rondaGen;
-        juegoTerminado = false;
-        indiceReto = 0;
-        TextoVoz.detener();
-        if (typeof TextoVoz.encolarFrases === "function") TextoVoz.encolarFrases(lineasDelNivel(nivelElegido));
-        document.body.classList.toggle("estudio", !esLab());
-        document.body.classList.toggle("detective", esLab());
-        limpiar();
-        pintarProgreso(-1);
-        Promise.resolve(imagenesPromise).then(function () {
-            if (!vivo(gen)) return;
-            if (mostrarIntroActiva()) iniciarDemo(gen);
-            else iniciarReto(gen);
-        });
-    };
+function omitirIntro() {
+    if (introHecha) return;
+    var root = $("intro3d-root");
+    if (!root || root.hidden) { trasIntro(); return; }
+    window.dispatchEvent(new CustomEvent("intro3d-omitir"));
+}
 
-    function limpiar() {
-        $id("escena").innerHTML = "";
-        $id("opciones").innerHTML = "";
-        $id("album").hidden = true;
-        $id("album").innerHTML = "";
-        $id("mini").hidden = true;
-        $id("mini").innerHTML = "";
-        $id("marco").classList.remove("con-linterna");
-        $id("linterna").hidden = true;
-        const tr = $id("transicion");
-        tr.hidden = true;
-        tr.className = "transicion";
-    }
-    function pintarProgreso(actual) {
-        const cont = $id("progreso");
-        const total = (nivelElegido.retos || []).length;
-        if (cont.children.length !== total) {
-            cont.innerHTML = "";
-            for (let i = 0; i < total; i++) {
-                const p = document.createElement("span");
-                p.className = "progreso-punto";
-                cont.appendChild(p);
-            }
-        }
-        Array.prototype.forEach.call(cont.children, function (p, i) {
-            p.classList.toggle("hecho", i < actual);
-            p.classList.toggle("actual", i === actual);
-        });
-    }
-    function crearFicha(id, aspecto, clase) {
-        const e = elemento(id);
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = clase || "objeto";
-        b.dataset.id = id;
-        b.setAttribute("aria-label", e.nombre || id);
-        const img = document.createElement("img");
-        img.src = imgDe(id, aspecto);
-        img.alt = "";
-        img.draggable = false;
-        b.appendChild(img);
-        return b;
-    }
-    function crearHueco() {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "objeto hueco";
-        b.setAttribute("aria-label", "Lugar vacío");
-        return b;
-    }
-    function pintarFila(ids, aspecto, clase) {
-        const cont = $id("escena");
-        cont.innerHTML = "";
-        (ids || []).forEach(function (id) {
-            cont.appendChild(id ? crearFicha(id, aspecto && aspecto[id], clase) : crearHueco());
-        });
-    }
-    function pintarOpciones(ids) {
-        const cont = $id("opciones");
-        cont.innerHTML = "";
-        (ids || []).forEach(function (id) { cont.appendChild(crearFicha(id, null, "opcion")); });
-    }
-    function mostrarMini(ids, aspecto) {
-        if (esLab()) return;
-        const mini = $id("mini");
-        mini.hidden = false;
-        mini.innerHTML = "";
-        (ids || []).forEach(function (id) {
-            const img = document.createElement("img");
-            img.src = imgDe(id, aspecto && aspecto[id]);
-            img.alt = elemento(id).nombre || "";
-            mini.appendChild(img);
-        });
-    }
-    function fichaDe(id) {
-        return $id("escena").querySelector('.objeto[data-id="' + id + '"]') ||
-            $id("opciones").querySelector('.opcion[data-id="' + id + '"]');
-    }
+// ------------------------------------------------------------------ menús, accesibilidad y botón de repetir
 
-    async function transicion(r, pintarNuevo, sigue) {
-        const ms = Number(r.ocultamientoMs) > 0 ? Number(r.ocultamientoMs) : 3000;
-        const tipo = r.ocultamiento === "apagon" ? "apagon" : "flash";
-        const capa = $id("transicion");
-        capa.className = "transicion " + tipo;
-        capa.hidden = false;
-        efecto(r.ocultamientoEfecto || (tipo === "apagon" ? "clickShhh" : "flashSnap"));
-        await sleep(tipo === "flash" ? 350 : 500);
-        if (!sigue()) return false;
-        await pintarNuevo();
-        await sleep(Math.max(0, ms - 400));
-        if (!sigue()) return false;
-        capa.hidden = true;
-        capa.className = "transicion";
-        return true;
-    }
+function aplicarAcc() {
+    document.body.classList.toggle("alto-contraste", !!acc().altoContraste);
+    document.body.classList.toggle("sin-progreso", acc().mostrarProgreso === false);
+    var esp = Number(acc().letterSpacing);
+    document.documentElement.style.setProperty("--letter-spacing", (isFinite(esp) ? esp : 1) + "px");
+}
 
-    function puedeJugar() {
-        return entradaActiva && !demoActiva && fase === "jugar" && !juegoTerminado;
-    }
-    function enlazar() {
-        $id("escena").addEventListener("click", function (ev) {
-            const el = ev.target.closest(".objeto");
-            if (!el || !puedeJugar()) return;
-            if (el.classList.contains("hueco")) {
-                if (reto && reto.aceptaHueco && reto.mecanica === "falta") resolver(reto.faltante, el);
-                return;
-            }
-            resolver(el.dataset.id, el);
+function panel(id, abierto) {
+    var p = $(id + "-panel"), b = $("btn-" + id);
+    if (!p || !b) return;
+    p.hidden = !abierto;
+    b.setAttribute("aria-expanded", abierto ? "true" : "false");
+}
+
+function menus() {
+    var on = function (id, fn) { var b = $(id); if (b) b.addEventListener("click", fn); };
+    on("btn-menu-acc", function () { panel("menu-acc", $("menu-acc-panel").hidden); panel("menu-vol", false); });
+    on("btn-cerrar-menu-acc", function () { panel("menu-acc", false); });
+    on("btn-menu-vol", function () { panel("menu-vol", $("menu-vol-panel").hidden); panel("menu-acc", false); });
+    on("btn-cerrar-menu-vol", function () { panel("menu-vol", false); });
+    on("btn-repetir", repetir);
+    var ops = $("menu-acc-ops");
+    if (!ops) return;
+    [
+        { k: "mostrarFeedBack", l: "Voces y mensajes" },
+        { k: "altoContraste", l: "Alto contraste" },
+        { k: "ayudaAutomatica", l: "Ayuda automática" },
+        { k: "mostrarIntro", l: "Mostrar la demostración" }
+    ].forEach(function (op) {
+        var lab = document.createElement("label");
+        lab.className = "panel-op";
+        lab.innerHTML = '<input type="checkbox"> <span>' + op.l + "</span>";
+        var inp = lab.querySelector("input");
+        inp.checked = op.k === "mostrarFeedBack" ? cfg.mostrarFeedBack !== false : !!acc()[op.k];
+        inp.addEventListener("change", function () {
+            if (op.k === "mostrarFeedBack") { cfg.mostrarFeedBack = inp.checked; if (!inp.checked) callar(); }
+            else cfg.accesibilidad[op.k] = inp.checked;
+            if (op.k === "ayudaAutomatica" && E()) E().ayudaAutomatica(inp.checked);
+            aplicarAcc();
         });
-        $id("opciones").addEventListener("click", function (ev) {
-            const el = ev.target.closest(".opcion");
-            if (!el || !puedeJugar()) return;
-            resolver(el.dataset.id, el);
-        });
-        const linterna = $id("linterna");
-        let drag = null;
-        linterna.addEventListener("pointerdown", function (ev) {
-            drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY };
-            try { linterna.setPointerCapture(ev.pointerId); } catch (e) { /* noop */ }
-        });
-        linterna.addEventListener("pointermove", function (ev) {
-            if (!drag || drag.id !== ev.pointerId) return;
-            const marco = $id("marco").getBoundingClientRect();
-            const hazX = ev.clientX;
-            const hazY = ev.clientY - 110;
-            const x = ((hazX - marco.left) / marco.width) * 100;
-            const y = ((hazY - marco.top) / marco.height) * 100;
-            $id("marco").style.setProperty("--lx", x + "%");
-            $id("marco").style.setProperty("--ly", y + "%");
-            linterna.style.left = (ev.clientX - marco.left - 32) + "px";
-            linterna.style.top = (ev.clientY - marco.top - 32) + "px";
-            linterna.style.right = "auto";
-            linterna.style.bottom = "auto";
-        });
-        function soltar(ev) {
-            if (!drag || drag.id !== ev.pointerId) return;
-            drag = null;
-        }
-        linterna.addEventListener("pointerup", soltar);
-        linterna.addEventListener("pointercancel", soltar);
-    }
-
-    function activarLinterna(si) {
-        $id("linterna").hidden = !si;
-        $id("marco").classList.toggle("con-linterna", !!si);
-    }
-
-    function cancelarPista() {
-        clearTimeout(pista.timer);
-        pista.gen += 1;
-        if (window.PedniaTutorial) PedniaTutorial.quitarManos();
-    }
-    function programarPista() {
-        const g = ++pista.gen;
-        pista.timer = setTimeout(function () { if (pista.gen === g) pistaObjetivo(g); }, 9000);
-    }
-    async function pistaObjetivo(g) {
-        if (!window.PedniaTutorial || fase !== "jugar" || !ctx) return;
-        const el = fichaDe(ctx.correcto);
-        if (!el) return;
-        await PedniaTutorial.animarMano({
-            punto: el, holdMs: 420,
-            cancelado: function () { return pista.gen !== g || fase !== "jugar"; }
-        });
-        if (pista.gen === g) programarPista();
-    }
-
-    async function presentar(r, gen, esDemo) {
-        fase = "presentacion";
-        entradaActiva = false;
-        const sigue = function () { return esDemo ? (demoActiva && vivo(gen)) : (vivo(gen) && fase === "presentacion"); };
-        const local = esDemo ? L.preparar(r, Math.random) : ctx;
-        $id("mini").hidden = true;
-        $id("opciones").innerHTML = "";
-        activarLinterna(false);
-        pintarFila(local.mostrar, local.aspecto);
-        const ms = Number(r.observacionMs) > 0 ? Number(r.observacionMs) : 5000;
-        await Promise.all([decir(r.presentacion), sleep(ms)]);
-        if (!sigue()) return false;
-        const ok = await transicion(r, function () {
-            pintarFila(local.desafio, local.aspectoNuevo || local.aspecto);
-            if (r.mecanica === "falta") pintarOpciones(local.opciones);
-        }, sigue);
-        if (!ok || !sigue()) return false;
-        if (!esDemo && !esLab()) mostrarMini(local.mostrar, local.aspecto);
-        if (esLab()) activarLinterna(true);
-        if (r.pregunta) await decir(r.pregunta);
-        return sigue();
-    }
-
-    async function iniciarReto(gen) {
-    if (window.PedniaTutorial && PedniaTutorial.soltarVozDemo) PedniaTutorial.soltarVozDemo();
-        if (!vivo(gen)) return;
-        reto = nivelElegido.retos[indiceReto];
-        if (!reto) { granCierre(gen); return; }
-        ctx = L.preparar(reto, Math.random);
-        pintarProgreso(indiceReto);
-        limpiar();
-        const ok = await presentar(reto, gen, false);
-        if (!ok || !vivo(gen)) return;
-        entradaActiva = true;
-        fase = "jugar";
-        programarPista();
-    }
-
-    async function resolver(id, el) {
-        if (fase !== "jugar") return;
-        const gen = rondaGen;
-        const r = L.evaluar(reto, ctx, id);
-        fase = "animando";
-        cancelarPista();
-        TextoVoz.detener();
-        tokenDialogo += 1;
-        if (r === "correcto") {
-            entradaActiva = false;
-            const anim = (reto.acierto && reto.acierto.animacion) || "rebota";
-            if (reto.acierto && reto.acierto.efecto) efecto(reto.acierto.efecto);
-            const ficha = fichaDe(id) || el;
-            if (reto.mecanica === "falta") {
-                const hueco = $id("escena").querySelector(".hueco");
-                if (hueco) {
-                    const nueva = crearFicha(id, null, "objeto nuevo");
-                    hueco.replaceWith(nueva);
-                }
-            }
-            if (ficha) {
-                if (reto.mecanica === "color" && !esLab()) {
-                    const img = ficha.querySelector("img");
-                    if (img) img.src = imgDe(id, "multi");
-                }
-                ficha.classList.add(anim === "chispas" ? "chispas" : "rebota");
-            }
-            await sleep(700);
-            if (!vivo(gen)) return;
-            if (reto.acierto) await decir(reto.acierto, { estado: "acierto" });
-            if (!vivo(gen)) return;
-            pintarProgreso(indiceReto + 1);
-            indiceReto += 1;
-            iniciarReto(gen);
-            return;
-        }
-        if (el) {
-            el.classList.add("tiembla");
-            setTimeout(function () { el.classList.remove("tiembla"); }, 500);
-        }
-        const err = L.errorPara(reto, id) || reto.errorOtro;
-        if (err && err.efecto) efecto(err.efecto);
-        if (err && err.texto) await decir(err);
-        if (!vivo(gen)) return;
-        fase = "jugar";
-        programarPista();
-    }
-
-    function detenerDemo() {
-        demoActiva = false;
-        if (window.PedniaTutorial) PedniaTutorial.detenerDemo();
-    }
-    function retoDemo() {
-        const d = gameConfig.demo || {};
-        if (!esLab() || !d.detective) return d;
-        return Object.assign({}, d, d.detective);
-    }
-    async function iniciarDemo(gen) {
-        const d = retoDemo();
-        if (!d || !d.faltante || !window.PedniaTutorial) { iniciarReto(gen); return; }
-        demoActiva = true;
-        fase = "";
-        await PedniaTutorial.activarDemo();
-        limpiar();
-        const ok = await presentar(d, gen, true);
-        if (!ok) { detenerDemo(); return; }
-        const el = fichaDe(d.faltante || (d.cambio && d.cambio.id));
-        if (el) {
-            await PedniaTutorial.animarMano({
-                punto: el, holdMs: 400,
-                cancelado: function () { return !demoActiva; }
-            });
-            efecto("pop");
-            el.classList.add("rebota");
-        }
-        const t = textos();
-        if (t.demostracionAcierto) await decir({ voz: "zoe", texto: t.demostracionAcierto }, { estado: "acierto", minMs: 800 });
-        if (!demoActiva) return;
-        await decir({ voz: "zoe", texto: t.demostracionFin }, { minMs: 1000 });
-        detenerDemo();
-        if (!vivo(gen)) return;
-        limpiar();
-        indiceReto = 0;
-        iniciarReto(gen);
-    }
-
-    function fotoDe(id, aspecto) {
-        const fig = document.createElement("div");
-        fig.className = "foto";
-        const img = document.createElement("img");
-        img.src = imgDe(id, aspecto);
-        img.alt = elemento(id).nombre || "";
-        fig.appendChild(img);
-        return fig;
-    }
-    async function granCierre(gen) {
-        fase = "";
-        juegoTerminado = true;
-        entradaActiva = false;
-        cancelarPista();
-        limpiar();
-        const album = $id("album");
-        album.hidden = false;
-        if (nivelElegido.cierreEscena === "vitrina") {
-            ["pelota", "campana", "estrella"].forEach(function (id) {
-                const aspecto = id === "pelota" ? "roja" : null;
-                album.appendChild(fotoDe(id, aspecto));
-            });
-            activarLinterna(true);
-        } else {
-            album.appendChild(fotoDe("pelota", "multi"));
-            album.appendChild(fotoDe("campana"));
-            album.appendChild(fotoDe("estrella"));
-        }
-        await sleep(600);
-        if (gen !== rondaGen) return;
-        mostrarCierre();
-    }
-    function mostrarCierre() {
-        const cierre = (nivelElegido.cierre && nivelElegido.cierre.length) ? nivelElegido.cierre : [{ voz: "zoe", texto: "¡Excelente!" }];
-        const texto = $id("texto_final");
-        if (texto) texto.textContent = cierre.map(function (l) { return l.texto; }).join(" ");
-        const ins = nivelElegido.insignia;
-        const trofeo = document.querySelector("#victoria img.trofeo");
-        if (ins && trofeo) {
-            trofeo.src = ins.img;
-            trofeo.alt = ins.nombre || "Insignia";
-        }
-        reproducirAudio(gameConfig.audios && gameConfig.audios.cierre, 0.9, false);
-        cierre.reduce(function (p, l) {
-            return p.then(function () {
-                return Promise.resolve(TextoVoz.hablar(l.texto, l.voz === "zeus" ? "zeus" : "zoe")).catch(function () {});
-            });
-        }, Promise.resolve());
-        setTimeout(function () {
-            const caja = $id("final");
-            if (caja) { caja.hidden = false; caja.style.display = "block"; }
-            if (typeof iniciarSecuenciaVictoria === "function") iniciarSecuenciaVictoria();
-        }, 500);
-    }
-
-    function precargar() {
-        const urls = [];
-        Object.keys(gameConfig.elementos || {}).forEach(function (id) {
-            const e = elemento(id);
-            urls.push(e.img);
-            Object.keys(e.variantes || {}).forEach(function (k) { urls.push(e.variantes[k]); });
-        });
-        (gameConfig.niveles || []).forEach(function (n) { if (n.insignia) urls.push(n.insignia.img); });
-        return Promise.all(urls.filter(Boolean).map(function (url) {
-            return new Promise(function (resolve) {
-                const img = new Image();
-                img.onload = img.onerror = function () { resolve(); };
-                img.src = url;
-            });
-        }));
-    }
-
-    $(document).ready(function () {
-        gameConfig = JSON.parse(readText("config.json"));
-        introConfig = JSON.parse(readText("../../../intro.json"));
-        introConfig.conversacion = conversacionInicial();
-        aplicarLetterSpacing();
-        const errores = L.validarConfig(gameConfig);
-        if (errores.length) console.warn("[QueCambio] config:", errores);
-        TextoVoz.iniciar(gameConfig, introConfig, {
-            obtenerAudioFondo: function () { return audioFondo; },
-            volumenFondo: volumenFondoPct() / 100,
-            frasesExtra: frasesFijasTts()
-        });
-        enlazar();
-        enlazarMenuVol();
-        if (window.PedniaMenuAcc) PedniaMenuAcc.iniciar(gameConfig, aplicarLetterSpacing);
-        imagenesPromise = precargar();
-        sincronizarDialogoIntro3d();
-        $id("btn-empecemos").addEventListener("click", empecemosJuego);
-        const omitir = $id("btn-omitir-intro3d");
-        if (omitir) omitir.addEventListener("click", omitirIntro3d);
-        const cont = $id("btn-continuar-intro3d");
-        if (cont) cont.addEventListener("click", function (ev) { ev.preventDefault(); empezarJuegoTrasIntro(); });
-        window.addEventListener("victory-continue", empezarJuegoTrasIntro);
-        window.addEventListener("message", function (ev) {
-            if (ev.origin !== window.location.origin) return;
-            if (ev.data && ev.data.type === "pednia:perfil") window.__PEDNIA_PERFIL__ = ev.data.perfil;
-        });
+        ops.appendChild(lab);
     });
-})();
+}
+
+/** Cambia de fase; el botón de repetir solo sirve cuando hay una instrucción que repetir. */
+function ponerFase(f) {
+    fase = f;
+    var b = $("btn-repetir");
+    if (!b) return;
+    var activo = f === "pintar";
+    b.classList.toggle("apagado", !activo);
+    b.setAttribute("aria-disabled", activo ? "false" : "true");
+}
+function pulsar(id) { var b = $(id); if (b) { b.classList.remove("pulsa"); void b.offsetWidth; b.classList.add("pulsa"); } }
+function negar(id) { var b = $(id); if (b) { b.classList.remove("niega"); void b.offsetWidth; b.classList.add("niega"); } }
+function bloquear(on) { document.body.classList.toggle("demo-lock", !!on); }
+
+function repetir() {
+    var b = $("btn-repetir");
+    if (!b || b.classList.contains("apagado")) { negar("btn-repetir"); return; }
+    pulsar("btn-repetir");
+    var p = preguntaActual || { texto: txt().pregunta, quien: "zeus" };
+    gestoPj(p.quien, "senala");
+    decirYa(p.texto, p.quien, true);
+}
+
+// ------------------------------------------------------------------ carteles, progreso y botón «¡Comenzar a jugar!»
+
+function mostrarCartel(titulo, sub, ms, clase) {
+    var c = $("cartel");
+    if (!c) return pausa(ms || 2000);
+    $("cartel-titulo").textContent = titulo || "";
+    $("cartel-sub").textContent = sub || "";
+    c.className = "cartel" + (clase ? " " + clase : "");
+    c.hidden = false;
+    c.classList.remove("entra");
+    void c.offsetWidth;
+    c.classList.add("entra");
+    return pausa(ms || 2000).then(function () { c.hidden = true; });
+}
+function ocultarCartel() { var c = $("cartel"); if (c) c.hidden = true; }
+
+function esperarBoton(tk, texto) {
+    return new Promise(function (resolve) {
+        var wrap = $("comenzar-wrap"), btn = $("btn-comenzar");
+        if (!wrap || !btn) { resolve(true); return; }
+        var span = btn.querySelector(".btn-comenzar-texto");
+        if (span) span.textContent = texto;
+        wrap.hidden = false;
+        var listo = false;
+        var cerrar = function (ok) {
+            if (listo) return;
+            listo = true;
+            wrap.hidden = true;
+            btn.removeEventListener("click", alClick);
+            clearInterval(vigia);
+            resolve(ok);
+        };
+        var alClick = function () { if (snd()) snd().ui(); cerrar(sigue(tk)); };
+        btn.addEventListener("click", alClick);
+        var vigia = setInterval(function () { if (!sigue(tk)) cerrar(false); }, 200);
+    });
+}
+
+function pintarProgreso() {
+    var caja = $("progreso");
+    if (!caja) return;
+    var total = partida ? partida.rondas.length : 0;
+    if (!total || !ronda || !ronda.n) { caja.hidden = true; return; }
+    caja.hidden = false;
+    $("progreso-etq").textContent = "RONDA " + ronda.n + " / " + total;
+    var pts = $("progreso-pts");
+    if (pts.children.length !== total) { pts.innerHTML = ""; for (var i = 0; i < total; i++) { var s = document.createElement("span"); s.className = "punto"; pts.appendChild(s); } }
+    Array.prototype.forEach.call(pts.children, function (s, i) { s.classList.toggle("hecho", i < ronda.n - 1); s.classList.toggle("actual", i === ronda.n - 1); });
+}
+
+// ------------------------------------------------------------------ textos con el objeto
+
+function cat(id) { return (cfg.objetos || {})[id]; }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+/** Nombre del color concordando con el objeto: «azul», «roja»… */
+function colorDe(c, id) { var o = (cfg.colores || {})[c], ob = cat(id); return o ? (ob && ob.gen === "f" ? o.f : o.m) : ""; }
+function nombreConArt(id) { var c = cat(id); return c ? (c.art ? c.art + " " : "") + c.nombre : ""; }
+/** «la pelota azul» */
+function nombreColor(id, c) { var n = nombreConArt(id); return n ? n + " " + colorDe(c, id) : ""; }
+/** «la manzana roja, la pelota azul y la flor rosada» */
+function listaObras(r, usar) {
+    var t = r.obras.map(function (id) { return nombreColor(id, (usar || r.antes)[id]); });
+    return t.length > 1 ? t.slice(0, -1).join(", ") + " y " + t[t.length - 1] : t[0] || "";
+}
+function frase(t, id, extra) {
+    var e = extra || {}, s = String(t || "");
+    s = s.replace(/\{Obj\}/g, id ? cap(nombreConArt(id)) : "");
+    Object.keys(e).forEach(function (k) { s = s.replace(new RegExp("\\{" + k + "\\}", "g"), e[k]); });
+    return s;
+}
+
+// ------------------------------------------------------------------ arranque de la partida
+
+function nuevaPartida(nivelId, o) {
+    var op = {}, k;
+    for (k in o) op[k] = o[k];
+    op.escenario = escenarioFijo;
+    return window.ReglasPintor.crearPartida(cfg, op, nivelId);
+}
+
+async function arrancar(nivelObj) {
+    var tk = ++turno;
+    await escenaLista;
+    var e = E();
+    if (!e) { console.warn("[Pintor] la escena no está lista; no se puede arrancar"); return; }
+    if (!sigue(tk)) return;
+    var nv = nivelObj || (cfg.niveles || []).filter(function (n) { return String(n.id) === "5"; })[0] || (cfg.niveles || [])[0] || { id: "5" };
+    nivel = nv;
+    partida = nuevaPartida(String(nv.id), opcionesUrl());
+    e.configurar(String(nv.id));
+    jugando = true;
+    finalizando = false;
+    PJ.zoe.x = LUGAR.fuera.zoe; PJ.zeus.x = LUGAR.fuera.zeus;
+    e.ayudaAutomatica(acc().ayudaAutomatica !== false);
+    var op = opcionesUrl();
+    var directo = op.sindemo || partida.inicio > 0 || op.final;
+    await e.encender();
+    if (!sigue(tk)) return;
+    if (op.final) {
+        e.probar.escena().fotos = partida.rondas.map(function (r) { return { cambios: r.cambios.map(function (c) { return { id: c.id, color: c.de }; }), est: 3 }; });
+        rondaI = partida.rondas.length - 1; ronda = partida.rondas[rondaI]; await escenaFinal(tk); return;
+    }
+    if (!directo) {
+        await presentar(tk);
+        if (!sigue(tk)) return;
+        if (acc().mostrarIntro !== false) { await correrDemo(tk); if (!sigue(tk)) return; }
+        await salirPjs(tk);
+        if (!sigue(tk)) return;
+        e.limpiarRonda();
+        ponerFase("nada");
+        bloquear(false);
+        var ok = await esperarBoton(tk, txt().botonComenzar || "¡Comenzar a jugar!");
+        if (!sigue(tk) || !ok) return;
+    }
+    await jugarRondas(tk, partida.inicio);
+}
+
+/** Cartel con el título sobre el cuarto vacío; Zoe y Zeus llegan caminando y presentan el juego. */
+async function presentar(tk) {
+    var e = E();
+    ponerFase("presentacion");
+    bloquear(true);
+    ronda = null; pintarProgreso();
+    var demo = window.ReglasPintor.rondaDemo(cfg);
+    e.prepararRonda(demo);
+    mostrarCartel(txt().titulo, "", 2600);
+    await Promise.all([caminarA("zoe", LUGAR.presenta.zoe, 1900, MIRA.izq), caminarA("zeus", LUGAR.presenta.zeus, 2100, MIRA.der)]);
+    if (!sigue(tk)) return;
+    gestoPj("zoe", "saluda");
+    await decir(txt().presentacion, "zoe", 9000);
+    if (!sigue(tk)) return;
+    gestoPj("zeus", "senala");
+    await decir(txt().presentaZeus, "zeus", 9000);
+}
+
+// ------------------------------------------------------------------ demo automática
+
+function apiDemo(tk) {
+    var e = E(), dem = window.ReglasPintor.rondaDemo(cfg);
+    return {
+        textos: txt(),
+        cancelado: function () { return !sigue(tk); },
+        preparar: function () { e.prepararRonda(dem); },
+        decir: function (t, q) { return decir(t, q || "zoe", 7000); },
+        mostrarObras: function () { return e.mostrarObras(dem, dem.observacionMs); },
+        ocultar: function () { return e.ocultar(dem.oculta); },
+        tomar: function (c) { return e.demoTomar(c); },
+        pintar: function (id, c) { return e.demoPintar(id, c); },
+        punto: function (id) { return e.puntoDe(id); },
+        plan: function () {
+            var c = dem.cambios[0], cam = c.id;
+            return {
+                cambiado: cam, bote: c.de,
+                sinCambio: dem.obras.filter(function (id) { return id !== cam; })[0],
+                malBote: dem.potes.filter(function (p) { return p !== c.de && p !== c.a; })[0] || dem.potes.filter(function (p) { return p !== c.de; })[0]
+            };
+        },
+        terminar: async function () {
+            e.entrada(false);
+            await e.celebrarRonda(3);
+            await e.despejar();
+            e.limpiarRonda();
+            await esperarVoz(9000);
+        }
+    };
+}
+
+async function correrDemo(tk) {
+    var e = E();
+    ponerFase("demo");
+    bloquear(true);
+    e.entrada(false);
+    var omitida = false;
+    try {
+        omitida = await (window.PedniaOmitirDemo ? PedniaOmitirDemo.correr(window.DemoPintor.correr, apiDemo(tk)) : window.DemoPintor.correr(apiDemo(tk)));
+    } catch (err) {
+        console.warn("[Pintor] demo", err);
+    }
+    if (!sigue(tk)) return;
+    if (!omitida) {
+        await apiDemo(tk).terminar();
+        gestoPj("zoe", "celebra");
+        await decir(txt().demoFin, "zoe", 6000);
+    } else { e.entrada(false); e.limpiarRonda(); await pausa(600); }
+}
+
+// ------------------------------------------------------------------ rondas
+
+async function jugarRondas(tk, desde) {
+    await montarPres();
+    mostrarPres(true); reaccion("Saludar", 2600);
+    for (var i = desde; i < partida.rondas.length; i++) {
+        rondaI = i; ronda = partida.rondas[i];
+        pintarProgreso();
+        var ultima = i === partida.rondas.length - 1;
+        await mostrarCartel(frase(txt().rondaTitulo, null, { n: ronda.n }), frase(txt().rondaSub, null, { o: ronda.obras.length, f: ronda.cambios.length }), 1900);
+        if (!sigue(tk)) return;
+        var ok = await jugarRonda(tk);
+        if (!ok || !sigue(tk)) return;
+        if (!ultima) { await cerrarRonda(tk); if (!sigue(tk)) return; }
+    }
+    await escenaFinal(tk);
+}
+
+/** Una ronda: observa → se cubre → pinta (resuelve true cuando se corrigieron todos los objetos que cambiaron). */
+async function jugarRonda(tk) {
+    var e = E(), r = ronda, T = txt();
+    encontrados = 0; ultimoError = 0; ultimoDelata = 0; erroresRonda = 0; halladosRonda = [];
+    ponerFase("memoria");
+    bloquear(true);
+    e.entrada(false);
+    e.prepararRonda(r);
+    var lista = listaObras(r);
+    var frases = r.n === 1 || !T.memorizaZeus ? [frase(T.memoriza, null, { s: Math.round(r.observacionMs / 1000), lista: lista }), "zoe"] : [frase(elegirUno(T.memorizaZeus), null, { n: r.obras.length, lista: lista }), "zeus"];
+    var voz = decirYa(frases[0], frases[1]);
+    await Promise.all([e.mostrarObras(r, r.observacionMs), Promise.race([voz, pausa(9000)])]);
+    if (!sigue(tk)) return false;
+    ponerFase("ocultar");
+    decirYa(r.oculta === "apagon" ? T.tapaApagon : r.oculta === "pintura" ? T.tapaPintura : T.tapaFlash, "zeus", true);
+    await e.ocultar(r.oculta);
+    if (!sigue(tk)) return false;
+    ponerFase("pintar");
+    bloquear(false);
+    e.entrada(true);
+    var dos = r.cambios.length > 1;
+    preguntaActual = { texto: r.n === 1 ? (dos ? T.preguntaDos : T.pregunta) : (dos ? T.preguntaDos : elegirUno(T.preguntaCorta)), quien: "zoe" };
+    gestoPj("zeus", "duda");
+    decirYa(preguntaActual.texto, "zoe", true);
+    return new Promise(function (res) { esperarRonda = function () { res(sigue(tk)); }; });
+}
+
+/** Sin bote en la mano: una pista suave, sin contar como error. */
+function alSinBote() {
+    if (fase !== "pintar") return;
+    var ahora = Date.now();
+    if (ahora - ultimoDelata > 4500 && !vozEnCurso && !enCola) { ultimoDelata = ahora; hablar(txt().sinBote || "Toma primero un bote de pintura.", "zeus", true); }
+}
+
+/** La pintura resbaló: sin castigo, Zeus explica por qué según lo que pasó. */
+function alError(d) {
+    if (fase !== "pintar" || !ronda || !d) return;
+    erroresRonda++;
+    reaccion("Decir_no", 1500);
+    var T = txt(), l = d.motivo === "otro_color" ? T.errorOtroColor : d.motivo === "ya_tiene" ? T.errorYaTiene : T.errorSinCambio;
+    decirYa(elegirUno(l), "zeus", true);
+}
+
+/** Un objeto recuperó su color: voz, ánimo y, si fueron todos, fin de la ronda. */
+function alAcierto(d) {
+    var e = E(), T = txt();
+    if (!e || !d) return;
+    var x = { color: colorDe(d.de, d.id) };
+    if (fase === "demo") { decir(frase(T.aciertoCorto[0], d.id, x), "zoe", 5000, false, "acierto"); return; }
+    if (fase !== "pintar" || !ronda) return;
+    encontrados++; halladosRonda.push(d.id);
+    var ultimo = d.quedan === 0;
+    if (ultimo) { ponerFase("rondaLista"); e.entrada(false); bloquear(true); }
+    celebrarPjs(); reaccion("Celebrar", 2200);
+    var completo = aciertosDichos++ % 3 === 0;
+    decirYa(frase(completo ? T.acierto : elegirUno(T.aciertoCorto), d.id, x), "zoe", false, "acierto");
+    if (ultimo && esperarRonda) { var r = esperarRonda; esperarRonda = null; setTimeout(r, 700); }
+}
+
+/** Ayuda: el objeto se agita (lo hace la escena); aquí solo la voz, tranquila. */
+function alAyuda(info) {
+    if (fase !== "pintar" || !ronda) return;
+    var l = (info && info.motivo === "errores") ? txt().ayudaPista : txt().ayudaInactividad;
+    if (!vozEnCurso && !enCola && l && l.length) hablar(l[((info && info.n) || 1) % l.length], "zoe", true);
+}
+
+/** Entre rondas: vuelve la luz, cartel «¡RONDA n LISTA!» con voz y el cuarto se despeja. */
+async function cerrarRonda(tk) {
+    var e = E(), T = txt();
+    ponerFase("rondaLista");
+    bloquear(true);
+    e.entrada(false);
+    reaccion("Celebrar", 2000);
+    await esperarVoz(9000);   // termina el «¡Excelente!» del último objeto
+    if (!sigue(tk)) return;
+    var vl = decirYa(frase(T.rondaLista, null, { n: ronda.n }), "zoe", false, "acierto");
+    var cart = mostrarCartel(frase(T.rondaListaTitulo, null, { n: ronda.n }), "", 2600);
+    await Promise.all([e.celebrarRonda(window.ReglasPintor.estrellas(erroresRonda)), cart, vl]);
+    if (!sigue(tk)) return;
+    await e.despejar();
+    e.limpiarRonda();
+    if (!sigue(tk)) return;
+    await pausa(300);
+}
+
+// ------------------------------------------------------------------ final: galería de los atrapados
+
+async function escenaFinal(tk) {
+    if (finalizando) return;
+    finalizando = true;
+    mostrarPres(false);
+    jugando = false;
+    ponerFase("final");
+    var e = E(), T = txt();
+    bloquear(true);
+    document.body.classList.add("en-cinematica");
+    if (e) e.entrada(false);
+    globo("");
+    ocultarProgreso();
+    if (e) await Promise.race([e.galeria(), pausa(5000)]);
+    if (!sigue(tk)) return;
+    mostrarCartel(T.finalTitulo, T.finalSub, 4200, "arriba");
+    await irA("final", 1400);
+    if (!sigue(tk)) return;
+    celebrarPjs();
+    await decir(T.finalZoe, "zoe", 6000);
+    if (!sigue(tk)) return;
+    if (e) e.insignia(nivel ? String(nivel.id) : "5", (nivel && nivel.insignia && nivel.insignia.nombre) || (cfg.insignia && cfg.insignia.nombre));
+    gestoPj("zeus", "senala");
+    await decir(T.finalZeus, "zeus", 6000);
+    if (!sigue(tk)) return;
+    gestoPj("zoe", "final"); gestoPj("zeus", "final");
+    await pausa(1600);
+    if (e) e.pararFuegos();
+    victoria();
+}
+function ocultarProgreso() { var c = $("progreso"); if (c) c.hidden = true; }
+
+function victoria() {
+    var caja = $("final"), texto = $("texto_final");
+    if (texto) texto.textContent = txt().victoria || "¡EXCELENTE!";
+    globo("");
+    ocultarCartel();
+    if (caja) { caja.hidden = false; caja.style.display = "block"; }
+    if (typeof window.iniciarSecuenciaVictoria === "function") window.iniciarSecuenciaVictoria();
+    setTimeout(function () { decir(txt().otraVez, "zoe", 4000); }, 2600);
+}
+
+// ------------------------------------------------------------------ arranque de la página
+
+document.addEventListener("DOMContentLoaded", function () {
+    cfg = JSON.parse(leer("config.json?v=20261219a"));
+    var crudo = leer("../../../intro.json");
+    introCfg = crudo ? JSON.parse(crudo) : { personajes: [] };
+    introCfg.conversacion = txt().conversacion || [];
+    if (!cfg.accesibilidad) cfg.accesibilidad = {};
+    // El escenario se sortea una sola vez por partida (antes de elegir la edad) y se conserva.
+    var previa = window.ReglasPintor.crearPartida(cfg, opcionesUrl(), "5");
+    escenarioFijo = previa.escenario;
+    dialogoIntro();
+    if (window.TextoVoz && TextoVoz.iniciar) TextoVoz.iniciar(cfg, introCfg, { obtenerAudioFondo: function () { return audioFondo; }, volumenFondo: volMusica() });
+    menus();
+    aplicarAcc();
+    ponerFase("nada");
+
+    var Esc = window.EscenaPintor;
+    if (Esc) {
+        Esc.al("error", alError);
+        Esc.al("acierto", alAcierto);
+        Esc.al("ayuda", alAyuda);
+        Esc.al("sinBote", alSinBote);
+        escenaLista = Esc.montar($("escenario"), cfg, { escenario: escenarioFijo, nivel: "5" }).then(function (ok) {
+            if (!ok) console.warn("[Pintor] la escena no se pudo montar");
+            if (ok) Esc.ayudaAutomatica(acc().ayudaAutomatica !== false);
+            return ok;
+        });
+    } else {
+        console.warn("[Pintor] falta escena.js (EscenaPintor)");
+        escenaLista = Promise.resolve(false);
+    }
+    requestAnimationFrame(colocarEnMundo);
+
+    var on = function (id, fn) { var b = $(id); if (b) b.addEventListener("click", fn); };
+    on("btn-empecemos", empecemos);
+    on("btn-omitir-intro3d", omitirIntro);
+    on("btn-continuar-intro3d", function (ev) { ev.preventDefault(); trasIntro(); });
+    window.addEventListener("victory-continue", trasIntro);
+    window.addEventListener("resize", function () { if (E()) E().reacomodar(); });
+    document.addEventListener("touchmove", function (ev) { if (!ev.target.closest(".panel-flotante")) ev.preventDefault(); }, { passive: false });
+    window.addEventListener("pagehide", function () { if (snd()) snd().detenerTodo(); if (window.TextoVoz && TextoVoz.vaciar) TextoVoz.vaciar(); });
+    window.__PEDNIA_PARAR_AUDIO__ = function () { callar(); if (snd()) snd().detenerTodo(); musica(false); };
+    document.addEventListener("visibilitychange", function () {
+        var e = E();
+        if (document.visibilityState !== "visible") { if (e) e.pausar(true); return; }
+        if (e) e.pausar(false);
+        if (!audioListo) return;
+        if (snd()) snd().reanudar();
+        if (window.VolumenPolimotor && VolumenPolimotor.refrescar) VolumenPolimotor.refrescar();
+        musica(true);
+    });
+
+    // pruebas: empezar sin portada ni intro y ver el estado
+    window.__pintor = {
+        estado: function () { var e = E(); return { fase: fase, ronda: ronda && ronda.n, jugando: jugando, encontrados: encontrados, nivel: nivel && nivel.id, escena: e && e.probar ? e.probar.info() : null }; },
+        partida: function () { return partida; },
+        empezar: async function (nivelId) {
+            await escenaLista;
+            if (!E()) return false;
+            finalizando = false;
+            introHecha = true;
+            document.body.classList.remove("esperando-inicio", "demo-lock", "en-cinematica");
+            var pi = $("pantalla-inicio");
+            if (pi) pi.hidden = true;
+            cerrarIntro3d();
+            var nv = (cfg.niveles || []).filter(function (n) { return String(n.id) === String(nivelId || "5"); })[0];
+            arrancar(nv);
+            return true;
+        },
+        final: function () { return escenaFinal(++turno); }
+    };
+});

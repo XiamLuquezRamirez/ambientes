@@ -13,7 +13,7 @@
         { id: 'noche', cielo: ['#b4c3ff', '#7c8be0'], hoja: ['#236b56', '#35906f'], madera: ['#a97a4d', '#8a5f35'], foco: 'rgba(255,255,230,0.32)' }
     ];
 
-    var ANIMALES = ['mono', 'tigre', 'elefante', 'loro'];
+    var ANIMALES = ['elefante', 'leon', 'pajaro', 'rana'];
     var GOLPE = ['tambor', 'pandereta', 'platillos', 'xilofono', 'triangulo'];
     var SOPLO = ['trompeta', 'flauta', 'silbato'];
     var CARTAS = ['tambor', 'pelota', 'perfume', 'helado', 'trompeta'];
@@ -27,9 +27,10 @@
         ['sel_piel', 'piel.svg', 512, 512], ['sel_aros', 'aros.svg', 512, 512],
         ['sel_palillo1', 'palillo1.svg', 384, 384], ['sel_palillo2', 'palillo2.svg', 384, 384],
         ['sel_xilofono', 'xilofono.svg', 384, 384], ['sel_triangulo', 'triangulo.svg', 384, 384],
-        ['sel_flauta', 'flauta.svg', 384, 384], ['sel_trompeta', 'trompeta.svg', 384, 384], ['sel_silbato', 'silbato.svg', 384, 384]
+        ['sel_flauta', 'flauta.svg', 384, 384], ['sel_trompeta', 'trompeta.svg', 384, 384], ['sel_silbato', 'silbato.svg', 384, 384],
+        ['sel_pandereta', 'pandereta.svg', 384, 384], ['sel_platillos', 'platillos.svg', 384, 384]
     ];
-    function cargar(scene) { ARCHIVOS.forEach(function (a) { if (!scene.textures.exists(a[0])) scene.load.svg(a[0], DIS + a[1] + VER, { width: a[2], height: a[3] }); }); }
+    function cargar(scene) { AN_ARCHIVOS.forEach(function (a) { if (!scene.textures.exists(a[0])) scene.load.svg(a[0], DIS + a[1] + VER, { width: a[2], height: a[3] }); }); ARCHIVOS.forEach(function (a) { if (!scene.textures.exists(a[0])) scene.load.svg(a[0], DIS + a[1] + VER, { width: a[2], height: a[3] }); }); }
     /** true si el escenario y el tambor del diseño cargaron; si no, todo el juego usa el arte procedural. */
     function listo(scene) { return ['sel_fondo', 'sel_tambor', 'sel_abierto', 'sel_piel', 'sel_aros'].every(function (k) { return scene.textures.exists(k); }); }
 
@@ -46,7 +47,7 @@
     var TORNILLOS_DIS = [[-140, -228], [140, -215], [-65, -218], [65, -211]];
     var CABEZA = { sel_palillo1: [257, 100], sel_palillo2: [247.5, 91] };   // centro de la bola de cada baqueta
     var ICONO = {
-        tambor: { k: 'sel_tambor', fit: 86 }, xilofono: { k: 'sel_xilofono', fit: 88 }, triangulo: { k: 'sel_triangulo', fit: 80 },
+        tambor: { k: 'sel_tambor', fit: 86 }, pandereta: { k: 'sel_pandereta', fit: 84 }, platillos: { k: 'sel_platillos', fit: 84 }, xilofono: { k: 'sel_xilofono', fit: 88 }, triangulo: { k: 'sel_triangulo', fit: 80 },
         flauta: { k: 'sel_flauta', fit: 108, rot: -45 }, trompeta: { k: 'sel_trompeta', fit: 90 }, silbato: { k: 'sel_silbato', fit: 78 }
     };
 
@@ -230,13 +231,34 @@
 
     /* ── Animales de la banda ─────────────────────────────────── */
 
+
+    /* â”€â”€ Animalitos del proyecto (SVG ya diseÃ±ados, los mismos de los otros juegos de Multisensorial) â”€â”€â”€â”€â”€ */
+
+    var AN_IDS = ['elefante', 'leon', 'pajaro', 'rana'];
+    var AN_ARCHIVOS = AN_IDS.map(function (id) { return ['an_' + id, 'an_' + id + '.svg', 256, 256]; });
+    function animalListo(scene, id) { return scene.textures.exists('an_' + id); }
+    /** Imagen del animalito (o la carita dibujada si el SVG no cargÃ³). `clear()` no hace nada: asÃ­ los juegos lo tratan igual que un Graphics. */
+    function animalImagen(scene, id) {
+        if (!animalListo(scene, id)) { var g = scene.add.graphics(); animal(g, id, false); return g; }
+        var im = scene.add.image(0, -2, 'an_' + id).setDisplaySize(190, 190);
+        im.clear = function () { return im; };
+        return im;
+    }
+    function animalBoca(im) {   // Â«Ã±amÂ»: la imagen se estira y se encoge un par de veces
+        if (im._bocaT) im._bocaT.stop();
+        var sx = im._sx || (im._sx = im.scaleX), sy = im._sy || (im._sy = im.scaleY);
+        im.setScale(sx, sy);
+        im._bocaT = im.scene.tweens.add({ targets: im, scaleX: sx * 1.1, scaleY: sy * 0.9, duration: 110, yoyo: true, repeat: 3, onComplete: function () { im.setScale(sx, sy); } });
+    }
+
     function animal(g, id, boca) {
-        if (id === 'mono') {
+        if (g && g.setTexture) { animalBoca(g); return; }
+        if (id === 'mono' || id === 'leon' || id === 'rana') {
             g.fillStyle(0x8a5a33, 1); g.fillCircle(-46, -4, 18); g.fillCircle(46, -4, 18); g.fillStyle(0xe8c49a, 1); g.fillCircle(-46, -4, 10); g.fillCircle(46, -4, 10);
             g.fillCircle(0, 0, 0); g.fillStyle(0x8a5a33, 1); g.fillCircle(0, 0, 44);
             g.fillStyle(0xe8c49a, 1); g.fillEllipse(0, 6, 62, 52); g.fillCircle(-12, -14, 14); g.fillCircle(12, -14, 14);
             g.fillStyle(0x2b2b2b, 1); g.fillCircle(-12, -14, 4.5); g.fillCircle(12, -14, 4.5); g.fillCircle(-4, 6, 2); g.fillCircle(4, 6, 2);
-        } else if (id === 'tigre') {
+        } else if (id === 'tigre' || id === 'pajaro') {
             g.fillStyle(0xffa94d, 1); g.fillCircle(-32, -34, 14); g.fillCircle(32, -34, 14); g.fillStyle(0xfff0d9, 1); g.fillCircle(-32, -34, 7); g.fillCircle(32, -34, 7);
             g.fillStyle(0xffa94d, 1); g.fillCircle(0, 0, 44);
             g.fillStyle(0x2b2b2b, 1); [[-30, -26], [-36, -14], [30, -26], [36, -14], [0, -40]].forEach(function (p) { g.fillRoundedRect(p[0] - 9, p[1] - 3, 18, 6, 3); });
@@ -255,7 +277,7 @@
             g.fillStyle(0xffa94d, 1); g.fillTriangle(-10, 4, 10, 4, 0, 30); g.fillStyle(0xf08c00, 1); g.fillTriangle(-10, 4, 10, 4, 0, 14);
         }
         g.fillStyle(0xff8fab, 0.5); g.fillCircle(-32, 12, 6); g.fillCircle(32, 12, 6);
-        if (boca && id !== 'loro' && id !== 'elefante') { g.fillStyle(0x7a1f2b, 1); g.fillEllipse(0, 24, 18, 14); }
+        if (boca && id !== 'loro' && id !== 'elefante' && id !== 'pajaro') { g.fillStyle(0x7a1f2b, 1); g.fillEllipse(0, 24, 18, 14); }
     }
 
     /* ── Instrumentos y tarjetas ──────────────────────────────── */
@@ -357,6 +379,6 @@
         cargar: cargar, listo: listo, fondoDis: fondoDis, ubicarFondoDis: ubicarFondoDis, tamborDis: tamborDis, tamborDibujar: tamborDibujar, piezaDis: piezaDis, baquetaDis: baquetaDis,
         geometria: geometria, fondo: fondo, glow: glow, pieza: pieza,
         tambor: tambor, piel: piel, aro: aro, baqueta: baqueta, mano: mano, llave: llave, marca: marca, escaner: escaner,
-        animal: animal, icono: icono, tarjeta: tarjeta, caja: caja, pistaParche: pistaParche, pistaGolpe: pistaGolpe, medalla: medalla
+        animal: animal, animalImagen: animalImagen, animalListo: animalListo, icono: icono, tarjeta: tarjeta, caja: caja, pistaParche: pistaParche, pistaGolpe: pistaGolpe, medalla: medalla
     };
 })(typeof window !== 'undefined' ? window : this);

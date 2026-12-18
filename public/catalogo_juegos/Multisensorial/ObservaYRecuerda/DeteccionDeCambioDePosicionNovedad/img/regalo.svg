@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Regalo">
+  <ellipse cx="120" cy="228" rx="84" ry="8" fill="#000" opacity="0.1"/>
+  <rect x="40" y="104" width="160" height="116" rx="8" fill="#9775fa" stroke="#5f3dc4" stroke-width="6"/>
+  <rect x="30" y="76" width="180" height="40" rx="8" fill="#b197fc" stroke="#5f3dc4" stroke-width="6"/>
+  <rect x="104" y="76" width="32" height="144" fill="#ffd43b" stroke="#c98f00" stroke-width="4"/>
+  <path d="M120 76 C86 70 70 30 98 28 C118 26 120 60 120 76 Z" fill="#ff6b6b" stroke="#a51111" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M120 76 C154 70 170 30 142 28 C122 26 120 60 120 76 Z" fill="#ff6b6b" stroke="#a51111" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="120" cy="78" r="12" fill="#e03131" stroke="#a51111" stroke-width="4"/>
+  <circle cx="68" cy="140" r="6" fill="#d0bfff"/><circle cx="76" cy="176" r="5" fill="#d0bfff"/><circle cx="166" cy="150" r="6" fill="#d0bfff"/><circle cx="160" cy="194" r="5" fill="#d0bfff"/>
+</svg>

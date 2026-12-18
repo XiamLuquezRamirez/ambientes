@@ -26,18 +26,28 @@
         guacharaca_palo: { bb: [134.5, 121, 393, 354] },
         clave1: { bb: [212.5, 34.5, 250, 471] },
         clave2: { bb: [231, 34.5, 269, 471] },
-        piedras: { bb: [128, 193, 364.5, 312.5] }
+        piedras: { bb: [128, 193, 364.5, 312.5] },
+        recipiente_piedras: { bb: [82, 121, 386, 473], boca: [234, 148, 112, 21] }   // boca = centro x, y y semiejes (rx, ry) del montón de piedras
     };
     var D = { PIEZAS: PIEZAS, F: F };
 
     function clave(n) { return 'tl:' + n; }
 
     D.cargar = function (scene) {
+        D.cargarFondo(scene);
         Object.keys(PIEZAS).forEach(function (n) {
             if (scene.textures.exists(clave(n))) return;
             scene.load.svg(clave(n), 'img/diseno/' + n + '.svg', { width: 500 * F, height: 500 * F });
         });
     };
+
+    /** Fondo del diseñador (1280×720). Se rasteriza a 1920×1080: sobra para pantallas grandes sin pesar demasiado. */
+    D.cargarFondo = function (scene) {
+        if (scene.textures.exists('tl:fondo')) return;
+        scene.load.svg('tl:fondo', 'img/diseno/fondo.svg', { width: 1920, height: 1080 });
+    };
+    D.hayFondo = function (scene) { return scene.textures.exists('tl:fondo'); };
+    D.fondoImg = function (scene) { return D.hayFondo(scene) ? scene.textures.get('tl:fondo').getSourceImage() : null; };
 
     D.hay = function (scene, n) { return !!PIEZAS[n] && scene.textures.exists(clave(n)); };
 

@@ -1,12 +1,413 @@
 {
   "nombre": "Detección de Cambio de Posición (novedad)",
+  "accesibilidad": {
+    "altoContraste": false,
+    "mostrarIntro": true,
+    "ayudaAutomatica": true,
+    "mostrarProgreso": true,
+    "letterSpacing": 2,
+    "volumenFondo": 20,
+    "rate": 5
+  },
+  "audios": {
+    "tema": "polimotor",
+    "cierre": "../../../sounds/victory.mp3",
+    "fondo": "../../../sounds/fondo_multisensorial.wav",
+    "efectos": {}
+  },
+  "juego": {
+    "ayudaMs": 11000,
+    "ayudaRepetirMs": 13000,
+    "erroresParaPista": 2,
+    "ayudaFactorGiro": 0.5,
+    "ocultamientos": [
+      "apagon",
+      "cortina",
+      "niebla"
+    ],
+    "ocultamientoMs": {
+      "apagon": 2200,
+      "cortina": 2000,
+      "niebla": 2400
+    },
+    "sentidos": [
+      "horario",
+      "antihorario"
+    ],
+    "lados": [
+      "izq",
+      "der"
+    ],
+    "voces": {
+      "errorMinMs": 6500,
+      "ayudaMinMs": 15000,
+      "aciertoCompletoCada": 3
+    },
+    "salas": [
+      {
+        "id": "clasica",
+        "nombre": "Sala dorada",
+        "tema": "clasica",
+        "pared": [
+          "#7b2f3b",
+          "#52202c"
+        ],
+        "moldura": "#f1dfae",
+        "piso": [
+          "#6a3f20",
+          "#85512b"
+        ],
+        "acento": "#e9b949",
+        "luz": "#fff0c2",
+        "sombra": "#2a1018"
+      },
+      {
+        "id": "ciencias",
+        "nombre": "Sala de cristal",
+        "tema": "ciencias",
+        "pared": [
+          "#25607f",
+          "#16405a"
+        ],
+        "moldura": "#b9e6f2",
+        "piso": [
+          "#3a4a5a",
+          "#4a5d70"
+        ],
+        "acento": "#5cd6e8",
+        "luz": "#e2f8ff",
+        "sombra": "#0b2233"
+      },
+      {
+        "id": "juguetes",
+        "nombre": "Sala de colores",
+        "tema": "juguetes",
+        "pared": [
+          "#f7c65a",
+          "#e6a238"
+        ],
+        "moldura": "#ffffff",
+        "piso": [
+          "#c7773a",
+          "#e0904f"
+        ],
+        "acento": "#ff6b6b",
+        "luz": "#fff6d6",
+        "sombra": "#6b3a10"
+      }
+    ]
+  },
+  "catalogo": {
+    "manzana": {
+      "nombre": "manzana",
+      "art": "la",
+      "img": "img/manzana.svg",
+      "cat": "fruta",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "banano": {
+      "nombre": "banano",
+      "art": "el",
+      "img": "img/banano.svg",
+      "cat": "fruta",
+      "color": "amarillo",
+      "forma": "curva"
+    },
+    "helado": {
+      "nombre": "helado",
+      "art": "el",
+      "img": "img/helado.svg",
+      "cat": "comida",
+      "color": "rosado",
+      "forma": "cono"
+    },
+    "campana": {
+      "nombre": "campana",
+      "art": "la",
+      "img": "img/campana.svg",
+      "cat": "musica",
+      "color": "amarillo",
+      "forma": "cono"
+    },
+    "tambor": {
+      "nombre": "tambor",
+      "art": "el",
+      "img": "img/tambor.svg",
+      "cat": "musica",
+      "color": "naranja",
+      "forma": "cilindro"
+    },
+    "flor": {
+      "nombre": "flor",
+      "art": "la",
+      "img": "img/flor.png",
+      "cat": "naturaleza",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "sol": {
+      "nombre": "sol",
+      "art": "el",
+      "img": "img/sol.svg",
+      "cat": "cielo",
+      "color": "amarillo",
+      "forma": "redonda"
+    },
+    "estrella": {
+      "nombre": "estrella",
+      "art": "la",
+      "img": "img/estrella.svg",
+      "cat": "cielo",
+      "color": "amarillo",
+      "forma": "estrella"
+    },
+    "pelota": {
+      "nombre": "pelota",
+      "art": "la",
+      "img": "img/pelota.svg",
+      "cat": "juguete",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "regalo": {
+      "nombre": "regalo",
+      "art": "el",
+      "img": "img/regalo.svg",
+      "cat": "fiesta",
+      "color": "morado",
+      "forma": "caja"
+    },
+    "lija": {
+      "nombre": "lija",
+      "art": "la",
+      "img": "img/lija.svg",
+      "cat": "material",
+      "color": "marron",
+      "forma": "plana"
+    },
+    "vidrio": {
+      "nombre": "vidrio",
+      "art": "el",
+      "img": "img/vidrio.svg",
+      "cat": "material",
+      "color": "azul",
+      "forma": "plana"
+    },
+    "baul": {
+      "nombre": "baúl",
+      "art": "el",
+      "img": "img/baul.svg",
+      "cat": "tesoro",
+      "color": "marron",
+      "forma": "caja",
+      "ar": 1.43
+    },
+    "corona": {
+      "nombre": "corona",
+      "art": "la",
+      "img": "img/corona.svg",
+      "cat": "tesoro",
+      "color": "amarillo",
+      "forma": "corona"
+    },
+    "libro": {
+      "nombre": "libro",
+      "art": "el",
+      "img": "img/libro.svg",
+      "cat": "escuela",
+      "color": "rojo",
+      "forma": "plana"
+    },
+    "llave": {
+      "nombre": "llave",
+      "art": "la",
+      "img": "img/llave.svg",
+      "cat": "herramienta",
+      "color": "amarillo",
+      "forma": "alargada"
+    },
+    "lupa": {
+      "nombre": "lupa",
+      "art": "la",
+      "img": "img/lupa.svg",
+      "cat": "herramienta",
+      "color": "azul",
+      "forma": "redonda"
+    },
+    "paraguas": {
+      "nombre": "paraguas",
+      "art": "el",
+      "img": "img/paraguas.svg",
+      "cat": "ropa",
+      "color": "rojo",
+      "forma": "cono"
+    },
+    "pez": {
+      "nombre": "pez",
+      "art": "el",
+      "img": "img/pez.png","ar": 1.235,
+      "cat": "animal",
+      "color": "naranja",
+      "forma": "ovalada"
+    },
+    "reloj": {
+      "nombre": "reloj",
+      "art": "el",
+      "img": "img/reloj.svg",
+      "cat": "hogar",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "sombrero": {
+      "nombre": "sombrero",
+      "art": "el",
+      "img": "img/sombrero.svg",
+      "cat": "ropa",
+      "color": "rojo",
+      "forma": "cono"
+    },
+    "taza": {
+      "nombre": "taza",
+      "art": "la",
+      "img": "img/taza.svg",
+      "cat": "hogar",
+      "color": "azul",
+      "forma": "cilindro"
+    },
+    "vela": {
+      "nombre": "vela",
+      "art": "la",
+      "img": "img/vela.svg",
+      "cat": "hogar",
+      "color": "amarillo",
+      "forma": "alargada"
+    },
+    "zapato": {
+      "nombre": "zapato",
+      "art": "el",
+      "img": "img/zapato.svg",
+      "cat": "ropa",
+      "color": "azul",
+      "forma": "ovalada"
+    }
+  },
+  "rondas": [
+    {
+      "id": 1,
+      "puestos": 4,
+      "intercambios": 1,
+      "observacionMs": 6000,
+      "velocidadGiro": 8,
+      "parecidos": false
+    },
+    {
+      "id": 2,
+      "puestos": 5,
+      "intercambios": 1,
+      "observacionMs": 5000,
+      "velocidadGiro": 12,
+      "parecidos": false
+    },
+    {
+      "id": 3,
+      "puestos": 6,
+      "intercambios": 2,
+      "observacionMs": 4500,
+      "velocidadGiro": 17,
+      "parecidos": false
+    },
+    {
+      "id": 4,
+      "puestos": 7,
+      "intercambios": 3,
+      "observacionMs": 4500,
+      "velocidadGiro": 22,
+      "parecidos": true
+    }
+  ],
+  "demo": {
+    "obras": [
+      "manzana",
+      "campana",
+      "pelota"
+    ],
+    "intercambios": [
+      [
+        1,
+        2
+      ]
+    ],
+    "observacionMs": 3200,
+    "oculta": "apagon",
+    "sentido": "horario",
+    "lado": "der",
+    "sala": 0,
+    "velocidadGiro": 10,
+    "fase": 0
+  },
   "textos": {
+    "titulo": "Detección de Cambio de Posición",
     "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Mira cómo se juega! Primero observa los objetos.",
-    "demostracionBaul": "¡Mira cómo se juega! Primero observa los objetos del baúl.",
-    "demostracionMuseo": "¡Mira cómo se juega! Primero observa las obras del museo.",
-    "demostracionAcierto": "¡Así se encuentra el objeto nuevo!",
-    "demostracionFin": "¡Ahora te toca a ti! Observa con mucha atención.",
+    "presentacion": "¡Hola, Guardián! Soy Zoe. ¡Atención especial a las posiciones! Fíjate muy bien en qué puesto del carrusel está cada obra.",
+    "presentaZeus": "Cuando se apaguen las luces, algunas obras se cambiarán de lugar. ¡Descubre cuáles son!",
+    "demoTexto": "¡Mira cómo se juega! Primero observa las obras del museo.",
+    "demoOculta": "Ahora las luces se apagan. ¡Recuerda dónde estaba cada obra!",
+    "demoCambio": "¡Shhh! Mientras no ves, dos obras se cambian de lugar.",
+    "demoRevision": "¡Oh no! Dos obras cambiaron de lugar. Arrastra una a su puesto de antes.",
+    "demoFin": "¡Ahora te toca a ti! Observa con mucha atención.",
+    "botonComenzar": "¡Comenzar a jugar!",
+    "memoriza": "¡Memoriza con atención, Guardián! Tienes {s} segundos para fijarte en qué puesto está cada una de las {n} obras.",
+    "preguntaUno": "¡Oh no, la travesura del museo! Algunas obras cambiaron de lugar. Arrástralas a su puesto de antes.",
+    "preguntaVarias": "¡Oh no, la travesura del museo! {c} obras cambiaron de lugar. Arrastra cada obra al puesto donde estaba antes.",
+    "preguntaCorta": [
+      "¿Cuáles obras cambiaron de lugar?",
+      "¡Mucho ojo! Alguien movió las obras.",
+      "¡Otra travesura! ¿Qué obras están en otro puesto?"
+    ],
+    "acierto": "¡Muy bien! {Obj} había cambiado de lugar.",
+    "aciertoCorto": [
+      "¡Eso es! {Obj} no estaba ahí.",
+      "¡Excelente ojo! {Obj} volvió a su puesto.",
+      "¡Muy bien! Recordaste dónde estaba {obj}."
+    ],
+    "faltan": [
+      "¡Va una! Todavía falta {f}.",
+      "¡Bien! Aún falta {f}."
+    ],
+    "aciertoCompleto": [
+      "¡Fantástico! Recordaste dónde estaba cada objeto.",
+      "¡Qué buena memoria! Todo vuelve a su lugar."
+    ],
+    "errorYaEstabaBien": [
+      "Ese objeto sigue en su lugar correcto desde el principio. Revisa cuáles cambiaron de sitio. ¡Inténtalo otra vez!",
+      "¡Esa obra no se movió! Sigue buscando.",
+      "¡Casi! Esa estaba en su puesto. ¡Tú puedes!"
+    ],
+    "errorOtro": [
+      "¡Ups! Ese no es su puesto. ¡Inténtalo otra vez!",
+      "Mira con calma dónde estaba antes."
+    ],
+    "ayudaCarrusel": [
+      "¡Tú puedes! Piensa dónde estaba cada obra.",
+      "Mira con calma: el carrusel va más despacio."
+    ],
+    "ayudaBrillo": "¡Mira! Los puestos que brillan tienen obras cambiadas.",
+    "rondaTitulo": "¡RONDA {n}!",
+    "rondaListaTitulo": "¡RONDA {n} LISTA!",
+    "rondaLista": "¡Ronda {n} lista! ¡Qué buena memoria tienes!",
+    "rondaSub": "{o} puestos · {i} por descubrir",
+    "progreso": "RONDA {n} / {t}",
+    "errorEscena": "No pudimos abrir el museo en este dispositivo. Toca el botón para volver.",
+    "ayudaAutomaticaOpcion": "Ayuda automática",
+    "faltaUna": "una pareja de obras",
+    "faltanVarias": "{f} parejas de obras",
+    "finalTitulo": "¡LO LOGRASTE!",
+    "finalSub": "Galería de los Recuerdos",
+    "finalZoe": "¡Excelente! Observaste y recordaste con mucha atención.",
+    "finalZeus": "¡Has ganado la insignia de Conservador Máster del Museo!",
+    "victoria": "¡EXCELENTE!",
+    "otraVez": "¿Quieres jugar nuevamente?",
     "conversacion": [
       {
         "personaje": 1,
@@ -18,138 +419,15 @@
       }
     ]
   },
-  "accesibilidad": {
-    "letterSpacing": 2,
-    "volumenFondo": 20,
-    "rate": 5,
-    "mostrarIntro": true,
-    "barraTiempo": true
-  },
-  "audios": {
-    "cierre": "../../../sounds/victory.mp3",
-    "fondo": "../../../sounds/fondo_multisensorial.wav",
-    "efectos": {}
-  },
-  "demo": {
-    "mecanica": "intruso",
-    "mostrar": [
-      "manzana",
-      "campana"
-    ],
-    "intruso": "lija",
-    "conservarOrden": false,
-    "observacionMs": 3500,
-    "ocultamiento": "baul",
-    "ocultamientoMs": 1600,
-    "ocultamientoEfecto": "clackMagic"
-  },
-  "elementos": {
-    "manzana": {
-      "img": "img/manzana.svg",
-      "nombre": "Manzana"
-    },
-    "campana": {
-      "img": "img/campana.svg",
-      "nombre": "Campana"
-    },
-    "flor": {
-      "img": "img/flor.svg",
-      "nombre": "Flor"
-    },
-    "sol": {
-      "img": "img/sol.svg",
-      "nombre": "Sol"
-    },
-    "pelota": {
-      "img": "img/pelota.svg",
-      "nombre": "Pelota"
-    },
-    "helado": {
-      "img": "img/helado.svg",
-      "nombre": "Helado"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija"
-    },
-    "tambor": {
-      "img": "img/tambor.svg",
-      "nombre": "Tambor"
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio"
-    }
-  },
   "niveles": [
     {
       "id": "5",
       "edad": "5-6 años",
-      "titulo": "El museo sensorial de recuerdos",
-      "escena": "museo",
-      "bienvenida": [
-        {
-          "personaje": 1,
-          "texto": "¡Bienvenido al museo de recuerdos!"
-        },
-        {
-          "personaje": 0,
-          "texto": "¡Memoriza cada obra con atención!"
-        }
-      ],
-      "retos": [
-        {
-          "id": "intercambio-museo",
-          "titulo": "Detección de Cambio de Posición",
-          "mecanica": "intercambio",
-          "mostrar": [
-            "manzana",
-            "campana",
-            "flor",
-            "pelota",
-            "helado"
-          ],
-          "intercambiar": [
-            "campana",
-            "pelota"
-          ],
-          "observacionMs": 4000,
-          "ocultamiento": "estrellas",
-          "ocultamientoMs": 2000,
-          "ocultamientoEfecto": "swooshSwitch",
-          "presentacion": {
-            "voz": "zoe",
-            "texto": "¡Atención especial a las posiciones! Fíjate muy bien en qué pedestal está colocado cada objeto."
-          },
-          "pregunta": {
-            "voz": "zeus",
-            "texto": "¡Oh no, la travesura del museo! Dos objetos cambiaron de lugar. Toca los dos objetos que no están en su lugar correcto."
-          },
-          "acierto": {
-            "voz": "zeus",
-            "texto": "¡Fantástico! Recordaste dónde estaba cada objeto.",
-            "efecto": "clickChime",
-            "animacion": "parabolas"
-          },
-          "errorOtro": {
-            "voz": "zoe",
-            "texto": "Ese objeto sigue en su lugar correcto desde el principio. Revisa cuáles dos cambiaron de sitio. ¡Inténtalo otra vez!",
-            "efecto": "boing"
-          },
-          "iOrigen": 2
-        }
-      ],
-      "cierre": [
-        {
-          "voz": "zoe",
-          "texto": "¡Excelente! Observaste y recordaste con mucha atención."
-        }
-      ],
-      "cierreEscena": "museoFiesta",
-      "insignia": {
-        "img": "img/insignia_conservador.svg",
-        "nombre": "Conservador Máster del Museo"
-      }
+      "titulo": "El museo sensorial de recuerdos"
     }
-  ]
+  ],
+  "insignia": {
+    "img": "img/insignia_conservador.svg",
+    "nombre": "Conservador Máster del Museo"
+  }
 }

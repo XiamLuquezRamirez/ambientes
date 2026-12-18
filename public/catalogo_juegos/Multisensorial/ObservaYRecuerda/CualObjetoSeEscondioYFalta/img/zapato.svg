@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Zapato">
+  <ellipse cx="120" cy="222" rx="94" ry="9" fill="#000" opacity="0.1"/>
+  <path d="M30 150 C30 110 60 90 96 74 L96 30 C96 22 104 18 112 20 L150 30 C158 32 162 40 162 48 C162 90 190 110 214 130 C226 140 226 168 210 184 L40 186 C30 184 30 170 30 150 Z" fill="#339af0" stroke="#1864ab" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M26 180 H216 C222 180 224 196 214 204 H34 C22 204 20 184 26 180 Z" fill="#f8f9fa" stroke="#adb5bd" stroke-width="5"/>
+  <path d="M96 76 Q132 92 150 56" fill="none" stroke="#1864ab" stroke-width="5"/>
+  <g stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M104 42 l30 12"/><path d="M104 62 l30 12"/><path d="M110 82 l28 12"/></g>
+  <path d="M40 150 Q80 120 150 140" fill="none" stroke="#a5d8ff" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  <path d="M180 120 Q200 130 210 148" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+</svg>

@@ -1,23 +1,6 @@
 {
   "nombre": "¿Cuál Objeto Es el Intruso Que No Estaba Antes?",
-  "textos": {
-    "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Mira cómo se juega! Primero observa los objetos.",
-    "demostracionBaul": "¡Mira cómo se juega! Primero observa los objetos del baúl.",
-    "demostracionMuseo": "¡Mira cómo se juega! Primero observa las obras del museo.",
-    "demostracionAcierto": "¡Así se encuentra el objeto nuevo!",
-    "demostracionFin": "¡Ahora te toca a ti! Observa con mucha atención.",
-    "conversacion": [
-      {
-        "personaje": 1,
-        "texto": "¡Abre bien tus ojos!"
-      },
-      {
-        "personaje": 0,
-        "texto": "¡Observa y recuerda qué hay!"
-      }
-    ]
-  },
+  "mostrarFeedBack": true,
   "accesibilidad": {
     "letterSpacing": 2,
     "volumenFondo": 20,
@@ -30,63 +13,486 @@
     "fondo": "../../../sounds/fondo_multisensorial.wav",
     "efectos": {}
   },
+  "insignia": {
+    "img": "img/insignia_superobservador.svg",
+    "nombre": "Superobservador Sensorial"
+  },
+  "juego": {
+    "aspecto": 1.7778,
+    "radioObjeto": 0.062,
+    "separacion": 0.04,
+    "desplazamientoMin": 0.2,
+    "area": {
+      "x0": 0.1,
+      "x1": 0.9,
+      "y0": 0.24,
+      "y1": 0.8,
+      "reservaLado": 0.14
+    },
+    "haz": {
+      "radio": 0.17,
+      "suavidad": 0.35
+    },
+    "cargaMs": 1200,
+    "descargaFactor": 1.6,
+    "ayudaMs": 12000,
+    "ayudaRepetirMs": 14000,
+    "repeticionesParaPista": 3,
+    "pistaMs": 1000,
+    "ocultamientos": [
+      "apagon",
+      "baul",
+      "telarana"
+    ],
+    "movimientos": [
+      "orbita",
+      "deriva"
+    ],
+    "lados": [
+      "izq",
+      "der"
+    ],
+    "movimiento": {
+      "amplitud": 0.02,
+      "velocidad": 0.35
+    },
+    "escenarios": [
+      {
+        "id": "desvan",
+        "nombre": "El desván",
+        "tema": "desvan",
+        "fondo": [
+          "#5b3a24",
+          "#2f1d12"
+        ],
+        "suelo": [
+          "#7a5233",
+          "#4d3220"
+        ],
+        "detalle": "#e0b46a",
+        "luz": "#fff1c4",
+        "sombra": "#0d0805",
+        "acento": "#ffb347",
+        "decorado": "baul"
+      },
+      {
+        "id": "museo",
+        "nombre": "El sótano del museo",
+        "tema": "museo",
+        "fondo": [
+          "#3b4a63",
+          "#1c2535"
+        ],
+        "suelo": [
+          "#55607a",
+          "#2f3850"
+        ],
+        "detalle": "#b8d4ff",
+        "luz": "#e8f3ff",
+        "sombra": "#070b14",
+        "acento": "#7fd1ff",
+        "decorado": "vitrina"
+      },
+      {
+        "id": "cueva",
+        "nombre": "La cueva del pirata",
+        "tema": "cueva",
+        "fondo": [
+          "#1f5c63",
+          "#0c2d33"
+        ],
+        "suelo": [
+          "#7b6a3f",
+          "#4a3f26"
+        ],
+        "detalle": "#ffd86b",
+        "luz": "#fff6cf",
+        "sombra": "#02090b",
+        "acento": "#ff8a5c",
+        "decorado": "cofre"
+      }
+    ],
+    "porNivel": {
+      "3": {
+        "haz": {
+          "radio": 0.23,
+          "suavidad": 0.4
+        },
+        "cargaMs": 900,
+        "ayudaMs": 9000,
+        "repeticionesParaPista": 2
+      },
+      "5": {
+        "haz": {
+          "radio": 0.17,
+          "suavidad": 0.35
+        },
+        "cargaMs": 1200,
+        "ayudaMs": 12000,
+        "repeticionesParaPista": 3
+      }
+    },
+    "rondas": {
+      "3": [
+        {
+          "id": 1,
+          "titulo": "RONDA 1",
+          "obras": 2,
+          "intrusos": 1,
+          "observacionMs": 8000,
+          "parecidos": false
+        },
+        {
+          "id": 2,
+          "titulo": "RONDA 2",
+          "obras": 3,
+          "intrusos": 1,
+          "observacionMs": 7000,
+          "parecidos": false
+        },
+        {
+          "id": 3,
+          "titulo": "RONDA 3",
+          "obras": 3,
+          "intrusos": 1,
+          "observacionMs": 6500,
+          "parecidos": false
+        },
+        {
+          "id": 4,
+          "titulo": "RONDA 4",
+          "obras": 4,
+          "intrusos": 2,
+          "observacionMs": 6500,
+          "parecidos": true
+        }
+      ],
+      "5": [
+        {
+          "id": 1,
+          "titulo": "RONDA 1",
+          "obras": 3,
+          "intrusos": 1,
+          "observacionMs": 6000,
+          "parecidos": false
+        },
+        {
+          "id": 2,
+          "titulo": "RONDA 2",
+          "obras": 4,
+          "intrusos": 1,
+          "observacionMs": 5000,
+          "parecidos": false
+        },
+        {
+          "id": 3,
+          "titulo": "RONDA 3",
+          "obras": 5,
+          "intrusos": 2,
+          "observacionMs": 4500,
+          "parecidos": true
+        },
+        {
+          "id": 4,
+          "titulo": "RONDA 4",
+          "obras": 6,
+          "intrusos": 3,
+          "observacionMs": 4500,
+          "parecidos": true
+        }
+      ]
+    }
+  },
+  "catalogo": {
+    "manzana": {
+      "nombre": "manzana",
+      "art": "la",
+      "img": "img/manzana.svg",
+      "cat": "fruta",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "banano": {
+      "nombre": "banano",
+      "art": "el",
+      "img": "img/banano.svg",
+      "cat": "fruta",
+      "color": "amarillo",
+      "forma": "curva"
+    },
+    "helado": {
+      "nombre": "helado",
+      "art": "el",
+      "img": "img/helado.svg",
+      "cat": "comida",
+      "color": "rosado",
+      "forma": "cono"
+    },
+    "campana": {
+      "nombre": "campana",
+      "art": "la",
+      "img": "img/campana.svg",
+      "cat": "musica",
+      "color": "amarillo",
+      "forma": "cono"
+    },
+    "tambor": {
+      "nombre": "tambor",
+      "art": "el",
+      "img": "img/tambor.svg",
+      "cat": "musica",
+      "color": "naranja",
+      "forma": "cilindro"
+    },
+    "flor": {
+      "nombre": "flor",
+      "art": "la",
+      "img": "img/flor.png",
+      "cat": "naturaleza",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "sol": {
+      "nombre": "sol",
+      "art": "el",
+      "img": "img/sol.svg",
+      "cat": "cielo",
+      "color": "amarillo",
+      "forma": "redonda"
+    },
+    "estrella": {
+      "nombre": "estrella",
+      "art": "la",
+      "img": "img/estrella.svg",
+      "cat": "cielo",
+      "color": "amarillo",
+      "forma": "estrella"
+    },
+    "pelota": {
+      "nombre": "pelota",
+      "art": "la",
+      "img": "img/pelota.svg",
+      "cat": "juguete",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "regalo": {
+      "nombre": "regalo",
+      "art": "el",
+      "img": "img/regalo.svg",
+      "cat": "fiesta",
+      "color": "morado",
+      "forma": "caja"
+    },
+    "lija": {
+      "nombre": "lija",
+      "art": "la",
+      "img": "img/lija.svg",
+      "cat": "material",
+      "color": "marron",
+      "forma": "plana"
+    },
+    "vidrio": {
+      "nombre": "vidrio",
+      "art": "el",
+      "img": "img/vidrio.svg",
+      "cat": "material",
+      "color": "azul",
+      "forma": "plana"
+    },
+    "baul": {
+      "nombre": "baúl",
+      "art": "el",
+      "img": "img/baul.svg",
+      "cat": "tesoro",
+      "color": "marron",
+      "forma": "caja",
+      "ar": 1.43
+    },
+    "corona": {
+      "nombre": "corona",
+      "art": "la",
+      "img": "img/corona.svg",
+      "cat": "tesoro",
+      "color": "amarillo",
+      "forma": "corona"
+    },
+    "libro": {
+      "nombre": "libro",
+      "art": "el",
+      "img": "img/libro.svg",
+      "cat": "escuela",
+      "color": "rojo",
+      "forma": "plana"
+    },
+    "llave": {
+      "nombre": "llave",
+      "art": "la",
+      "img": "img/llave.svg",
+      "cat": "herramienta",
+      "color": "amarillo",
+      "forma": "alargada"
+    },
+    "lupa": {
+      "nombre": "lupa",
+      "art": "la",
+      "img": "img/lupa.svg",
+      "cat": "herramienta",
+      "color": "azul",
+      "forma": "redonda"
+    },
+    "paraguas": {
+      "nombre": "paraguas",
+      "art": "el",
+      "img": "img/paraguas.svg",
+      "cat": "ropa",
+      "color": "rojo",
+      "forma": "cono"
+    },
+    "pez": {
+      "nombre": "pez",
+      "art": "el",
+      "img": "img/pez.png","ar": 1.235,
+      "cat": "animal",
+      "color": "naranja",
+      "forma": "ovalada"
+    },
+    "reloj": {
+      "nombre": "reloj",
+      "art": "el",
+      "img": "img/reloj.svg",
+      "cat": "hogar",
+      "color": "rojo",
+      "forma": "redonda"
+    },
+    "sombrero": {
+      "nombre": "sombrero",
+      "art": "el",
+      "img": "img/sombrero.svg",
+      "cat": "ropa",
+      "color": "rojo",
+      "forma": "cono"
+    },
+    "taza": {
+      "nombre": "taza",
+      "art": "la",
+      "img": "img/taza.svg",
+      "cat": "hogar",
+      "color": "azul",
+      "forma": "cilindro"
+    },
+    "vela": {
+      "nombre": "vela",
+      "art": "la",
+      "img": "img/vela.svg",
+      "cat": "hogar",
+      "color": "amarillo",
+      "forma": "alargada"
+    },
+    "zapato": {
+      "nombre": "zapato",
+      "art": "el",
+      "img": "img/zapato.svg",
+      "cat": "ropa",
+      "color": "azul",
+      "forma": "ovalada"
+    }
+  },
   "demo": {
-    "mecanica": "intruso",
-    "mostrar": [
+    "escenario": 0,
+    "obras": [
       "manzana",
       "campana"
     ],
-    "intruso": "lija",
-    "conservarOrden": false,
-    "observacionMs": 3500,
-    "ocultamiento": "baul",
-    "ocultamientoMs": 1600,
-    "ocultamientoEfecto": "clackMagic"
+    "intrusos": [
+      "tambor"
+    ],
+    "observacionMs": 3200,
+    "oculta": "apagon",
+    "mov": "orbita",
+    "lado": "der",
+    "semilla": 7
   },
-  "elementos": {
-    "manzana": {
-      "img": "img/manzana.svg",
-      "nombre": "Manzana"
-    },
-    "campana": {
-      "img": "img/campana.svg",
-      "nombre": "Campana"
-    },
-    "flor": {
-      "img": "img/flor.svg",
-      "nombre": "Flor"
-    },
-    "sol": {
-      "img": "img/sol.svg",
-      "nombre": "Sol"
-    },
-    "pelota": {
-      "img": "img/pelota.svg",
-      "nombre": "Pelota"
-    },
-    "helado": {
-      "img": "img/helado.svg",
-      "nombre": "Helado"
-    },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija"
-    },
-    "tambor": {
-      "img": "img/tambor.svg",
-      "nombre": "Tambor"
-    },
-    "vidrio": {
-      "img": "img/vidrio.svg",
-      "nombre": "Vidrio"
-    }
+  "textos": {
+    "tituloIntro": "¿Cuál Objeto Es el Intruso Que No Estaba Antes?",
+    "titulo": "¿Cuál Objeto Es el Intruso Que No Estaba Antes?",
+    "eligeNivel": "Elige tu edad",
+    "saludoCorto": "¡Hola, Cazador! Hoy atraparemos intrusos con una linterna.",
+    "presentacion": "¡Hola, Cazador! Soy Zoe. Observa bien los objetos del cuarto y recuérdalos.",
+    "presentaZeus": "Cuando se apague la luz, un intruso se esconderá. ¡Búscalo con tu linterna y atrápalo!",
+    "demoTexto": "¡Mira cómo se juega! Primero observa los objetos.",
+    "demoOculta": "Ahora se apagan las luces. ¡Un intruso llegó en la oscuridad!",
+    "demoLinterna": "Mueve la linterna. Los objetos que ya estaban se ponen contentos.",
+    "demoAtrapa": "El intruso tiembla. ¡Mantén la luz sobre él y quedará atrapado!",
+    "demoFin": "¡Excelente! Ahora te toca a ti. ¡Observa con mucha atención!",
+    "botonComenzar": "¡Comenzar a jugar!",
+    "memoriza": "¡Observa con atención! Tienes {s} segundos para recordar los {n} objetos.",
+    "apagon": "¡Se apagó la luz! Ahora hay un intruso escondido.",
+    "pregunta": "¡Alguien entró en la oscuridad! Busca con tu linterna: ¿cuál objeto NO estaba antes?",
+    "preguntaCorta": [
+      "¿Cuál objeto NO estaba antes?",
+      "¡Mucho ojo! ¿Quién es el recién llegado?",
+      "¡Busca con la linterna! ¿Cuál no estaba?",
+      "¡Hay un intruso! ¿Lo puedes encontrar?"
+    ],
+    "delata": [
+      "¡Mira cómo tiembla! Mantén la luz sobre él.",
+      "¡Ese se está delatando! No sueltes la luz.",
+      "¡Qué nervioso está! Sigue iluminándolo."
+    ],
+    "acierto": "¡Muy bien! Recordaste lo que observaste. {Obj} no estaba antes.",
+    "aciertoCorto": [
+      "¡Atrapado! {Obj} no estaba antes.",
+      "¡Eso es! {Obj} era el intruso.",
+      "¡Excelente ojo! {Obj} no estaba antes.",
+      "¡Lo cazaste! {Obj} era el recién llegado."
+    ],
+    "errorZeus": [
+      "Ese ya vivía aquí. ¡Sigue buscando!",
+      "¡Ese ya estaba antes! Prueba con otro rincón.",
+      "Ese objeto ya vivía aquí. ¡Tú puedes!",
+      "¡Casi! Ese ya estaba. Sigue explorando."
+    ],
+    "ayudaPista": [
+      "¡Mira ese destello! Ahí hay algo raro.",
+      "Un brillito en la oscuridad. ¡Ve hacia allá!"
+    ],
+    "ayudaInactividad": [
+      "Mueve la linterna por todo el cuarto.",
+      "¡Recuerda qué había antes! Busca lo que no estaba."
+    ],
+    "rondaTitulo": "¡RONDA {n}!",
+    "rondaListaTitulo": "¡RONDA {n} LISTA!",
+    "rondaLista": "¡Ronda {n} lista! ¡Qué buena memoria tienes!",
+    "rondaSub": "{o} objetos · {i} por atrapar",
+    "progreso": "Intrusos",
+    "finalTitulo": "¡LO LOGRASTE!",
+    "finalSub": "Cazador de intrusos",
+    "finalZoe": "¡Excelente! Observaste y recordaste con mucha atención.",
+    "finalZeus": "¡Atrapaste a todos los intrusos!",
+    "victoria": "¡EXCELENTE!",
+    "otraVez": "¿Quieres jugar nuevamente?",
+    "conversacion": [
+      {
+        "personaje": 1,
+        "texto": "¡Abre bien tus ojos!"
+      },
+      {
+        "personaje": 0,
+        "texto": "¡Observa y recuerda qué hay!"
+      }
+    ],
+    "barra": "¡Observa y recuerda!"
   },
   "niveles": [
     {
       "id": "3",
       "edad": "3-4 años",
-      "titulo": "El baúl de los recuerdos",
-      "escena": "baul",
+      "titulo": "Cazador de intrusos con linterna",
+      "insignia": {
+        "img": "img/insignia_superobservador.svg",
+        "nombre": "Superobservador Sensorial"
+      },
       "bienvenida": [
         {
           "personaje": 1,
@@ -96,57 +502,26 @@
           "personaje": 0,
           "texto": "¡Observa y recuerda qué hay!"
         }
-      ],
-      "retos": [
-        {
-          "id": "intruso-baul",
-          "titulo": "¿Cuál objeto es el intruso que NO estaba antes?",
-          "mecanica": "intruso",
-          "mostrar": [
-            "manzana",
-            "campana",
-            "flor"
-          ],
-          "intruso": "sol",
-          "conservarOrden": true,
-          "indiceIntruso": 3,
-          "observacionMs": 6500,
-          "ocultamiento": "baul",
-          "ocultamientoMs": 2000,
-          "ocultamientoEfecto": "clackMagic",
-          "presentacion": {
-            "voz": "zoe",
-            "texto": "¡Abre bien tus ojos! Mira con atención los 3 objetos dentro del baúl antes de que se cierre."
-          },
-          "pregunta": {
-            "voz": "zeus",
-            "texto": "¡El baúl se abrió! Apareció un objeto intruso. ¿Cuál objeto NO estaba antes?"
-          },
-          "acierto": {
-            "voz": "zoe",
-            "texto": "¡Muy bien! Recordaste lo que observaste. El sol es el objeto nuevo.",
-            "efecto": "tadaaZip",
-            "animacion": "vuelaGlobo"
-          },
-          "errorOtro": {
-            "voz": "zeus",
-            "texto": "¡Ese objeto ya estaba dentro del baúl! Mira bien cuál es el visitante nuevo. ¡Inténtalo otra vez!",
-            "efecto": "boing"
-          },
-          "iOrigen": 0
-        }
-      ],
-      "cierre": [
-        {
-          "voz": "zoe",
-          "texto": "¡Excelente! Observaste y recordaste con mucha atención."
-        }
-      ],
-      "cierreEscena": "galeria",
+      ]
+    },
+    {
+      "id": "5",
+      "edad": "5-6 años",
+      "titulo": "Cazador de intrusos con linterna",
       "insignia": {
-        "img": "img/insignia_superobservador.svg",
-        "nombre": "Superobservador Sensorial"
-      }
+        "img": "img/insignia_conservador.svg",
+        "nombre": "Conservador Máster del Museo"
+      },
+      "bienvenida": [
+        {
+          "personaje": 1,
+          "texto": "¡Abre bien tus ojos!"
+        },
+        {
+          "personaje": 0,
+          "texto": "¡Observa y recuerda qué hay!"
+        }
+      ]
     }
   ]
 }

@@ -41,13 +41,33 @@
     var AROMA = 0xff6b8a;
 
     var ANIMALES = [
-        { id: 'osito', cara: 0xc98a4a, orejas: 0xc98a4a, hocico: 0xf5d9b0, nariz: 0x3a2412 },
-        { id: 'conejo', cara: 0xf4f1ee, orejas: 0xf4f1ee, hocico: 0xffd6e0, nariz: 0xf06595, largas: true },
-        { id: 'gatito', cara: 0xffa94d, orejas: 0xffa94d, hocico: 0xfff0d9, nariz: 0xf06595, puntas: true },
-        { id: 'perrito', cara: 0xe9ecef, orejas: 0x6d4c33, hocico: 0xffffff, nariz: 0x2b2b2b, caidas: true },
         { id: 'pollito', cara: 0xffe066, orejas: 0xffe066, hocico: 0xff922b, nariz: 0xff922b, pico: true },
-        { id: 'raton', cara: 0xced4da, orejas: 0xf8b9c9, hocico: 0xf1f3f5, nariz: 0xf06595 }
+        { id: 'pato', cara: 0xffe066, orejas: 0xffe066, hocico: 0xff922b, nariz: 0xff922b, pico: true },
+        { id: 'gallo', cara: 0xf4f1ee, orejas: 0xf4f1ee, hocico: 0xff922b, nariz: 0xff922b, pico: true },
+        { id: 'rana', cara: 0x69db7c, orejas: 0x69db7c, hocico: 0xb2f2bb, nariz: 0x2f9e44 },
+        { id: 'vaca', cara: 0xf8f9fa, orejas: 0x343a40, hocico: 0xffc9d7, nariz: 0xf06595 },
+        { id: 'caballo', cara: 0xc98a4a, orejas: 0xc98a4a, hocico: 0xf5d9b0, nariz: 0x3a2412 }
     ];
+
+
+    /* ── Animalitos del proyecto (SVG ya diseñados, los mismos de los otros juegos de Multisensorial) ───── */
+
+    var AN_IDS = ['pollito', 'pato', 'gallo', 'rana', 'vaca', 'caballo'];
+    var AN_ARCHIVOS = AN_IDS.map(function (id) { return ['an_' + id, 'an_' + id + '.svg', 256, 256]; });
+    function animalListo(scene, id) { return scene.textures.exists('an_' + id); }
+    /** Imagen del animalito (o la carita dibujada si el SVG no cargó). `clear()` no hace nada: así los juegos lo tratan igual que un Graphics. */
+    function animalImagen(scene, id) {
+        if (!animalListo(scene, id)) { var g = scene.add.graphics(); animal(g, id, false); return g; }
+        var im = scene.add.image(0, -2, 'an_' + id).setDisplaySize(150, 150);
+        im.clear = function () { return im; };
+        return im;
+    }
+    function animalBoca(im) {   // «ñam»: la imagen se estira y se encoge un par de veces
+        if (im._bocaT) im._bocaT.stop();
+        var sx = im._sx || (im._sx = im.scaleX), sy = im._sy || (im._sy = im.scaleY);
+        im.setScale(sx, sy);
+        im._bocaT = im.scene.tweens.add({ targets: im, scaleX: sx * 1.1, scaleY: sy * 0.9, duration: 110, yoyo: true, repeat: 3, onComplete: function () { im.setScale(sx, sy); } });
+    }
 
     /* ── Carga ────────────────────────────────────────────────── */
 
@@ -56,6 +76,7 @@
             var d = LISTA[k], clave = 'pn_' + k;
             if (!scene.textures.exists(clave)) scene.load.svg(clave, BASE + d[0] + '.svg' + VER, { width: d[1], height: d[2] });
         });
+        AN_ARCHIVOS.forEach(function (a) { if (!scene.textures.exists(a[0])) scene.load.svg(a[0], BASE + a[1] + VER, { width: a[2], height: a[3] }); });
     }
 
     function tiene(scene, k) { return scene.textures.exists('pn_' + k); }
@@ -119,6 +140,7 @@
     }
 
     function animal(g, tipo, boca) {
+        if (g && g.setTexture) { animalBoca(g); return; }
         var A = ANIMALES.filter(function (a) { return a.id === tipo; })[0] || ANIMALES[0];
         if (A.largas) { g.fillStyle(A.orejas, 1); g.fillEllipse(-22, -54, 20, 64); g.fillEllipse(22, -54, 20, 64); g.fillStyle(0xffc9d7, 1); g.fillEllipse(-22, -52, 9, 44); g.fillEllipse(22, -52, 9, 44); }
         else if (A.puntas) { g.fillStyle(A.orejas, 1); g.fillTriangle(-40, -22, -14, -48, -6, -30); g.fillTriangle(40, -22, 14, -48, 6, -30); g.fillStyle(0xffc9d7, 1); g.fillTriangle(-34, -28, -18, -42, -14, -32); g.fillTriangle(34, -28, 18, -42, 14, -32); }
@@ -140,6 +162,6 @@
         LISTA: LISTA, CAJA: CAJA, ETAPAS: ETAPAS, ADORNOS: ADORNOS, ANIMALES: ANIMALES, INGREDIENTES: INGREDIENTES, NOMBRES: NOMBRES,
         NO_DULCES: NO_DULCES, AROMA: AROMA,
         cargar: cargar, tiene: tiene, origen: origen, imagen: imagen, escalaAlto: escalaAlto, escalaAncho: escalaAncho,
-        pastel: pastel, glow: glow, pieza: pieza, rebanada: rebanada, animal: animal
+        pastel: pastel, glow: glow, pieza: pieza, rebanada: rebanada, animal: animal, animalImagen: animalImagen, animalListo: animalListo
     };
 })(typeof window !== 'undefined' ? window : this);

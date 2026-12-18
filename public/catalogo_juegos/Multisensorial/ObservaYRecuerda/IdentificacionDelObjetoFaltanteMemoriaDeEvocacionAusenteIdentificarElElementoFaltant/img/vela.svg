@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Vela">
+  <defs><radialGradient id="h"><stop offset="0" stop-color="#fff59d" stop-opacity=".9"/><stop offset="1" stop-color="#ffd43b" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="120" cy="226" rx="70" ry="8" fill="#000" opacity="0.1"/>
+  <circle cx="120" cy="58" r="52" fill="url(#h)"/>
+  <ellipse cx="120" cy="208" rx="66" ry="14" fill="#f59f00" stroke="#b36b00" stroke-width="5"/>
+  <rect x="86" y="196" width="68" height="14" rx="6" fill="#ffd43b" stroke="#b36b00" stroke-width="4"/>
+  <rect x="88" y="94" width="64" height="106" rx="6" fill="#fff3d6" stroke="#d9a441" stroke-width="5"/>
+  <path d="M92 94 H148 V112 Q136 124 124 112 Q112 128 100 112 Q94 112 92 106 Z" fill="#ffe3a6"/>
+  <path d="M98 128 V190" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+  <path d="M120 94 V80" stroke="#4a3b2a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M120 78 C100 58 106 38 120 20 C134 40 142 58 120 78 Z" fill="#ff922b" stroke="#e8590c" stroke-width="3"/>
+  <path d="M120 74 C110 62 114 50 120 40 C128 52 130 62 120 74 Z" fill="#ffe066"/>
+</svg>

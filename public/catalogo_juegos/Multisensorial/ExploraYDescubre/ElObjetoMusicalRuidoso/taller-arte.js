@@ -57,7 +57,28 @@
 
     /* ── Geometría compartida con la escena ─────────────────────── */
 
+    /* Arte del diseñador: si hay FONDO.svg (1280×720), el patio, la casa y la tarima son los del dibujo y la
+     * geometría se mide sobre él (unidades del dibujo → píxeles con `marco`). Sin él, todo se pinta a mano. */
+    var DIS = null;
+    function usarDiseno(img) { DIS = img || null; }
+    /** Cover con el borde derecho (tarima) y el inferior (suelo de tablas) siempre a la vista; no recorta de más en vertical. */
+    function marco(w, h) {
+        var k = Math.min(Math.max(w / 1280, h / 720), w / 768);
+        return { k: k, ox: w - 1280 * k, oy: h - 720 * k };
+    }
+
     function geometria(w, h) {
+        if (DIS) {
+            var F = marco(w, h), k = F.k, X = function (x) { return F.ox + x * k; }, Y = function (y) { return F.oy + y * k; };
+            return {
+                w: w, h: h, u: h / 768, diseno: true, marco: F,
+                horizonte: Y(480), bancoTop: Y(566), bancoY: Y(655), bancoFrente: Y(700), base: Y(480),
+                limiteCasas: X(880),
+                tarima: { x: X(906), y: Y(300), w: 359 * k, h: 140 * k },   // boca oscura bajo los festones; y + h = baranda con banderines
+                sag: 11 * k,
+                cx: w * 0.5
+            };
+        }
         var u = h / 768, tw = Math.min(w * 0.3, h * 0.5), tx = w - tw - Math.max(12, w * 0.02);
         return {
             w: w, h: h, u: u,
@@ -76,7 +97,7 @@
     function bombillos(g) {
         var t = g.tarima, u = g.u, y0 = t.y + g.h * 0.03, x0 = t.x + t.w * 0.05, x1 = t.x + t.w * 0.95, pts = [];
         for (var i = 0; i < 12; i++) {
-            var k = i / 11, sw = k < 0.5 ? 0 : 1, loc = k * 2 - sw, gy = y0 + Math.sin(Math.PI * loc) * g.h * 0.045;
+            var k = i / 11, sw = k < 0.5 ? 0 : 1, loc = k * 2 - sw, gy = y0 + Math.sin(Math.PI * loc) * (g.sag != null ? g.sag : g.h * 0.045);
             pts.push({ x: x0 + (x1 - x0) * k, gancho: gy, y: gy + 12 * u, color: COLORES_BOMBILLO[i % COLORES_BOMBILLO.length] });
         }
         return pts;
@@ -84,11 +105,12 @@
     function cableY(g, x) {
         var t = g.tarima, y0 = t.y + g.h * 0.03, x0 = t.x + t.w * 0.05, x1 = t.x + t.w * 0.95, k = lim((x - x0) / (x1 - x0), 0, 1);
         var sw = k < 0.5 ? 0 : 1, loc = k * 2 - sw;
-        return y0 + Math.sin(Math.PI * loc) * g.h * 0.045;
+        return y0 + Math.sin(Math.PI * loc) * (g.sag != null ? g.sag : g.h * 0.045);
     }
 
     /** Farolitos: dos de pared sobre las casas y uno de poste entre las casas y la tarima (centro del vidrio). */
     function farolitos(g) {
+        if (g.diseno) return [];
         var u = g.u, hueco = g.tarima.x - g.limiteCasas;
         return [
             { x: Math.max(g.w * 0.07, 60 * u), y: g.horizonte - 152 * u, tipo: 'pared' },
@@ -687,9 +709,26 @@
 
     /* ── Fondo completo ─────────────────────────────────────────── */
 
+    /** Fondo del diseñador: calle de casas coloniales con tarima, arena y suelo de tablas; la hora solo lo tiñe. */
+    var TINTES_DIS = { manana: 'rgba(150,205,255,0.26)', tarde: null, noche: 'rgba(12,20,68,0.58)' };
+    function fondoDiseno(scene, w, h, v, hora, H) {
+        var clave = 'ta_diseno_' + hora + '_' + (v.semilla ? v.semilla.n : '') + '_' + w + 'x' + h;
+        return textura(scene, clave, w, h, function (c) {
+            var g = geometria(w, h), F = g.marco, cv = lienzo(w, h), e = cv.getContext('2d');
+            e.fillStyle = '#f7a873'; e.fillRect(0, 0, w, h);
+            e.drawImage(DIS, F.ox, F.oy, 1280 * F.k, 720 * F.k);
+            var tinte = TINTES_DIS[hora];
+            if (tinte) { e.save(); e.globalCompositeOperation = 'source-atop'; e.fillStyle = tinte; e.fillRect(0, 0, w, h); e.restore(); }
+            c.drawImage(cv, 0, 0);
+            luces(c, g, H, []);
+            vineta(c, g);
+        });
+    }
+
     function fondo(scene, w, h, v) {
         w = Math.max(2, Math.round(w)); h = Math.max(2, Math.round(h));
         var hora = HORAS[v.hora] ? v.hora : 'manana', H = HORAS[hora];
+        if (DIS) return fondoDiseno(scene, w, h, v, hora, H);
         var clave = 'ta_patio_' + hora + '_' + v.madera.a + '_' + (v.semilla ? v.semilla.n : '') + '_' + w + 'x' + h;
         return textura(scene, clave, w, h, function (c) {
             var g = geometria(w, h), u = g.u, ventanas = [];
@@ -740,12 +779,12 @@
     function capasVivas(scene, v) {
         var H = HORAS[v.hora] || HORAS.manana, noche = !!H.farolitos, ADD = Phaser.BlendModes.ADD, vivo = true, ultimoS = 0;
         var banderas = (v.banderas && v.banderas.length ? v.banderas : [0xff6b6b, 0xffd43b, 0x4dabf7, 0x69db7c, 0xcc5de8, 0xff922b, 0xf783ac]).map(function (n) { return noche ? numOscuro(n, 0.4) : n; });
-        var nubes = [0, 1, 2].map(function () { return scene.add.image(-999, -999, nube(scene, v.hora)).setDepth(0.5).setAlpha(noche ? 0.28 : 0.92); });
+        var nubes = [0, 1, 2].map(function () { return scene.add.image(-999, -999, nube(scene, v.hora)).setDepth(0.5).setAlpha(DIS ? (noche ? 0.2 : 0.55) : (noche ? 0.28 : 0.92)); });
         var aves = scene.add.graphics().setDepth(0.6);
         var luci = scene.add.graphics().setDepth(1.1).setBlendMode(ADD);
         var bg = scene.add.graphics().setDepth(1);
         var tFarol = glow(scene, 'ta_glow_farol', 'rgba(255,190,105,A)');
-        var faroles = noche ? [0, 1, 2].map(function () { return scene.add.image(-999, -999, tFarol).setBlendMode(ADD).setDepth(1.2); }) : [];
+        var faroles = noche && !DIS ? [0, 1, 2].map(function () { return scene.add.image(-999, -999, tFarol).setBlendMode(ADD).setDepth(1.2); }) : [];
         var tBlanco = glow(scene, 'ta_glow_blanco', 'rgba(255,255,240,A)');
         var bombs = [];
         for (var i = 0; i < 12; i++) {
@@ -767,9 +806,9 @@
                 var esc = u * (0.75 + 0.22 * ((j * 2) % 3)), span = w + 360 * u, vel = (7 + j * 4) * u;
                 n.setScale(esc).setPosition(((s * vel + j * span / 3) % span) - 180 * u, h * (0.05 + j * 0.028));
             });
-            // Banderines (papel picado) que se mecen más con la música.
+            // Banderines (papel picado) que se mecen más con la música (el dibujo del diseñador ya trae los suyos).
             bg.clear();
-            for (var fila = 0; fila < 2; fila++) {
+            for (var fila = 0; fila < (DIS ? 0 : 2); fila++) {
                 var y0 = h * (0.03 + fila * 0.045), caida = h * (0.055 - fila * 0.018), n = 16;
                 bg.lineStyle(2, noche ? 0x2a1a10 : 0x5a3a1a, 0.8); bg.beginPath();
                 for (k = 0; k <= 24; k++) { var kk0 = k / 24; bg.lineTo(kk0 * w, y0 + Math.sin(kk0 * Math.PI) * caida); }
@@ -843,6 +882,8 @@
     global.PedniaTallerArte = {
         HORAS: HORAS,
         geometria: geometria,
+        usarDiseno: usarDiseno,
+        marco: marco,
         bombillos: bombillos,
         farolitos: farolitos,
         fondo: fondo,

@@ -2,145 +2,273 @@
   "nombre": "¿Qué Objeto Falta?",
   "textos": {
     "eligeNivel": "Elige tu edad",
-    "demostracion": "¡Mira cómo se juega! Primero observa los objetos.",
-    "demostracionBaul": "¡Mira cómo se juega! Primero observa los objetos del baúl.",
-    "demostracionMuseo": "¡Mira cómo se juega! Primero observa las obras del museo.",
-    "demostracionAcierto": "¡Así se encuentra el objeto nuevo!",
-    "demostracionFin": "¡Ahora te toca a ti! Observa con mucha atención.",
     "conversacion": [
       {
         "personaje": 1,
-        "texto": "¡Bienvenido al museo de recuerdos!"
+        "texto": "¡Bienvenido, guardián de los recuerdos!"
       },
       {
         "personaje": 0,
-        "texto": "¡Memoriza cada obra con atención!"
+        "texto": "¡Mira bien cada objeto y no dejes que se pierda ninguno!"
       }
-    ]
+    ],
+    "demoMano": "¡Mira! Se arrastra el objeto que falta hasta el hueco que brilla.",
+    "observa": [
+      "¡Observa bien cada objeto!",
+      "¡Mira con mucha atención!",
+      "¡Fíjate en todos los objetos!"
+    ],
+    "busca1": "¡Se llevó un objeto! Busca entre las piezas el que falta y llévalo a su hueco.",
+    "busca2": "¡Se llevó dos objetos! Busca las piezas y llévalas a sus huecos.",
+    "cambioLugar": "Y dos objetos cambiaron de lugar. ¡Devuélvelos a su sitio!",
+    "cambioColor": "Y un objeto cambió de color. Pon encima el de su color de antes.",
+    "acierto": [
+      "¡Muy bien! Ese era.",
+      "¡Excelente! Lo recordaste.",
+      "¡Eso es! Cada cosa en su lugar.",
+      "¡Qué buena memoria tienes!"
+    ],
+    "aciertoParcial": [
+      "¡Muy bien! Todavía falta otro.",
+      "¡Bien! Sigue buscando el otro objeto."
+    ],
+    "errorAjeno": [
+      "Ese objeto no estaba aquí. ¡Prueba con otro!",
+      "Mmm, ese no estaba en el estante. ¡Sigue buscando!"
+    ],
+    "errorOtroHueco": [
+      "¡Ese sí estaba, pero iba en otro hueco!",
+      "Ese objeto va en otro lugar. ¡Pruébalo en el otro hueco!"
+    ],
+    "pista": [
+      "¿Te ayudo? Mira cómo brilla el hueco.",
+      "Fíjate en el hueco que brilla. ¿Qué había ahí?"
+    ],
+    "rondaLista": [
+      "¡Ronda lista!",
+      "¡Todo en su lugar!"
+    ],
+    "nivelLista": [
+      "¡Nivel completado! Mira cómo cambia el lugar.",
+      "¡Lo lograste! El lugar se llena de vida."
+    ],
+    "finalEscena": "¡Todo quedó perfecto! ¡Qué gran inauguración!"
   },
   "accesibilidad": {
     "letterSpacing": 2,
     "volumenFondo": 20,
     "rate": 5,
     "mostrarIntro": true,
-    "barraTiempo": true
+    "barraTiempo": true,
+    "mostrarProgreso": true,
+    "mostrarNombres": true
   },
   "audios": {
     "cierre": "../../../sounds/victory.mp3",
     "fondo": "../../../sounds/fondo_multisensorial.wav",
     "efectos": {}
   },
-  "demo": {
-    "mecanica": "intruso",
-    "mostrar": [
-      "manzana",
-      "campana"
-    ],
-    "intruso": "lija",
-    "conservarOrden": false,
-    "observacionMs": 3500,
-    "ocultamiento": "baul",
-    "ocultamientoMs": 1600,
-    "ocultamientoEfecto": "clackMagic"
-  },
   "elementos": {
     "manzana": {
       "img": "img/manzana.svg",
       "nombre": "Manzana"
     },
-    "campana": {
-      "img": "img/campana.svg",
-      "nombre": "Campana"
-    },
-    "flor": {
-      "img": "img/flor.svg",
-      "nombre": "Flor"
-    },
-    "sol": {
-      "img": "img/sol.svg",
-      "nombre": "Sol"
-    },
-    "pelota": {
-      "img": "img/pelota.svg",
-      "nombre": "Pelota"
+    "banano": {
+      "img": "img/banano.svg",
+      "nombre": "Banano"
     },
     "helado": {
       "img": "img/helado.svg",
       "nombre": "Helado"
     },
-    "lija": {
-      "img": "img/lija.svg",
-      "nombre": "Lija"
+    "taza": {
+      "img": "img/taza.svg",
+      "nombre": "Taza"
+    },
+    "pelota": {
+      "img": "img/pelota.svg",
+      "nombre": "Pelota"
+    },
+    "sol": {
+      "img": "img/sol.svg",
+      "nombre": "Sol"
+    },
+    "campana": {
+      "img": "img/campana.svg",
+      "nombre": "Campana"
     },
     "tambor": {
       "img": "img/tambor.svg",
       "nombre": "Tambor"
     },
+    "flor": {
+      "img": "img/flor.svg",
+      "nombre": "Flor"
+    },
+    "baul": {
+      "img": "img/baul.svg",
+      "nombre": "Baúl"
+    },
+    "llave": {
+      "img": "img/llave.svg",
+      "nombre": "Llave"
+    },
+    "libro": {
+      "img": "img/libro.svg",
+      "nombre": "Libro"
+    },
+    "estrella": {
+      "img": "img/estrella.svg",
+      "nombre": "Estrella"
+    },
+    "reloj": {
+      "img": "img/reloj.svg",
+      "nombre": "Reloj"
+    },
+    "sombrero": {
+      "img": "img/sombrero.svg",
+      "nombre": "Sombrero"
+    },
+    "zapato": {
+      "img": "img/zapato.svg",
+      "nombre": "Zapato"
+    },
+    "lupa": {
+      "img": "img/lupa.svg",
+      "nombre": "Lupa"
+    },
+    "paraguas": {
+      "img": "img/paraguas.svg",
+      "nombre": "Paraguas"
+    },
+    "vela": {
+      "img": "img/vela.svg",
+      "nombre": "Vela"
+    },
+    "corona": {
+      "img": "img/corona.svg",
+      "nombre": "Corona"
+    },
+    "regalo": {
+      "img": "img/regalo.svg",
+      "nombre": "Regalo"
+    },
+    "pez": {
+      "img": "img/pez.svg",
+      "nombre": "Pez"
+    },
+    "lija": {
+      "img": "img/lija.svg",
+      "nombre": "Lija"
+    },
     "vidrio": {
       "img": "img/vidrio.svg",
-      "nombre": "Vidrio"
+      "nombre": "Vaso de vidrio"
+    }
+  },
+  "escenarios": {
+    "museo": {
+      "nombre": "El museo de los recuerdos",
+      "rol": "conservador",
+      "presentacion": "¡Eres el conservador del museo! Observa bien las obras de la sala.",
+      "cartel": "MUSEO DE LOS RECUERDOS"
+    },
+    "tienda": {
+      "nombre": "La tienda de las maravillas",
+      "rol": "tendero",
+      "presentacion": "¡Eres el dueño de la tienda! Observa bien lo que hay en tu vitrina.",
+      "cartel": "TIENDA DE LAS MARAVILLAS"
+    },
+    "cocina": {
+      "nombre": "La cocina de la abuela",
+      "rol": "cocinero",
+      "presentacion": "¡Eres el guardián de la cocina! Observa bien lo que hay en la repisa.",
+      "cartel": "COCINA DE LA ABUELA"
+    },
+    "jardin": {
+      "nombre": "El jardín encantado",
+      "rol": "jardinero",
+      "presentacion": "¡Eres el jardinero del jardín encantado! Observa bien los tesoros del banco.",
+      "cartel": "JARDÍN ENCANTADO"
+    }
+  },
+  "traviesos": {
+    "fantasma": {
+      "nombre": "el fantasma",
+      "texto": "¡Un fantasma travieso anda por aquí! ¿Qué se habrá llevado?"
+    },
+    "raton": {
+      "nombre": "el ratón",
+      "texto": "¡Un ratoncito travieso se asoma! ¿Qué se habrá llevado?"
+    },
+    "cuervo": {
+      "nombre": "el cuervo",
+      "texto": "¡Un cuervo travieso pasa volando! ¿Qué se habrá llevado?"
+    },
+    "viento": {
+      "nombre": "el viento",
+      "texto": "¡Sopla un viento travieso! ¿Qué se habrá llevado?"
     }
   },
   "niveles": [
     {
       "id": "5",
       "edad": "5-6 años",
-      "titulo": "El museo sensorial de recuerdos",
-      "escena": "museo",
+      "titulo": "El guardián de los recuerdos",
       "bienvenida": [
         {
           "personaje": 1,
-          "texto": "¡Bienvenido al museo de recuerdos!"
+          "texto": "¡Bienvenido, guardián de los recuerdos!"
         },
         {
           "personaje": 0,
-          "texto": "¡Memoriza cada obra con atención!"
+          "texto": "¡Mira bien cada objeto y no dejes que se pierda ninguno!"
         }
       ],
-      "retos": [
+      "etapas": [
         {
-          "id": "faltante-museo",
-          "titulo": "Identificación del Objeto Faltante",
-          "mecanica": "faltante",
-          "mostrar": [
-            "manzana",
-            "campana",
-            "flor",
-            "pelota",
-            "helado"
-          ],
-          "faltante": "flor",
-          "indiceFaltante": 2,
-          "opciones": [
-            "flor",
-            "sol",
-            "vidrio",
-            "lija"
-          ],
-          "observacionMs": 5000,
-          "ocultamiento": "niebla",
-          "ocultamientoMs": 2000,
-          "ocultamientoEfecto": "shhhZip",
-          "presentacion": {
-            "voz": "zeus",
-            "texto": "¡Fotografía los 5 objetos con tu mente en 3, 2, 1...!"
-          },
-          "pregunta": {
-            "voz": "zoe",
-            "texto": "¡Una obra de arte ha desaparecido del pedestal! ¿Cuál objeto falta?"
-          },
-          "acierto": {
-            "voz": "zoe",
-            "texto": "¡Excelente! Recordaste el objeto que faltaba.",
-            "efecto": "shineBloom",
-            "animacion": "encaja"
-          },
-          "errorOtro": {
-            "voz": "zeus",
-            "texto": "Ese objeto no estaba en nuestra exposición original. Recuerda qué había entre la campana y la pelota. ¡Inténtalo otra vez!",
-            "efecto": "boing"
-          },
-          "iOrigen": 1
+          "nivel": 1,
+          "titulo": "Pequeño recuerdo",
+          "n": 3,
+          "faltan": 1,
+          "pila": 8,
+          "parecidos": 0,
+          "cambio": null,
+          "rondas": 2,
+          "recompensa": "Se encienden las primeras luces"
+        },
+        {
+          "nivel": 2,
+          "titulo": "Cuidado con los parecidos",
+          "n": 5,
+          "faltan": 1,
+          "pila": 10,
+          "parecidos": 3,
+          "cambio": null,
+          "rondas": 2,
+          "recompensa": "Llegan las mariposas"
+        },
+        {
+          "nivel": 3,
+          "titulo": "Se llevó dos",
+          "n": 5,
+          "faltan": 2,
+          "pila": 10,
+          "parecidos": 3,
+          "cambio": null,
+          "rondas": 2,
+          "recompensa": "Todo brilla"
+        },
+        {
+          "nivel": 4,
+          "titulo": "Todo cambió",
+          "n": 6,
+          "faltan": 2,
+          "pila": 12,
+          "parecidos": 4,
+          "cambio": "azar",
+          "rondas": 2,
+          "recompensa": "¡Gran inauguración!"
         }
       ],
       "cierre": [
@@ -149,10 +277,9 @@
           "texto": "¡Excelente! Observaste y recordaste con mucha atención."
         }
       ],
-      "cierreEscena": "museoFiesta",
       "insignia": {
         "img": "img/insignia_conservador.svg",
-        "nombre": "Conservador Máster del Museo"
+        "nombre": "Conservador Máster"
       }
     }
   ]

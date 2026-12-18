@@ -1223,6 +1223,19 @@
     }
 
     /** Dibujo como imagen PNG (data URL) para usarlo fuera de Phaser (portada). */
+    // Dibujos del diseñador (SVG en comun/img/arte_<nombre>.svg): sustituyen al dibujo por código cuando ya cargaron.
+    var BASE_ARTE = (function () { var s = global.document && global.document.currentScript; return s && s.src ? s.src.replace(/[^\/]*$/, '') : 'comun/'; })();
+    ['tambor', 'estrella', 'manzana', 'maraca', 'pandereta', 'osito', 'flor'].forEach(function (n) {
+        var orig = DIBUJOS[n], im = null;
+        if (!orig || !global.Image) return;
+        var img = new global.Image(); img.onload = function () { im = img; }; img.src = BASE_ARTE + 'img/arte_' + n + (n === 'osito' || n === 'flor' ? '.png' : '.svg');
+        DIBUJOS[n] = function (c, u) {
+            if (!im) return orig(c, u);
+            var k = Math.min(100 * u / (im.naturalWidth || 100), 100 * u / (im.naturalHeight || 100)), w = (im.naturalWidth || 100) * k, h = (im.naturalHeight || 100) * k;
+            c.drawImage(im, (100 * u - w) / 2, (100 * u - h) / 2, w, h);
+        };
+    });
+
     function dataURL(nombre, tam) {
         var fn = DIBUJOS[nombre];
         if (!fn || !global.document) return '';
