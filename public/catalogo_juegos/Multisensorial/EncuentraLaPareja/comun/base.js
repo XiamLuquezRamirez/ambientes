@@ -272,8 +272,8 @@
         var cont = scene.add.container(x, y).setDepth(15);
         var cuerpo = scene.add.image(0, 0, A.textura(scene, 'tambor', 256)).setDisplaySize(tam, tam);
         // Baquetas apoyadas en el parche: el mango arriba y afuera (gira desde la mano), la bola sobre el parche.
-        var b1 = scene.add.image(-tam * 0.355, -tam * 0.53, A.textura(scene, 'baqueta', 128)).setDisplaySize(tam * 0.55, tam * 0.55).setOrigin(0.5, 0.95).setAngle(150);
-        var b2 = scene.add.image(tam * 0.355, -tam * 0.53, A.textura(scene, 'baqueta', 128)).setDisplaySize(tam * 0.55, tam * 0.55).setOrigin(0.5, 0.95).setAngle(-150);
+        var b1 = scene.add.image(-tam * 0.355, -tam * 0.53, A.textura(scene, 'baqueta', 128)).setDisplaySize(tam * 0.55, tam * 0.55).setOrigin(0.5, 0.95).setAngle(150).setVisible(false);   // el dibujo del diseñador ya trae sus baquetas
+        var b2 = scene.add.image(tam * 0.355, -tam * 0.53, A.textura(scene, 'baqueta', 128)).setDisplaySize(tam * 0.55, tam * 0.55).setOrigin(0.5, 0.95).setAngle(-150).setVisible(false);
         cont.add([cuerpo, b1, b2]);
         return {
             cont: cont,

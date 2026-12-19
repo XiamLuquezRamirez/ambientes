@@ -344,8 +344,8 @@
             if (id === 'tambor') {
                 o.partes.cuerpo = this.add.image(0, 0, T('tambor')).setDisplaySize(tam, tam);
                 // Baquetas apoyadas sobre el parche: giran desde el mango y la bola golpea.
-                o.partes.b1 = this.add.image(-tam * 0.355, -tam * 0.53, T('baqueta', 128)).setDisplaySize(tam * 0.55, tam * 0.55).setOrigin(0.5, 0.95).setAngle(150);
-                o.partes.b2 = this.add.image(tam * 0.355, -tam * 0.53, T('baqueta', 128)).setDisplaySize(tam * 0.55, tam * 0.55).setOrigin(0.5, 0.95).setAngle(-150);
+                o.partes.b1 = this.add.image(-tam * 0.355, -tam * 0.53, T('baqueta', 128)).setDisplaySize(tam * 0.55, tam * 0.55).setOrigin(0.5, 0.95).setAngle(150).setVisible(false);   // el dibujo del diseñador ya trae sus baquetas
+                o.partes.b2 = this.add.image(tam * 0.355, -tam * 0.53, T('baqueta', 128)).setDisplaySize(tam * 0.55, tam * 0.55).setOrigin(0.5, 0.95).setAngle(-150).setVisible(false);
                 o.partes.b1.base = 150;
                 o.partes.b2.base = -150;
                 cont.add([o.partes.cuerpo, o.partes.b1, o.partes.b2]);

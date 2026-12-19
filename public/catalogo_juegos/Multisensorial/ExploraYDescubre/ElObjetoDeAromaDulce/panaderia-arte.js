@@ -95,6 +95,19 @@
         return im;
     }
 
+    /** Sombra de contacto sobre el mostrador: sigue al objeto en x, se queda en la línea de apoyo y se desvanece si el objeto se levanta. Se borra sola con el objeto. */
+    function sombra(scene, obj) {
+        var e = scene.add.ellipse(0, 0, 10, 10, 0x3a1810, 1).setAlpha(0);
+        var f = function () {
+            if (!obj.active || !e.active) { scene.events.off('update', f); if (e.active) e.destroy(); return; }
+            var b = obj.getBounds(), base = scene.m().mesaY, w = Math.max(10, b.width * 0.92);
+            var k = Math.max(0, Math.min(1, 1 - Math.abs(base - b.bottom) / (w * 0.7)));
+            e.setPosition(b.centerX, base).setSize(w, w * 0.14).setDisplaySize(w, w * 0.14).setDepth((obj.depth || 12) - 0.5).setVisible(obj.visible).setAlpha(0.3 * k * (obj.alpha === undefined ? 1 : obj.alpha));
+        };
+        scene.events.on('update', f);
+        return obj;
+    }
+
     /** Escala (para una imagen de 500×500) que da `alto` px a la caja visible de `k`. */
     function escalaAlto(k, alto) { var c = CAJA[k]; return alto / (c[3] - c[1]); }
     function escalaAncho(k, ancho) { var c = CAJA[k]; return ancho / (c[2] - c[0]); }
@@ -161,7 +174,7 @@
     global.PedniaPanaderiaArte = {
         LISTA: LISTA, CAJA: CAJA, ETAPAS: ETAPAS, ADORNOS: ADORNOS, ANIMALES: ANIMALES, INGREDIENTES: INGREDIENTES, NOMBRES: NOMBRES,
         NO_DULCES: NO_DULCES, AROMA: AROMA,
-        cargar: cargar, tiene: tiene, origen: origen, imagen: imagen, escalaAlto: escalaAlto, escalaAncho: escalaAncho,
+        cargar: cargar, tiene: tiene, origen: origen, imagen: imagen, sombra: sombra, escalaAlto: escalaAlto, escalaAncho: escalaAncho,
         pastel: pastel, glow: glow, pieza: pieza, rebanada: rebanada, animal: animal, animalImagen: animalImagen, animalListo: animalListo
     };
 })(typeof window !== 'undefined' ? window : this);

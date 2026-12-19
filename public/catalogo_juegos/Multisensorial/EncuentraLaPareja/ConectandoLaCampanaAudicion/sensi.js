@@ -303,6 +303,7 @@
             this.tweens.add({ targets: c.fondo, alpha: 0, duration: 250 });
             var esc = (p.r * 2.1) / c.tam * 1.5;
             await U.tween(this, { targets: c, x: p.x, y: p.y - c.tam * 0.12 * esc, scale: esc, duration: 450, ease: 'Back.easeOut' });
+            c.siguiendo = true;   // desde aquí la pieza acompaña la toma aunque Sensi se mueva
             U.sfx('recompensa');
             this.destelloT = this.time.now;
             this.ondaDesde(p.x, p.y, COLOR[id]);
@@ -317,6 +318,7 @@
         /** La pieza vuelve al tablero. */
         devolver: async function (id) {
             var c = this.cart[id];
+            c.siguiendo = false;
             this.tweens.add({ targets: c.fondo, alpha: 1, duration: 250 });
             await U.tween(this, { targets: c, x: c.casa.x, y: c.casa.y, scale: 1, duration: 500, ease: 'Sine.easeInOut' });
             c.puesta = false; c.setDepth(30);
@@ -548,11 +550,13 @@
             await this.instalar('oido');
             // Caja misteriosa con cortina sobre la plataforma.
             var caja = { x: P.x, y: P.y, w: P.tam * 1.5, h: P.tam * 1.3 };
+            // El marco oscuro va DETRÁS del instrumento (depth 14); si no, lo tapaba al abrirse la cortina.
+            var marco = this.add.graphics().setDepth(14);
+            marco.fillStyle(0x23303c, 1); marco.fillRoundedRect(caja.x - caja.w / 2 - 8, caja.y - caja.h / 2 - 8, caja.w + 16, caja.h + 16, 10);
             var cortina = this.add.graphics().setDepth(16);
             var abrir = { k: 0 };
             var pintar = function () {
                 cortina.clear();
-                cortina.fillStyle(0x23303c, 1); cortina.fillRoundedRect(caja.x - caja.w / 2 - 8, caja.y - caja.h / 2 - 8, caja.w + 16, caja.h + 16, 10);
                 var mitad = (caja.w / 2) * (1 - abrir.k);
                 for (var lado = -1; lado <= 1; lado += 2) for (var i = 0; i < 6; i++) {
                     var ancho = mitad / 6;
@@ -625,6 +629,7 @@
                 abrir.k = 0; pintar();
             }
             this.tweens.add({ targets: cortina, alpha: 0, duration: 400, onComplete: function () { cortina.destroy(); } });
+            this.tweens.add({ targets: marco, alpha: 0, duration: 400, onComplete: function () { marco.destroy(); } });
             await this.devolver('oido');
         },
 
@@ -861,6 +866,15 @@
                 S.brazoI.angle = Math.sin(s * 1.3) * 2.5;
                 S.brazoD.angle = Math.sin(s * 1.3 + 1.2) * 2.5;
                 var tg = S.tomas, tm = S.tomasM;
+                // Las piezas instaladas siguen su toma: la cabeza se inclina y respira, el brazo se mece.
+                ORDEN.forEach(function (id) {
+                    var c = scene.cart[id];
+                    if (!c || !c.siguiendo) return;
+                    var p = m.P[id], lx = p.x - m.cx, ly = p.y - m.base;
+                    if (id !== 'mano') { lx -= S.cabX0; ly -= S.cabY0; }
+                    var w = (id === 'mano' ? S.tomasM : S.tomas).getWorldTransformMatrix().transformPoint(lx, ly);
+                    c.setPosition(w.x, w.y - c.tam * 0.12 * c.scaleX);
+                });
                 tg.clear(); tm.clear();
                 ORDEN.forEach(function (id) {
                     var p = m.P[id], lx = p.x - m.cx, ly = p.y - m.base;

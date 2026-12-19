@@ -136,22 +136,12 @@
             D.ubicar(this, m.F);
         },
 
-        /** Una bola de muestra sobre cada bote de la vitrina que se usa (limón, chocolate, fresa y menta). */
-        crearBotes: function (m) {
-            var scene = this;
-            if (!this.botesImg) {
-                this.botesImg = {};
-                m.botes.forEach(function (b, i) {
-                    var im = D.imagen(scene, 'bola_' + b.id, 64).setDepth(5);
-                    scene.botesImg[b.id] = im;
-                    if (!U.reducido()) scene.tweens.add({ targets: im, angle: { from: -3, to: 3 }, duration: 1300 + i * 190, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-                });
-            }
-            m.botes.forEach(function (b) {
-                var im = scene.botesImg[b.id];
-                D.escalar(im, 'bola_' + b.id, 64 * m.k);
-                im.setPosition(b.x, b.y - 8 * m.k);
-            });
+        /**
+         * Los botes de la vitrina ya traen su sabor dibujado en el fondo: no se pone ninguna bola encima
+         * (se veían mal). botesImg queda vacío; quien lo consulta ya comprueba que exista la imagen.
+         */
+        crearBotes: function () {
+            if (!this.botesImg) this.botesImg = {};
         },
 
         /** Los cinco clientes de la barra: los órganos de los sentidos sentados en sus banquetas. */
@@ -611,7 +601,7 @@
                 await U.tween(this, { targets: tj, alpha: 1, y: casa0.y - 32 * m.k, angle: { from: -9, to: 0 }, duration: 420, ease: 'Back.easeOut' });
                 if (!U.reducido()) { var osc = this.tweens.add({ targets: tj, angle: { from: -2, to: 2 }, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }); tj.once('destroy', function () { osc.stop(); }); }
                 // Tres cucharitas sobre el mostrador.
-                var cuch = U.mezclar([pide].concat(U.mezclar(SABORES.filter(function (s) { return s.id !== pide.id; })).slice(0, 2))).map(function (s, i) { var c = scene.crearCucharita(s, m.F.sx(490 + i * 150), m.F.sy(467)); c.casa = { x: c.x, y: c.y }; c.setAlpha(0); scene.tweens.add({ targets: c, alpha: 1, duration: 300, delay: i * 120 }); return c; });
+                var cuch = U.mezclar([pide].concat(U.mezclar(SABORES.filter(function (s) { return s.id !== pide.id; })).slice(0, 2))).map(function (s, i) { var c = scene.crearCucharita(s, m.F.sx(490 + i * 150), m.F.sy(437)); c.casa = { x: c.x, y: c.y }; c.setAlpha(0); scene.tweens.add({ targets: c, alpha: 1, duration: 300, delay: i * 120 }); return c; });
                 // La lengua se pone un antifaz.
                 var anti = this.add.graphics().setDepth(22); anti.fillStyle(0x23313f, 1); anti.fillRoundedRect(L0.cont.x - L0.radio * 0.9, L0.cont.y - L0.radio * 1.55, L0.radio * 1.8, L0.radio * 0.55, 10); anti.lineStyle(3, 0x111c27, 1); anti.strokeRoundedRect(L0.cont.x - L0.radio * 0.9, L0.cont.y - L0.radio * 1.55, L0.radio * 1.8, L0.radio * 0.55, 10);
                 if (r === 0) await this.ctx.decir({ voz: 'zeus', texto: 'La tarjeta enseña cómo sabe lo que pide. Dale a la lengua la cucharita que sepa así.' });

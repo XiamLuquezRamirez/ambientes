@@ -349,6 +349,7 @@
                 var a = TINTES[2], b = 0xf0d092, r = Math.round(((a >> 16) & 255) * (1 - q) + ((b >> 16) & 255) * q), g = Math.round(((a >> 8) & 255) * (1 - q) + ((b >> 8) & 255) * q), bl = Math.round((a & 255) * (1 - q) + (b & 255) * q);
                 mo.setTint((r << 16) | (g << 8) | bl);
             };
+            Arte.sombra(this, cont);
             return cont;
         },
 
@@ -359,6 +360,7 @@
             bol.setAlpha(0); this.tweens.add({ targets: bol, alpha: 1, duration: 350 });
             var objs = v.ing.map(function (id, i) {
                 var alto = ALTO[id] * m.k, c = Arte.imagen(scene, id, m.ixs[i], m.iy - alto / 2, alto, 12, 'centro');
+                Arte.sombra(scene, c);
                 c.id = id; c.rad = Math.max(70 * u, alto * 0.62); c.prof = 12; c.casa = { x: c.x, y: c.y };
                 c.setScale(c.e * 0.01);
                 scene.tweens.add({ targets: c, scale: c.e, duration: 450, delay: 120 * i, ease: 'Back.easeOut' });
@@ -544,6 +546,7 @@
             for (var i = 0; i < 3; i++) items[i] = i === v.slot ? 'tapPastel' : nd.pop();
             var cl = items.map(function (it, i) {
                 var c = Arte.imagen(scene, it, m.cloches[i], -150, 190 * k, 14, 'centro', true);
+                Arte.sombra(scene, c);
                 c.px = m.cloches[i]; c.py = m.cy; c.tipo = it; c.dulce = it === 'tapPastel'; c.acum = 0;
                 if (c.dulce) c.setAlpha(0).setY(c.py);
                 else scene.tweens.add({ targets: c, y: m.cy, duration: 600, delay: 150 * i, ease: 'Bounce.easeOut' });
@@ -570,7 +573,7 @@
             // ¡Encontrado! La campana sube y se ve el pastel.
             var nar = this.nariz;
             S.mmm(); S.campanita();
-            var rev = this.pastelC = Arte.pastel(this, dulce.px, base, 190 * k, 13); rev.setAlpha(0);
+            var rev = this.pastelC = Arte.pastel(this, dulce.px, base, 190 * k, 13); rev.setAlpha(0); Arte.sombra(this, rev);
             this.tweens.add({ targets: dulce, y: dulce.py - 70 * u, alpha: 0, angle: 12, duration: 700, ease: 'Back.easeIn' });
             this.tweens.add({ targets: rev, alpha: 1, scale: sCl * 1.12, duration: 500, delay: 250, ease: 'Back.easeOut' });
             for (var j = 0; j < 8; j++) this.puff(dulce.px + (Math.random() - 0.5) * 60 * u, m.cy - 10 * u, col, { tam: 46, vida: 1.8, vy: 90, depth: 44 });

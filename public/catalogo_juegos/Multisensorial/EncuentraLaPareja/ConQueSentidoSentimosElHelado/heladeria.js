@@ -225,15 +225,17 @@
         componerCono: function (inn, c, tam, sabor) {
             var u = tam * 1.2 / 491.7;
             var cono = D.imagen(this, 'cono', 297 * u);
-            cono.setPosition(0, 97.35 * u);
+            cono.setPosition(0, 87.35 * u);
+            // La bola se hunde 20 u en la boca del cono: su vientre (que acaba ~28 u antes de la base del dibujo, por los chorritos)
+            // tapa el borde abultado del cono y no queda hueco entre ambos.
             var bola = D.imagen(this, 'bola_' + sabor, 313 * 0.74 * u, 'base');
-            bola.setPosition(0, -23.15 * u);
+            bola.setPosition(0, -13.15 * u);
             inn.add([cono, bola]);
             c.bola = bola;
             c.bolaTam = 313 * 0.74 * u;
-            c.bolaPos = { x: 0, y: -134.5 * u };
-            c.goteo = { x: 65 * u, y: -27 * u };
-            c.gotaY = -27 * u;
+            c.bolaPos = { x: 0, y: -124.5 * u };
+            c.goteo = { x: 65 * u, y: -17 * u };
+            c.gotaY = -17 * u;
             c.bolaAncho = 231.6 * u;
         },
 
