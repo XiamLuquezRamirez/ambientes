@@ -20,7 +20,7 @@
 
     /** Recuadro real del dibujo dentro del lienzo 500×500: [x0, y0, x1, y1] (medido por alfa). */
     var BB = {
-        sol: [77, 77, 422, 422],
+        sol: [129, 129, 370, 370],
         cono: [149, 101, 350, 398],
         cono_helado: [162, 48, 337, 451],
         bola_fresa: [93, 99, 406, 400],
